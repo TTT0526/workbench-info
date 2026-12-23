@@ -309,7 +309,7 @@ addEventListener('keydown',e=>{if(e.repeat)return;const k=e.code;if(k==='KeyP'||
   if(k==='ArrowLeft'||k==='KeyA')move(-1);else if(k==='ArrowRight'||k==='KeyD')move(1);else if(k==='ArrowUp'||k==='Space'||k==='KeyW'){e.preventDefault();jump()}else if(k==='ArrowDown'||k==='KeyS')slide()});
 document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)pause()});
 window.G={revive,home,useChar,get watcher(){return W.c?W.c.k+'@'+W.g.position.z.toFixed(0):''},set wnext(v){W.next=v},get P(){return P&&P.k},pause,resume,get paused(){return paused},set dist(v){dist=v},get save(){return S},give(k){if(k==='mag')magT=9;if(k==='x2')x2T=11;if(k==='shd'){shield=true;bubble.visible=true}},get s(){return{st,lane,px,py,speed,dist:Math.floor(dist),oranges,slideT,items:items.length,night,obs:obs.map(o=>({lane:o.lane,z:o.z,t:o.K.t,d:o.K.d}))}},move,jump,slide};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&st==='ready'){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 </script>
 </body>
 </html>
