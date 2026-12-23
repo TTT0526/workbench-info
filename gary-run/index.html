@@ -22,7 +22,7 @@ canvas{display:block;width:100vw;height:100dvh}
 #card .big{font:700 46px Georgia,serif;color:#c8643c;margin:8px 0 0}#card .q{font-style:italic;color:#2b2824;margin:12px 0}
 #card button:disabled{opacity:.5}#card button{margin-top:12px;width:100%;height:56px;border:0;border-radius:16px;background:#c8643c;color:#fff;font:700 18px inherit}
 .keys{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 0 2px}.keys span{background:#f6f2ea;border-radius:12px;padding:8px 2px;font-size:12.5px;color:#857c70}.keys b{display:block;font-size:19px;color:#2b2824}
-#err{position:fixed;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:#2b2824;background:#f6f2ea}
+#err{position:fixed;inset:0;z-index:9;display:grid;align-content:center;place-items:center;padding:30px;text-align:center;color:#2b2824;background:#f6f2ea}
 #chips{position:fixed;top:calc(66px + env(safe-area-inset-top));left:14px;display:flex;gap:6px;pointer-events:none}#chips span{background:rgba(255,255,255,.85);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700;color:#2b2824}
 #toast{position:fixed;top:calc(112px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#2b2824;color:#fff;border-radius:99px;padding:9px 16px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 .ms{text-align:left;margin:10px 0 0;display:grid;gap:5px}.ms div{background:#f6f2ea;border-radius:10px;padding:7px 10px;font-size:12.5px;color:#2b2824;display:flex;justify-content:space-between;gap:8px}.ms small{color:#c8643c;font-weight:700;white-space:nowrap}
@@ -59,7 +59,10 @@ canvas{display:block;width:100vw;height:100dvh}
 import * as T from 'three';
 import {GLTFLoader} from './GLTFLoader.js';
 const $=id=>document.getElementById(id),cv=$('c');
-let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){$('err').hidden=false;throw e}
+let R,rErr='';for(const o of[{antialias:true,powerPreference:'high-performance'},{antialias:true},{antialias:false,powerPreference:'low-power'}]){try{R=new T.WebGLRenderer({canvas:cv,...o});break}catch(e){rErr=String(e&&e.message||e)}}
+function fail(msg,detail){$('err').innerHTML=msg+'<br><small style="display:block;margin:10px 0;color:#857c70;font-size:12px;word-break:break-all">'+(detail||'')+'</small><button onclick="location.reload()" style="margin-top:8px;height:48px;padding:0 26px;border:0;border-radius:14px;background:#c8643c;color:#fff;font:700 16px inherit">再试一次</button>';$('err').hidden=false}
+if(!R){fail('3D 画面没能打开。<br>把游戏和 Chrome 都彻底关掉再开一次，通常就好了。',rErr);throw new Error(rErr)}
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('3D 画面被系统收回了。','')});
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
 const scene=new T.Scene(),HZ=0xdcebf2;
 const skyC=document.createElement('canvas');skyC.width=4;skyC.height=256;const skyX=skyC.getContext('2d'),skyT=new T.CanvasTexture(skyC);skyT.colorSpace=T.SRGBColorSpace;scene.background=skyT;
@@ -139,7 +142,7 @@ new GLTFLoader().load('gary.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castSha
     const pr=new T.Group(),stk=new T.Mesh(new T.CylinderGeometry(.012,.012,.1,6),M(0x4a4f55,.5));stk.position.y=.05;pr.add(stk);const bl=new T.Group();for(const c of[0xd9483b,0xf2c14e]){const b=box(.3,.012,.05,c,.5);b.rotation.y=c===0xd9483b?0:Math.PI/2;bl.add(b)}bl.position.y=.1;pr.add(bl);pr.position.set(0,.325,-.03);cap.add(pr);extra.prop=pr;extra.blade=bl;sh(cap)}wear();
   mixer=new T.AnimationMixer(g.scene);const all=new T.AnimationClip('all',Math.max(...g.animations.map(x=>x.duration)),g.animations.flatMap(x=>x.tracks)),C={run:[0,24],idle:[29,89],jump:[94,115],slide:[120,130],fall:[135,157],look:[162,232],scratch:[237,297],wave:[302,362],stretch:[367,442]};
   for(const k in C){const a=mixer.clipAction(T.AnimationUtils.subclip(all,k,C[k][0],C[k][1]+1,30));if(k!=='run'&&k!=='idle'){a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true}act[k]=a}
-  play('idle',0);fidT=.7;fidN='wave';mixer.addEventListener('finished',e=>{if(st==='ready'&&FID.some(k=>act[k]===e.action)){play('idle',.35);fidT=2.2+Math.random()*3}});$('go').disabled=false;$('go').textContent='出门';window.GLB={anims:g.animations.length,tracks:all.tracks.length,dur:all.duration}},undefined,e=>{$('err').hidden=false;$('err').innerHTML='角色文件载入失败。<br>请连上网络重新打开一次。'});
+  play('idle',0);fidT=.7;fidN='wave';mixer.addEventListener('finished',e=>{if(st==='ready'&&FID.some(k=>act[k]===e.action)){play('idle',.35);fidT=2.2+Math.random()*3}});$('go').disabled=false;$('go').textContent='出门';window.GLB={anims:g.animations.length,tracks:all.tracks.length,dur:all.duration}},undefined,e=>fail('角色文件载入失败。<br>请连上网络再试一次。',String(e&&e.message||'')));
 
 /* ---------- 灰尘、亮点 ---------- */
 const parts=[],pGeo=new T.SphereGeometry(.055,6,5);
