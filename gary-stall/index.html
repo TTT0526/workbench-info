@@ -483,7 +483,7 @@ function tutHint(){const cu=custs.find(c=>c.st==='wait'),R=TUT[tut.r],s=tut.r>=0
   else h={el:$('igs').querySelector(`[data-k="${need}"]`),t:n===0?'从最下面一层开始，点'+nm(need):need==='bt'?'最后盖上'+nm(need):'再往上一层，点'+nm(need)};
   if(tut.free&&tut.idle<4)return{t:'从下往上，照着单子做',s:'卡住了我会提醒你'};return h}
 function tutOk(b){if(!tut)return true;tut.idle=0;if(tut.free)return true;const h=tutHint();if(h.el===b)return true;nope(b);return false}
-function endTut(){const first=!S.tut;S.tut=1;if(first)S.bank+=50;save();closeTut();st='res';document.body.className='res';GARY.hold=true;playOn(GARY,'wave',.2);puff(0,2.4,.6,40,CONF,4,5,3);SFX.win();$('tdp').textContent=first?'送你 50 🍊 当开张红包。':'随时可以回来再练。';$('tdgo').textContent='开第 '+S.day+' 天';$('tdone').hidden=false}
+function endTut(){const first=!S.tut;S.tut=1;if(first)S.bank+=50;save();st='res';closeTut();document.body.className='res';GARY.hold=true;playOn(GARY,'wave',.2);puff(0,2.4,.6,40,CONF,4,5,3);SFX.win();$('tdp').textContent=first?'送你 50 🍊 当开张红包。':'随时可以回来再练。';$('tdgo').textContent='开第 '+S.day+' 天';$('tdone').hidden=false}
 function closeTut(){tut=null;resetDay();hint();$('tskip').hidden=true;$('combo').classList.remove('on')}
 $('tutok').addEventListener('pointerdown',e=>{e.preventDefault();if(tut){tut.ack=true;tut.idle=0;tut.free=!!TUT[tut.r].free;SFX.tap(3);hint()}});
 $('tskip').addEventListener('click',()=>{S.tut=1;save();toTitle()});$('btut').addEventListener('click',startTut);
