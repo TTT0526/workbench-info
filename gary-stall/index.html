@@ -144,7 +144,7 @@ body.gate .ig:not(.hint),body.gate .st:not(.hint){opacity:.35}
  <h1>Gary<br>的小摊</h1><div class="sub" id="tsub">Gary 决定摆摊卖汉堡。应该不会出事吧。</div>
  <div id="dsel"><button id="dprev">◀</button><div id="dcard"><b id="dname">第 1 天</b><span id="dstar">☆☆☆</span><small id="dinfo"></small></div><button id="dnext">▶</button></div>
  <button class="go" id="go" disabled>载入中…</button>
- <div id="trow"><button id="bshop">🔧 升级</button><button id="btut">🎓 教学</button><button id="bhow">❓ 玩法</button><a href="../gary/">🏃 跑酷</a></div>
+ <div id="trow"><button id="bshop">🔧 升级</button><button id="btut">🎓 教学</button><button id="bhow">❓ 玩法</button><a id="torun" href="../gary/">🏃 跑酷</a></div>
 </div>
 <div class="ov" id="res" hidden><div><h1 id="rt">打烊了</h1><div id="stars"><i>⭐</i><i>⭐</i><i>⭐</i></div><p id="rp"></p><div class="rows" id="rr"></div><button class="btn" id="rnext">下一天</button><button class="btn b2" id="rshop">🔧 升级小摊</button><button class="btn b2" id="rhome">回首页</button></div></div>
 <div class="ov" id="shop" hidden><div><h1>升级小摊</h1><p id="sbank"></p><div class="rows" id="ups"></div><h2>棚子颜色</h2><div id="skn"></div><button class="btn b2" id="sx">关掉</button></div></div>
@@ -558,6 +558,8 @@ $('rnext').addEventListener('click',()=>{const d=+$('rnext').dataset.d;$('res').
 document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)pause()});
 addEventListener('keydown',e=>{if(e.repeat||st!=='play'||tut)return;const n='1234567'.indexOf(e.key),bs=[...$('igs').children];if(n>=0&&bs[n])tapIng(bs[n].dataset.k,bs[n]);else if(e.key==='q')tapGrill(0);else if(e.key==='w')tapGrill(1);else if(e.key==='e')tapGrill(2);else if(e.key==='r')tapGrill(3);else if(e.key==='j')tapJuice();else if(e.key==='f')tapFries();else if(e.key==='Escape'||e.key==='p')pause()});
 
+/* 跑酷有朋友版和公开版两份存档：这台手机玩过朋友版的，就回到朋友版，橘子数量才对得上 */
+if(LS.get('g3save'))$('torun').href='../gary-run/';
 /* ---------- 载入 ---------- */
 setSeason(seaOf(selDay));sky(0);skin();titleUI();requestAnimationFrame(frame);
 mkChar('gary').then(c=>{GARY=c;chefHat(c);c.g.visible=true;c.g.rotation.y=Math.PI;c.g.position.set(0,0,GZ);$('splash').hidden=true;camP.set(0,9,-17);playOn(c,'wave',.2);fidT=4;titleUI();setTimeout(()=>puff(0,3.2,-.6,36,CONF,3.5,6,3),700);
