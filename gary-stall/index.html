@@ -156,6 +156,7 @@ body.play #panel{transform:none}
 <script type="module">
 import * as T from 'three';
 import {GLTFLoader} from '../gary/GLTFLoader.js';
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const $=id=>document.getElementById(id),app=$('app'),cv=$('c');
 function fail(msg,detail){$('err').innerHTML=msg+'<br><small style="display:block;margin:10px 0;color:#857c70;font-size:12px;word-break:break-all">'+(detail||'')+'</small><button onclick="location.reload()" style="margin-top:8px;height:48px;padding:0 26px;border:0;border-radius:14px;background:#f0641e;color:#fff;font:700 16px inherit">再试一次</button>';$('err').hidden=false;$('splash').hidden=true}
 let R,rErr='';for(const o of[{antialias:true,powerPreference:'high-performance'},{antialias:true},{antialias:false}]){try{R=new T.WebGLRenderer({canvas:cv,...o});break}catch(e){rErr=String(e&&e.message||e)}}
@@ -306,7 +307,7 @@ const TY={dave:{n:'Dave',pat:1,tip:1},granny:{n:'老奶奶',pat:1.45,tip:.8},cat
 function chefHat(c){if(!c.head)return;if(c.cap)c.cap.visible=false;const g=new T.Group();g.add(at(cyl(.2,.2,.2,0xfffaf2,.9,0,22),0,.25,-.02));for(const[x,z]of[[0,0],[.13,.05],[-.13,.05],[.07,-.12],[-.07,-.12]])g.add(at(sph(.15,0xfffaf2,.9),x,.43,z-.02));c.head.add(sh(g))}
 
 /* ---------- 声音 ---------- */
-let AC=null,MUTE=localStorage.gsm==='1',mGain=null,mOn=false,mT=0,mStep=0,noiseB=null;
+let AC=null,MUTE=LS.get('gsm')==='1',mGain=null,mOn=false,mT=0,mStep=0,noiseB=null;
 const ac=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();return AC};
 function beep(f,t,type,v,dl=0){if(MUTE)return;try{const A=ac(),t0=A.currentTime+dl,o=A.createOscillator(),a=A.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);a.gain.setValueAtTime(v||.08,t0);a.gain.exponentialRampToValueAtTime(.0001,t0+t);o.connect(a).connect(A.destination);o.start(t0);o.stop(t0+t+.02)}catch(e){}}
 function sweep(f0,f1,d,type,v,dl=0){if(MUTE)return;try{const A=ac(),t0=A.currentTime+dl,o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(v,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(A.destination);o.start(t0);o.stop(t0+d+.03)}catch(e){}}
@@ -322,11 +323,11 @@ function music(){if(!mOn||!AC||AC.state!=='running'||paused)return;const pl=st==
   if(pl&&i%4===0){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(130,mT);o.frequency.exponentialRampToValueAtTime(45,mT+.11);g.gain.setValueAtTime(.2,mT);g.gain.exponentialRampToValueAtTime(.0001,mT+.14);o.connect(g).connect(mGain);o.start(mT);o.stop(mT+.16)}
   if(pl&&rush&&i%2===1)tone(6500,mT,.03,'square',.012);mT+=sp;mStep++}}
 addEventListener('pointerdown',()=>{if(!mOn)musicOn()},true);
-function setMute(v){MUTE=v;localStorage.gsm=v?'1':'0';$('tmute').textContent=v?'🔇':'🔊';if(mGain)mGain.gain.value=v?0:1.1}setMute(MUTE);
+function setMute(v){MUTE=v;LS.set('gsm',v?'1':'0');$('tmute').textContent=v?'🔇':'🔊';if(mGain)mGain.gain.value=v?0:1.1}setMute(MUTE);
 
 /* ---------- 存档和每天的安排 ---------- */
-const SK='gstall1';let S;try{S=JSON.parse(localStorage[SK]||'null')}catch(e){}S=S||{};S.day=S.day||1;S.bank=S.bank||0;S.st=S.st||{};S.up=S.up||{};S.hi=S.hi||{};S.sk=S.sk||0;S.so=S.so||[0];
-const save=()=>{try{localStorage[SK]=JSON.stringify(S)}catch(e){}};
+const SK='gstall1';let S;try{S=JSON.parse(LS.get(SK)||'null')}catch(e){}S=S||{};S.day=S.day||1;S.bank=S.bank||0;S.st=S.st||{};S.up=S.up||{};S.hi=S.hi||{};S.sk=S.sk||0;S.so=S.so||[0];
+const save=()=>{LS.set(SK,JSON.stringify(S))};
 const EVN={goose:['大鹅日','大鹅特别多，赶走一只 +10'],cat:['猫咪日','来的几乎都是小猫，急，但小费大方'],rush:['庙会日','从早到晚都是高峰期，每单 ×1.5'],vip:['贵客日','今天会来 3 位贵客']},evOf=d=>d%5?'':['goose','cat','rush','vip'][(d/5-1)%4];
 function cfg(d){const ev=evOf(d);return{d,mids:['lt','ch','tm','eg','os'].filter(k=>ING[k].d<=d),juice:d>=3,fries:d>=7,goose:d>=4,swap:d>=6,dbl:d>=10,minM:d<4?1:2,maxM:d<2?2:d<7?3:d<10?4:5,
   pat:Math.max(19,27-d*.35),gap:Math.max(2.5,5.4-d*.2),ev,vip:ev==='vip'?3:d>=5?1:0,dur:60+Math.min(30,(d-1)*3),types:ev==='cat'?['cat']:d<2?['dave','granny']:d<3?['dave','granny','cat']:['dave','granny','cat','penguin'],goal:goalOf(d)}}
