@@ -59,6 +59,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1230;font-family:va
 #splash{position:absolute;inset:0;z-index:8;display:grid;place-items:center;align-content:center;gap:24px;background:linear-gradient(#141a44,#34407e 65%,#4f7a4a)}#splash b{font:900 46px/1.05 var(--f);color:#b8f26a;text-align:center;transform:rotate(-3deg);text-shadow:0 5px 0 #14361f}#splash i{display:block;width:200px;height:13px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;border:2px solid #fff}#splash i:after{content:'';display:block;height:100%;width:var(--p,6%);background:linear-gradient(90deg,var(--o1),var(--o2));transition:width .3s}#splash small{font:800 13px var(--f);color:#cfd6ff}
 #err{position:absolute;inset:0;z-index:9;display:grid;align-content:center;place-items:center;padding:30px;text-align:center;color:#2b2824;background:#f6f2ea;font:700 15px/1.7 var(--f)}
 @media (max-height:700px){#title{padding-top:calc(54px + env(safe-area-inset-top))}#title h1{font-size:36px}.go{height:58px}}
+.gms{display:flex;gap:8px;justify-content:center;margin-top:14px;pointer-events:auto}.gms a{pointer-events:auto;font:800 13px var(--f);color:#2f2620;background:rgba(255,250,240,.95);border-radius:99px;padding:9px 14px;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.25)}.gms a:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -69,11 +70,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1230;font-family:va
  <div id="bossb" hidden><b class="ol"></b><div><i></i></div></div></div>
 <div id="big" class="ol"></div><div id="toast"></div><div id="tip" hidden><b></b></div><div id="fin" hidden>👆</div><button id="skip" hidden>跳过教学</button>
 <div id="title"><div id="bank" class="oj"><span>0</span></div><button class="sq" id="mute">🔊</button>
- <h1><em>Gary</em><br>大战僵尸</h1>
+ <h1><em>Gary</em><br>大战僵尸</h1><nav class="gms" aria-label="其他游戏"><a id="torun" href="../gary/">🏃 跑酷</a><a href="../gary-stall/">🍔 小摊</a></nav>
  <div id="hero"><button class="ar" id="hp">◀</button><div id="hc"></div><button class="ar" id="hn">▶</button></div>
  <div id="ngt"><button class="ar" id="np">◀</button><b class="ol"></b><button class="ar" id="nn">▶</button></div>
  <button class="go" id="go" disabled>载入中…</button>
- <div id="row"><button id="bup">💪 属性</button><button id="bbk">📖 图鉴</button><button id="btu">🎓 教学</button><a href="../gary-stall/">🍔 小摊</a></div></div>
+ <div id="row"><button id="bup">💪 属性</button><button id="bbk">📖 图鉴</button><button id="btu">🎓 教学</button></div></div>
 <div class="ov" id="lv" hidden><div><h1 class="ol">升级！</h1><div id="cds"></div><button id="rr"></button></div></div>
 <div class="ov" id="res" hidden><div><h1></h1><p></p><div class="rows"></div><button class="btn" id="rn"></button><button class="btn b2" id="ru">💪 加属性</button><button class="btn b2" id="rh">回首页</button></div></div>
 <div class="ov" id="up" hidden><div><h1>永久属性</h1><p></p><div class="rows"></div><button class="btn b2" data-x>关掉</button></div></div>
@@ -343,6 +344,8 @@ function ui(){const c=CH[selC],own=S.own.includes(c.k);$('bank').firstElementChi
 const cost=a=>Math.round(a.c*(1+(S.at[a.k]||0)*.8)/5)*5;
 function upUI(){const E=$('up').firstElementChild;E.querySelector('p').textContent='你有 '+S.bank+' 🍊。加了就一直有，每个角色都能用。';E.querySelector('.rows').innerHTML=ATT.map(a=>{const l=S.at[a.k]||0;return`<div><span>${a.i} <b>${a.n}</b> ${l}/${a.m}<i>${a.d}</i></span>${l>=a.m?'<small>满级</small>':`<button data-k="${a.k}" ${S.bank<cost(a)?'disabled':''}>${cost(a)} 🍊</button>`}</div>`}).join('')}
 $('up').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const a=ATT.find(x=>x.k===b.dataset.k),c=cost(a);if(S.bank<c||(S.at[a.k]||0)>=a.m)return;S.bank-=c;S.at[a.k]=(S.at[a.k]||0)+1;save();SFX.pick();upUI();ui();const r=$('rbk');if(r)r.textContent=S.bank+' 🍊'});
+/* 玩过朋友版跑酷的，回到朋友版，橘子数量才对得上 */
+if(LS.get('g3save'))$('torun').href='../gary-run/';
 $('bkb').innerHTML='<h2>武器</h2><div class="rows">'+Object.values(WP).map(w=>`<div><span>${w.i} <b>${w.n}</b><i>${w.d[0]}</i><i>＋${PA[w.p].i}${PA[w.p].n} → ⭐${w.e}：${w.d[5]}</i></span></div>`).join('')+'</div><h2>随身道具</h2><div class="rows">'+Object.values(PA).map(p=>`<div><span>${p.i} <b>${p.n}</b></span><small>${p.d}</small></div>`).join('')+'</div><h2>路上会掉的</h2><div class="rows">'+Object.values(ITN).map(x=>`<div><span>${x}</span></div>`).join('')+'<div><span>🎁 宝箱：精英僵尸掉，直接升级武器或道具</span></div></div>';
 const openO=(id,f)=>()=>{f&&f();$(id).hidden=false};$('bup').addEventListener('click',openO('up',upUI));$('ru').addEventListener('click',openO('up',upUI));$('bbk').addEventListener('click',openO('bk'));document.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>b.closest('.ov').hidden=true));
 $('go').addEventListener('click',()=>{const c=CH[selC];if(!S.own.includes(c.k)){if(S.bank<c.c)return;S.bank-=c.c;S.own.push(c.k);S.ch=c.k;save();SFX.evo();puff(HX,1.4,HZ,40,CONF,5,6);ui();return}if(!hero||heroK!==c.k)return;S.ch=c.k;save();start(selN,!S.tut)});$('btu').addEventListener('click',()=>{if(!S.own.includes(CH[selC].k)){selC=0;S.ch='gary';setHero('gary').then(()=>start(1,true));ui();return}S.ch=CH[selC].k;if(heroK===S.ch)start(1,true)});
