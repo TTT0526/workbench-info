@@ -1117,17 +1117,19 @@ function doorTick(){const g=gateO;if(!obs.includes(g)){gateO=null;worldAt=dist+2
    开局只有单个障碍，之后才有两个、三个、整排、可以爬上去的车。间隔按秒算，跑得越远越紧。 */
 let bsO=1,bsL='',bsN=0;const lerpA=(a,x)=>{for(let i=1;i<a.length;i++)if(x<a[i][0]){const p=a[i-1],q=a[i];return p[1]+(q[1]-p[1])*(x-p[0])/(q[0]-p[0])}return a[a.length-1][1]};
 const bsGap=()=>speed*lerpA([[0,1.3],[300,1.12],[900,.98],[2000,.86],[3500,.75],[6000,.68]],dist);
+/* 橘子一长串一长串地铺，排得密的时候隔一排才铺一串 */
+function bFruit(l,z,ft,it){if(!it&&dist>300&&nextGapS()<20&&Math.random()<.34)return;fruitLine(l,z,ft,it)}const nextGapS=()=>bsGap();
 function baseRow(z){const d=dist,ZO=ZOB[ZONE]||ZOB.home,T_=()=>rnd(['sign','kiosk','fridge']),lo=()=>rnd(['crate','barrier','cones','tires']),hi=()=>rnd(['bar','banner','arch','pipe']),u=()=>Math.random();
   /* 前几排固定：先跳、再铲、再绕，当热身 */
-  bsN++;if(d<150){const k=[lo,hi,T_][(bsN-1)%3],n=d>85?2:1,L=shuf(),l=n<2?[1]:L.slice(0,2);if(n<2){put(k(),1,z);if(k===T_){bsO=rnd([0,2]);fruitLine(bsO,z,null)}else{bsO=1;fruitLine(1,z,k===lo?'low':'high')}}else{for(const x of l)put(k(),x,z);bsO=L[2];fruitLine(bsO,z,null)}nextRow=bsGap();return}
+  bsN++;if(d<150){const k=[lo,hi,T_][(bsN-1)%3],n=d>85?2:1,L=shuf(),l=n<2?[1]:L.slice(0,2);if(n<2){put(k(),1,z);if(k===T_){bsO=rnd([0,2]);bFruit(bsO,z,null)}else{bsO=1;bFruit(1,z,k===lo?'low':'high')}}else{for(const x of l)put(k(),x,z);bsO=L[2];bFruit(bsO,z,null)}nextRow=bsGap();return}
   const W_={one:d<500?4:1,two:3,mix:3,three:d>380?Math.min(3.5,d/500):0,line:d>260?1.6:0,car:d>300?2:0};W_[bsL]*=.45;let r=u()*Object.values(W_).reduce((a,b)=>a+b,0),p='two';for(const k in W_)if((r-=W_[k])<=0){p=k;break}bsL=p;
   const o=Math.max(0,Math.min(2,bsO+rnd(bsO===0?[0,1,1]:bsO===2?[0,-1,-1]:[0,-1,1]))),R_=[0,1,2].filter(l=>l!==o),it_=itemPick();let ex=0;bsO=o;
-  if(p==='one'){const l=u()<.6?bsO:rnd(R_),k=u()<.5?lo:hi;if(l===o){put(k(),l,z);fruitLine(o,z,k===lo?'low':'high',it_)}else{put(T_(),l,z);fruitLine(o,z,null,it_)}}
-  else if(p==='two'){for(const l of R_)put(T_(),l,z);fruitLine(o,z,null,it_)}
-  else if(p==='mix'){const a=rnd(R_);put(T_(),a,z);put((u()<.5?lo:hi)(),3-a-o,z);fruitLine(o,z,null,it_)}
-  else if(p==='three'){const k=u()<.55?lo:hi;for(const l of R_)put(u()<.75?T_():lo(),l,z);put(k(),o,z);fruitLine(o,z,k===lo?'low':'high',it_)}
-  else if(p==='line'){const k=u()<.5?lo:hi,q=k();for(let l=0;l<3;l++)put(q,l,z);fruitLine(o,z,k===lo?'low':'high',it_)}
-  else{const a=rnd(R_),b=3-a-o,kk=rnd(['cont','train','bus']),K=KIND[kk],c=put(kk,a,z-K.d);if(u()<.7){c.ramp=true;c.m.add(mkR(K));const n=Math.round(K.d*2/1.8);for(let i=0;i<n;i++)hiOr(a,z-1-i*1.8,K.y1+.85)}if(u()<.55)put(d>700&&u()<.5?T_():lo(),b,z-K.d);fruitLine(o,z-3,null,it_);ex=K.d*2}
+  if(p==='one'){const l=u()<.6?bsO:rnd(R_),k=u()<.5?lo:hi;if(l===o){put(k(),l,z);bFruit(o,z,k===lo?'low':'high',it_)}else{put(T_(),l,z);bFruit(o,z,null,it_)}}
+  else if(p==='two'){for(const l of R_)put(T_(),l,z);bFruit(o,z,null,it_)}
+  else if(p==='mix'){const a=rnd(R_);put(T_(),a,z);put((u()<.5?lo:hi)(),3-a-o,z);bFruit(o,z,null,it_)}
+  else if(p==='three'){const k=u()<.55?lo:hi;for(const l of R_)put(u()<.75?T_():lo(),l,z);put(k(),o,z);bFruit(o,z,k===lo?'low':'high',it_)}
+  else if(p==='line'){const k=u()<.5?lo:hi,q=k();for(let l=0;l<3;l++)put(q,l,z);bFruit(o,z,k===lo?'low':'high',it_)}
+  else{const a=rnd(R_),b=3-a-o,kk=rnd(['cont','train','bus']),K=KIND[kk],c=put(kk,a,z-K.d);if(u()<.7){c.ramp=true;c.m.add(mkR(K));const n=Math.round(K.d*2/1.8);for(let i=0;i<n;i++)hiOr(a,z-1-i*1.8,K.y1+.85)}if(u()<.55)put(d>700&&u()<.5?T_():lo(),b,z-K.d);bFruit(o,z-3,null,it_);ex=K.d*2}
   nextRow=bsGap()+ex+u()*1.5;if(!ex)backFill(z,p==='two'||p==='three'?R_:[],nextRow)}
 /* ---------- 导演 ----------
    车顶、特别路段、场地的门、Dave 的桥段排队出，一次只有一个。前四个固定顺序，一样一样认识；每个中间都有一段纯跑酷。 */
@@ -1168,15 +1170,15 @@ function hitMini(o){acAdd('mini');rnA('mini');toss(o,.7);o.z=99;miniN++;addS(20*
 function wdDraw(){const w=S.wd||0;$('wd').innerHTML=LET.map((c,i)=>`<b class="${w>>i&1?'on':''}">${c}</b>`).join('')}
 function getLet(i){S.wd=(S.wd||0)|1<<i;if(S.wd===15){S.wd=0;acAdd('gary');save();$('wd').innerHTML=LET.map(c=>`<b class="on">${c}</b>`).join('');setTimeout(wdDraw,1500);addO(100);mega(10);setTimeout(()=>toast('集齐 GARY！+100 橘子，变身 10 秒'),900)}else{save();wdDraw();toast('拿到字母 '+LET[i]+'，集齐 GARY 就变身')}}
 /* 不留空白：前方 24 到 62 米之间，只要有一段超过大约 0.4 秒没东西，就补上橘子或小橘人。补的都不会撞死人。 */
-let filT=0,filL=1;function fillGap(dt){if((filT-=dt)>0||WP||jetT>0)return;filT=.12;const A=-62,B=-24,need=Math.max(6.5,speed*(.42+(dist<210?.2:.7)*Math.max(0,1-dist/1000))),se=[];for(const o of obs)if(o.k!=='gate')se.push([o.z-o.K.d-1,o.z+o.K.d+1]);for(const f of fruits)if(!f.got)se.push([f.z-1,f.z+1]);for(const f of items)if(!f.got)se.push([f.z-1,f.z+1]);if(gateO)se.push([gateO.z-8,gateO.z+8]);
-  se.sort((a,b)=>a[0]-b[0]);let c=A;const go=(a,b)=>{if(b-a<need||a<=A+.1)return;const L=Math.min(b-a,speed*1.5),n=Math.max(3,Math.min(dist<210?6:dist<1000?4:7,Math.round(L/2.2)));const l0=filL;filL=(filL+1+ri(2))%3;const zig=Math.random()<.4;if(dist>700&&!WLD&&!chute()&&bossT<=0&&Math.random()>orK()+.15){put(rnd(['crate','barrier']),rnd([0,1,2]),a+L*.5);landSafe();return}if(dist>600&&Math.random()<.3){for(let i=0;i<Math.min(5,n);i++)put('mini',zig&&i>n/2?filL:l0,a+1.6+i*(L-3)/Math.max(1,Math.min(5,n)-1));return}
-    for(let i=0;i<n;i++){const k=i/(n-1),l=zig&&k>.5?filL:l0,m=mkOrange(),z=a+1.4+k*(L-2.8);m.position.set(LX[l],.95,z);scene.add(m);fruits.push({m,lane:l,x:LX[l],z,y:.95})}};
+let filT=0,filL=1;function fillGap(dt){if((filT-=dt)>0||WP||jetT>0)return;filT=.12;const A=-62,B=-24,need=Math.max(6.5,speed*(dist<1000?1.15:.8)),se=[];for(const o of obs)if(o.k!=='gate')se.push([o.z-o.K.d-1,o.z+o.K.d+1]);for(const f of fruits)if(!f.got)se.push([f.z-1,f.z+1]);for(const f of items)if(!f.got)se.push([f.z-1,f.z+1]);if(gateO)se.push([gateO.z-8,gateO.z+8]);
+  se.sort((a,b)=>a[0]-b[0]);let c=A;const go=(a,b)=>{if(b-a<need||a<=A+.1)return;const L=Math.min(b-a,speed*1.5),n=Math.max(4,Math.min(8,Math.round((L-3)/1.6)));const l0=filL;filL=(filL+1+ri(2))%3;const zig=false;if(dist>700&&!WLD&&!chute()&&bossT<=0&&Math.random()>orK()+.15){put(rnd(['crate','barrier']),rnd([0,1,2]),a+L*.5);landSafe();return}if(dist>600&&Math.random()<.3){for(let i=0;i<Math.min(5,n);i++)put('mini',zig&&i>n/2?filL:l0,a+1.6+i*(L-3)/Math.max(1,Math.min(5,n)-1));return}
+    for(let i=0;i<n;i++){const k=i/(n-1),l=zig&&k>.5?filL:l0,m=mkOrange(),z=a+L/2+(k-.5)*(n-1)*1.6;m.position.set(LX[l],.95,z);scene.add(m);fruits.push({m,lane:l,x:LX[l],z,y:.95})}};
   for(const[a,b]of se){if(b<c)continue;if(a>B)break;if(a>c)go(c,a);c=Math.max(c,b)}if(c<B)go(c,B)}
 function lineItem(){if(dist>starAt){starAt=dist+(starT>0?Math.max(80,speed*2.6):230+Math.random()*130);return'star'}if(dist>letAt){letAt=dist+200+Math.random()*130+stg*45;const m=LET.map((_,i)=>i).filter(i=>!((S.wd||0)>>i&1));return'L'+rnd(m)}if(dist>megaAt){megaAt=dist+850+Math.random()*400+stg*130;return'mega'}return''}
 const jt=()=>2*9.6/GR,jy=u=>{const q=u*jt();return Math.max(0,9.6*q-GR/2*q*q)};
-function fruitLine(l,z,ft,item){if(!item&&!ft&&st==='run'){item=lineItem();if(!item&&dist>600&&Math.random()<.13){for(let i=0;i<5;i++)put('mini',l,z+4-i*2.1);return}}const sp=speed,JT=jt(),n=5+Math.min(7,Math.floor(dist/280)),mid=Math.floor(n/2);
+function fruitLine(l,z,ft,item){if(!item&&!ft&&st==='run'){item=lineItem();if(!item&&dist>600&&Math.random()<.13){for(let i=0;i<5;i++)put('mini',l,z+4-i*2.1);return}}const sp=speed,JT=jt(),n=8+Math.min(4,Math.floor(dist/700)),mid=Math.floor(n/2);
   for(let i=0;i<n;i++){let fz,fy;if(ft==='low'){const u=.07+.86*i/(n-1);fz=z+(.5-u)*sp*JT;fy=.85+jy(u)}else{fz=z+(mid-i)*1.5;fy=ft==='high'?.5:.85}
-    if(item&&i===mid){const m=mkItem(item);m.position.set(LX[l],fy+.1,fz);scene.add(m);items.push({m,k:item,x:LX[l],z:fz,y:fy+.1});continue}const m=mkOrange();m.position.set(LX[l],fy,fz);scene.add(m);fruits.push({m,lane:l,x:LX[l],z:fz,y:fy})}}
+    if(item&&i===mid){const m=mkItem(item);m.position.set(LX[l],fy+.1,fz);scene.add(m);items.push({m,k:item,x:LX[l],z:fz,y:fy+.1});continue}const m=mkOrange();m.position.set(LX[l],fy,fz);scene.add(m);fruits.push({m,lane:l,x:LX[l],z:fz,y:fy,arc:ft==='low'||ft==='high'?ft:0})}}
 const ZOB={home:[['van','van','bus','sign','kiosk','ice','fridge','truck'],['bar','arch','banner','pipe','drone','laundry'],['crate','cones','hole','barrier','tires','hydr','bench','bins']],park:[['sign','kiosk','ice'],['arch','banner','drone','laundry'],['bench','bench','bins','hole','hydr','cart']],market:[['kiosk','kiosk','fridge','truck','van'],['banner','laundry','banner','arch'],['crate','crate','cart','cart','bins','barrier']],bridge:[['bus','van','truck','truck'],['bar','pipe','drone'],['barrier','barrier','cones','tires','hole']],city:[['bus','bus','van','truck','sign'],['bar','pipe','banner','drone'],['hydr','barrier','cones','bins','bench']],forest:[['ice','sign'],['arch','drone'],['tires','hole','crate','bench']],field:[['truck','van','sign'],['laundry','arch','bar'],['crate','tires','barrier','cart']],square:[['kiosk','sign','fridge'],['banner','drone','arch'],['bench','bins','hydr','cones','cart']],works:[['truck','van','sign'],['pipe','pipe','bar'],['cones','cones','barrier','barrier','hole','crate','tires']]};
 let patCD=2,lastPat='';
 function putO(k,l,z){const K=KIND[k],m=mkO(K);m.position.set(LX[l],0,z);scene.add(m);obs.push({m,lane:l,z,k,K})}
@@ -1420,7 +1422,7 @@ const mkTent=()=>{const g=new T.Group();for(let i=0;i<8;i++){const u=i/8,r=.44-.
 let orAcc=0;const orK=()=>1;
 function orThin(){const k=orK();if(k>=1)return;let c=0;for(const f of fruits){if(f.sn||f.z>(dist<30?-14:-40))continue;f.sn=1;if(f.ok)continue;/* 成串地留：四五颗一小串，再空一小段，不会东一颗西一颗 */if(orAcc<=0&&orAcc>-1e-6||orAcc<-90){orAcc=4+(Math.random()<.5?1:0)}if(orAcc>0){if(--orAcc<=0)orAcc=-Math.max(1,Math.round(4.5*(1-k)/k))}else{if(++orAcc>=0)orAcc=0;f.got=true;scene.remove(f.m);c=1}}if(c)fruits=fruits.filter(f=>!f.got)}
 /* 橘子到你面前时，障碍会不会也在那里（对面开来的车也算） */
-function fBlk(f,l,o){if(o.K.free||o.K.gap||o.k==='sky'||o.k==='pit'||o.gone||o.z>12)return false;const roof=f.y>2.5;if(!!roof!==!!(o.b>0)&&!(roof&&!o.b&&!(o.K.plat>0)&&o.K.y1>f.y-.6))return false;if(!roof&&o.K.plat>0&&f.y>o.K.y1&&(o.ramp||o.yd||o.ch))return false;
+function fBlk(f,l,o){if(f.arc&&o.K.t===f.arc&&!(o.b>0))return false;if(o.K.free||o.K.gap||o.k==='sky'||o.k==='pit'||o.gone||o.z>12)return false;const roof=f.y>2.5;if(!!roof!==!!(o.b>0)&&!(roof&&!o.b&&!(o.K.plat>0)&&o.K.y1>f.y-.6))return false;if(!roof&&o.K.plat>0&&f.y>o.K.y1&&(o.ramp||o.yd||o.ch))return false;
   const hit=o.all||o.sw!=null||(o.x1!=null?Math.abs(o.x1-LX[l])<1||Math.abs(o.x0-LX[l])<1:o.lane===l);if(!hit)return false;const at_=o.z+(o.vz||o.K.vz||0)*(-f.z/Math.max(8,speed)),lead=Math.min(6,speed*.2)+.8;return f.z<at_+o.K.d+lead&&f.z>at_-o.K.d-1.2}
 const TS=o=>o.K.t==='tall'&&!o.yd&&!o.ramp&&!o.ch&&!(o.K.plat>0)&&o.x1==null&&o.sw==null&&!o.vz&&!o.K.vz&&!o.fall&&!o.all;/* ---------- 专属动作 ----------
    底下还是原来的跑步动画，这里在上面叠一层姿势：每个角色的起跳、滑铲、换道各不相同，磕绊、侧撞、落地共用。
