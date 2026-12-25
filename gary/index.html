@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
+<script src="acct.js"></script>
 <title>Gary 别出事</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -95,7 +96,7 @@ html,body{font-family:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHe
 #lbt{display:flex;gap:6px;background:#efe6d6;border-radius:15px;padding:4px}#lbt button{flex:1;border:0;border-radius:12px;background:none;font:900 14px var(--f);color:var(--dim);padding:10px 0}#lbt button.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.1)}
 #lbs{font:800 13.5px var(--f);color:#b8460f;margin:9px 0 6px;min-height:1.2em}#lbl{list-style:none;margin:0;padding:0;overflow:auto;touch-action:pan-y;display:grid;gap:5px;align-content:start;min-height:180px;flex:1}#lbl p{color:var(--dim);font:700 14px/1.6 var(--f);margin:50px 0}
 #lbl li{display:flex;align-items:center;gap:9px;background:#fff;border:2px solid #efe6d6;border-radius:14px;padding:7px 11px;text-align:left}#lbl li.me{border-color:var(--o2);background:#fff1e2}#lbl b{flex:none;width:28px;text-align:center;font:900 15px var(--f);color:var(--dim)}#lbl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 14.5px var(--f);color:var(--ink)}#lbl small{display:block;font:700 11.5px var(--f);color:var(--dim)}#lbl i{font:900 16px var(--f);color:#c8500f;font-variant-numeric:tabular-nums}
-#lbn{display:flex;gap:8px;margin-top:12px}#lbi{flex:1;min-width:0;border:2px solid #e3d8c4;border-radius:14px;padding:11px 12px;font:800 16px var(--f);color:var(--ink);background:#fff;user-select:text;-webkit-user-select:text;outline-color:var(--o2)}#lbo{border:0;border-radius:14px;background:linear-gradient(#ffb24d,#f0641e);box-shadow:0 4px 0 var(--o3);color:#fff;font:900 14.5px var(--f);padding:0 16px}
+#lbn{display:flex;gap:8px;margin-top:12px}#lbi{flex:1;min-width:0;border:2px solid #e3d8c4;border-radius:14px;padding:11px 12px;font:800 16px var(--f);color:var(--ink);background:#fff;user-select:text;-webkit-user-select:text;outline-color:var(--o2)}#lbo{border:0;border-radius:14px;background:linear-gradient(#ffb24d,#f0641e);box-shadow:0 4px 0 var(--o3);color:#fff;font:900 14.5px var(--f);padding:13px 16px;flex:1}
 #bam{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}#bam b{position:absolute;font:900 40px var(--f);transform:translate(-50%,-50%);text-shadow:0 4px 0 #3a2a20,3px 0 0 #3a2a20,-3px 0 0 #3a2a20,0 -3px 0 #3a2a20;animation:bm .6s ease-out both;white-space:nowrap}@keyframes bm{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(var(--r))}22%{opacity:1;transform:translate(-50%,-50%) scale(1.5) rotate(var(--r))}60%{opacity:1;transform:translate(-50%,-60%) scale(1.1) rotate(var(--r))}100%{opacity:0;transform:translate(-50%,-110%) scale(1.2) rotate(var(--r))}}
 #big{position:fixed;left:50%;top:30%;z-index:3;transform:translate(-50%,-50%);font:900 44px var(--f);color:#fff;white-space:nowrap;pointer-events:none;opacity:0;text-align:center;text-shadow:0 5px 0 #c8500f,4px 0 0 #c8500f,-4px 0 0 #c8500f,0 -4px 0 #c8500f}#big b{display:block;font-size:74px;line-height:1.1;text-shadow:none}#big.on{animation:bg 1.15s cubic-bezier(.2,1.4,.4,1) both}@keyframes bg{0%{opacity:0;transform:translate(-50%,-50%) scale(4) rotate(-14deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-5deg)}75%{opacity:1;transform:translate(-50%,-50%) scale(1.06) rotate(-5deg)}100%{opacity:0;transform:translate(-50%,-90%) scale(.8) rotate(-5deg)}}
 #spd{position:fixed;inset:-30%;pointer-events:none;z-index:1;opacity:0;transition:opacity .3s;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.75) 0deg .7deg,transparent .7deg 7deg,rgba(255,255,255,.5) 7deg 7.4deg,transparent 7.4deg 13deg);-webkit-mask:radial-gradient(circle at 50% 46%,transparent 30%,#000 62%);mask:radial-gradient(circle at 50% 46%,transparent 30%,#000 62%)}#spd.on{opacity:.5;animation:sd .24s steps(2) infinite}@keyframes sd{to{transform:rotate(9deg)}}body:not(.run) #spd{opacity:0;animation:none}
@@ -106,7 +107,7 @@ html,body{font-family:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHe
 <canvas id="c"></canvas>
 <div id="hud"><div><b id="dist">0</b><small id="mul">×1</small><i id="mt">0 米</i></div><div class="r"><b id="org">🍊 0</b><small id="best">最远 0 米</small><br><button id="mute">🔊</button> <button id="pause" hidden>⏸</button></div></div>
 <button id="lbb">🏆 排行榜</button><div id="fade"></div><div id="spd"></div><div id="bam"></div><div id="big"></div><div id="pop"></div><div id="wd"></div>
-<div id="lb" hidden><div><button id="lbx">✕</button><h1>🏆 排行榜</h1><div id="lbt"><button data-t="all">全部玩家</button><button data-t="me">我的记录</button></div><p id="lbs"></p><ol id="lbl"></ol><div id="lbn"><input id="lbi" maxlength="10" placeholder="你的名字" autocomplete="off" enterkeyhint="done"><button id="lbo">存名字</button></div></div></div>
+<div id="lb" hidden><div><button id="lbx">✕</button><h1>🏆 排行榜</h1><div id="lbt"><button data-t="all">全部玩家</button><button data-t="me">我的记录</button></div><p id="lbs"></p><ol id="lbl"></ol><div id="lbn"><button id="lbo">👤 登录上榜</button></div></div></div>
 <div id="splash"><b>Gary<br>别出事</b><i></i><small>正在准备街道…</small></div><div id="chips"></div><div id="toast"></div>
 <div id="card"><div><h1 id="ct">Gary 别出事</h1><p id="cp">Gary 只是想出门走走。</p>
  <div class="big" id="cb" hidden></div><p class="q" id="cq" hidden></p><nav class="gms" aria-label="其他游戏和影片"><a id="yt" href="https://www.youtube.com/@GaryFindsOutShorts" target="_blank" rel="noopener">▶ 影片</a><a href="../gary-stall/">🍔 小摊</a><a href="../gary-zombie/">🧟 大战僵尸</a></nav>
@@ -879,24 +880,24 @@ requestAnimationFrame(frame);
 
 /* ---------- 排行榜 ----------
    LBU 填上 Firebase 实时数据库的网址就有全部玩家的榜；没填时只显示自己的记录。 */
-const LBU='https://gary-1ca20-default-rtdb.asia-southeast1.firebasedatabase.app';
-S.top=S.top||[];S.bs=S.bs||0;let lbId='';try{lbId=localStorage.gpid||(localStorage.gpid=Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x&31]).join(''))}catch(e){lbId='x'+Math.random().toString(36).slice(2,12)}
+const LBU=!(window.Acct&&window.Acct.on)?'':'https://gary-1ca20-default-rtdb.asia-southeast1.firebasedatabase.app';
+S.top=S.top||[];S.bs=S.bs||0;const ACT=window.Acct||{on:false,user:null};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),chE=k=>(CHARS.find(c=>c.k===k)||{e:'🏃'}).e,cleanN=x=>String(x||'').replace(/[<>\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,10);let lbTab=LBU?'all':'me',lbRows=null,lbSeq=0;
 const lbErr={};async function lbReq(p,o){const c=new AbortController(),t_=setTimeout(()=>c.abort(),9000);try{const r=await fetch(LBU.replace(/\/$/,'')+p,{...o,signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t_)}}
 async function lbLoad(){const o=await lbReq('/lb.json?orderBy=%22s%22&limitToLast=100');return Object.entries(o||{}).filter(([,v])=>v&&typeof v.s==='number').map(([id,v])=>({id,n:cleanN(v.n)||'无名',s:v.s,d:+v.d||0,c:v.c})).sort((a,b)=>b.s-a.s)}
 /* 只有破了自己的纪录（或改了名字）才上传；没网就先记着，下次再传 */
-async function lbPush(){if(!LBU||!S.nick||!S.bs||S.sent===S.bs+'|'+S.nick)return;const tag=S.bs+'|'+S.nick,b=S.top.find(x=>x.s===S.bs)||S.top[0];await lbReq('/lb/'+lbId+'.json',{method:'PUT',body:JSON.stringify({n:S.nick,s:S.bs,d:b?b.d:0,c:b?b.c:S.ch,t:{'.sv':'timestamp'}})});S.sent=tag;save()}
+async function lbPush(){const U=ACT.user;if(!LBU||!U||!S.bs)return;const tag=S.bs+'|'+U.uid;if(S.sent===tag)return;const b=S.top.find(x=>x.s===S.bs)||S.top[0];await lbReq('/lb/'+U.uid+'.json?auth='+encodeURIComponent(await ACT.token()),{method:'PUT',body:JSON.stringify({n:U.n,s:S.bs,d:b?b.d:0,c:b?b.c:S.ch,t:{'.sv':'timestamp'}})});S.sent=tag;save()}
 function lbRec(){const s=Math.floor(score),d=Math.floor(dist),rec=s>S.bs;if(s>0){S.top.push({s,d,c:S.ch,t:TODAY});S.top.sort((a,b)=>b.s-a.s);S.top.length=Math.min(10,S.top.length)}if(rec)S.bs=s;save();lbPush().catch(()=>{});return rec}
 function lbRow(i,r,me){return`<li class="${me?'me':''}"><b>${i<3?['🥇','🥈','🥉'][i]:i+1}</b><span>${chE(r.c)} ${esc(r.n)}<small>${r.d} 米</small></span><i>${fmt(r.s)}</i></li>`}
-function lbDraw(){const el=$('lbl');$('lbt').hidden=!LBU;for(const b of $('lbt').children)b.className=b.dataset.t===lbTab?'on':'';$('lbn').hidden=!LBU;
+function lbDraw(){const el=$('lbl');$('lbt').hidden=!LBU;for(const b of $('lbt').children)b.className=b.dataset.t===lbTab?'on':'';$('lbn').hidden=!LBU||!!ACT.user;const lbId=ACT.user?ACT.user.uid:'';
   if(lbTab==='me'){el.innerHTML=S.top.length?S.top.map((r,i)=>lbRow(i,{...r,n:r.t},false)).join(''):'<p>还没有记录。先跑一局吧。</p>';$('lbs').textContent=S.bs?'我的最高分 '+fmt(S.bs):'';return}
   if(!lbRows){el.innerHTML='<p>正在读取排行榜…</p>';$('lbs').textContent='';return}
   if(lbRows===lbErr){el.innerHTML='<p>排行榜连不上。检查网络后再打开一次。</p>';$('lbs').textContent='';return}
-  const i=lbRows.findIndex(r=>r.id===lbId);el.innerHTML=lbRows.length?lbRows.map((r,j)=>lbRow(j,r,r.id===lbId)).join(''):'<p>还没有人上榜。你来当第一名。</p>';$('lbs').textContent=i>=0?'你排第 '+(i+1)+' 名':S.bs&&S.nick?'你还没进前 100 名，最高分 '+fmt(S.bs):S.bs?'填个名字就能上榜':'跑一局就能上榜'}
-async function lbOpen(){$('lb').hidden=false;$('lbi').value=S.nick||'';lbDraw();if(!LBU)return;const q=++lbSeq;lbRows=null;lbDraw();try{await lbPush()}catch(e){}try{const r=await lbLoad();if(q===lbSeq)lbRows=r}catch(e){if(q===lbSeq)lbRows=lbErr}lbDraw()}
+  const i=lbRows.findIndex(r=>r.id===lbId);el.innerHTML=lbRows.length?lbRows.map((r,j)=>lbRow(j,r,r.id===lbId)).join(''):'<p>还没有人上榜。你来当第一名。</p>';$('lbs').textContent=i>=0?'你排第 '+(i+1)+' 名':S.bs&&ACT.user?'你还没进前 100 名，最高分 '+fmt(S.bs):S.bs?'登录就能上榜':'跑一局就能上榜'}
+async function lbOpen(){$('lb').hidden=false;lbDraw();if(!LBU)return;const q=++lbSeq;lbRows=null;lbDraw();try{await lbPush()}catch(e){}try{const r=await lbLoad();if(q===lbSeq)lbRows=r}catch(e){if(q===lbSeq)lbRows=lbErr}lbDraw()}
 $('lbb').addEventListener('click',lbOpen);$('lbx').addEventListener('click',()=>$('lb').hidden=true);$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').hidden=true});
 $('lbt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lbTab=b.dataset.t;lbDraw()}});
-$('lbo').addEventListener('click',()=>{const n=cleanN($('lbi').value);if(!n){toast('先填一个名字');return}S.nick=n;save();$('lbi').blur();lbOpen();toast('名字存好了：'+n)});$('lbi').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('lbo').click()});
+$('lbo').addEventListener('click',()=>{$('lb').hidden=true;ACT.open()});addEventListener('gary-acct',()=>{lbPush().catch(()=>{})});
 
 /* ---------- 连环车顶 ----------
    三条道全是车，入口每条道都有斜坡，所以一定上得去。车顶上要换道、跳断口、跳矮的、铲高的；
