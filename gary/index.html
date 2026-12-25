@@ -890,7 +890,7 @@ async function lbPush(){const U=ACT.user;if(!LBU||!U||!S.bs)return;const tag=S.b
 function lbRec(){const s=Math.floor(score),d=Math.floor(dist),rec=s>S.bs;if(s>0){S.top.push({s,d,c:S.ch,t:TODAY});S.top.sort((a,b)=>b.s-a.s);S.top.length=Math.min(10,S.top.length)}if(rec)S.bs=s;save();lbPush().catch(()=>{});return rec}
 function lbRow(i,r,me){return`<li class="${me?'me':''}"><b>${i<3?['🥇','🥈','🥉'][i]:i+1}</b><span>${chE(r.c)} ${esc(r.n)}<small>${r.d} 米</small></span><i>${fmt(r.s)}</i></li>`}
 function lbDraw(){const el=$('lbl');$('lbt').hidden=!LBU;for(const b of $('lbt').children)b.className=b.dataset.t===lbTab?'on':'';$('lbn').hidden=!LBU||!!ACT.user;const lbId=ACT.user?ACT.user.uid:'';
-  if(lbTab==='me'){el.innerHTML=S.top.length?S.top.map((r,i)=>lbRow(i,{...r,n:r.t},false)).join(''):'<p>还没有记录。先跑一局吧。</p>';$('lbs').textContent=S.bs?'我的最高分 '+fmt(S.bs):'';return}
+  if(lbTab==='me'){el.innerHTML=S.top.length?S.top.slice(0,1).map((r,i)=>lbRow(i,{...r,n:r.t},false)).join(''):'<p>还没有记录。先跑一局吧。</p>';$('lbs').textContent=S.top.length?'我的最佳记录':'';return}
   if(!lbRows){el.innerHTML='<p>正在读取排行榜…</p>';$('lbs').textContent='';return}
   if(lbRows===lbErr){el.innerHTML='<p>排行榜连不上。检查网络后再打开一次。</p>';$('lbs').textContent='';return}
   const i=lbRows.findIndex(r=>r.id===lbId);el.innerHTML=lbRows.length?lbRows.map((r,j)=>lbRow(j,r,r.id===lbId)).join(''):'<p>还没有人上榜。你来当第一名。</p>';$('lbs').textContent=i>=0?'你排第 '+(i+1)+' 名':S.bs&&ACT.user?'你还没进前 100 名，最高分 '+fmt(S.bs):S.bs?'登录就能上榜':'跑一局就能上榜'}
