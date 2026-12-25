@@ -879,7 +879,7 @@ requestAnimationFrame(frame);
 
 /* ---------- 排行榜 ----------
    LBU 填上 Firebase 实时数据库的网址就有全部玩家的榜；没填时只显示自己的记录。 */
-const LBU='';
+const LBU='https://gary-1ca20-default-rtdb.asia-southeast1.firebasedatabase.app';
 S.top=S.top||[];S.bs=S.bs||0;let lbId='';try{lbId=localStorage.gpid||(localStorage.gpid=Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x&31]).join(''))}catch(e){lbId='x'+Math.random().toString(36).slice(2,12)}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),chE=k=>(CHARS.find(c=>c.k===k)||{e:'🏃'}).e,cleanN=x=>String(x||'').replace(/[<>\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,10);let lbTab=LBU?'all':'me',lbRows=null,lbSeq=0;
 const lbErr={};async function lbReq(p,o){const c=new AbortController(),t_=setTimeout(()=>c.abort(),9000);try{const r=await fetch(LBU.replace(/\/$/,'')+p,{...o,signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t_)}}
