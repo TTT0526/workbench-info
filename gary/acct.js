@@ -1,7 +1,7 @@
 /* Gary 账号：三个游戏共用。名字加密码登录，进度自动存到云端，换手机登录就能接着玩。
    KEY 是 Firebase 的网页标识，本来就是公开的，真正的保护在数据库规则里。 */
 (()=>{
-const KEY='',DB='https://gary-1ca20-default-rtdb.asia-southeast1.firebasedatabase.app',MAIL='@gary.example.com';
+const KEY='AIzaSyCbQDCd_cdGiQu_wYzuQTT_bf_RRgkMyg0',DB='https://gary-1ca20-default-rtdb.asia-southeast1.firebasedatabase.app',MAIL='@gary.example.com';
 const KEYS=['g3save','gpsave','gstall1','gzombie1'],BEST={g3save:'g3best',gpsave:'gpbest'};
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const J=x=>{try{return JSON.parse(x)}catch(e){return null}},esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
