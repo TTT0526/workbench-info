@@ -60,7 +60,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1230;font-family:va
 #splash{position:absolute;inset:0;z-index:8;display:grid;place-items:center;align-content:center;gap:24px;background:linear-gradient(#141a44,#34407e 65%,#4f7a4a)}#splash b{font:900 46px/1.05 var(--f);color:#b8f26a;text-align:center;transform:rotate(-3deg);text-shadow:0 5px 0 #14361f}#splash i{display:block;width:200px;height:13px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;border:2px solid #fff}#splash i:after{content:'';display:block;height:100%;width:var(--p,6%);background:linear-gradient(90deg,var(--o1),var(--o2));transition:width .3s}#splash small{font:800 13px var(--f);color:#cfd6ff}
 #err{position:absolute;inset:0;z-index:9;display:grid;align-content:center;place-items:center;padding:30px;text-align:center;color:#2b2824;background:#f6f2ea;font:700 15px/1.7 var(--f)}
 @media (max-height:700px){#title{padding-top:calc(54px + env(safe-area-inset-top))}#title h1{font-size:36px}.go{height:58px}}
-.gms{display:flex;gap:8px;justify-content:center;margin-top:14px;pointer-events:auto}.gms a{pointer-events:auto;font:800 13px var(--f);color:#2f2620;background:rgba(255,250,240,.95);border-radius:99px;padding:9px 14px;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.25)}.gms a:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.gms{flex-wrap:wrap;display:flex;gap:8px;justify-content:center;margin-top:14px;pointer-events:auto}.gms a{pointer-events:auto;font:800 13px var(--f);color:#2f2620;background:rgba(255,250,240,.95);border-radius:99px;padding:9px 14px;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.25)}.gms a:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -71,7 +71,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1230;font-family:va
  <div id="bossb" hidden><b class="ol"></b><div><i></i></div></div></div>
 <div id="big" class="ol"></div><div id="toast"></div><div id="tip" hidden><b></b></div><div id="fin" hidden>👆</div><button id="skip" hidden>跳过教学</button>
 <div id="title"><div id="bank" class="oj"><span>0</span></div><button class="sq" id="mute">🔊</button>
- <h1><em>Gary</em><br>大战僵尸</h1><nav class="gms" aria-label="其他游戏"><a id="torun" href="../gary/">🏃 跑酷</a><a href="../gary-stall/">🍔 小摊</a></nav>
+ <h1><em>Gary</em><br>大战僵尸</h1><nav class="gms" aria-label="其他游戏"><a id="torun" href="../gary/">🏃 跑酷</a><a href="../gary-stall/">🍔 小摊</a><a href="../gary-ball/">🔮 滚大球</a></nav>
  <div id="hero"><button class="ar" id="hp">◀</button><div id="hc"></div><button class="ar" id="hn">▶</button></div>
  <div id="ngt"><button class="ar" id="np">◀</button><b class="ol"></b><button class="ar" id="nn">▶</button></div>
  <button class="go" id="go" disabled>载入中…</button>
