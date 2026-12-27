@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#a8daf6;font-family:va
 @media (max-height:700px){#title h1{font-size:38px}.pk small{font-size:11.5px}#title .gms{margin-top:8px}}
 @media (min-aspect-ratio:1/1){#res{place-items:center end;padding-right:4vw}#res>div{max-height:92dvh}}
 
-@media (max-width:430px){.gms,#title .gms{gap:4px!important;flex-wrap:nowrap!important}.gms a,.gms button,#title .gms a{font-size:11.5px!important;padding:8px 7px!important}}
+@media (max-width:430px){.gms,#title .gms{gap:4px!important;flex-wrap:wrap!important;justify-content:center}.gms a,.gms button,#title .gms a{font-size:11.5px!important;padding:8px 7px!important}}
 </style>
 </head>
 <body>
@@ -90,7 +90,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#a8daf6;font-family:va
 <button id="sk" class="rdy" aria-label="技能"><b>📢</b><small>大吼</small><u></u></button>
 <div id="nw"></div><div id="big" class="ol"></div><div id="toast"></div><div id="tip" hidden><b></b></div><div id="fin" hidden>👆</div><button id="skip" hidden>跳过教学</button>
 <div id="title" hidden><div id="bank" class="oj"><span>0</span></div><div id="stn"></div><button class="sq" id="mute">🔊</button>
- <h1><em>Gary</em> 滚大球</h1><nav class="gms" aria-label="其他游戏"><a id="torun" href="../gary/">🏃 跑酷</a><a href="../gary-stall/">🍔 小摊</a><a href="../gary-zombie/">🧟 大战僵尸</a><a href="../gary-cards/">🃏 合成牌</a></nav>
+ <h1><em>Gary</em> 滚大球</h1><nav class="gms" aria-label="其他游戏"><a id="torun" href="../gary/">🏃 跑酷</a><a href="../gary-stall/">🍔 小摊</a><a href="../gary-zombie/">🧟 大战僵尸</a><a href="../gary-cards/">🃏 合成牌</a><a href="../gary-chess/">♟️ 自走棋</a></nav>
  <div class="pk" style="margin-top:auto"><button class="ar" id="hp" aria-label="上一个角色">◀</button><div id="hc"></div><button class="ar" id="hn" aria-label="下一个角色">▶</button></div>
  <div class="pk"><button class="ar" id="np" aria-label="上一个地方">◀</button><div id="plc"></div><button class="ar" id="nn" aria-label="下一个地方">▶</button></div>
  <button class="go" id="go" disabled>载入中…</button>
