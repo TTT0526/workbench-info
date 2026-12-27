@@ -1334,7 +1334,7 @@ const LBU=!(window.Acct&&window.Acct.on)?'':'https://gary-1ca20-default-rtdb.asi
 S.top=S.top||[];S.bs=S.bs||0;const ACT=window.Acct||{on:false,user:null};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),chE=k=>(CHARS.find(c=>c.k===k)||{e:'🏃'}).e,cleanN=x=>String(x||'').replace(/[<>\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,10);let lbTab=LBU?'all':'me',lbRows=null,lbSeq=0;
 const lbErr={};async function lbReq(p,o){const c=new AbortController(),t_=setTimeout(()=>c.abort(),9000);try{const r=await fetch(LBU.replace(/\/$/,'')+p,{...o,signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t_)}}
-async function lbLoad(){const o=await lbReq('/lb2.json?orderBy=%22s%22&limitToLast=100');return Object.entries(o||{}).filter(([,v])=>v&&typeof v.s==='number').map(([id,v])=>({id,n:cleanN(v.n)||'无名',s:v.s,d:+v.d||0,c:v.c})).sort((a,b)=>b.s-a.s)}
+async function lbLoad(){const o=await lbReq('/lb2.json?orderBy=%22s%22&limitToLast=100');return Object.entries(o||{}).filter(([,v])=>v&&typeof v.s==='number').map(([id,v])=>({id,n:(ACT.nm?ACT.nm(v.n,id):cleanN(v.n))||'无名',s:v.s,d:+v.d||0,c:v.c})).sort((a,b)=>b.s-a.s)}
 /* 只有破了自己的纪录（或改了名字）才上传；没网就先记着，下次再传 */
 async function lbPush(){const U=ACT.user;if(!LBU||!U||!S.bs)return;const tag=S.bs+'|'+U.uid;if(S.sent===tag)return;const b=S.top.find(x=>x.s===S.bs)||S.top[0];await lbReq('/lb2/'+U.uid+'.json?auth='+encodeURIComponent(await ACT.token()),{method:'PUT',body:JSON.stringify({n:U.n,s:S.bs,d:b?b.d:0,c:b?b.c:S.ch,t:{'.sv':'timestamp'}})});S.sent=tag;save()}
 /* 上榜时把角色、套装、帽子写进 c：角色.套装帽子，各一个字符，总长不超过 12，数据库规则不用改 */
