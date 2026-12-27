@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <script src="acct.js"></script>
+<script src="music.js"></script>
 <title>Gary 别出事</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -658,7 +659,7 @@ const KIND={boulder:{mk:()=>mkBld(),d:.6,y0:0,y1:1.9,t:'tall'},meteor:{mk:()=>mk
 const oGeo=new T.SphereGeometry(.24,16,12),lGeo=new T.SphereGeometry(.09,8,6),oMat=new T.MeshStandardMaterial({color:0xf58a1f,roughness:.55,emissive:0xb04a00,emissiveIntensity:.35});
 function mkOrange(){const g=new T.Group(),o=new T.Mesh(oGeo,oMat);o.scale.y=.93;o.castShadow=true;g.add(o);const l=new T.Mesh(lGeo,M(0x4f8a4a,.7));l.scale.set(1.6,.45,.9);l.position.set(.08,.23,0);l.rotation.z=.4;g.add(l);return g}
 /* ---------- 声音（程序合成的短音） ---------- */
-let AC=null,MUTE=localStorage.gm==='1';let song='menu',mGain=null,VM=+(localStorage.gvm||.8),VS=+(localStorage.gvs||.8);const mVol=()=>MUTE?0:1.7*VM;$('mute').textContent=MUTE?'🔇':'🔊';
+let AC=null,MUTE=localStorage.gm==='1';let song='menu',mGain=null,VM=+(localStorage.gvm||.8),VS=+(localStorage.gvs||.8);const mVol=()=>MUTE?0:1.25*VM;$('mute').textContent=MUTE?'🔇':'🔊';
 function beep(f,t,type,v){if(MUTE||VS<=0)return;v=(v||.08)*VS*1.25;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),a=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,AC.currentTime);
   if(type==='sawtooth')o.frequency.exponentialRampToValueAtTime(f/3,AC.currentTime+t);a.gain.setValueAtTime(v||.08,AC.currentTime);a.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t);o.connect(a).connect(AC.destination);o.start();o.stop(AC.currentTime+t)}catch(e){}}
 {const v=document.createElement('div');v.id='vol';v.hidden=true;v.innerHTML='<label>音乐<input type="range" id="vm" min="0" max="100"></label><label>音效<input type="range" id="vs" min="0" max="100"></label><button id="vmute"></button>';document.body.appendChild(v);const up=()=>{$('mute').textContent=MUTE?'🔇':'🔊';$('vmute').textContent=MUTE?'已静音，点一下打开声音':'全部静音';if(mGain)mGain.gain.value=mVol()};$('vm').value=VM*100;$('vs').value=VS*100;up();
@@ -686,13 +687,11 @@ const SONG={menu:{bpm:92,tr:0,ch:[[0,4,7],[9,12,16],[5,9,12],[7,11,14]],pat:[0,,
  candy:{bpm:142,tr:4,ch:[[0,4,7],[5,9,12],[0,4,7],[7,11,14]],pat:[0,2,1,2,0,2,1,2],pat2:[2,1,0,,2,1,0,],lead:'square',bass:'triangle',oct:12,kick:1,lv:.04}};
 function setSong(k){k=SONG[k]?k:'town';if(k!==song){song=k;mStep=0}}
 function kick(t0){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(130,t0);o.frequency.exponentialRampToValueAtTime(45,t0+.11);g.gain.setValueAtTime(.22,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.14);o.connect(g).connect(mGain);o.start(t0);o.stop(t0+.16)}
-function musicOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(!mGain){mGain=AC.createGain();const cp=AC.createDynamicsCompressor();mGain.connect(cp).connect(AC.destination);setInterval(music,90)}mGain.gain.value=mVol();if(!mOn){mOn=true;mT=AC.currentTime+.06}}catch(e){}}
-function music(){if(!mOn||!AC||AC.state!=='running')return;const so=SONG[song],sp=60/so.bpm/2,tr=so.tr;if(mT<AC.currentTime)mT=AC.currentTime+.05;while(mT<AC.currentTime+.3){const nb=so.ch.length,bar=Math.floor(mStep/8)%nb,i=mStep%8,c=so.ch[bar];
-  if(i%4===0)tone(hz(c[0]-24+tr),mT,sp*3.3,so.bass,so.bass==='sawtooth'?.09:.17);if(so.off?i%2===1:i%2===1){tone(hz(c[1]-12+tr),mT,sp*.8,'triangle',.05);tone(hz(c[2]-12+tr),mT,sp*.8,'triangle',.05)}
-  let m=null;if(so.mel)m=so.mel[bar][i];else{const q=(Math.floor(mStep/8)%2?so.pat2:so.pat)[i];if(q!=null)m=c[q]+(so.oct||0)-12}if(m!=null)tone(hz(m+tr),mT,sp*(so.pluck?1.1:1.7),so.lead,so.lv||.08);
-  if(so.kick&&i%4===0)kick(mT);if(so.hat&&i%2===1)tone(6500,mT,.03,'square',.012);
-  if(!PUB&&st==='run'&&P&&P.k==='idol'&&!paused){const rp=[1,1,0,1,1,0,1,1][i];if(rp){const f=[210,250,190,230,280,200,240,180][(mStep*3+bar)%8];for(const dd of[0,sp/2]){const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,mT+dd);o.frequency.exponentialRampToValueAtTime(f*(.8+((mStep+dd*9)%3)*.15),mT+dd+sp*.4);g.gain.setValueAtTime(.0001,mT+dd);g.gain.linearRampToValueAtTime(.05,mT+dd+.01);g.gain.exponentialRampToValueAtTime(.0001,mT+dd+sp*.42);const fl=AC.createBiquadFilter();fl.type='bandpass';fl.frequency.value=[900,1300,700,1600][(mStep+bar)%4];fl.Q.value=3;o.connect(fl).connect(g).connect(mGain);o.start(mT+dd);o.stop(mT+dd+sp*.5)}}if(i%4===2)tone(2200,mT,.05,'square',.02)}
-  mT+=sp;mStep++;window.MUSICN=mStep}}
+function musicOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(!mGain){mGain=AC.createGain();mGain.connect(AC.destination);setInterval(music,90)}mGain.gain.value=mVol();if(!mOn){mOn=true;mT=AC.currentTime+.06}}catch(e){}}
+let MUS=null;const WSONG={metro:'night',sky:'snow',chute:'candy',mine:'desert',space:'night',sea:'beach'};
+/* 曲子和乐器都在 music.js，六个游戏共用；这里只告诉它放哪首、多紧张 */
+function music(){if(!mOn||MUTE||!AC||AC.state!=='running'||paused||!window.GM)return;MUS=MUS||GM.make(AC,mGain,{on8(t0,sp,n){mT=t0;mStep=n;const i=n%8,bar=(n>>3)%8;if(!PUB&&st==='run'&&P&&P.k==='idol'&&!paused){const rp=[1,1,0,1,1,0,1,1][i];if(rp){const f=[210,250,190,230,280,200,240,180][(mStep*3+bar)%8];for(const dd of[0,sp/2]){const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,mT+dd);o.frequency.exponentialRampToValueAtTime(f*(.8+((mStep+dd*9)%3)*.15),mT+dd+sp*.4);g.gain.setValueAtTime(.0001,mT+dd);g.gain.linearRampToValueAtTime(.05,mT+dd+.01);g.gain.exponentialRampToValueAtTime(.0001,mT+dd+sp*.42);const fl=AC.createBiquadFilter();fl.type='bandpass';fl.frequency.value=[900,1300,700,1600][(mStep+bar)%4];fl.Q.value=3;o.connect(fl).connect(g).connect(mGain);o.start(mT+dd);o.stop(mT+dd+sp*.5)}}if(i%4===2)tone(2200,mT,.05,'square',.02)}}});
+  const r=st==='run';MUS.tick(r&&WLD?WSONG[WLD.k]||song:song,r?(bossT>0||starT>0?2:1):0)}
 addEventListener('pointerdown',()=>{if(!mOn)musicOn()},true);addEventListener('keydown',()=>{if(!mOn)musicOn()},true);
 
 /* ---------- 状态 ---------- */
