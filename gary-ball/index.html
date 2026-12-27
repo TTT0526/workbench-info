@@ -40,7 +40,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#a8daf6;font-family:va
 #hc{flex:1;max-width:240px;text-align:center;background:rgba(255,250,240,.97);border-radius:18px;padding:9px 12px;box-shadow:0 4px 0 rgba(0,0,0,.25)}#hc b{font:900 19px var(--f);color:var(--ink)}#hc small{display:block;font:700 12.5px/1.45 var(--f);color:var(--dim);margin-top:2px}
 #ngt{display:flex;gap:8px;align-items:center;margin-top:9px}#ngt .ar{width:38px;height:36px;font-size:14px;border-radius:12px}#ngt b{min-width:176px;text-align:center;font:900 16px var(--f)}
 .go{margin-top:10px;width:min(84%,300px);height:66px;border:0;border-radius:24px;background:linear-gradient(var(--o1),var(--o2));box-shadow:0 7px 0 var(--o3),0 16px 26px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.45);font:900 23px var(--f);letter-spacing:3px;color:#fff;animation:gp 1.6s ease-in-out infinite;flex:none}.go:active{transform:translateY(5px)}.go:disabled{animation:none;opacity:.75;font-size:17px;letter-spacing:0}.go.buy{background:linear-gradient(#8fe06a,#3f9a3a);box-shadow:0 7px 0 #256a26}@keyframes gp{50%{transform:scale(1.04)}}
-#row{display:flex;gap:7px;margin-top:14px}#row button,#row a{border:0;border-radius:15px;background:var(--pan);box-shadow:0 4px 0 rgba(0,0,0,.3);font:800 13.5px var(--f);color:var(--ink);padding:11px 11px;text-decoration:none;white-space:nowrap}#row .dot{position:relative}#row .dot:after{content:'';position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#e5372f;border:2px solid #fff}
+#row{display:flex;gap:7px;margin-top:14px}@media (max-width:420px){#row{gap:5px}#row button{padding:11px 8px!important;font-size:12.5px!important}}#row button,#row a{border:0;border-radius:15px;background:var(--pan);box-shadow:0 4px 0 rgba(0,0,0,.3);font:800 13.5px var(--f);color:var(--ink);padding:11px 11px;text-decoration:none;white-space:nowrap}#row .dot{position:relative}#row .dot:after{content:'';position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#e5372f;border:2px solid #fff}
 /* 弹窗 */
 .ov{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:16px;background:rgba(10,10,34,.62)}
 .ov>div{background:var(--pan);border-radius:26px;border:3px solid #fff;padding:20px 16px;max-width:370px;width:100%;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.45);max-height:90dvh;overflow:auto;touch-action:pan-y;animation:su .22s ease-out}@keyframes su{from{transform:translateY(40px) scale(.94);opacity:.3}}
@@ -80,6 +80,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#a8daf6;font-family:va
 @media (max-height:700px){#title h1{font-size:38px}.pk small{font-size:11.5px}#title .gms{margin-top:8px}}
 @media (min-aspect-ratio:1/1){#res{place-items:center end;padding-right:4vw}#res>div{max-height:92dvh}}
 
+@media (max-width:430px){.gms,#title .gms{gap:4px!important;flex-wrap:nowrap!important}.gms a,.gms button,#title .gms a{font-size:11.5px!important;padding:8px 7px!important}}
 </style>
 </head>
 <body>
@@ -89,7 +90,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#a8daf6;font-family:va
 <button id="sk" class="rdy" aria-label="技能"><b>📢</b><small>大吼</small><u></u></button>
 <div id="nw"></div><div id="big" class="ol"></div><div id="toast"></div><div id="tip" hidden><b></b></div><div id="fin" hidden>👆</div><button id="skip" hidden>跳过教学</button>
 <div id="title" hidden><div id="bank" class="oj"><span>0</span></div><div id="stn"></div><button class="sq" id="mute">🔊</button>
- <h1><em>Gary</em> 滚大球</h1><nav class="gms" aria-label="其他游戏"><a id="torun" href="../gary/">🏃 跑酷</a><a href="../gary-stall/">🍔 小摊</a><a href="../gary-zombie/">🧟 大战僵尸</a></nav>
+ <h1><em>Gary</em> 滚大球</h1><nav class="gms" aria-label="其他游戏"><a id="torun" href="../gary/">🏃 跑酷</a><a href="../gary-stall/">🍔 小摊</a><a href="../gary-zombie/">🧟 大战僵尸</a><a href="../gary-cards/">🃏 合成牌</a></nav>
  <div class="pk" style="margin-top:auto"><button class="ar" id="hp" aria-label="上一个角色">◀</button><div id="hc"></div><button class="ar" id="hn" aria-label="下一个角色">▶</button></div>
  <div class="pk"><button class="ar" id="np" aria-label="上一个地方">◀</button><div id="plc"></div><button class="ar" id="nn" aria-label="下一个地方">▶</button></div>
  <button class="go" id="go" disabled>载入中…</button>
