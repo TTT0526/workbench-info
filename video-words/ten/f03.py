@@ -22,7 +22,7 @@ hit=lambda b:float(np.interp(b*32,np.arange(len(HITS)),HITS)) if b>0 else 0.
 WD=[(4,'THIS'),(5,'THIS/IS'),(6,'THIS/IS/YOUR'),(8,None),(12,'100,000'),(14,'BEATS/A DAY'),(16,None),(20,"DON'T"),(21,"DON'T/WASTE"),(22,"DON'T/WASTE/ONE")]
 def scene(cv,b):
     cv.clear(BG);op=sm(b,3.2,4.2)*(1-sm(b,27.0,28.6));a=sm(b,4,7)
-    pit=.10+op*(.98+.10*sin(b*.33));yaw=op*(.24*sin((b-4)*.22)+.0);cam=orb((0,0,0),8.9-.9*op+.6*sin(b*.2)*op,yaw,pit,op*.05*sin(b*.3),1500)
+    pit=.10+op*(.98+.10*sin(b*.33));yaw=op*(.24*sin((b-4)*.22)+.0);cam=orb((0,0,0),8.9+.7*op+.5*sin(b*.2)*op,yaw,pit,op*.05*sin(b*.3),1500)
     hm=None;amp=0
     for i,(t,w) in enumerate(WD):
         if b>=t:
