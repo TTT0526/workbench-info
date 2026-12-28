@@ -63,6 +63,9 @@ const SG={
  /* 自走棋：排兵布阵，开打就热血 */
  chess:{g:-6.5,key:2,o:-12,b:[92,104,132],ld:['harp','flute','brass','str','whis'],cp:['pizz','1.2.3.2.1.2.3.4.','x..x..x.x..x..x.'],bs:['bass','R.......5.......','R.RR..R.5.55..a.'],ar:'harp',pd:'str',dr:{K:['x.......x.......','x..x..x.x.x.....'],s:['....x.......x...','....x..o....x.oo'],T:['..........x.x.x.'],h:['..o...o...o...o.','x.xxx.xxx.xxx.xx'],t:['....x.......x...']},
   A:sec('C|Bb|F|C|Am|G|F|G',"c2 g3 f e d|f3 d a#,4|a g f e c2 f2|e3 d c4|c e a2 c' b a2|b3 a g2 d2|a g a c' f'2 e'2|d'6 .2"),B:sec('F|G|Em|Am|Dm|F|G|G',"c'2 a c' f'4|d'2 b d' g'4|e' d' b g e2 g2|a3 b c'4|d' c' a f d2 a2|c' a f a c'2 f'2|d'3 e' d' b g2|g a b c' d'2 .2"),C:sec('Am|F|C|G|Am|F|Dm|G',"e4 a4|c'3 b a4|g4 e2 g2|d6 .2|e a c' e' d'2 c'2|a c' f' a' g'2 f'2|f' e' d' a f2 a2|b2 d'2 g'4")}};
+/* 僵尸王出场：小调、铜管、鼓一直往前赶 */
+SG.boss={g:-5.8,key:-1,b:[132,140,148],ld:['brass','organ','str','chip'],cp:['str','x.....x...x.....','x..x..x...x..x..'],bs:['syn','R.R.R.R.R.R.5.a.','R.RRR.RRR.RR5.a.'],b2:'syn',ar:'box',pd:'str',dr:{k:['x...x...x...x...','x..xx...x.x.x...'],s:['....x.......x...','....x..o....x.xx'],T:['x.....x...x.....'],h:['x.o.x.o.x.o.x.oo','xxoxxxoxxxoxxxoo'],K:['x...............']},
+ A:sec('Am|Am|F|E7|Am|Am|Dm|E7',"a a . a c'2 b a|a a . g e4|f f . f a2 g f|e g# b g# e4|a a . a c'2 b a|e'2 c' a e4|d f a d' c'2 a2|b g# e g# b4"),B:sec('F|G|Am|Am|F|G|E7|E7',"c'3 a f2 a2|d'3 b g2 b2|e'2 e' d' c'2 a2|c'2 b a e4|c' c' a f a2 c'2|d' d' b g b2 d'2|e'4 d' c' b g#|b2 g#2 e4"),C:sec('Dm|Am|E7|Am|Dm|Am|F|E7',"d'2 f'2 e' d' a2|c'2 e'2 d' c' a2|b g# e g# b d' b g#|a4 . e a c'|f'4 d'2 a2|e'4 c'2 a2|a c' f' c' a2 f2|e2 g#2 b4")};
 SG.menu={...SG.town,g:-5.2,b:[96,104,110],ld:['uke','whis','mar']};
 const FORM3='AABACBAX',FORM2='AABABXBA',VEL={x:1,o:.55,'-':.28},MOD=[0,2,0,-3,0,5];
 /* ---------- 播放 ---------- */
@@ -91,7 +94,9 @@ function make(A,out,o={}){const B={},rate=o.rate||1,bus=A.createGain(),cp=A.crea
   /* 鼓：每四小节小过门，段落开头一下镲 */
   if(full||'SbtrLw'.split('').some(k=>so.dr[k]))for(const k in so.dr){if(!full&&!/[SbrLw]/.test(k))continue;if(X_&&b<4&&/[ksKc]/.test(k))continue;const P=so.dr[k],x=P[(Q.v+(hv?1:0))%P.length][i];if(x!=='.'&&!(full&&end&&i>=12&&/[scrw]/.test(k)))hit(k,t+hu()*.5,VEL[x]*(.9+rnd()*.15)*(full?1:.6))}
   if(full){if(end&&i>=12){const f=so.dr.s?'s':so.dr.c?'c':so.dr.b?'b':'H';hit(i===13&&cyc%2?'H':f,t,.45+(i-12)*.13);if(hv||cyc%2)hit('T',t,.5)}if(b===3&&i===14)hit(so.dr.L?'L':'H',t,.5);if(step%128===0&&(Q.L==='B'||Q.L==='C'||hv))hit('C',t,.8);if(hv){if(i%4===0&&!so.dr.K)hit('K',t,.5);if(i%4===2)hit('o',t,.35)}}}
- return{get info(){return{cur,lv,L:Q&&Q.L,ld:Q&&Q.ld,cyc,bar:step>>4}},smp:B,next(){step=(Math.floor(step/128)+1)*128},
+ /* 大招乐句：跟着现在的调走，不会打架。0 自己人 1 对手 2 最强的 3 大王登场 */
+ const sting=(k=0)=>{if(!cur)return;try{const t=A.currentTime+.03,r=60+(Q?Q.key:0)%12,P=[[[0,0],[4,.07],[7,.14],[12,.21,.6],[16,.21,.6]],[[0,0],[3,.08],[6,.16],[12,.24,.55],[3,.24,.55]],[[0,0],[4,.06],[7,.12],[12,.18],[16,.24],[19,.3,.9],[12,.3,.9],[24,.3,.9]],[[-12,0,.5],[-9,.42,.5],[-6,.84,.5],[0,1.26,1.1],[-12,1.26,1.1],[3,1.26,1.1]]][k];for(const[n,d,l]of P)note('ld','brass',r+n,t+d,l||.1,l?1.05:.8);const e=P[P.length-1][1];hit('K',t,1);hit('C',t+e,1);hit('K',t+e,1.1);if(k===3)for(let i=0;i<8;i++)hit('T',t+i*.157,.5+i*.07)}catch(x){if(o.dbg)throw x}};
+ return{sting,get info(){return{cur,lv,L:Q&&Q.L,ld:Q&&Q.ld,cyc,bar:step>>4}},smp:B,next(){step=(Math.floor(step/128)+1)*128},
   tick(song,level=0,until){song=SG[song]?song:'town';level=Math.max(0,Math.min(2,level|0));want=song;const now=A.currentTime,lim=until??now+.5;if(!cur||T<now-.02){T=Math.max(T,now+.06)}
    let n=0;while(T<lim&&n++<20000){if(want!==cur){cur=want;sg.gain.setTargetAtTime(10**((SG[cur].g||0)/20),Math.max(T,now),.05);step=0;si=0;cyc=0;Q=null;seed=Math.floor(Math.random()*1e6)+7;form=SG[cur].C?FORM3:FORM2}const so=SG[cur];if(step%16===0)lv=level;if(step%128===0){if(step){si++;if(si%form.length===0)cyc++}setSec(so)}
     const sp=60/so.b[lv]/4,i=step%16,sw=i%2?(so.sw||0)*sp*2:0;if(i===0)dl.delayTime.setTargetAtTime(sp*3,T,.05);try{bar16(so,i,T+sw,sp)}catch(e){if(o.dbg)throw e}if(o.on8&&i%2===0)o.on8(T,sp*2,step/2);T+=sp;step++}}}}
