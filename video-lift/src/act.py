@@ -67,7 +67,6 @@ def shot(t):
        (11.05,lambda:(bh+V(-.35,-.60,.0),bh,24,.010))]
     i=max(j for j,(a,_) in enumerate(C) if t>=a-1e-6);e,tg,ln,sk=C[i][1]();t0=C[i][0];e=e+nz(t,i)*sk*2.2+V(0,0,.0);tg=tg+nz(t+5,i+3)*sk*1.2
     cam.data.lens=ln;look(cam,tuple(e),tuple(tg),float(nz(t,i+9)[0])*.02);bpy.context.view_layer.update()
-def G_hand(G,s,r):
-    return None if r<.05 else G.P+G.u*.52*G.k+rz(0)@V(0,0,0)+V(0,0,.0)+ (rz(0)@V(0,0,0)) + (V(0,0,.12)*r) + (rz(0)@V(0,0,0)) + G_side(G,s)*.25 - G_f(G)*-.2*r
+def G_hand(G,s,r):return None
 def G_side(G,s):return getattr(G,'sd',V(1,0,0))*s
 def G_f(G):return getattr(G,'f',V(0,-1,0))
