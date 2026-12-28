@@ -22,7 +22,7 @@ def scene(cv,b):
     cv.clear(BG);p,i,v=ball(b);r=KEY[i][5];rr=0.
     for j,t in enumerate(ST[1:]):rr+=sm(b,t-1.05,t+.25)
     fin=sm(b,25.0,27.2);tg=np.array([0,rr*1.15+.1,-rr*1.9]);tg=tg*(1-fin)+np.array([0,3.0,-4.8])*fin
-    tg[0]+=p[0]*.16*(1-fin);cam=orb(tg,12.0+6.0*fin+(1-eo(b,0,2))*2,.20-.12*fin+.05*sin(b*.3),.92+.10*fin,0,1500);I=[]
+    tg[0]+=p[0]*.10*(1-fin);cam=orb(tg,14.6+3.4*fin+(1-eo(b,0,2))*2,.20-.12*fin+.05*sin(b*.3),.92+.10*fin,0,1500);I=[]
     for j,(ch,x,y,z,t,row) in enumerate(KEY):
         d=b-t;hit=d>=0;pr=.20*exp(-max(d,0)*5)*cos(max(d,0)*9) if hit else 0;w=0
         if b>27:w=-.34*max(0,sin((b-27)*pi-(x*.35+row*.55)))**3*(b<31.5)

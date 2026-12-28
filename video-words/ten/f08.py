@@ -31,7 +31,7 @@ KT=[(0,2.0),(4,7.5),(8,16.5),(13,31.5),(15.6,39.5),(16.6,45.5),(18.5,63.5),(20.2
 from scipy.interpolate import PchipInterpolator
 SP=PchipInterpolator([k[0] for k in KT],[k[1] for k in KT])
 WORDS=[]                                               # (string, start s, letter size) laid across the track, one word per row
-for w,s,h in(('HOLD',8.6,1.0),('ON',11.0,1.25),('GOING',20.5,.82),('UP',23.2,1.25),('UP',25.6,1.25),('UP',28.0,1.25),("DON'T",35.2,.86),('LOOK',37.6,1.0),('DOWN',52.5,1.0),('DOWN',55.5,1.0),('DOWN',58.5,1.0),('DOWN',61.5,1.0),('ROUND',74,.82),('AND',78,1.1),('ROUND',82,.82),('AND',86,1.1),('ROUND',90,.82),('WE',105,1.25),('GO',109,1.25),('AGAIN?',153.6,.80)):WORDS.append((w,s,h))
+for w,s,h in(('HOLD',8.6,1.0),('ON',11.0,1.25),('GOING',20.5,.82),('UP',23.2,1.25),('UP',25.6,1.25),('UP',28.0,1.25),("DON'T",35.2,.86),('LOOK',37.6,1.0),('DOWN',52.5,1.0),('DOWN',55.5,1.0),('DOWN',58.5,1.0),('DOWN',61.5,1.0),('ROUND',74,.82),('AND',78,1.1),('ROUND',82,.82),('AND',86,1.1),('ROUND',90,.82),('WE',105,1.25),('GO',109,1.25),('AGAIN?',153.0,.95)):WORDS.append((w,s,h))
 def scene(cv,b):
     g=skia.GradientShader.MakeLinear([skia.Point(0,0),skia.Point(0,H)],[skia.Color(*S1),skia.Color(*S2)]) if hasattr(skia,'GradientShader') else None
     s=float(SP(b));i=at(s);f=FW[i];u=UP_[i];r=RT[i];a=at(s+1.6);f2=FW[a]*.55+f*.45;f2/=np.linalg.norm(f2);r2=np.cross(-u,f2) ;r2/=np.linalg.norm(r2)
@@ -46,21 +46,23 @@ def scene(cv,b):
         q=k/23;y=-1900+q*1900;cv.drawRect(skia.Rect.MakeXYWH(-2600,y,5200,90),skia.Paint(Color=mixc(skia.Color(*S1),skia.Color(*S2),q**1.3)))
     cv.drawRect(skia.Rect.MakeXYWH(-2600,-2,5200,5000),skia.Paint(Color=mixc(skia.Color(*S2),hexc('FF7E8A'),.45)));cv.drawCircle(260,-250,150,skia.Paint(Color=hexc('FFF0C9'),AntiAlias=True));cv.restore()
     I=[];fog=lambda d:sm(d,14,40)
-    k0=int((s-1.0)/.62)
-    for k in range(k0,k0+66):                          # sleepers and rails
-        q=k*.62
+    k0=int((s-1.0)/1.15)
+    for k in range(k0,k0+36):                          # sleepers and rails
+        q=k*1.15
         if q<0 or q>LEN-2:continue
-        j=at(q);j2=at(q+.62);c=PT[j];d=np.linalg.norm(c-cam.e);M=np.stack([RT[j],-UP_[j] if False else FW[j]*-1,np.cross(RT[j],-FW[j])],1);fg=fog(d)
-        I.append((d,'q',np.array([c+RT[j]*-1.55+FW[j]*.09,c+RT[j]*1.55+FW[j]*.09,c+RT[j]*1.55-FW[j]*.09,c+RT[j]*-1.55-FW[j]*.09])-UP_[j]*.12,mixc(NAVY,HAZE,fg)))
+        j=at(q);j2=at(q+1.15);c=PT[j];d=np.linalg.norm(c-cam.e);M=np.stack([RT[j],-UP_[j] if False else FW[j]*-1,np.cross(RT[j],-FW[j])],1);fg=fog(d)
+        I.append((d,'q',np.array([c+RT[j]*-1.55+FW[j]*.09,c+RT[j]*1.55+FW[j]*.09,c+RT[j]*1.55-FW[j]*.09,c+RT[j]*-1.55-FW[j]*.09])-UP_[j]*.12,mixc(mixc(NAVY,HAZE,.34+.30*sm(abs(float(SP(min(b+.1,END)))-s),.2,.6)),HAZE,fg)))
         for sg in(-1,1):
             for wd,uu,col in((.07,-.03,mixc(RAIL,POLE,.45)),(.05,.02,RAIL)):
                 A=c+RT[j]*sg*1.35+UP_[j]*uu;B=PT[j2]+RT[j2]*sg*1.35+UP_[j2]*uu;I.append((d-.02-uu,'q',np.array([A-RT[j]*wd,A+RT[j]*wd,B+RT[j2]*wd,B-RT[j2]*wd]),mixc(col,HAZE,fg)))
-        if k%6==0 and UP_[j][1]<-.5:                   # supports
+        if k%4==0 and UP_[j][1]<-.5:                   # supports
             for sg in(-1,1):
                 A=c+RT[j]*sg*1.35-UP_[j]*.15;B=A.copy();B[1]=9;B[0]+=sg*.8;I.append((d+.05,'q',np.array([A-RT[j]*.07,A+RT[j]*.07,B+RT[j]*.07,B-RT[j]*.07]),mixc(POLE,HAZE,fg)))
     for w,ws,h in WORDS:
         if not s-.5<ws<s+34:continue
-        j=at(ws);X=RT[j];Z=-UP_[j];Y=np.cross(Z,X);Y=Y if Y@FW[j]<0 else -Y;M=np.stack([X,Y,Z],1);wd=LINE(w,.05)[1];hh=min(h,2.35/wd)*1.0;c=PT[j]+UP_[j]*.10;d=np.linalg.norm(c-cam.e)
+        j=at(ws);X=RT[j];Z=-UP_[j];Y=np.cross(Z,X);Y=Y if Y@FW[j]<0 else -Y;M=np.stack([X,Y,Z],1);wd=LINE(w,.05)[1];hh=min(h,2.35/wd)*1.0;c=PT[j]+UP_[j]*.10;
+        if w=='AGAIN?':M=np.stack([X,-UP_[j],FW[j]],1);c=PT[j]+UP_[j]*.62
+        d=np.linalg.norm(c-cam.e)
         K=np.diag([1,1.35,1.])
         for ch,x in LINE(w,.05)[0]:I.append((d-.3,'s',It([v*hh*np.array([1,1.5]) for v in GL(ch)[0]],M,c+X*x*hh,.20,TXT if w not in('UP','DOWN','AGAIN?') else hexc('FFE45C'),bg=HAZE,fog=fog(d)),None))
     for d,t,q,c in sorted(I,key=lambda k:-k[0]):
@@ -68,5 +70,5 @@ def scene(cv,b):
         else:
             V=clip(cam.v(q))
             if V is not None:path(cv,[cam.p(V)],c)
-def sub(b):return 10 if 14.8<b<31 else 6
+def sub(b):return 18 if 14.8<b<31 else 8
 if __name__=='__main__':main()
