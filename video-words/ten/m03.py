@@ -1,0 +1,13 @@
+BPM=122;TOT=16.2;MUS='../v11/mu/1015.mp3';P0=.489;MBPM=122
+exec(open('snd.py').read())
+song(3.98,27.2,39.98,1.5,.02,.12)
+def lub(b,g=1):put(s(BD(6),-4,0,.35),b,.8*g,.12);put(s(BD(4),-2,0,.25),b+.32,.5*g,.12)
+for b in(.75,1.75,2.75):lub(b,1.1)
+dive(4,.4,-6);boom(4,.8)
+for b in(5,6):boom(b,.55)
+boom(8,1);boom(16,1)
+for b in(9,10,11,17,18,19):lub(b,.75)
+for b in(12,14,20,21,22):boom(b,.7)
+put(s('susCymb1-bow-2',-5,0,2.0),24.5,.25,.5);dive(27.9,.4,-8);lub(28.65,1.2)
+t=np.arange(int(3.0*B*SR))/SR;q=np.sin(2*np.pi*784*t)*.5+np.sin(2*np.pi*1568*t)*.08;q*=np.clip(t/.01,0,1)*np.clip((t[-1]-t)/.004,0,1);put(q,29,.16,.25)
+finish('m03.wav',((0,4),(27.2,33)),((8,.2),(16,.2)))
