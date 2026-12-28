@@ -34,8 +34,9 @@ def glyph(ch,f):
         if op=='moveTo':cur=[a[0]]
         elif op=='lineTo':cur+=seg(cur[-1],a[0])
         elif op=='qCurveTo':
-            q=list(a);s=cur[-1]
-            if q[-1] is None:q=q[:-1]+[((q[0][0]+q[-2][0])/2,(q[0][1]+q[-2][1])/2)];s=q[-1];cur=[s]
+            q=list(a)
+            if q[-1] is None:q=q[:-1];st=((q[0][0]+q[-1][0])/2,(q[0][1]+q[-1][1])/2);q=q+[st];cur=[st]
+            s=cur[-1]
             for i in range(len(q)-1):
                 c=q[i];e=q[i+1] if i==len(q)-2 else((q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2);n=max(3,min(12,int(math.dist(s,e)/(CAP*.03))));cur+=[((1-u)**2*s[0]+2*u*(1-u)*c[0]+u*u*e[0],(1-u)**2*s[1]+2*u*(1-u)*c[1]+u*u*e[1]) for u in[k/n for k in range(1,n+1)]];s=e
         elif op=='curveTo':
