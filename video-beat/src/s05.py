@@ -2,9 +2,9 @@
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from score import DJ
-G0,G1=338,394;S=reset();setup(S);world((1.,.93,.84),.16);random.seed(5)
-setm(plane(140),M('floor',(.012,.035,.04),.5,coat=.3));wall=plane(140,(0,3.3,0));wall.rotation_euler=(pi/2,0,0);setm(wall,M('kanga',(.50,.085,.006),.9,bump=(380,.25),sheen=.2))
-CRM=M('white',(.84,.82,.74),.85);BK=M('black',(.014,.012,.012),.85);WE=empty((0,3.27,0));WE.rotation_euler=(pi/2,0,0);ROWS=[];K=range(-22,23)
+G0,G1=338,394;S=reset();setup(S);world((1.,.93,.84),.06);random.seed(5)
+setm(plane(140),M('floor',(.012,.035,.04),.5,coat=.3));wall=plane(140,(0,3.3,0));wall.rotation_euler=(pi/2,0,0);setm(wall,M('kanga',(.026,.014,.010),.9,bump=(380,.25),sheen=.2))
+CRM=M('white',(.84,.82,.74),.85);BK=M('ochre',(.60,.15,.012),.85);WE=empty((0,3.27,0));WE.rotation_euler=(pi/2,0,0);ROWS=[];K=range(-22,23)
 for r in range(11):
     y=.45+r*.64;k=r%5
     if k==0:o=bars([((i*.5,y+(.17 if i%2 else -.17)),((i+1)*.5,y+(-.17 if i%2 else .17))) for i in K],.085,.01)
@@ -17,7 +17,7 @@ LT=[]
 for o in glyphs('RANGI',ff('Archivo'),1.45,.5,.02,1.04,(0,0,0),anchor=(.5,0,0)):
     p=Vector(o.location);o.rotation_euler=(pi/2,0,0);setm(o,CRM);LT.append((o,Vector((p.x,1.2,p.y))))
 B=redball(.34);HT=[t for t,k in DJ]
-cam=camera(50);E0=Vector((.2,-13.5,3.2));Q0=qlook(E0,(.2,0,3.05));RG,W=rig(E0,Q0,50,5.);Hh=W*.75;pm,ptx=pipmat(emit=.8,rough=.6,back=(.75,.70,.6));RR=[0,.42,.84,1.26,1.70,9.];RI=[]
+cam=camera(50);E0=Vector((.2,-13.5,3.2));Q0=qlook(E0,(.2,0,3.05));RG,W=rig(E0,Q0,50,5.);Hh=W*.75;pm,ptx=pipmat(emit=.8,rough=.6,back=(.03,.02,.02));RR=[0,.42,.84,1.26,1.70,9.];RI=[]
 for i in range(5):o=ringmesh(RR[i],RR[i+1],W,Hh);o.parent=RG;setm(o,pm);RI.append(o)
 TOP=1.45+.02
 for g in range(G0-6,G1+24):

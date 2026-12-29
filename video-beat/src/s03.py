@@ -2,17 +2,17 @@
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from score import TOM,CYM
-G0,G1=225,281;S=reset();setup(S);gworld((1.,.95,.85),.16,(1.,.86,.62),.45);random.seed(3)
-setm(plane(80),M('silk',(.66,.33,.012),.55,bump=(420,.2),sheen=.15));RED=M('zhu',(.40,.012,.010),.55,bump=(150,.12));GD=M('jin',(.90,.66,.24),.3,metal=1,bump=(30,.05))
+G0,G1=225,281;S=reset();setup(S);gworld((1.,.95,.85),.06,(1.,.86,.62),.3);random.seed(3)
+setm(plane(80),M('lacquer',(.010,.007,.007),.3,coat=.7));RED=M('zhu',(.50,.022,.014),.5,bump=(150,.12));GD=M('jin',(.90,.66,.24),.3,metal=1,bump=(30,.05))
 w,h=9.3,6.8;CN=[(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)];SEG=[]
 for k in range(4):
     A_,B_=Vector(CN[k]),Vector(CN[(k+1)%4]);n=3 if k%2==0 else 2
     for j in range(n):
         p=A_.lerp(B_,j/n);L=(B_-A_).length/n;o=bars([((0,0),(L,0)),((.15,.15),(L-.15 if j==n-1 else L+.15,.15))],.05,.008,.003);o.location=(p.x,p.y,0);o.rotation_euler=(0,0,math.atan2((B_-A_).y,(B_-A_).x));setm(o,RED);SEG.append(o)
 F='MaShanZheng-Regular.ttf';Q=[]
-for ch,x in(('\u989c',-2.1),('\u8272',2.15)):o=cglyph(ch,F,3.7,.06,.008);o.location=(x,.1,.02);setm(o,RED);Q.append(o)
-sl=prism(rr(.8,.8,.08,6),.04,(4.0,-2.75,.02));setm(sl,GD);B=redball(.3)
-cam=camera(70);HC=10*70/36;E0=Vector((0,0,HC));RG,W=rig(E0,QDOWN,70,HC-3.4);Hh=W*.75;pm,ptx=pipmat(emit=.8,rough=.5,back=(.55,.38,.10));NP=6;PN=[]
+for ch,x in(('\u989c',-2.1),('\u8272',2.15)):o=cglyph(ch,F,3.7,.06,.008);o.location=(x,.1,.02);setm(o,GD);Q.append(o)
+sl=prism(rr(.8,.8,.08,6),.04,(4.0,-2.75,.02));setm(sl,RED);B=redball(.3)
+cam=camera(70);HC=10*70/36;E0=Vector((0,0,HC));RG,W=rig(E0,QDOWN,70,HC-3.4);Hh=W*.75;pm,ptx=pipmat(emit=.8,rough=.5,back=(.03,.02,.02));NP=6;PN=[]
 for i in range(NP):o=piece(((i/NP,0),((i+1)/NP,0),((i+1)/NP,1),(i/NP,1)),W,Hh,(0,0),0);o.parent=RG;setm(o,pm);PN.append(o)
 TT=[t for t,_,_ in TOM]
 for g in range(G0-6,G1+24):

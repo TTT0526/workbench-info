@@ -2,7 +2,7 @@
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 G0,G1=844,900;S=reset();setup(S);world((0,0,0),0.);ZF=-3.1
-setm(plane(40,(0,0,ZF)),woodm((.035,.015,.008),(.10,.045,.02),(1,6,6),.6));w=lathe([(5.6,ZF),(5.6,-.02)],96);setm(w,M('in',(.05,.01,.008),.8))
+setm(plane(40,(0,0,ZF)),woodm((.010,.006,.004),(.036,.018,.010),(1,6,6),.6));w=lathe([(5.6,ZF),(5.6,-.02)],96);setm(w,M('in',(.05,.01,.008),.8))
 CRM=M('cream',(.84,.80,.70),.8);F=ff('Archivo');tx=text('AGAIN?',F,1.0,.05,.004,1.02);place(tx,(.5,.5,0),(-.7,-.05,ZF+.01));setm(tx,CRM);B=redball(.46)
 pm,ptx=pipmat(emit=.8,rough=.6,back=(.62,.58,.5));P=[(-4.,-3.),(0,-3.),(4.,-3.),(4.,0),(4.,3.),(0,3.),(-4.,3.),(-4.,0)];C=Vector((.25,-.1));FL=[]
 for k in range(8):

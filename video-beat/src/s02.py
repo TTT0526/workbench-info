@@ -2,15 +2,15 @@
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from score import DON
-G0,G1=169,225;S=reset();setup(S);world((.85,.9,1.),.16);random.seed(7)
-setm(plane(80),M('ai',(.014,.028,.095),.95,bump=(300,.25),spec=.1,sheen=.3))
+G0,G1=169,225;S=reset();setup(S);world((.85,.9,1.),.07);random.seed(7)
+setm(plane(80),M('ai',(.006,.011,.042),.95,bump=(300,.25),spec=.1,sheen=.3))
 a=1.25;h=a*3**.5/2;SG=set();P=lambda i,j:(round(i*a+j*a/2,4),round(j*h,4))
 for j in range(-7,8):
     for i in range(-14,15):
         for tri in((P(i,j),P(i+1,j),P(i,j+1)),(P(i+1,j),P(i+1,j+1),P(i,j+1))):
             c=(round(sum(p[0] for p in tri)/3,4),round(sum(p[1] for p in tri)/3,4))
             for k in range(3):SG.add(tuple(sorted((tri[k],tri[(k+1)%3]))));SG.add((tri[k],c))
-setm(bars([s for s in SG if abs(s[0][0])<9.5 and abs(s[0][1])<7],.022,.003,.002),M('ai2',(.05,.09,.25),.9))
+setm(bars([s for s in SG if abs(s[0][0])<9.5 and abs(s[0][1])<7],.022,.003,.002),M('ai2',(.022,.045,.14),.9))
 WH=M('gofun',(.86,.83,.74),.9,bump=(120,.2),spec=.1);RED=M('shu',(.58,.045,.025),.85,spec=.15);Rc=2.5;C=Vector((-1.75,0,0));cr=empty(C)
 for k in range(3):
     th=radians(90+120*k);n=60;PH=205;pt=lambda r,ph:(r*cos(th+radians(ph)),r*sin(th+radians(ph)))
@@ -39,5 +39,5 @@ for g in range(G0-6,G1+24):
     stamp(iro,g,b,13,.02,.16,1.5);stamp(KN[0],g,b,14,.02);stamp(KN[1],g,b,14.5,.02);stamp(hk,g,b,15,.02,big=1.6)
     T=[11.4]+DT+[16.6];i=max(k for k,t in enumerate(T) if b>=t) if b>=T[0] else 0;t0,t1=T[i],T[min(i+1,len(T)-1)];u=(b-t0)/max(t1-t0,1e-6);B.location=(C.x,C.y,.3+.04+(5. if i==0 else 2.2*(t1-t0)**1.2)*hop(u));key(B,g,'location')
     u=cl((b-12)/4);v=sm((b-12.05)/1.3);pk=sum(math.exp(-(b-t)*6) for t in DT if b>=t);camblend(cam,E0,QDOWN,orbit((-.1,0,0),19.-.9*u-.3*pk,7*u,80-9*u),(-.1,0,0),v,radians(-3*u));key(cam,g)
-area((-7,6,7),(0,0,0),3000,4,(1.,.93,.84));area((5,-6,9),(0,0,0),350,12,(.8,.88,1.))
+area((-7,6,7),(0,0,0),2300,4,(1.,.93,.84));area((5,-6,9),(0,0,0),350,12,(.8,.88,1.))
 print('BUILT s02',round(time.time()-T0,1),flush=True);render(S,G0,G1,lambda g:pipset(ptx,'impact',g),tag='japan',mpost=20)

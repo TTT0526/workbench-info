@@ -2,8 +2,8 @@
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from score import VSP,VLN
-G0,G1=563,675;S=reset();setup(S);gworld((1.,.93,.85),.12,(1.,.95,.88),.8);random.seed(6)
-setm(plane(90),woodm((.26,.085,.012),(.56,.25,.045),(.6,14,14),.24,.9))
+G0,G1=563,675;S=reset();setup(S);gworld((1.,.93,.85),.05,(1.,.95,.88),.5);random.seed(6)
+setm(plane(90),woodm((.014,.008,.005),(.06,.028,.014),(.6,14,14),.24,.9))
 SY=[1.2,.4,-.4,-1.2];SZ=.52;STm=[M('steel',(.80,.81,.83),.18,metal=1),M('steel2',(.80,.81,.83),.18,metal=1),M('wound',(.80,.62,.36),.3,metal=1),M('wound2',(.72,.52,.28),.3,metal=1)];NS=80;X0,X1=-13.,5.2;SO=[]
 for i,y in enumerate(SY):
     o=cyl(.022+.009*i,1.,(0,0,0),10);only(o);bpy.ops.object.modifier_apply(modifier='e');bpy.data.objects.remove(o)
@@ -24,7 +24,7 @@ def amp(b,i):
     for t,d,si,v,dc in EV:
         if si==i and b>=t:a+=v*(math.exp(-(b-t)*dc) if dc>2 else cl((b-t)/.1)*(1 if b<t+d else math.exp(-(b-t-d)*4)))
     return min(a,1.3)
-cam=camera(50);HC=10*50/36;E0=Vector((0,0,HC));RG,W=rig(E0,QDOWN,50,HC-3.);Hh=W*.75;pm,ptx=pipmat(emit=.8,rough=.5,back=(.03,.03,.03));VB=[0]+[.5+y*HC/(HC-SZ)/7.5 for y in SY[::-1]]+[1];BD=[]
+cam=camera(50);HC=10*50/36;E0=Vector((0,0,HC));RG,W=rig(E0,QDOWN,50,HC-3.);Hh=W*.75;pm,ptx=pipmat(emit=.8,rough=.5,back=(.02,.02,.02));VB=[0]+[.5+y*HC/(HC-SZ)/7.5 for y in SY[::-1]]+[1];BD=[]
 for i in range(5):o=piece(((0,VB[i]),(1,VB[i]),(1,VB[i+1]),(0,VB[i+1])),W,Hh,(0,0),0);o.parent=RG;setm(o,pm);BD.append((o,Vector(o.location)))
 foc=empty((1.0,-1.6,SZ*.5));cam.data.dof.use_dof=True;cam.data.dof.focus_object=foc
 def pre(g):

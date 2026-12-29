@@ -3,11 +3,11 @@ import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from score import PIANO
 G0,G1=450,563;S=reset();setup(S);gworld((.9,.95,1.),.07,(1.,.97,.92),.6);KWd=.72;NW=14;W=NW*KWd;Hh=W*.75;UP=1.0
-setm(plane(120,(0,0,-.012)),M('floor',(.03,.032,.04),.3,coat=.4))
-PAL=[(.014,.028,.095),(.66,.33,.012),(.36,.012,.10),(.50,.085,.006),(.40,.012,.010),(.012,.30,.30)];INK=M('ink',(.012,.012,.014),.9,spec=.08)
+setm(plane(120,(0,0,-.012)),M('floor',(.012,.012,.015),.3,coat=.4))
+PAL=[(.02,.05,.20),(.66,.33,.012),(.36,.012,.10),(.60,.15,.012),(.50,.022,.014),(.012,.30,.30)];INK=M('ink',(.82,.79,.71),.6)
 def fademat(col):
     m,tx=pipmat(emit=.8,rough=.32);T=m.node_tree;P=T.nodes['Principled BSDF'];mx=T.nodes.new('ShaderNodeMix');mx.data_type='RGBA';mx.inputs[7].default_value=(*col,1);T.links.new(tx.outputs['Color'],mx.inputs[6]);T.links.new(mx.outputs[2],P.inputs['Base Color']);T.links.new(mx.outputs[2],P.inputs['Emission Color']);return m,tx,mx
-pm,ptx,pmx=fademat((.80,.78,.71));WK=[]
+pm,ptx,pmx=fademat((.034,.034,.040));WK=[]
 for i in range(NW):
     k=box(KWd-.03,Hh,3.,(0,0,0),.012);k.data.transform(Matrix.Translation((0,0,-1.5)));k.location=((i-NW/2+.5)*KWd,0,0);setm(k,M('side%d'%i,PAL[i%6],.55));t=piece(((i/NW,0),((i+1)/NW,0),((i+1)/NW,1),(i/NW,1)),W,Hh,(0,0),0);t.parent=k;t.location=(0,0,.002);setm(t,pm);WK.append(k)
 LT=[]

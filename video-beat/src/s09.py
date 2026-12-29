@@ -5,9 +5,9 @@ from score import BR
 G0,G1=675,788;S=reset();setup(S);gworld((1.,.9,.8),.05,(1.,.9,.74),.75);random.seed(9)
 setm(plane(140),M('stage',(.02,.012,.012),.22,coat=.5))
 BRS=M('brass',(.93,.68,.28),.10,metal=1);Mw=Vector((1.5,0.,3.3));dv=Vector((-.42,-1,.10)).normalized();be=empty(Mw);be.rotation_mode='QUATERNION';be.rotation_quaternion=dv.to_track_quat('Z','Y')
-PAL=[(.014,.028,.095),(.66,.33,.012),(.36,.012,.10),(.50,.085,.006),(.40,.012,.010),(.012,.30,.30)];RT=2.45;L=[setm(lathe([(RT,0),(60,0)],128),M('wall',(.74,.70,.62),.85,bump=(200,.12))),setm(lathe([(RT+.02,.0),(RT+.22,.0),(RT+.22,.12),(RT+.02,.12)],128),BRS)]
+PAL=[(.02,.05,.20),(.66,.33,.012),(.36,.012,.10),(.60,.15,.012),(.50,.022,.014),(.012,.30,.30)];RT=2.45;L=[setm(lathe([(RT,0),(60,0)],128),M('wall',(.030,.030,.035),.85,bump=(200,.12))),setm(lathe([(RT+.02,.0),(RT+.22,.0),(RT+.22,.12),(RT+.02,.12)],128),BRS)]
 for k in range(9):L.append(setm(lathe([(RT,-1.7*k),(RT,-1.7*k-1.6)],128),M('band%d'%k,PAL[k%6],.5)));L.append(setm(lathe([(RT,-1.7*k-1.6),(RT-.06,-1.7*k-1.65),(RT,-1.7*k-1.7)],128),M('glow%d'%k,(1,1,1),.4,emit=((1.,.82,.55),1.0))))
-L.append(setm(disc(RT,(0,0,-15.3),96,.02),M('far',(1,1,1),.4,emit=((1.,.9,.75),2.2))))
+L.append(setm(disc(RT,(0,0,-15.3),96,.02),M('far',(1,1,1),.4,emit=((1.,.9,.75),1.2))))
 for o in L:o.parent=be
 LT=[]
 for o in glyphs('DEPTH',ff('Bodoni'),1.75,.5,.02,1.03,(0,0,0),width=4.2):
@@ -15,7 +15,7 @@ for o in glyphs('DEPTH',ff('Bodoni'),1.75,.5,.02,1.03,(0,0,0),width=4.2):
 STB=sorted(set(t for t,_,_,_ in BR if t<60));RNG=[]
 for t in STB:o=torus(1.,.018,(0,0,0),96);setm(o,M('air',(1,1,1),.3,emit=((1.,.80,.5),1.1)));o.parent=be;RNG.append((o,t))
 B=redball(.42);B.parent=be
-cam=camera(50);E0=Vector((-.8,-13,3.3));Q0=qlook(E0,(.1,0,3.1));RG,W=rig(E0,Q0,50,5.);Hh=W*.75;pm,ptx=pipmat(emit=.8,rough=.6,back=(.5,.3,.1));SHT,BASE=grid(W,Hh,64,48);SHT.parent=RG;setm(SHT,pm)
+cam=camera(50);E0=Vector((-.8,-13,3.3));Q0=qlook(E0,(.1,0,3.1));RG,W=rig(E0,Q0,50,5.);Hh=W*.75;pm,ptx=pipmat(emit=.8,rough=.6,back=(.02,.02,.02));SHT,BASE=grid(W,Hh,64,48);SHT.parent=RG;setm(SHT,pm)
 bpy.context.view_layer.update();IM=RG.matrix_world.inverted();ML=IM@Mw;TLc=IM@(Mw-dv*4.5);D2=np.hypot(BASE[:,0]-ML.x,BASE[:,1]-ML.y);D2/=D2.max()
 def pre(g):
     b=g/SPB;f=np.clip((b-48.0-.30*D2)/.5,0,1);f=f*f*(3-2*f);f=f**1.5;an=3.2*f*(1-.6*D2);dx=BASE[:,0]-ML.x;dy=BASE[:,1]-ML.y;co=BASE.copy()
