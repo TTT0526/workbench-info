@@ -15,7 +15,7 @@ def build(G0,G1,lines,groups,close):
     def pl(sx,sy):
         o=plane(1,sx=sx,sy=sy);o.visible_camera=False;o.visible_glossy=False;return o
     BIG=700;GT,GB,GL,GR,MV,MH=pl(BIG,BIG),pl(BIG,BIG),pl(BIG,BIG),pl(BIG,BIG),pl(.11,BIG),pl(BIG,.11);sh=Vector((d.x,d.y,0))*(GZ/d.z);H=BIG/2
-    for g in range(G0-2,G1+2):
+    for g in range(G0-6,G1+6):
         b=g/SPB
         for L in Ls:
             for o in L:
@@ -24,6 +24,6 @@ def build(G0,G1,lines,groups,close):
         for o,p in((GT,(0,tp+H,GZ)),(GB,(0,bt-H,GZ)),(GL,(l-H,cy,GZ)),(GR,(r+H,cy,GZ)),(MV,((l+r)/2,cy,GZ+.01)),(MH,(0,cy+.02,GZ+.01))):o.location=Vector(p)+sh;key(o,g,'location')
         bs,be=G0/SPB,min(G1/SPB,35.);B.location=(BX[0],BX[1],R+(3.2*cl((b-(be-.5))/.5)**2 if G0==0 else 2.6*(1-cl((b-bs+.15)/.35))**2+.4*hop((b-bs-.2)/.4)));key(B,g,'location')
         look(cam,(.3,TC-4.2+.2*sm((b-bs)/4),19.8-1.1*cl((b-bs)/4)),(.2,TC,0));key(cam,g)
-    print('BUILT s1',G0,round(time.time()-T0,1),flush=True);return render(S,G0,G1)
-if want(0,55):build(0,55,('THIS VIDEO','I\u2019LL SHOW YOU'),[(0,0,9,0),(1,0,4,1),(1,4,8,2),(1,8,11,2.75)],lambda b:0.)
-if want(441,474):build(441,474,('ALL THAT IN','16 SECONDS'),[],lambda b:sm((b-33.0)/1.15))
+    print('BUILT s1',G0,round(time.time()-T0,1),flush=True);return render(S,G0,G1,tag='title' if G0==0 else 'end')
+if want(0,55,'title'):build(0,55,('THIS VIDEO','I\u2019LL SHOW YOU'),[(0,0,9,0),(1,0,4,1),(1,4,8,2),(1,8,11,2.75)],lambda b:0.)
+if want(441,474,'end'):build(441,474,('ALL THAT IN','16 SECONDS'),[],lambda b:sm((b-33.0)/1.15))

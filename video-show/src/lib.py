@@ -35,17 +35,18 @@ def setup(S,mblur=True,view='AgX - Medium High Contrast',bounces=None):
     try:S.view_settings.view_transform='AgX';S.view_settings.look=view
     except Exception as e:print('look',e)
     S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=95
-def render(S,g0,g1,pre=None):
-    os.makedirs(OUT,exist_ok=True);n=0
+MARG=4
+def render(S,g0,g1,pre=None,tag='x'):
+    d=os.path.join(OUT,tag);os.makedirs(d,exist_ok=True);n=0
     for g in sorted(REQ):
-        if not g0<=g<g1:continue
-        p=os.path.join(OUT,f'{g:04d}.jpg')
+        if not g0-MARG<=g<g1+MARG:continue
+        p=os.path.join(d,f'{g:04d}.jpg')
         if os.path.exists(p):continue
-        if time.time()-T0>LIM:print('LIMIT at',g,flush=True);return False
+        if time.time()-T0>LIM:print('LIMIT at',tag,g,flush=True);return False
         if pre:pre(g)
         S.frame_set(g);S.render.filepath=p;bpy.ops.render.render(write_still=True);n+=1
-    print('DONE',g0,g1,n,round(time.time()-T0,1),flush=True);return True
-def want(g0,g1):return any(g0<=g<g1 and not os.path.exists(os.path.join(OUT,f'{g:04d}.jpg')) for g in REQ)
+    print('DONE',tag,g0,g1,n,round(time.time()-T0,1),flush=True);return True
+def want(g0,g1,tag='x'):return any(g0-MARG<=g<g1+MARG and not os.path.exists(os.path.join(OUT,tag,f'{g:04d}.jpg')) for g in REQ)
 # ---------- geometry
 _cap={}
 def fnt(n):return bpy.data.fonts.load(os.path.join(FD,n),check_existing=True)
@@ -124,3 +125,39 @@ def orbit(tgt,dist,az,el):
 RED=((.36,.02,.015),.18)
 def redball(r):
     o=sphere(r);setm(o,M('dot',RED[0],RED[1],coat=1));return o
+
+def prism(P,th,loc=(0,0,0)):
+    N=len(P);V=[(x,y,0) for x,y in P]+[(x,y,th) for x,y in P];F=[list(range(N))[::-1],list(range(N,2*N))]+[(i,(i+1)%N,N+(i+1)%N,N+i) for i in range(N)]
+    me=bpy.data.meshes.new('pr');me.from_pydata(V,[],F);o=bpy.data.objects.new('pr',me);bpy.context.scene.collection.objects.link(o);o.location=loc;return o
+def rr(w,h,r,n=24):
+    P=[]
+    for cx,cy,a0 in((w/2-r,h/2-r,0),(-w/2+r,h/2-r,90),(-w/2+r,-h/2+r,180),(w/2-r,-h/2+r,270)):
+        for k in range(n+1):a=radians(a0+90*k/n);P.append((cx+r*cos(a),cy+r*sin(a)))
+    return P
+def along(P,step):
+    P=P+[P[0]];L=[0.]
+    for a,b in zip(P,P[1:]):L.append(L[-1]+math.hypot(b[0]-a[0],b[1]-a[1]))
+    n=int(round(L[-1]/step));O=[];j=0
+    for i in range(n):
+        s=L[-1]*i/n
+        while L[j+1]<s:j+=1
+        u=(s-L[j])/max(L[j+1]-L[j],1e-9);O.append((P[j][0]+(P[j+1][0]-P[j][0])*u,P[j][1]+(P[j+1][1]-P[j][1])*u))
+    return O
+def bars(segs,w,th,z=0.):
+    V=[];F=[]
+    for (x0,y0),(x1,y1) in segs:
+        dx,dy=x1-x0,y1-y0;L=math.hypot(dx,dy);ux,uy=dx/L,dy/L;nx,ny=-uy*w/2,ux*w/2;x0-=ux*w/2;y0-=uy*w/2;x1+=ux*w/2;y1+=uy*w/2;i=len(V)
+        V+=[(x0+nx,y0+ny,z),(x1+nx,y1+ny,z),(x1-nx,y1-ny,z),(x0-nx,y0-ny,z),(x0+nx,y0+ny,z+th),(x1+nx,y1+ny,z+th),(x1-nx,y1-ny,z+th),(x0-nx,y0-ny,z+th)]
+        F+=[(i+3,i+2,i+1,i),(i+4,i+5,i+6,i+7),(i,i+1,i+5,i+4),(i+1,i+2,i+6,i+5),(i+2,i+3,i+7,i+6),(i+3,i,i+4,i+7)]
+    me=bpy.data.meshes.new('bars');me.from_pydata(V,[],F);o=bpy.data.objects.new('bars',me);bpy.context.scene.collection.objects.link(o);return o
+def disc(r,loc,n=48,th=0.):
+    return prism([(r*cos(2*pi*k/n),r*sin(2*pi*k/n)) for k in range(n)],max(th,1e-4),loc)
+def join(L):
+    bpy.ops.object.select_all(action='DESELECT')
+    for q in L:q.select_set(True)
+    bpy.context.view_layer.objects.active=L[0];bpy.ops.object.join();return L[0]
+def gworld(dcol,ds,gcol,gs):
+    w=bpy.data.worlds.new('w');w.use_nodes=True;T=w.node_tree;bg=T.nodes['Background'];bg.inputs[0].default_value=(*dcol,1);bg.inputs[1].default_value=ds
+    b2=T.nodes.new('ShaderNodeBackground');b2.inputs[0].default_value=(*gcol,1);b2.inputs[1].default_value=gs;lp=T.nodes.new('ShaderNodeLightPath');mx=T.nodes.new('ShaderNodeMixShader')
+    T.links.new(lp.outputs['Is Glossy Ray'],mx.inputs[0]);T.links.new(bg.outputs[0],mx.inputs[1]);T.links.new(b2.outputs[0],mx.inputs[2]);T.links.new(mx.outputs[0],T.nodes['World Output'].inputs['Surface']);bpy.context.scene.world=w
+def emis(m):return m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']

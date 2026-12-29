@@ -27,5 +27,5 @@ def frame(g):
         o.scale=(1,1,max(s,.0005));o.hide_render=s<=.001;key(o,g,'scale','hide_render')
     B.location=(BX[0],BX[1],R+.55*sum(hop((b-(t-.42))/.42) for t in T[1:])+2.6*(1-cl((b-3.85)/.35))**2+3.*cl((b-7.7)/.3)**2);key(B,g,'location')
     az=-20+40*sm((b-4)/4);e=orbit((.15,0,.35),12.6-.5*sm((b-4)/4),az,46);look(cam,e,(.15,0,.35));key(cam,g)
-for g in range(G0-2,G1+2):frame(g)
-print('BUILT s2',round(time.time()-T0,1),flush=True);render(S,G0,G1)
+for g in range(G0-6,G1+6):frame(g)
+print('BUILT s2',round(time.time()-T0,1),flush=True);render(S,G0,G1,tag='form')

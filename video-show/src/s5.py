@@ -1,7 +1,7 @@
 # ORDER (beats 16-20): wood type blocks, scrambled, sorting themselves with one swap per kick.
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
-G0,G1=221,276;S=reset();setup(S);world((.8,.85,1.),.08);setm(plane(80),M('linen',(.025,.045,.10),.95,bump=(260,.35),sheen=.4))
+G0,G1=331,386;S=reset();setup(S);world((.8,.85,1.),.08);setm(plane(80),M('linen',(.025,.045,.10),.95,bump=(260,.35),sheen=.4))
 area((-6,2.5,6.5),(0,0,0),3000,4.5,(1.,.92,.80));area((6,-5,5),(0,0,0),220,9,(.8,.88,1.))
 def wood():
     m=bpy.data.materials.new('wood');m.use_nodes=True;T=m.node_tree;b=T.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.5
@@ -17,8 +17,8 @@ SW=[(17,2,3),(18,1,4),(18.75,0,2),(19.5,3,4)];slot=list(range(5));PATH={i:[] for
 for t,a,b_ in SW:
     ia,ib=slot.index(a),slot.index(b_);PATH[ia].append((t,a,b_,True));PATH[ib].append((t,b_,a,False));slot[ia],slot[ib]=b_,a
 R=.2;B=redball(R);BX=2*PIT+.5+R+.22;cam=camera(60);D=.36
-for g in range(G0-2,G1+2):
-    b=g/SPB
+for g in range(G0-6,G1+6):
+    b=g/SPB-8
     for i,c in enumerate(BL):
         x=(i-2)*PIT;y=z=rz=0.
         for t,a,b_,hi in PATH[i]:
@@ -28,4 +28,4 @@ for g in range(G0-2,G1+2):
         z+=.35*(1-cl((b-15.85)/.3))**2;c.location=(x,y,z);c.rotation_euler=(0,0,rz);key(c,g,'location','rotation_euler')
     B.location=(BX,-.3,R+2.6*(1-cl((b-15.85)/.35))**2+.5*sum(hop((b-(t-.4))/.4) for t,_,_ in SW)+3.*cl((b-19.72)/.28)**2);key(B,g,'location')
     u=sm((b-16)/4);look(cam,orbit((.3,0,.3),11.8-.5*u,9-18*u,57),(.3,0,.3));key(cam,g)
-print('BUILT s5',round(time.time()-T0,1),flush=True);render(S,G0,G1)
+print('BUILT s5',round(time.time()-T0,1),flush=True);render(S,G0,G1,tag='order')
