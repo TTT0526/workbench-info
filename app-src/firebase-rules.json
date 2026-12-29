@@ -186,12 +186,40 @@
         }
       }
     },
+    "lb8": {
+      ".read": true,
+      ".indexOn": [
+        "s"
+      ],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+        ".validate": "newData.hasChildren(['n','s','d','c','t'])",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 10"
+        },
+        "s": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "d": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9999"
+        },
+        "c": {
+          ".validate": "newData.isString() && newData.val().length <= 12"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
     "save": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid",
         "$game": {
-          ".validate": "$game.matches(/^(a_)?(g3save|gpsave|gstall1|gzombie1|gball1|gidle1|gchess1|ggate1|ahub)$/) && newData.hasChildren(['d','t'])",
+          ".validate": "$game.matches(/^(a_)?(g3save|gpsave|gstall1|gzombie1|gball1|gidle1|gchess1|ggate1|gtop1|ahub)$/) && newData.hasChildren(['d','t'])",
           "d": {
             ".validate": "newData.isString() && newData.val().length < 60000"
           },

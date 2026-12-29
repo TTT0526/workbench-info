@@ -66,6 +66,9 @@ const SG={
 /* 僵尸王出场：小调、铜管、鼓一直往前赶 */
 SG.boss={g:-5.8,key:-1,b:[132,140,148],ld:['brass','organ','str','chip'],cp:['str','x.....x...x.....','x..x..x...x..x..'],bs:['syn','R.R.R.R.R.R.5.a.','R.RRR.RRR.RR5.a.'],b2:'syn',ar:'box',pd:'str',dr:{k:['x...x...x...x...','x..xx...x.x.x...'],s:['....x.......x...','....x..o....x.xx'],T:['x.....x...x.....'],h:['x.o.x.o.x.o.x.oo','xxoxxxoxxxoxxxoo'],K:['x...............']},
  A:sec('Am|Am|F|E7|Am|Am|Dm|E7',"a a . a c'2 b a|a a . g e4|f f . f a2 g f|e g# b g# e4|a a . a c'2 b a|e'2 c' a e4|d f a d' c'2 a2|b g# e g# b4"),B:sec('F|G|Am|Am|F|G|E7|E7',"c'3 a f2 a2|d'3 b g2 b2|e'2 e' d' c'2 a2|c'2 b a e4|c' c' a f a2 c'2|d' d' b g b2 d'2|e'4 d' c' b g#|b2 g#2 e4"),C:sec('Dm|Am|E7|Am|Dm|Am|F|E7',"d'2 f'2 e' d' a2|c'2 e'2 d' c' a2|b g# e g# b d' b g#|a4 . e a c'|f'4 d'2 a2|e'4 c'2 a2|a c' f' c' a2 f2|e2 g#2 b4")};
+/* 陀螺大战：祭典大鼓加笛子，一路往前冲 */
+SG.top={g:-6.2,key:-3,b:[104,138,146],ld:['koto','whis','brass','koto','chip'],cp:['pizz','x..x..x...x..x..','x..x..x.x..x..x.'],bs:['bass','R...5...R...5...','R.RR..R.R.55..a.'],b2:'syn',ar:'harp',pd:'str',dr:{T:['x.....x.x.......','x..x..x.x..x.xxx'],K:['x.......x.......','x..x....x..x....'],s:['....x.......x...','....x..o....x.oo'],w:['x..x..x.........','..x...x...x..x..'],t:['x.o.x.o.x.o.x.o.']},
+A:sec('Am|Am|G|G|F|G|Am|Am',"a a c' a e2 g2|a c' d' c' a4|b b d' b g2 d2|g a b d' b4|c' c' a f c'2 a2|d' d' b g d'2 b2|e' d' c' b a2 e2|a4 .4"),B:sec('F|G|Em|Am|F|G|E7|E7',"f'3 e' c'2 a2|g'3 f' d'2 b2|e'2 b2 g2 b2|c' b a e a4|f' e' c' a c'2 f'2|d' e' f' d' g'4|e'2 d' b g#2 b2|e'4 .4"),C:sec('Dm|G|C|Am|Dm|G|E7|E7',"d' f' d' a f2 a2|b d' b g d2 g2|e' g' e' c' g2 c'2|a c' e' c' a4|f'2 e' d' a4|g'2 f' d' b4|g#2 b2 d'2 e'2|g#'4 e'4")};
 SG.menu={...SG.town,g:-5.2,b:[96,104,110],ld:['uke','whis','mar']};
 const FORM3='AABACBAX',FORM2='AABABXBA',VEL={x:1,o:.55,'-':.28},MOD=[0,2,0,-3,0,5];
 /* ---------- 播放 ---------- */

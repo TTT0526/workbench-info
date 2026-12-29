@@ -1,7 +1,7 @@
-/* 商业版共用底层：独立存档、七个游戏共用一个橘子钱包、升级解锁。
+/* 商业版共用底层：独立存档、八个游戏共用一个橘子钱包、升级解锁。
    每个页面最先载入它，游戏本身照旧用 localStorage，不用知道自己在 App 里。 */
 (()=>{
-const PX='app:',SV=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1'],MT=['gm','gsm','gbm','gcm','gqm','ggm'];
+const PX='app:',SV=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','gtop1'],MT=['gm','gsm','gbm','gcm','gqm','ggm'];
 let raw;try{raw=window.localStorage;raw.getItem('x')}catch(e){const m={};raw={getItem:k=>k in m?m[k]:null,setItem(k,v){m[k]=''+v},removeItem(k){delete m[k]}}}
 const J=x=>{try{return JSON.parse(x)}catch(e){return null}},R={get:k=>raw.getItem(PX+k),set:(k,v)=>raw.setItem(PX+k,v),del:k=>raw.removeItem(PX+k)};
 const hub=()=>J(R.get('ahub'))||{w:0},put=h=>R.set('ahub',JSON.stringify(h)),edit=f=>{const h=hub();f(h);put(h);return h};
@@ -13,7 +13,7 @@ try{Object.defineProperty(window,'localStorage',{configurable:true,value:new Pro
 /* 从浏览器的「上一页」回来时，页面还是旧的，重新读一次钱包 */
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
-/* 七个游戏，一开始全部能玩。ms=进度的五个目标，v=现在到哪，t=怎么写 */
+/* 八个游戏，一开始全部能玩。ms=进度的五个目标，v=现在到哪，t=怎么写 */
 const GS=[
  {k:'run',d:'gary',n:'街头快跑',s:'躲开满街的水果，看你能跑多远',sv:'gpsave',c:'#f0842a',ms:[2000,8000,20000,50000,100000],v:s=>s.bs||0,t:n=>n.toLocaleString('en-US')+' 分'},
  {k:'stall',d:'gary-stall',n:'汉堡小摊',s:'照着单子叠汉堡，别让客人等太久',sv:'gstall1',c:'#d9443a',ms:[3,7,14,25,40],v:s=>s.day>1?s.day:0,t:n=>'第 '+n+' 天'},
@@ -21,7 +21,8 @@ const GS=[
  {k:'ball',d:'gary-ball',n:'滚大球',s:'见什么粘什么，把整座城卷走',sv:'gball1',c:'#3f8fd9',ms:[3,8,20,45,80],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
  {k:'cards',d:'gary-cards',n:'合成牌',s:'两张一样的牌，合成更强的',sv:'gidle1',c:'#c8508a',ms:[5,10,16,24,40],v:s=>s.best||0,t:n=>'第 '+n+' 层'},
  {k:'chess',d:'gary-chess',n:'自走棋',s:'八个人一起下，活到最后的赢',sv:'gchess1',c:'#7a5fd0',ms:[100,300,700,1200,2000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
- {k:'gate',d:'gary-gate',n:'死守城门',s:'Gary 骑士带兵，挡住亡灵大军',sv:'ggate1',c:'#9a2f22',ms:[2,4,6,8,10],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'}],PAY=[200,300,500,900,1500];
+ {k:'gate',d:'gary-gate',n:'死守城门',s:'Gary 骑士带兵，挡住亡灵大军',sv:'ggate1',c:'#9a2f22',ms:[2,4,6,8,10],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'},
+ {k:'top',d:'gary-top',n:'陀螺大战',s:'拉绳发射，把对手撞出场',sv:'gtop1',c:'#7a3fd0',ms:[3,8,15,22,30],v:s=>s.best||0,t:n=>'打赢 '+n+' 关'}],PAY=[200,300,500,900,1500];
 const prog=g=>{const v=g.v(J(R.get(g.sv))||{}),n=g.ms.filter(x=>v>=x).length;return{v,n,go:g.ms[n]}};
 /* 每个游戏自己的进度到了目标，就送橘子（只送一次） */
 const claim=()=>{const out=[];edit(h=>{h.mg=h.mg||{};for(const g of GS){const n=prog(g).n;for(let i=h.mg[g.k]||0;i<n;i++){h.w=(h.w||0)+PAY[i];out.push({g:g.n,t:g.t(g.ms[i]),o:PAY[i]})}h.mg[g.k]=Math.max(n,h.mg[g.k]||0)}});return out};
@@ -58,7 +59,7 @@ function dress(){
   set(q,'evp','day','活动');set(q,'skp','bolt','技能');for(const p of['evp','skp']){const b=q.querySelector(`[data-p="${p}"]`);b.innerHTML=IC(p==='evp'?'day':'bolt')+`<small>${p==='evp'?'活动':'技能'}</small>`}
   set(q,'acs','star');set(q,'msp','list');set(E,'chp','who');set(E,'outp','shirt');set(E,'hatp','hat');set(E,'scp','scene');set(E,'vehp','board');
   const L=document.getElementById('lbb');L.innerHTML=IC('trophy')+'<small>排行</small>';q.appendChild(L)}
- const T={'升级':'up','属性':'up','排行':'trophy','图鉴':'book','角色':'who','造型':'shirt','球':'globe','陀螺':'top','活动':'day'};
+ const T={'升级':'up','属性':'up','排行':'trophy','图鉴':'book','角色':'who','造型':'shirt','球':'globe','陀螺':'top','活动':'day','场景':'scene'};
  for(const b of document.querySelectorAll('#row button,#trow button'))for(const w in T)if(b.textContent.trim().endsWith(w)){b.innerHTML=IC(T[w])+`<span>${w}</span>`;break}
  tidy()}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',dress):dress();

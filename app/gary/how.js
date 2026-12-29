@@ -25,7 +25,11 @@ cards:{n:'Gary 合成牌',goal:'用手上的牌打倒敌人，一层一层往上
 chess:{n:'Gary 自走棋',goal:'买角色、摆上棋盘，他们会自己打。活到最后就是第 1 名。',
  op:[['🛒','点角色','用金币买下来'],['👆','按住角色拖','拖到棋盘上才会上场'],['⚔️','点「开打」','他们会自己打，你看就好'],['🎒','把装备拖到角色身上','他就变强']],
  ru:[['⭐','三个一样的会自动合成更强的'],['🛡️','肉的站前面，远程的站后面'],['🤝','同类的凑够人数，全队有加成'],['❤️','输了会扣血，扣到 0 就淘汰'],['💰','存钱有利息，每 10 个金币多 1 个'],['⬆️','买经验升级，可以多上场一个人']],
- inf:'金币用不完，输了也不扣血，想试什么阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'}};
+ inf:'金币用不完，输了也不扣血，想试什么阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'},
+top:{n:'陀螺大战',goal:'让对手的陀螺先停下来，或是把他撞出场。先拿 3 分就赢。',
+ op:[['👆','按住再放手','白圈跟绿圈一样大时放手，发射最有力'],['👉','拖屏幕','往哪拖，陀螺就往哪跑'],['⚡','点「冲」','冲过去撞他，他的转速就掉'],['⭐','点紫色的键','怒气满了放绝招，每颗陀螺都不一样']],
+ ru:[['🎯','对手停了得 1 分，被撞出场得 2 分'],['🚪','场边有三个缺口，地上画着红色箭头，别被推过去'],['🔄','攻击克持久，持久克防守，防守克攻击'],['📅','每天来领橘子，连续来越领越多'],['⬆️','橘子可以升级陀螺，也可以买新的'],['🏠','每 5 关有一个大王，打赢就开新场地']],
+ inf:'转速不会见底，对手一个接一个来，想打几个就打几个。',wild:'五颗陀螺一起抢场，怒气涨得飞快，最后一颗留着的赢。',u:'颗'}};
 const st=document.createElement('style');st.textContent=`
 .hwr{display:flex;gap:8px;justify-content:center;margin-top:10px;pointer-events:auto;flex:none}.hwr button{pointer-events:auto!important;width:auto!important;height:auto!important;border:0;border-radius:99px;background:#fffaf0!important;color:#2f2620!important;font:900 13.5px/1.2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;padding:10px 15px;box-shadow:0 3px 0 rgba(0,0,0,.28);letter-spacing:0;text-shadow:none!important;animation:none!important;margin:0!important}.hwr button.m{background:linear-gradient(90deg,#ff3d77,#ff8a1f)!important;color:#fff!important}.hwr button:active{transform:translateY(2px)}
 #hwo{position:fixed;inset:0;z-index:90;background:rgba(18,12,30,.72);display:grid;place-items:center;padding:12px;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}#hwo[hidden]{display:none}#hwo>div{position:relative;background:#fffaf0;color:#2f2620;border-radius:24px;width:min(440px,100%);max-height:min(94vh,94dvh);overflow:auto;padding:18px 16px 16px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
@@ -44,7 +48,7 @@ document.head.appendChild(st);
 /* ---------- 玩家等级：所有游戏共用 ----------
    每个游戏把在自己这里赚的经验（glx）、领过的最高等级（glr）、今天的任务（gld）记在自己的存档里，
    六份加起来就是总经验。这样登录后会跟着账号走，不用改数据库规则。 */
-const SV=['g3save','gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1'],need=l=>90+35*(l-1),J_=k=>{try{return JSON.parse(localStorage[k]||'null')||{}}catch(e){return{}}};
+const SV=['g3save','gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','gtop1'],need=l=>90+35*(l-1),J_=k=>{try{return JSON.parse(localStorage[k]||'null')||{}}catch(e){return{}}};
 const TT=[[1,'🐣','刚出门'],[3,'🍊','捡橘子的'],[5,'👟','街头小子'],[8,'🍔','汉堡常客'],[12,'🧟','僵尸克星'],[16,'🔮','滚球高手'],[20,'🃏','牌桌怪才'],[25,'♟️','棋盘将军'],[30,'🔥','停不下来'],[36,'👑','Dave 的对手'],[43,'⚡','闪电 Gary'],[50,'🌋','整座城的主人'],[60,'🌌','银河橘子王'],[75,'🐉','神话级玩家'],[100,'🍊','真正的 Gary']];
 let CX=null;const all=()=>SV.reduce((a,k)=>{const s=CX&&CX.sk===k?CX.S:J_(k);a.x+=+s.glx||0;a.r=Math.max(a.r,+s.glr||1);if(s.gld&&s.gld.d===DAY())for(const t in s.gld.p)a.p[t]=(a.p[t]||0)+s.gld.p[t],a.g[k+t]=1;if(s.gld&&s.gld.d===DAY())for(const t in s.gld.k||{})a.k[t]=1;return a},{x:0,r:1,p:{},g:{},k:{}}),DAY=()=>{const d=new Date;return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
 const lvOf=x=>{let l=1;while(l<999&&x>=need(l)){x-=need(l);l++}return{l,x,n:need(l)}},ttl=l=>TT.filter(t=>t[0]<=l).pop(),pay=l=>Math.min(400,40+l*10)*(TT.some(t=>t[0]===l)?3:1);
@@ -70,12 +74,13 @@ function intro(g,c){const T_=TOUR[g],go=()=>tour(T_.home,{no:'跳过',yes:'知�
   if(!seen(g+'_h')&&(c.fresh||seen(g)))calm(()=>seen(g)&&c.home()&&(c.played?c.played():true),go)}
 const LVT=['.hwr .l','这是你的<b>等级</b>。玩完一局就有经验，升级送橘子和称号。所有游戏一起算。'],MDT=['.hwr .m','想更爽？这里有<b>无限</b>和<b>乱斗</b>，不怕输，随便玩。'],HWT=['.hwr .h','忘记怎么玩，点这里。我随时可以再教你一次。'],GMT=['.aHome','点这里回<b>街上</b>。每个游戏都有自己的故事！'];
 const TOUR={
-run:{hi:['嗨，我是 <b>Gary</b>！我只是想出门走走，结果满街的水果都来挡我的路。','我来跑，你来<b>滑手指</b>帮我躲。我先带你走一遍，不到一分钟！'],home:[['.aHome','跑得不错！点这里回<b>街上</b>，还有六个地方可以玩。']]},
+run:{hi:['嗨，我是 <b>Gary</b>！我只是想出门走走，结果满街的水果都来挡我的路。','我来跑，你来<b>滑手指</b>帮我躲。我先带你走一遍，不到一分钟！'],home:[['.aHome','跑得不错！点这里回<b>街上</b>，还有七个地方可以玩。']]},
 stall:{hi:['嗨，我是 <b>Gary</b>！我今天摆摊卖汉堡，可是我一个人忙不过来。','客人头上会写他要什么，你来<b>叠汉堡</b>。我先带你做三个！'],home:[['#go','按这里就开张。赚到目标就能开下一天。'],LVT,MDT,GMT]},
 zombie:{hi:['嘘……我是 <b>Gary</b>。天一黑，整条街的人都变成僵尸了！','你带我<b>走</b>，我来<b>丢橘子</b>。撑到天亮就赢。先跟我练一次！'],home:[['#go','按这里就开打。一夜一夜往下打。'],LVT,MDT,['#bup','这里用橘子加<b>属性</b>，攻击、血量都能永久变强。'],['#bbk','<b>图鉴</b>：每种武器是什么、怎么进化，都写在这里。'],GMT]},
 ball:{hi:['嗨，我是 <b>Gary</b>！我捡到一颗会粘东西的橘子，越滚越大！','你来<b>推球</b>，先粘小的，再粘大的，最后连大楼都卷走。我教你！'],home:[['#go','按这里就开滚。选地方在上面。'],LVT,MDT,['#bbl','这里换<b>球</b>。越稀有的球，本事越强。'],['#bup','这里用橘子加<b>属性</b>，永久变强。'],GMT]},
 cards:{hi:['嗨，我是 <b>Gary</b>！Dave 住在塔顶，我要带两个朋友上去找他算账。','你来<b>出牌</b>，我们来打。两张一样的牌会合成更强的。先打一场试试！'],home:[['#go','按这里就出发。一层一层往上爬。'],['#sq','这是你的<b>队伍</b>，三个人。点一下可以换人，换人就换打法。'],LVT,MDT,['#bat','这里用橘子加<b>属性</b>，永久变强。'],GMT]},
-chess:{hi:['嗨，我是 <b>Gary</b>！八个人一起下棋，活到最后的赢。棋子就是我和我的朋友。','你负责<b>买人、摆位置</b>，打架交给我们。第一局我边打边教你！'],home:[['#go','按这里就开一局，一共八个人。'],LVT,MDT,['#rkb','这是你的<b>段位</b>。打进前四名就会加分。'],GMT]}};
+chess:{hi:['嗨，我是 <b>Gary</b>！八个人一起下棋，活到最后的赢。棋子就是我和我的朋友。','你负责<b>买人、摆位置</b>，打架交给我们。第一局我边打边教你！'],home:[['#go','按这里就开一局，一共八个人。'],LVT,MDT,['#rkb','这是你的<b>段位</b>。打进前四名就会加分。'],GMT]},
+top:{hi:['嗨，我是 <b>Gary</b>！我捡到一颗旧陀螺，结果整条街的人都来找我比。','你来<b>发射</b>、<b>推陀螺</b>，我在旁边喊加油。先跟 Dave 练一场！'],home:[['#go','按这里就开打。先拿 3 分的赢。'],['#tc','这是你的<b>陀螺</b>。按左右换一颗看看，橘子可以升级。'],['#bday','<b>每天来领橘子</b>，连续七天越领越多。'],LVT,MDT,GMT]}};
 let O=null;const box=()=>{if(!O){O=document.createElement('div');O.id='hwo';O.hidden=true;document.body.appendChild(O);O.addEventListener('click',e=>{if(e.target===O&&!O.lock)O.hidden=true});for(const v of['pointerdown','pointerup','pointermove','touchstart'])O.addEventListener(v,e=>e.stopPropagation())}return O};
 const rec=g=>{try{return JSON.parse(localStorage['gmode_'+g]||'{}')}catch(e){return{}}},f=v=>v>=1000?Math.round(v).toLocaleString('en-US'):''+(Math.round(v*10)/10);
 function show(h,on){const o=box();o.innerHTML='<div>'+h+'</div>';o.hidden=false;o.firstElementChild.scrollTop=0;{const x=o.querySelector('.x');if(x)x.onclick=()=>o.hidden=true;o.lock=!x}for(const b of o.querySelectorAll('[data-a]'))b.onclick=()=>{o.hidden=true;on(b.dataset.a)}}
