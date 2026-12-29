@@ -36,7 +36,8 @@ import java.util.Map;
 public class MainActivity extends Activity {
     static final String HOST = "ttt0526.github.io", ROOT = "/workbench-info/", HOME = "https://" + HOST + ROOT + "app/";
     private WebView web;
-    private long backAt;
+    private long backAt, goneAt;
+    private int gone;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -219,7 +220,12 @@ public class MainActivity extends Activity {
             if (v != web) return true;
             ((ViewGroup) v.getParent()).removeView(v);
             v.destroy();
-            open(HOME);
+            long now = System.currentTimeMillis();
+            gone = now - goneAt < 60000 ? gone + 1 : 1;
+            goneAt = now;
+            open(gone < 3 ? HOME : "about:blank");
+            if (gone >= 3) new AlertDialog.Builder(MainActivity.this).setTitle("画面打不开").setMessage("先关掉别的 App，再试一次。还是不行的话，去 Play 商店更新「Android System WebView」。进度不会不见。")
+                    .setCancelable(false).setPositiveButton("再试一次", (d, w) -> { gone = 0; web.loadUrl(HOME); }).setNegativeButton("离开", (d, w) -> finish()).show();
             return true;
         }
     }
