@@ -1,6 +1,6 @@
 # 由现在的七个游戏生成商业版（app/）。原本的七个文件夹只读不改，朋友测试用的链接永远照旧。
 import os,shutil,re,json
-GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=1
+GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=2
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
     os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
@@ -38,13 +38,13 @@ for g in GS:
 p=f'{OUT}/gary/how.js';s=R(p)
 s=rp(s,"'gidle1','gchess1'],need=","'gidle1','gchess1','ggate1'],need=")
 s=rp(s,'function xp(n,md,rn=1){if(!CX||!(n>0))return;','function xp(n,md,rn=1){if(!CX||!(n>0))return;n=APP.xp(n,rn);')
-s=rp(s,"if(CX.snd)CX.snd()}CX.save();chip()}","if(CX.snd)CX.snd()}CX.save();chip();for(const h of APP.up(b.l,L.l))xSay(h,0,3600);APP.locks&&APP.locks()}")
+s=rp(s,"if(CX.snd)CX.snd()}CX.save();chip()}","if(CX.snd)CX.snd()}CX.save();chip();for(const h of APP.up(b.l,L.l))xSay(h,0,3600)}")
 s=rp(s,"window.HOW={R,open,modes,","window.HOW={R,open,modes,bind(c){CX=c},info(){const L=lvOf(all().x);return{l:L.l,x:L.x,n:L.n,t:ttl(L.l)[2]}},need(l){let n=0;for(let i=1;i<l;i++)n+=need(i);return Math.max(0,n-all().x)},")
-s=rp(s,"GMT=['nav.gms','这些是我其他的游戏，点了就能去。']","GMT=['.aHome','点这里回<b>街上</b>。等级到了，就会开新的游戏！']")
-n0=len(s);s=re.sub(r"(\nrun:\{hi:\[.*?\],home:)\[.*?GMT\]\}",r"\1[['.aHome','跑得不错！点这里回<b>街上</b>，新的店开张了，我们去看看。']]}",s,count=1);assert len(s)<n0
-s=s.replace('LVT,MDT,','LVT,').replace('HWT,GMT]','GMT]')
+s=rp(s,"GMT=['nav.gms','这些是我其他的游戏，点了就能去。']","GMT=['.aHome','点这里回<b>街上</b>。每个游戏都有自己的故事！']")
+n0=len(s);s=re.sub(r"(\nrun:\{hi:\[.*?\],home:)\[.*?GMT\]\}",r"\1[['.aHome','跑得不错！点这里回<b>街上</b>，还有六个地方可以玩。']]}",s,count=1);assert len(s)<n0
+s=s.replace('HWT,GMT]','GMT]')
 s=s.replace('六个游戏','所有游戏')
-s=rp(s,'if(!seen(g)&&c.fresh){calm(',"if(APP.first&&g==='run'){const t=setInterval(()=>{if((APP.hub().gf||{}).run){clearInterval(t);mark(g)}},700)}else if(!seen(g)&&c.fresh){calm(")
+s=rp(s,'if(!seen(g)&&c.fresh){calm(',"if(APP.first&&g==='run'){const t=setInterval(()=>{if((APP.hub().gf||{}).run){clearInterval(t);mark(g)}},700)}else if(APP.first&&c.fresh){calm(c.home,()=>{mark(g);mark(g+'_w');c.onTut()})}else if(!seen(g)&&c.fresh){calm(")
 s=rp(s,'chip();intro(g,c);return e}','chip();APP.tidy();intro(g,c);return e}')
 W(p,s)
 p=f'{OUT}/gary/acct.js';s=R(p)

@@ -37,7 +37,3 @@
 .inapp[data-g=gate] .aHome,.inapp[data-g=gate] #title #mute{background:linear-gradient(#5f4122,#3a2410)!important;color:#f6e2b4!important;border:2px solid #a07c40!important;border-radius:9px!important;box-shadow:0 3px 0 #1c1008!important;box-sizing:border-box}
 .inapp[data-g=gate] #bgm{display:none!important}.inapp[data-g=gate] #nv{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:min(390px,100%)}.inapp[data-g=gate] #nv button{padding:12px 4px;font-size:15px;white-space:nowrap}
 .inapp[data-g=gate] .aLvs{display:none}
-/* 还锁着的按钮 */
-.inapp .aLk{opacity:1!important;filter:grayscale(1)}.inapp .aLk>*{opacity:.3}.inapp .hwr .aLk{color:rgba(47,38,32,.35)!important;background:#e9dfcd!important}
-.inapp .aLk:before{content:'🔒 ' attr(data-lk);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;font:900 11.5px/1 var(--f);color:#2f2620;background:#fff;border-radius:99px;padding:5px 7px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25)}.inapp .hwr button{position:relative}
-.inapp .hwr .aLk{font-size:0!important}
