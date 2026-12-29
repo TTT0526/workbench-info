@@ -57,6 +57,17 @@ body.play #hud{opacity:1}
 .g-tm{background:#e23d2b;height:7px;width:40px;box-shadow:inset 0 2px 0 #ff7a63}
 .g-eg{background:#fff;height:7px;width:48px;border-radius:8px;box-shadow:inset 0 -1px 0 #ddd,0 0 0 1px #eadfca}.g-eg:after{content:'';position:absolute;left:50%;top:-3px;margin-left:-6px;width:12px;height:7px;border-radius:8px 8px 3px 3px;background:#ffb81f}
 .g-os{background:#f58a1f;height:7px;width:40px;border-radius:7px;box-shadow:inset 0 0 0 1.5px #ffd08a}
+.g-bc{width:52px;height:7px;border-radius:3px;background:repeating-linear-gradient(90deg,#b8392c 0 7px,#f0a08a 7px 12px)}
+.g-on{width:46px;height:9px;background:radial-gradient(circle at 7px 50%,#fff3d6 0 2px,#e0a040 2.5px 6px,transparent 6.5px) 0 0/15.3px 9px}
+.g-ck{background:#d98a35;height:11px;width:48px;border-radius:9px 9px 6px 6px;box-shadow:inset 0 2px 0 #f0b060,inset 8px -3px 0 -3px #b86a1e}
+.g-sc{background:#e0301e;height:5px;width:46px;border-radius:5px;margin-bottom:5px}.g-sc:after{content:'';position:absolute;left:8px;top:3px;width:5px;height:6px;border-radius:0 0 5px 5px;background:#e0301e;box-shadow:22px 0 0 #e0301e}
+.g-av{background:#b9d65a;height:7px;width:46px;border-radius:7px;box-shadow:inset 0 0 0 2px #4f7a2a}
+.g-q{background:#d8cfc0;height:8px}.g-q:after{content:'?';position:absolute;inset:-3px 0;text-align:center;font:900 12px/14px var(--f);color:#8a7d6c}
+.bub.mem{pointer-events:auto;cursor:pointer;border-color:#8a5fd0}.bub .pk{font:900 12px/1 var(--f);color:#fff;background:#8a5fd0;border-radius:99px;padding:5px 4px;margin-top:4px}
+.bub .spt{font:900 12px/1 var(--f);color:#fff;border-radius:99px;padding:4px 7px;margin:0 0 4px;white-space:nowrap}.s-hurry{background:#e5372f}.s-mem{background:#8a5fd0}.s-dbl{background:#a86a30}.s-big{background:#c8500f}
+#sur{position:absolute;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;background:#2a221c;color:#fff;border-radius:16px;padding:5px 13px 7px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.3);width:max-content;max-width:88%;pointer-events:none;overflow:hidden;animation:bin .3s}#sur[hidden]{display:none}#sur b{display:block;font:900 13px/1.3 var(--f)}#sur.dark b{font-size:20px}#sur span{display:block;font:800 13px/1.4 var(--f);color:#ffe9b8}#sur i{position:absolute;left:0;bottom:0;height:4px;background:#ffb02e}#sur.live{background:#c2246a}#sur.rain{background:#28568f}#sur.hot{background:#c2321a}
+#sur.dark{top:34%;padding:14px 20px;z-index:9;pointer-events:auto}#sur button{border:0;border-radius:14px;background:#ffd23a;color:#3a2a10;font:900 19px var(--f);padding:13px 26px;margin-top:9px;box-shadow:0 5px 0 #b8860c}#sur button:active{transform:translateY(4px);box-shadow:none}
+#swx{position:absolute;inset:0;pointer-events:none;z-index:1}#swx.dark{background:rgba(8,8,26,.62);z-index:5}#swx.rain{background:repeating-linear-gradient(101deg,transparent 0 17px,rgba(210,232,255,.5) 17px 18.5px,transparent 18.5px 41px),rgba(40,70,110,.2);background-size:300% 200%;animation:rn .5s linear infinite}@keyframes rn{to{background-position:-60px 320px,0 0}}#swx.live{box-shadow:inset 0 0 60px 12px rgba(255,60,150,.55)}#swx.hot{box-shadow:inset 0 -40px 90px 10px rgba(255,80,20,.6)}
 .g.dn{opacity:.25}.g.nx{outline:2.5px solid var(--o2);outline-offset:1px;animation:nx .5s infinite alternate}@keyframes nx{to{outline-color:#ffd54a}}
 .fl{position:absolute;left:0;top:0;font:900 20px var(--f);white-space:nowrap;animation:flo 1s ease-out forwards;transform:translate(-50%,-50%)}
 @keyframes flo{0%{opacity:0;margin-top:8px;scale:.5}15%{opacity:1;scale:1.25}30%{scale:1}100%{opacity:0;margin-top:-70px}}
@@ -99,7 +110,7 @@ body.tut #combo,body.tut #hl,body.tut #hm,body.tut #hearts{visibility:hidden}bod
 body.gate .ig:not(.hint),body.gate .st:not(.hint){opacity:.35}
 /* 首页 */
 #title{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;padding:calc(64px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));pointer-events:none;transition:opacity .3s}
-#title>*{pointer-events:auto}body.play #title,body.res #title{opacity:0;pointer-events:none}body.play #title>*,body.res #title>*{pointer-events:none}
+#title>*{pointer-events:auto}body.play #title,body.res #title{opacity:0;pointer-events:none;visibility:hidden}body.play #title>*,body.res #title>*{pointer-events:none}
 #title h1{margin:0;font:900 50px/1.05 var(--f);color:#ffd54a;letter-spacing:2px;transform:rotate(-3deg);text-align:center;text-shadow:0 3px 0 #7a2e0a,3px 0 0 #7a2e0a,-3px 0 0 #7a2e0a,0 -3px 0 #7a2e0a,2px 2px 0 #7a2e0a,-2px 2px 0 #7a2e0a,2px -2px 0 #7a2e0a,-2px -2px 0 #7a2e0a,0 8px 0 #5c2207,0 14px 18px rgba(0,0,0,.3);animation:tin .7s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes tin{from{transform:rotate(-3deg) translateY(-160px) scale(.6);opacity:0}}
 #title .sub{margin-top:12px;color:#fff;font:700 13.5px var(--f);background:rgba(34,26,20,.5);border-radius:99px;padding:5px 14px}
@@ -136,7 +147,7 @@ body.gate .ig:not(.hint),body.gate .st:not(.hint){opacity:.35}
 <body>
 <div id="app">
 <canvas id="c"></canvas>
-<div id="bubs"></div><div id="fx"></div><div id="flash"></div>
+<div id="swx"></div><div id="sur" hidden></div><div id="bubs"></div><div id="fx"></div><div id="flash"></div>
 <div id="hud">
  <div class="box" id="hl"><b id="dayn">第 1 天</b><small id="tleft">60 秒</small><div id="tb"><i></i></div></div>
  <div class="box" id="hm"><div class="row"><span id="earn">0</span><small id="goal">/ 100</small></div><div id="gb"><i></i><u>⭐</u><u>⭐</u><u>⭐</u></div></div>
@@ -293,10 +304,17 @@ const frG=new T.Group();frG.position.set(2.05,CY,.02);scene.add(frG);let frFood;
 const mkFries=()=>{const g=new T.Group();const b=box(.22,.22,.1,0xe5372f,.6);g.add(at(b,0,.11,0));for(let i=0;i<6;i++){const f=box(.035,.2+((i*13)%5)*.02,.035,0xffd04a,.6);g.add(at(f,-.075+i*.03,.28,(i%2)*.03-.015))}g.userData.h=.4;return sh(g)};
 
 /* ---------- 食材 ---------- */
-const ING={bb:{n:'面包底',d:1},lt:{n:'生菜',d:1},ch:{n:'芝士',d:2},tm:{n:'番茄',d:4},eg:{n:'煎蛋',d:5},os:{n:'橘子片',d:8},bt:{n:'面包顶',d:1},pt:{n:'肉饼',d:1}},BTN=['bb','lt','ch','tm','eg','os','bt'];
+const ING={bb:{n:'面包底',d:1},lt:{n:'生菜',d:1},ch:{n:'芝士',d:2},tm:{n:'番茄',d:4},eg:{n:'煎蛋',d:5},os:{n:'橘子片',d:8},bc:{n:'培根',d:9},on:{n:'洋葱圈',d:11},ck:{n:'炸鸡',d:13},sc:{n:'辣酱',d:15},av:{n:'牛油果',d:17},bt:{n:'面包顶',d:1},pt:{n:'肉饼',d:1}},MIDS=['lt','ch','tm','eg','os','bc','on','ck','sc','av'],BTN=['bb',...MIDS,'bt'];
+/* 第 9 天起每天换菜单：五样配料，按天数固定，这几天刚出的一定在里面 */
+function menuOf(d){const a=MIDS.filter(k=>ING[k].d<=d);if(a.length<=5)return a;let q=d*7919+13;const r=()=>(q=(q*1103515245+12345)%2147483648)/2147483648,nw=a.filter(k=>d-ING[k].d<2),o=a.filter(k=>!nw.includes(k)).map(k=>[r(),k]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);const u=[...nw,...o].slice(0,5);return MIDS.filter(k=>u.includes(k))}
 function mkIng(k){const g=new T.Group();let h=.1;
   if(k==='bb'){g.add(at(cyl(.38,.34,.11,0xe3a857,.8,0,24),0,.055,0));h=.11}
   else if(k==='pt'){g.add(at(cyl(.37,.36,.1,0x6b3a1e,.9,0,22),0,.05,0));h=.1}
+  else if(k==='bc'){for(const z of[-.17,.17])for(let i=0;i<7;i++){const b=box(.14,.035,.2,i%2?0xf0a08a:0xb8392c,.6);g.add(at(b,-.42+i*.14,.03+Math.sin(i*1.6)*.02,z))}h=.06}
+  else if(k==='on'){for(const[x,z]of[[-.17,-.1],[.18,-.08],[0,.18]]){const t=new T.Mesh(new T.TorusGeometry(.15,.05,8,18),M(0xe0a040,.8));t.rotation.x=Math.PI/2;g.add(at(t,x,.05,z))}h=.09}
+  else if(k==='ck'){const b=sph(.37,0xd98a35,.95);b.scale.set(1.05,.24,1);g.add(at(b,0,.08,0));for(let i=0;i<9;i++){const a=i*.7;g.add(at(sph(.08,i%2?0xe8a24a:0xc67a28,1),Math.cos(a)*.31,.09,Math.sin(a)*.3))}h=.14}
+  else if(k==='sc'){const b=cyl(.33,.35,.03,0xe0301e,.25,0,20);g.add(at(b,0,.015,0));for(let i=0;i<5;i++)g.add(at(sph(.055,0xff4a2a,.25),Math.cos(i*1.25)*.33,.01,Math.sin(i*1.25)*.33));h=.03}
+  else if(k==='av'){for(let i=0;i<4;i++){const a=cyl(.17,.17,.035,0xb9d65a,.6,0,16),b=cyl(.18,.18,.03,0x4f7a2a,.8,0,16),x=Math.cos(i*1.57+.4)*.17,z=Math.sin(i*1.57+.4)*.17;g.add(at(b,x,.018,z),at(a,x,.022,z))}h=.04}
   else if(k==='ch'){const c=box(.68,.035,.68,0xffc533,.6);c.rotation.y=.78;g.add(at(c,0,.02,0));h=.035}
   else if(k==='lt'){g.add(at(cyl(.4,.4,.035,0x79c94e,.9,0,12),0,.02,0));for(let i=0;i<8;i++){const a=i/8*6.283,l=sph(.13,i%2?0x79c94e:0x8fd95e,.9);l.scale.y=.3;g.add(at(l,Math.cos(a)*.36,.025,Math.sin(a)*.36))}h=.05}
   else if(k==='tm'){g.add(at(cyl(.32,.32,.055,0xe23d2b,.6,0,20),0,.028,0),at(cyl(.24,.24,.058,0xf0604a,.6,0,20),0,.028,0));h=.055}
@@ -345,10 +363,15 @@ function setMute(v){MUTE=v;LS.set('gsm',v?'1':'0');$('tmute').textContent=v?'�
 const SK='gstall1';let S;try{S=JSON.parse(LS.get(SK)||'null')}catch(e){}S=S||{};S.day=S.day||1;S.bank=S.bank||0;S.st=S.st||{};S.up=S.up||{};S.hi=S.hi||{};S.sk=S.sk||0;S.so=S.so||[0];
 const save=()=>{LS.set(SK,JSON.stringify(S))};
 const EVN={goose:['大鹅日','大鹅特别多，赶走一只 +10'],cat:['猫咪日','来的几乎都是小猫，急，但小费大方'],rush:['庙会日','从早到晚都是高峰期，每单 ×1.5'],vip:['贵客日','今天会来 3 位贵客']},evOf=d=>d%5?'':['goose','cat','rush','vip'][(d/5-1)%4];
-function cfg(d){const ev=evOf(d);return{d,mids:['lt','ch','tm','eg','os'].filter(k=>ING[k].d<=d),juice:d>=3,fries:d>=7,goose:d>=4,swap:d>=6,dbl:d>=10,minM:d<4?1:2,maxM:d<2?2:d<7?3:d<10?4:5,
+/* 特殊客人和突发状况 */
+const SPC={hurry:{d:4,e:'⚡',n:'赶时间',x:2,p:.6,t:'⚡ 他赶时间！没什么耐心，但这一单给两倍'},mem:{d:6,e:'🧠',n:'考记性',x:1.5,p:1.15,t:'🧠 单子等下会盖住，快记！忘了就点单子偷看'},dbl:{d:8,e:'📦',n:'外卖',x:1.2,p:1.45,t:'📦 他要两个一样的汉堡，做完一个再做一个'},big:{d:6,e:'🍖',n:'大胃王',x:1.7,p:2.3,t:'🍖 大胃王来了！连吃三个不同的汉堡，喂饱他赚很多'}};
+const SUR={dark:{n:'💡 停电了！',s:'炉子停了，连点下面的开关修好它',t:99},rain:{n:'🌧️ 下雨了！',s:'客人没耐心，不过每单 ×1.5',c:'🌧️ 下雨 · 每单 ×1.5',t:14},live:{n:'📱 网红来直播！',s:'14 秒内每单 ×2，快出餐',c:'📱 直播中 · 每单 ×2',t:14},hot:{n:'🔥 火太大了！',s:'肉饼熟得快，也焦得快',c:'🔥 火太大 · 小心焦',t:14}};
+let HARD=0;
+function cfg(d){const c=cfg0(d);c.sp=d<4?0:Math.min(.42,.2+d*.012);c.sps=['hurry','mem','dbl'].filter(k=>SPC[k].d<=d);c.big=d>=6&&d%3===0?1:0;c.sur=d>=5&&!c.ev?1:0;if(HARD){c.sp=Math.min(.7,c.sp*2);c.pat*=.78;c.gap*=.84;c.goal=Math.round(c.goal*1.35/10)*10;c.sur=2;c.big=1}return c}
+function cfg0(d){const ev=evOf(d);return{d,mids:menuOf(d),juice:d>=3,fries:d>=7,goose:d>=4,swap:d>=6,dbl:d>=10,minM:d<4?1:2,maxM:d<2?2:d<7?3:d<10?4:5,
   pat:Math.max(19,27-d*.35),gap:Math.max(2.5,5.4-d*.2),ev,vip:ev==='vip'?3:d>=5?1:0,dur:60+Math.min(30,(d-1)*3),types:ev==='cat'?['cat']:d<2?['dave','granny']:d<3?['dave','granny','cat']:['dave','granny','cat','penguin'],goal:goalOf(d)}}
 function goalOf(d){return Math.round(Math.min(1200,150+38*Math.min(d,18)+12*Math.max(0,d-18))/10)*10}
-const NEWS={2:'今天新增：🧀 芝士，还有没耐心的小猫',3:'今天新增：🥤 橘子汁，企鹅每次都要喝',4:'今天新增：🍅 番茄。小心大鹅来偷东西！',5:'今天新增：🍳 煎蛋',6:'Dave 今天开始会临时改单',7:'今天新增：🍟 薯条，炸太久会焦',8:'今天新增：🍊 橘子片（Gary 的招牌）',10:'今天开始有人点双层肉饼'};
+const NEWS={2:'今天新增：🧀 芝士，还有没耐心的小猫',3:'今天新增：🥤 橘子汁，企鹅每次都要喝',4:'今天新增：🍅 番茄。小心大鹅来偷东西！',5:'今天新增：🍳 煎蛋',6:'Dave 今天开始会临时改单',7:'今天新增：🍟 薯条，炸太久会焦',8:'今天新增：🍊 橘子片（Gary 的招牌）',9:'今天新增：🥓 培根。从今天起，每天的菜单都不一样',10:'今天开始有人点双层肉饼',11:'今天新增：🧅 洋葱圈',13:'今天新增：🍗 炸鸡',15:'今天新增：🌶️ 辣酱',17:'今天新增：🥑 牛油果'};
 const UPS=[{k:'gn',n:'多一个炉位',d:'可以同时多煎一块肉饼',c:[200,500]},{k:'gs',n:'火更旺',d:'肉饼熟得更快',c:[120,350,700]},{k:'ju',n:'大号榨汁机',d:'多备一杯橘子汁，榨得更快',c:[180,400]},{k:'pa',n:'小风扇',d:'客人更有耐心',c:[200,450,900]},{k:'tp',n:'金字招牌',d:'每单多赚一成',c:[250,600,1100]}],lv=k=>S.up[k]||0;
 
 const SKN=[['橘子橙',0xf0641e,0],['天空蓝',0x3f8fd9,250],['薄荷绿',0x3fae7a,450],['草莓粉',0xf0709a,700],['葡萄紫',0x8a5fd0,1100],['土豪金',0xf2b51e,2500]],skin=()=>{AWM.color.setHex(SKN[S.sk][1]);AWM.metalness=S.sk===5?.35:0;AWM.roughness=S.sk===5?.35:.75};
@@ -370,26 +393,28 @@ function big(x,sub){const e=$('big');e.innerHTML=x+(sub?'<small>'+sub+'</small>'
 function mkStack(){const n=ri(C.minM,C.maxM),m=[];if(Math.random()<(day<5?1:.88))m.push('pt');if(C.dbl&&m.length&&n>=4&&Math.random()<.3)m.push('pt');while(m.length<n){const k=rnd(C.mids);if(m.filter(x=>x===k).length<1||C.mids.length<2)m.push(k);else if(C.mids.length<n)m.push(k)}
   for(let i=m.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[m[i],m[j]]=[m[j],m[i]]}return['bb',...m,'bt']}
 function mkOrder(k){const o={stack:mkStack(),j:false,f:false};if(C.juice&&(k==='penguin'||Math.random()<.3))o.j=true;if(C.fries&&Math.random()<.32)o.f=true;return o}
+const unbig=c=>{if(c.h0){c.hY=c.h0;c.g.scale.setScalar(c.s0);c.h0=0}};let bigN=0,sur=null,surN=0,surT=0;
 let force=null,vipN=0,vipT=0,fever=0;
 function spawn(){const free=[0,1,2].filter(i=>!slots[i]),ts0=C.types.filter(k=>pool[k].some(c=>!c.busy)),ts=ts0.length?ts0:Object.keys(pool).filter(k=>pool[k].some(c=>!c.busy));if(!free.length||!ts.length)return false;
-  const vip=vipN>0&&tLeft<vipT,k=force?force.k:rnd(ts),c=pool[k].find(c=>!c.busy),i=free.length===3?1:rnd(free),side=Math.random()<.5?-1:1;c.busy=true;c.hold=false;if(vip){vipN--;vipT=tLeft-C.dur*.22}
-  const max=C.pat*TY[k].pat*(1+.14*lv('pa'))*(served+lost===0&&day===1?1.6:1)*(vip?1.15:1)*(C.ev==='cat'?1.3:C.ev==='rush'?1.2:1),cu={c,k,slot:i,st:'in',x:side*6.4,z:-2.5,side,pat:max,max,vip,order:force?{stack:[...force.stack],j:false,f:false}:mkOrder(k),main:false,gj:false,gf:false,t:0,fid:2+Math.random()*2,swapped:false};
+  const vip=vipN>0&&tLeft<vipT,sp=force||vip||tut||MDE==='wild'?'':bigN>0&&tLeft<C.dur*.62?'big':Math.random()<C.sp?rnd(C.sps):'',k=force?force.k:rnd(ts),c=pool[k].find(c=>!c.busy),i=free.length===3?1:rnd(free),side=Math.random()<.5?-1:1;c.busy=true;c.hold=false;if(vip){vipN--;vipT=tLeft-C.dur*.22}
+  const max=C.pat*TY[k].pat*(1+.14*lv('pa'))*(served+lost===0&&day===1?1.6:1)*(vip?1.15:1)*(C.ev==='cat'?1.3:C.ev==='rush'?1.2:1)*(sp?SPC[sp].p:1),cu={sp,q:[],eb:0,c,k,slot:i,st:'in',x:side*6.4,z:-2.5,side,pat:max,max,vip,order:force?{stack:[...force.stack],j:false,f:false}:mkOrder(k),main:false,gj:false,gf:false,t:0,fid:2+Math.random()*2,swapped:false};
+  if(sp==='dbl')cu.q=[[...cu.order.stack]];if(sp==='big'){bigN--;cu.q=[mkStack(),mkStack()];cu.order.j=cu.order.f=false;c.h0=c.hY;c.s0=c.g.scale.x;c.hY*=1.22;c.g.scale.setScalar(c.s0*1.26)}
   slots[i]=cu;custs.push(cu);c.g.visible=true;c.g.position.set(cu.x,0,cu.z);playOn(c,'run',.1,.85);return true}
 
 /* 单子的小气泡 */
-const bubs=[0,1,2].map(()=>{const e=document.createElement('div');e.className='bub';e.hidden=true;$('bubs').appendChild(e);return e});
+const bubs=[0,1,2].map(()=>{const e=document.createElement('div');e.className='bub';e.hidden=true;$('bubs').appendChild(e);e.addEventListener('pointerdown',()=>{const cu=custs.find(c=>bubs[c.slot]===e&&c.st==='wait');if(cu&&cu.hid&&!paused){cu.hid=false;cu.see=2.6;cu.pat-=cu.max*.1;SFX.tap(2);bubR(cu)}});return e});
 function pref(cu){if(cu.main)return-1;const s=cu.order.stack;if(build.length>s.length)return-1;for(let i=0;i<build.length;i++)if(build[i]!==s[i])return-1;return build.length}
-function bubR(cu){const e=bubs[cu.slot],o=cu.order,p=pref(cu);let h='';
-  if(cu.main)h+='<div class="okm">汉堡 ✓</div>';else{h+='<div class="stk">';for(let i=o.stack.length-1;i>=0;i--)h+=`<i class="g g-${o.stack[i]}${p>0&&i<p?' dn':''}${build.length&&p===i?' nx':''}"></i>`;h+='</div>'}
+function bubR(cu){const e=bubs[cu.slot],o=cu.order,p=pref(cu);let h=cu.sp?`<div class="spt s-${cu.sp}">${SPC[cu.sp].e} ${SPC[cu.sp].n}${cu.sp==='big'||cu.sp==='dbl'?' ×'+(cu.q.length+1):''}</div>`:'';
+  if(cu.main)h+='<div class="okm">汉堡 ✓</div>';else{h+='<div class="stk">';for(let i=o.stack.length-1;i>=0;i--)h+=`<i class="g g-${cu.hid&&!(p>0&&i<p)?'q':o.stack[i]}${p>0&&i<p?' dn':''}${build.length&&p===i?' nx':''}"></i>`;h+='</div>'}
   if(o.j||o.f)h+='<div class="sd">'+(o.j?`<span class="${cu.gj?'ok':''}">🥤</span>`:'')+(o.f?`<span class="${cu.gf?'ok':''}">🍟</span>`:'')+'</div>';
-  h+='<div class="pb"><i></i></div><em></em>';e.innerHTML=h;e.classList.toggle('me',build.length>0&&p>0);e.classList.toggle('vip',cu.vip);cu.pb=e.querySelector('.pb i');cu.em=e.querySelector('em');cu.mood=''}
+  if(cu.hid&&!cu.main)h+='<div class="pk">👆 点我偷看</div>';h+='<div class="pb"><i></i></div><em></em>';e.innerHTML=h;e.classList.toggle('me',build.length>0&&p>0);e.classList.toggle('vip',cu.vip);e.classList.toggle('mem',!!cu.hid);cu.pb=e.querySelector('.pb i');cu.em=e.querySelector('em');cu.mood=''}
 function bubAll(){for(const cu of custs)if(cu.st==='wait')bubR(cu)}
 
 /* 操作板 */
 function panel(){let h='';const gn=2+lv('gn');grill=[];for(const m of grillG.children.filter(o=>o.userData.pt))grillG.remove(m);
   for(let i=0;i<gn;i++){h+=`<button class="st gr" data-g="${i}"><span class="ring"><i></i></span><small>放肉饼</small></button>`;const m=new T.Mesh(new T.CylinderGeometry(.19,.19,.07,16),pattyM());m.userData.pt=1;m.castShadow=true;m.position.set(GP[i][0],CY+.215,GP[i][1]+.06);m.visible=false;grillG.add(m);grill.push({s:0,t:0,m})}
   if(C.juice)h+=`<button class="st jc" id="bju"><span class="ring"><i>🥤</i></span><small>橘子汁</small><u>0</u></button>`;if(C.fries)h+=`<button class="st fr" id="bfr"><span class="ring"><i>🍟</i></span><small>炸薯条</small></button>`;$('sts').innerHTML=h;
-  h='';for(const k of BTN)if(ING[k].d<=day)h+=`<button class="ig" data-k="${k}"><span class="gi"><i class="g g-${k}"></i></span><small>${ING[k].n}</small></button>`;h+=`<button class="ig tr" data-k="x"><span class="gi">🗑️</span><small>倒掉重做</small></button>`;$('igs').innerHTML=h;
+  h='';for(const k of BTN)if(k==='bb'||k==='bt'||C.mids.includes(k))h+=`<button class="ig" data-k="${k}"><span class="gi"><i class="g g-${k}"></i></span><small>${ING[k].n}</small></button>`;h+=`<button class="ig tr" data-k="x"><span class="gi">🗑️</span><small>倒掉重做</small></button>`;$('igs').innerHTML=h;
   grill.forEach((g,i)=>g.b=$('sts').children[i]);juG.visible=C.juice;frG.visible=C.fries;juice={n:0,t:0};fries={s:0,t:0};frFood.visible=false}
 const CT=()=>3.2-.5*lv('gs'),BT=7.5,JT=()=>3-.7*lv('ju'),JC=()=>1+lv('ju'),FT=4,FB=8;
 function stUI(){for(const g of grill){const b=g.b;if(!b)continue;const c=g.s===0?'':g.s===1?'':g.s===2?(g.t>BT-2.5?' warn':' ok'):' bad';if(b.dataset.c!==c+g.s){b.dataset.c=c+g.s;b.className='st gr'+c+(b.classList.contains('hint')?' hint':'');b.querySelector('small').textContent=['放肉饼','煎着…','好了！','焦了·扔掉'][g.s];b.querySelector('.ring i').textContent=g.s===3?'💨':'';}
@@ -420,9 +445,9 @@ function tapJuice(){if(st!=='play'||paused)return false;garyTX=1.2;if(juice.n<=0
 function tapFries(){if(st!=='play'||paused)return false;garyTX=1.6;const f=fries;if(f.s===0){f.s=1;f.t=0;frFood.visible=true;frFood.children.forEach(m=>m.material=M(0xfff0b8,.6));SFX.siz();return true}if(f.s===1){nope($('bfr'),'还没炸好');return false}
   if(f.s===3){f.s=0;frFood.visible=false;puff(2.05,CY+.5,0,8,0x333333,1.2,1);SFX.whoosh();return true}const cu=wants(c=>c.order.f&&!c.gf);if(!cu){nope($('bfr'),'现在没人要薯条');return false}
   f.s=0;frFood.visible=false;cu.gf=true;bubR(cu);const c=mkFries(),from=new T.Vector3(2.05,CY+.3,0);c.position.copy(from);flyTo(c,from,cu,()=>check(cu));SFX.tap(6);return true}
-function check(cu){if(cu.st!=='wait')return;const o=cu.order;if(!cu.main||(o.j&&!cu.gj)||(o.f&&!cu.gf)){bubR(cu);return}
-  const fr=cu.pat/cu.max,base=5*o.stack.length+(o.j?8:0)+(o.f?10:0),fast=fr>.5;combo=time-lastServe<11?combo+1:1;lastServe=time;if(combo%6===0&&fever<=0){fever=7;for(const g of grill)if(g.s===3){g.s=0;g.m.visible=false}big('🔥 手速全开！','7 秒内肉饼秒熟 · 客人不急 · 每单 ×1.5');sweep(500,1600,.45,'sawtooth',.06);SFX.win();puff(0,CY+1,0,30,CONF,3,4)}bestCombo=Math.max(bestCombo,combo);if(fast)perfect++;
-  const pay=Math.round((base+(fast?base*.3*TY[cu.k].tip:0))*(1+.1*Math.min(combo-1,10))*(rush?1.5:1)*(fever>0?1.5:1)*(cu.vip||MDE==='wild'?3:1)*(1+.1*lv('tp')));earn+=pay;served++;comboUI();
+function check(cu){if(cu.st!=='wait')return;const o=cu.order;if(cu.main&&cu.q.length){cu.eb+=5*o.stack.length;o.stack=cu.q.shift();cu.main=false;cu.pat=Math.min(cu.max,cu.pat+cu.max*.1);fl(cu.q.length?'好吃！还要两个':'再来一个！',SX[cu.slot],cu.c.hY+.5,WZ,'#ffd54a',18);playOn(cu.c,'wave',.1,1.8);SFX.cash();setTimeout(()=>{if(cu.st==='wait')playOn(cu.c,'idle',.2)},700);bubAll();return}if(!cu.main||(o.j&&!cu.gj)||(o.f&&!cu.gf)){bubR(cu);return}
+  const fr=cu.pat/cu.max,base=cu.eb+5*o.stack.length+(o.j?8:0)+(o.f?10:0),fast=fr>.5;combo=time-lastServe<11?combo+1:1;lastServe=time;if(combo%6===0&&fever<=0){fever=7;for(const g of grill)if(g.s===3){g.s=0;g.m.visible=false}big('🔥 手速全开！','7 秒内肉饼秒熟 · 客人不急 · 每单 ×1.5');sweep(500,1600,.45,'sawtooth',.06);SFX.win();puff(0,CY+1,0,30,CONF,3,4)}bestCombo=Math.max(bestCombo,combo);if(fast)perfect++;
+  const pay=Math.round((base+(fast?base*.3*TY[cu.k].tip:0))*(1+.1*Math.min(combo-1,10))*(rush?1.5:1)*(fever>0?1.5:1)*(cu.vip||MDE==='wild'?3:1)*(cu.sp?SPC[cu.sp].x:1)*(sur?sur.k==='live'?2:sur.k==='rain'?1.5:1:1)*(HARD?1.4:1)*(1+.1*lv('tp')));earn+=pay;served++;comboUI();
   const x=SX[cu.slot];fl('+'+pay,x,cu.c.hY+.5,WZ,'#ffd54a',fast?26:21);if(fast)fl(TY[cu.k].tip>1.3?'大方小费！':'好快！',x,cu.c.hY+1,WZ,'#7fffa0',15);puff(x,cu.c.hY*.6,WZ+.3,fast?16:8,fast?CONF:0xffd54a,2.4,2);SFX.cash();
   $('earn').classList.remove('pop');void $('earn').offsetWidth;$('earn').classList.add('pop');leave(cu,true);hud()}
 function leave(cu,happy){cu.st='bye';cu.t=0;cu.happy=happy;bubs[cu.slot].hidden=true;slots[cu.slot]=null;cu.c.hold=true;playOn(cu.c,happy?(cu.k==='cat'||cu.k==='penguin'?'jump':'wave'):'look',.1,happy?1.6:2)}
@@ -430,13 +455,13 @@ function angry(cu){lost++;combo=0;comboUI();const x=SX[cu.slot];fl('💢 不等�
   leave(cu,false);hud();bubAll();if(lost>=3){tLeft=0;big('关门！','气走了 3 位客人');endSoon=1.6}}
 let endSoon=0;
 function custTick(dt){for(const cu of custs){const g=cu.c.g;cu.t+=dt;
-    if(cu.st==='in'){const tx=SX[cu.slot],dx=tx-cu.x,dz=WZ-cu.z,d=Math.hypot(dx,dz),v=(MDE==='wild'?8:3.4)*dt;if(d<=v){cu.x=tx;cu.z=WZ;cu.st='wait';cu.t=0;g.rotation.y=0;cu.c.hold=false;playOn(cu.c,'idle',.2);const e=bubs[cu.slot];bubR(cu);e.hidden=false;e.classList.remove('new');void e.offsetWidth;e.classList.add('new');if(cu.vip){big('👑 贵客来了','这一单赚 3 倍');SFX.star(2)}beep(880,.08,'sine',.05)}else{cu.x+=dx/d*v;cu.z+=dz/d*v;g.rotation.y=Math.atan2(dx,dz)}}
-    else if(cu.st==='wait'){if(tut){if(tut.free&&cu.pat>cu.max*.4)cu.pat-=dt}else if(fever<=0&&!MDE)cu.pat-=dt;const fr=cu.pat/cu.max;if(cu.pb){cu.pb.style.width=(cl(fr,0,1)*100).toFixed(1)+'%';cu.pb.style.background=fr>.5?'#5fc86a':fr>.25?'#f2b21e':'#e5372f'}const md=fr>.6?'😊':fr>.3?'😐':'😠';if(md!==cu.mood&&cu.em){cu.mood=md;cu.em.textContent=md;bubs[cu.slot].classList.toggle('hot',fr<=.3)}
+    if(cu.st==='in'){const tx=SX[cu.slot],dx=tx-cu.x,dz=WZ-cu.z,d=Math.hypot(dx,dz),v=(MDE==='wild'?8:3.4)*dt;if(d<=v){cu.x=tx;cu.z=WZ;cu.st='wait';cu.t=0;g.rotation.y=0;cu.c.hold=false;playOn(cu.c,'idle',.2);const e=bubs[cu.slot];bubR(cu);e.hidden=false;e.classList.remove('new');void e.offsetWidth;e.classList.add('new');if(cu.vip){big('👑 贵客来了','这一单赚 3 倍');SFX.star(2)}if(cu.sp){const f=S.spn=S.spn||{};if(!f[cu.sp]){f[cu.sp]=1;save();toast(SPC[cu.sp].t,4200)}else if(cu.sp==='big')big('🍖 大胃王来了','连吃三个，喂饱他赚很多');cu.see=5.2}beep(880,.08,'sine',.05)}else{cu.x+=dx/d*v;cu.z+=dz/d*v;g.rotation.y=Math.atan2(dx,dz)}}
+    else if(cu.st==='wait'){if(tut){if(tut.free&&cu.pat>cu.max*.4)cu.pat-=dt}else if(fever<=0&&!MDE&&!(sur&&sur.k==='dark'))cu.pat-=dt*(sur&&sur.k==='rain'?1.3:1);if(cu.sp==='mem'&&!cu.hid&&!cu.main&&(cu.see-=dt)<=0){cu.hid=true;bubR(cu)}const fr=cu.pat/cu.max;if(cu.pb){cu.pb.style.width=(cl(fr,0,1)*100).toFixed(1)+'%';cu.pb.style.background=fr>.5?'#5fc86a':fr>.25?'#f2b21e':'#e5372f'}const md=fr>.6?'😊':fr>.3?'😐':'😠';if(md!==cu.mood&&cu.em){cu.mood=md;cu.em.textContent=md;bubs[cu.slot].classList.toggle('hot',fr<=.3)}
       if(fr<.45&&(cu.fid-=dt)<=0){cu.fid=2.4+Math.random()*1.5;playOn(cu.c,rnd(['look','scratch']),.2,1.5)}
-      if(C.swap&&cu.k==='dave'&&!cu.swapped&&!cu.main&&fr<.7&&fr>.45&&pref(cu)<=0){cu.swapped=true;if(Math.random()<.55){cu.order.stack=mkStack();bubR(cu);fl('我改主意了',cu.x,cu.c.hY+.6,WZ,'#fff',16);SFX.honk()}}
+      if(C.swap&&!cu.sp&&cu.k==='dave'&&!cu.swapped&&!cu.main&&fr<.7&&fr>.45&&pref(cu)<=0){cu.swapped=true;if(Math.random()<.55){cu.order.stack=mkStack();bubR(cu);fl('我改主意了',cu.x,cu.c.hY+.6,WZ,'#fff',16);SFX.honk()}}
       if(cu.pat<=0)angry(cu)}
     else if(cu.st==='bye'){if(cu.happy)g.position.y=Math.abs(Math.sin(cu.t*9))*.12;if(cu.t>(cu.happy?.75:.45)){cu.st='out';g.position.y=0;cu.c.hold=false;playOn(cu.c,'run',.1,cu.happy?.95:1.25)}}
-    else if(cu.st==='out'){const tx=cu.side*6.6,dx=tx-cu.x,dz=-2.6-cu.z,d=Math.hypot(dx,dz),v=(cu.happy?3.6:4.8)*dt;if(d<=v){cu.dead=true;g.visible=false;cu.c.busy=false}else{cu.x+=dx/d*v;cu.z+=dz/d*v;g.rotation.y=Math.atan2(dx,dz)}}
+    else if(cu.st==='out'){const tx=cu.side*6.6,dx=tx-cu.x,dz=-2.6-cu.z,d=Math.hypot(dx,dz),v=(cu.happy?3.6:4.8)*dt;if(d<=v){cu.dead=true;g.visible=false;cu.c.busy=false;unbig(cu.c)}else{cu.x+=dx/d*v;cu.z+=dz/d*v;g.rotation.y=Math.atan2(dx,dz)}}
     if(cu.st!=='bye')g.position.set(cu.x,0,cu.z);else{g.position.x=cu.x;g.position.z=cu.z}}
   for(let i=custs.length-1;i>=0;i--)if(custs[i].dead)custs.splice(i,1)}
 function bubPos(){for(const cu of custs){if(cu.st!=='wait')continue;const[a,b]=scr(cu.x,cu.c.hY+.12,cu.z),e=bubs[cu.slot];e.style.left=a.toFixed(1)+'px';const z=H<720?.8:1,y=Math.max(b,(H<720?62:74)+e.offsetHeight*z);e.style.scale=z;e.style.transformOrigin='50% 100%';e.style.top=y.toFixed(1)+'px'}}
@@ -454,6 +479,13 @@ function gooseTick(dt){if(!goose){if(C.goose&&st==='play'&&tLeft>8&&(gooseT-=dt)
   gooseM.position.set(G.x,CY+.03+G.y,-.2);if(G.s!=='hit')gooseM.rotation.set(0,G.s==='in'?-G.side*Math.PI/2:G.side*Math.PI/2,0);
   if(G.s==='gone'){gooseM.visible=false;gooseM.rotation.set(0,0,0);if(G.lm)gooseM.remove(G.lm);goose=null;gooseT=(14+Math.random()*12)*(C.ev==='goose'||MDE==='wild'?.3:1)}}
 function hitGoose(px,py){if(!goose||goose.s!=='in')return false;const[a,b]=scr(goose.x,CY+.5,-.2);if(Math.hypot(px-a,py-b)>70)return false;goose.s='hit';goose.t=0;goose.vy=8;goose.side=goose.x>0?1:-1;gooseM.userData.ex.visible=false;const gp=C.ev==='goose'?10:3;earn+=gp;fl('赶走了！+'+gp,goose.x,CY+1.2,-.2,'#7fffa0',18);puff(goose.x,CY+.5,-.2,14,0xffffff,2.4,2.4);SFX.honk();beep(520,.08,'square',.07,.2);shake=.15;hud();return true}
+
+/* 突发状况：停电、下雨、直播、火太大 */
+function surOff(){sur=null;$('sur').hidden=true;$('swx').className=''}
+function surOn(k){sur={k,t:SUR[k].t,n:5};$('swx').className=k;$('sur').hidden=false;$('sur').className=k;$('sur').innerHTML=k==='dark'?`<b>${SUR[k].n}</b><span>${SUR[k].s}</span><button>🔌 点 5 下</button>`:`<b>${SUR[k].c}</b><i></i>`;if(k!=='dark')big(SUR[k].n,SUR[k].s);sweep(k==='live'?500:700,k==='live'?1500:180,.4,k==='live'?'triangle':'sawtooth',.07);if(k==='dark')shake=.2}
+function surTick(dt){if(!sur){if(surN>0&&tLeft<surT&&tLeft>18&&!rush&&fever<=0){surN--;surT=tLeft-22;const L=Object.keys(SUR);surOn(L[(day*3+surN*2+Math.floor(day/4))%4])}return}
+  sur.t-=dt;const i=$('sur').querySelector('i');if(i)i.style.width=cl(sur.t/SUR[sur.k].t*100,0,100)+'%';if(sur.t<=0)surOff()}
+$('sur').addEventListener('pointerdown',e=>{if(!sur||sur.k!=='dark'||!e.target.closest('button')||paused)return;e.preventDefault();sur.n--;beep(300+(5-sur.n)*120,.08,'square',.07);shake=.08;if(sur.n<=0){surOff();SFX.win();puff(0,CY+1,0,20,0xffe27a,3,3);toast('修好了！继续开工')}else e.target.closest('button').textContent='🔌 再点 '+sur.n+' 下'});
 
 /* 顶部 */
 function hud(){$('earn').textContent=earn;const g=C.goal,mx=g*1.6;$('gb').firstElementChild.style.width=cl(earn/mx*100,0,100)+'%';[...$('gb').querySelectorAll('u')].forEach((u,i)=>{const v=[1,1.3,1.6][i]*g;u.style.left=(v/mx*100)+'%';u.classList.toggle('on',earn>=v)});[...$('hearts').children].forEach((h,i)=>h.classList.toggle('off',i>=3-lost))}
@@ -497,21 +529,21 @@ $('tdgo').addEventListener('click',()=>{$('tdone').hidden=true;st='title';startD
 
 /* 每天打烊：卖出去的钱再加小费罐，让大家玩几天就买得起东西 */
 const tipJar=(e,n)=>Math.round(e*.6+n*50+(n?20:Math.min(60,e*.4)));
-function mdGo(m){if(!GARY||!ready||st==='play')return;MDE=m;startDay(m==='wild'?12:Math.max(5,Math.min(12,S.day)));HOW.badge(m,H<720?50:58)}
+function mdGo(m){if(!GARY||!ready||st==='play')return;if(m==='hard'){if(S.day<5){toast('先玩到第 5 天，再来挑战高手');return}MDE='';HARD=1;startDay(Math.max(5,selDay));return}HARD=0;MDE=m;startDay(m==='wild'?12:Math.max(5,Math.min(12,S.day)));HOW.badge(m,H<720?50:58)}
 function mdEnd(){const m=MDE,e=earn,o=Math.round(e*(m==='wild'?.15:.45));S.bank+=o;save();HOW.xp(15+Math.min(120,time*.45),m);MDE='';fever=0;toTitle();HOW.done('stall',m,e,o,()=>mdGo(m),()=>{})}
 /* ---------- 开张 / 打烊 ---------- */
-function resetDay(){for(const cu of custs){cu.c.g.visible=false;cu.c.busy=false}custs.length=0;slots.fill(null);bubs.forEach(b=>b.hidden=true);clearBuild(false);if(goose){gooseM.visible=false;goose=null}tws.length=0;$('fx').innerHTML=''}
-function startDay(d){if(!GARY||st==='play')return;day=d;C=cfg(d);if(MDE)Object.assign(C,{ev:null,vip:0,dur:1e9,goal:1e9,swap:false,gap:C.gap*(MDE==='wild'?.32:.8)});resetDay();setSeason(seaOf(d));panel();tLeft=C.dur;fever=0;vipN=C.vip;vipT=C.dur*(C.vip>1?.8:.6);earn=0;lost=0;served=0;combo=0;bestCombo=0;perfect=0;lastServe=-9;rush=false;spawnT=1.4;time=0;starN=0;endSoon=0;gooseT=10+Math.random()*8;lockT=0;paused=false;
-  st='play';document.body.className='play';$('flash').className='';$('dayn').textContent='第 '+d+' 天';$('goal').textContent=MDE?'🍊':'/ '+C.goal;if(MDE)$('dayn').textContent=MDE==='wild'?'乱斗':'无限';hud();comboUI();stUI();musicOn();mStep=0;
-  GARY.hold=false;playOn(GARY,'idle',.2);MDE?big(MDE==='wild'?'💥 乱斗开始！':'♾️ 无限',MDE==='wild'?'肉马上熟 · 客人挤爆 · 每单三倍橘子':'客人不会生气，慢慢做'):C.ev?big(EVN[C.ev][0],EVN[C.ev][1]):big('第 '+d+' 天','开张！目标 '+C.goal+' 🍊');SFX.win();if(MDE==='wild')fever=1e9;if(!MDE&&NEWS[d])setTimeout(()=>{if(st==='play'&&day===d)toast(NEWS[d],3600)},1900);
+function resetDay(){for(const cu of custs){cu.c.g.visible=false;cu.c.busy=false;unbig(cu.c)}custs.length=0;surOff();slots.fill(null);bubs.forEach(b=>b.hidden=true);clearBuild(false);if(goose){gooseM.visible=false;goose=null}tws.length=0;$('fx').innerHTML=''}
+function startDay(d){if(!GARY||st==='play')return;day=d;C=cfg(d);if(MDE)Object.assign(C,{ev:null,vip:0,dur:1e9,goal:1e9,swap:false,gap:C.gap*(MDE==='wild'?.32:.8)});resetDay();setSeason(seaOf(d));panel();tLeft=C.dur;fever=0;bigN=C.big;surN=MDE?0:C.sur;surT=C.dur*(.72-Math.random()*.15);vipN=C.vip;vipT=C.dur*(C.vip>1?.8:.6);earn=0;lost=0;served=0;combo=0;bestCombo=0;perfect=0;lastServe=-9;rush=false;spawnT=1.4;time=0;starN=0;endSoon=0;gooseT=10+Math.random()*8;lockT=0;paused=false;
+  st='play';document.body.className='play';$('flash').className='';$('dayn').textContent=(HARD?'🔥 ':'')+'第 '+d+' 天';$('goal').textContent=MDE?'🍊':'/ '+C.goal;if(MDE)$('dayn').textContent=MDE==='wild'?'乱斗':'无限';hud();comboUI();stUI();musicOn();mStep=0;
+  GARY.hold=false;playOn(GARY,'idle',.2);HARD?big('🔥 高手 · 第 '+d+' 天','目标 '+C.goal+' 🍊 · 每单多赚四成'):MDE?big(MDE==='wild'?'💥 乱斗开始！':'♾️ 无限',MDE==='wild'?'肉马上熟 · 客人挤爆 · 每单三倍橘子':'客人不会生气，慢慢做'):C.ev?big(EVN[C.ev][0],EVN[C.ev][1]):big('第 '+d+' 天','开张！目标 '+C.goal+' 🍊');SFX.win();if(MDE==='wild')fever=1e9;if(!MDE&&NEWS[d])setTimeout(()=>{if(st==='play'&&day===d)toast(NEWS[d],3600)},1900);
 }
 function endDay(){$('fin').hidden=true;st='res';document.body.className='res';hint();$('tip').classList.remove('on');$('combo').classList.remove('on');$('flash').className='';resetDay();const n=starsOf(earn),ok=n>0,tj=tipJar(earn,n);S.bank+=earn+tj;HOW.xp(20+n*18+Math.min(60,earn*.12));if(ok){S.st[day]=Math.max(S.st[day]||0,n);if(day>=S.day)S.day=day+1}S.hi[day]=Math.max(S.hi[day]||0,earn);save();LB.push();
   GARY.hold=true;playOn(GARY,ok?'wave':lost>=3?'fall':'scratch',.2);if(ok){SFX.win();setTimeout(()=>puff(0,2.4,.6,40,CONF,4,5,3),500)}else SFX.lose();
-  $('rt').textContent=ok?(n===3?'完美的一天！':'打烊了，今天不错'):lost>=3?'出事了，被迫关门':'打烊了，没赚够';$('rp').textContent=ok?'第 '+day+' 天过关。明天的客人会更多。':'今天赚了 '+earn+'，目标是 '+C.goal+'。升级一下小摊，再来一次。';
+  $('rt').textContent=ok?(n===3?'完美的一天！':'打烊了，今天不错'):lost>=3?'出事了，被迫关门':'打烊了，没赚够';$('rp').textContent=ok?(HARD?'🔥 高手第 ':'第 ')+day+' 天过关。明天的客人会更多。':'今天赚了 '+earn+'，目标是 '+C.goal+'。升级一下小摊，再来一次。';
   $('rr').innerHTML=`<div><span>今天赚到</span><small>${earn} 🍊</small></div><div><span>小费罐</span><small>+${tj} 🍊</small></div><div><span>招待客人</span><small>${served} 位${lost?' · 气走 '+lost:''}</small></div><div><span>又快又好</span><small>${perfect} 单</small></div><div><span>最高连击</span><small>×${bestCombo}</small></div><div><span>你的存款</span><small>${S.bank} 🍊</small></div>`;
   [...$('stars').children].forEach(e=>e.className='');$('rnext').textContent=ok?'开第 '+(day+1)+' 天':'再来一次';$('rnext').dataset.d=ok?day+1:day;
   setTimeout(()=>{if(st!=='res')return;$('res').hidden=false;[...$('stars').children].forEach((e,i)=>{if(i<n)setTimeout(()=>{e.className='on';SFX.star(i)},350+i*380)})},1300)}
-function toTitle(){st='title';if(tut)closeTut();$('tdone').hidden=true;paused=false;document.body.className='';$('res').hidden=true;$('pz').hidden=true;resetDay();selDay=Math.min(S.day,selDay<S.day&&S.st[selDay]?S.day:selDay);if(GARY){GARY.hold=false;playOn(GARY,'idle',.3)}titleUI()}
+function toTitle(){st='title';HARD=0;if(tut)closeTut();$('tdone').hidden=true;paused=false;document.body.className='';$('res').hidden=true;$('pz').hidden=true;resetDay();selDay=Math.min(S.day,selDay<S.day&&S.st[selDay]?S.day:selDay);if(GARY){GARY.hold=false;playOn(GARY,'idle',.3)}titleUI()}
 let selDay=S.day;
 function titleUI(){if(st==='title')setSeason(seaOf(selDay));$('tbank').textContent=S.bank;$('dname').textContent='第 '+selDay+' 天';const n=S.st[selDay]||0;$('dstar').textContent='⭐'.repeat(n)+'☆'.repeat(3-n);$('dinfo').textContent=(evOf(selDay)?EVN[evOf(selDay)][0]+' · ':'')+'目标 '+goalOf(selDay)+' 🍊'+(S.hi[selDay]?' · 最高 '+S.hi[selDay]:'');$('dprev').disabled=selDay<=1;$('dnext').disabled=selDay>=S.day;$('go').textContent=GARY&&ready?'开张':'载入中…';$('go').disabled=!(GARY&&ready);
   $('bshop').classList.toggle('dot',UPS.some(u=>lv(u.k)<u.c.length&&S.bank>=u.c[lv(u.k)]))}
@@ -530,11 +562,11 @@ function step(dt){time+=dt;if(lockT>0)lockT-=dt;if(fever>0)fever-=dt;$('flash').
     if(tLeft<=0){tLeft=0;if(!endSoon){big('打烊啦','把剩下的客人招待完');$('flash').className=''}}}
   else if(endSoon>0){if((endSoon-=dt)<=0){endDay();return}}
   else if(!custs.some(c=>c.st==='wait'||c.st==='in')){endDay();return}
-  for(const g of grill){if(g.s===1){g.t+=dt*(fever>0?5:1);const k=g.t/CT();g.m.material.color.setHex(0xd98a8a).lerp(cB.setHex(0x6b3a1e),cl(k,0,1));if(Math.random()<dt*5)puff(g.m.position.x,CY+.3,g.m.position.z,1,0xffffff,.9,.3,-.5);if(k>=1){g.s=2;g.t=0;SFX.ding();fl('好了',g.m.position.x,CY+.6,g.m.position.z,'#7fffa0',15)}}
-    else if(g.s===2){if(fever<=0&&!tut&&!MDE)g.t+=dt;if(g.t>BT-2.5){g.m.material.color.setHex(0x6b3a1e).lerp(cB.setHex(0x1a1410),(g.t-BT+2.5)/2.5);if(Math.random()<dt*9)puff(g.m.position.x,CY+.3,g.m.position.z,1,0x555555,1.1,.3,-.5)}if(g.t>=BT){g.s=3;SFX.burn();fl('焦了！',g.m.position.x,CY+.6,g.m.position.z,'#ff8a70',15);miss()}}}
+  for(const g of grill){if(g.s===1){g.t+=dt*(fever>0?5:sur?sur.k==='dark'?0:sur.k==='hot'?1.8:1:1);const k=g.t/CT();g.m.material.color.setHex(0xd98a8a).lerp(cB.setHex(0x6b3a1e),cl(k,0,1));if(Math.random()<dt*5)puff(g.m.position.x,CY+.3,g.m.position.z,1,0xffffff,.9,.3,-.5);if(k>=1){g.s=2;g.t=0;SFX.ding();fl('好了',g.m.position.x,CY+.6,g.m.position.z,'#7fffa0',15)}}
+    else if(g.s===2){if(fever<=0&&!tut&&!MDE)g.t+=dt*(sur?sur.k==='dark'?0:sur.k==='hot'?1.7:1:1);if(g.t>BT-2.5){g.m.material.color.setHex(0x6b3a1e).lerp(cB.setHex(0x1a1410),(g.t-BT+2.5)/2.5);if(Math.random()<dt*9)puff(g.m.position.x,CY+.3,g.m.position.z,1,0x555555,1.1,.3,-.5)}if(g.t>=BT){g.s=3;SFX.burn();fl('焦了！',g.m.position.x,CY+.6,g.m.position.z,'#ff8a70',15);miss()}}}
   if(C.juice){if(juice.n<JC()){juice.t+=dt*(MDE==='wild'?5:1);if(juice.t>=JT()){juice.t=0;juice.n++;SFX.pour()}}juLiq.scale.y=juice.n>=JC()?1:.15+.85*juice.t/JT();juLiq.position.y=.1+.28*juLiq.scale.y;juCups.forEach((c,i)=>c.visible=i<juice.n)}
   if(C.fries){const f=fries;if(f.s===1){f.t+=dt*(MDE==='wild'?5:1);if(Math.random()<dt*6)puff(2.05,CY+.45,0,1,0xffffff,.9,.3,-.5);if(f.t>=FT){f.s=2;f.t=0;SFX.ding();frFood.children.forEach(m=>m.material=M(0xffd04a,.6))}}else if(f.s===2){if(!MDE)f.t+=dt;if(f.t>=FB){f.s=3;SFX.burn();frFood.children.forEach(m=>m.material=M(0x2a2018,.8));fl('焦了！',2.05,CY+.8,0,'#ff8a70',15);miss()}}}
-  custTick(dt);gooseTick(dt);stUI();hudTick(dt)}
+  custTick(dt);if(st!=='play')return;surTick(dt);gooseTick(dt);stUI();hudTick(dt)}
 function frame(now){const raw=Math.min(.1,(now-last)/1000||0),dt=Math.min(.034,raw);last=now;gT+=dt;
   if(st==='play'&&!paused)for(let i=0;i<TS&&st==='play';i++)step(dt);
   twTick(dt);
@@ -560,7 +592,7 @@ const down=(el,f)=>el.addEventListener('pointerdown',e=>{const b=e.target.closes
 down($('igs'),b=>{if(tutOk(b)){tapIng(b.dataset.k,b);if(tut)hint()}});
 down($('sts'),b=>{if(!tutOk(b))return;if(b.dataset.g!=null)tapGrill(+b.dataset.g);else if(b.id==='bju')tapJuice();else tapFries()});
 cv.addEventListener('pointerdown',e=>{if(st!=='play'||paused)return;const r=app.getBoundingClientRect();hitGoose(e.clientX-r.left,e.clientY-r.top)});
-$('go').addEventListener('click',()=>!S.tut&&S.day===1?startTut():startDay(selDay));$('dprev').addEventListener('click',()=>{selDay=Math.max(1,selDay-1);titleUI();beep(520,.06,'triangle',.05)});$('dnext').addEventListener('click',()=>{selDay=Math.min(S.day,selDay+1);titleUI();beep(620,.06,'triangle',.05)});
+$('go').addEventListener('click',()=>(HARD=0,!S.tut&&S.day===1?startTut():startDay(selDay)));$('dprev').addEventListener('click',()=>{selDay=Math.max(1,selDay-1);titleUI();beep(520,.06,'triangle',.05)});$('dnext').addEventListener('click',()=>{selDay=Math.min(S.day,selDay+1);titleUI();beep(620,.06,'triangle',.05)});
 $('tmute').addEventListener('click',()=>setMute(!MUTE));$('pause').addEventListener('pointerdown',e=>{e.stopPropagation();pause()});$('pzgo').addEventListener('click',()=>{paused=false;$('pz').hidden=true;last=performance.now()});$('pzhome').addEventListener('click',()=>{if(MDE){mdEnd();return}if(!tut)S.bank+=earn;save();toTitle()});
 $('bshop').addEventListener('click',()=>{shopUI();$('shop').hidden=false});$('rshop').addEventListener('click',()=>{shopUI();$('shop').hidden=false});$('sx').addEventListener('click',()=>{$('shop').hidden=true;$('rr').lastElementChild&&($('rr').lastElementChild.querySelector('small').textContent=S.bank+' 🍊')});
 /* 排行榜：比一天最高营业额，照片是玩家的棚子颜色 */
@@ -579,7 +611,7 @@ setSeason(seaOf(selDay));sky(0);skin();titleUI();requestAnimationFrame(frame);
 mkChar('gary').then(c=>{GARY=c;chefHat(c);c.g.visible=true;c.g.rotation.y=Math.PI;c.g.position.set(0,0,GZ);$('splash').hidden=true;camP.set(0,9,-17);playOn(c,'wave',.2);fidT=4;titleUI();setTimeout(()=>puff(0,3.2,-.6,36,CONF,3.5,6,3),700);
   return Promise.all(Object.keys(pool).flatMap(k=>[0,1].map(i=>mkChar(k,TINT[k][i]).then(c=>pool[k].push(c)))))}).then(()=>{ready=true;window.GLB=1;titleUI()}).catch(e=>fail('角色文件载入失败。<br>请连上网络再试一次。',String(e&&e.message||e)));
 HOW.mount('stall',{at:$('go'),S,sk:SK,save,pay(n){S.bank+=n;titleUI()},fresh:!S.tut&&S.day===1,home:()=>st==='title'&&!!GARY&&ready&&$('tdone').hidden&&$('shop').hidden,onTut:startTut,more(){$('bhow').click()},onMode:mdGo});
-window.G={mdGo,mdEnd,get MDE(){return MDE},startTut,get tut(){return tut&&{...tut}},snap(){const u=st==='play';camOff=u?$('panel').offsetHeight:0;camP.set(...(u?[0,6.9,4.3]:[0,2.55,-7.6]));camL.set(...(u?[0,1.05,-1.75]:[0,1.75,.2]));roofG.position.y=u?7:0;$('big').classList.remove('on')},fever(){fever=7},hold(v){paused=v},get time(){return time},tick(dt){step(dt);twTick(dt);ptTick(dt)},get s(){return{st,day,tLeft:+tLeft.toFixed(1),earn,goal:C.goal,lost,served,combo,build:[...build],custs:custs.map(c=>({k:c.k,st:c.st,slot:c.slot,pat:+(c.pat/c.max).toFixed(2),stack:c.order.stack,j:c.order.j&&!c.gj,f:c.order.f&&!c.gf,main:c.main})),grill:grill.map(g=>g.s),juice:juice.n,fries:fries.s,goose:goose&&goose.s}},set ts(v){TS=v},startDay,tapIng,tapGrill,tapJuice,tapFries,nextStep,get S(){return S},save,toTitle,titleUI,hitGoose(){if(goose){const[a,b]=scr(goose.x,CY+.5,-.2);return hitGoose(a,b)}},set gooseT(v){gooseT=v},set tLeft(v){tLeft=v},set earn(v){earn=v},cfg,goalOf};
+window.G={mdGo,mdEnd,menuOf,surOn,surOff,get sur(){return sur&&sur.k},spawnSp(k){const a=C.sp,b=C.sps;C.sp=1;C.sps=[k];if(k==='big'){bigN=1;const t=tLeft;tLeft=C.dur*.6;spawn();tLeft=t}else spawn();C.sp=a;C.sps=b},setHard(v){HARD=v},get MDE(){return MDE},startTut,get tut(){return tut&&{...tut}},snap(){const u=st==='play';camOff=u?$('panel').offsetHeight:0;camP.set(...(u?[0,6.9,4.3]:[0,2.55,-7.6]));camL.set(...(u?[0,1.05,-1.75]:[0,1.75,.2]));roofG.position.y=u?7:0;$('big').classList.remove('on')},fever(){fever=7},hold(v){paused=v},get time(){return time},tick(dt){step(dt);twTick(dt);ptTick(dt)},get s(){return{st,day,tLeft:+tLeft.toFixed(1),earn,goal:C.goal,lost,served,combo,build:[...build],custs:custs.map(c=>({k:c.k,st:c.st,slot:c.slot,pat:+(c.pat/c.max).toFixed(2),stack:c.order.stack,j:c.order.j&&!c.gj,f:c.order.f&&!c.gf,main:c.main})),grill:grill.map(g=>g.s),juice:juice.n,fries:fries.s,goose:goose&&goose.s}},set ts(v){TS=v},startDay,tapIng,tapGrill,tapJuice,tapFries,nextStep,get S(){return S},save,toTitle,titleUI,hitGoose(){if(goose){const[a,b]=scr(goose.x,CY+.5,-.2);return hitGoose(a,b)}},set gooseT(v){gooseT=v},set tLeft(v){tLeft=v},set earn(v){earn=v},cfg,goalOf};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 </script>
 </body>
