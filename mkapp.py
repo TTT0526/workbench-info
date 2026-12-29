@@ -1,6 +1,6 @@
 # 由现在的七个游戏生成商业版（app/）。原本的七个文件夹只读不改，朋友测试用的链接永远照旧。
 import os,shutil,re,json
-GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=2
+GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=3
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
     os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
@@ -9,11 +9,17 @@ def rp(s,a,b,n=1):
 if os.path.isdir(OUT):shutil.rmtree(OUT)
 for g in GS:shutil.copytree(g,f'{OUT}/{g}',ignore=shutil.ignore_patterns('sw.js','manifest.json'))
 for f in os.listdir('app-src'):
-    if f!='firebase-rules.json':shutil.copy2('app-src/'+f,OUT+'/'+f)
+    if os.path.isdir('app-src/'+f):shutil.copytree('app-src/'+f,OUT+'/'+f)
+    elif f!='firebase-rules.json':shutil.copy2('app-src/'+f,OUT+'/'+f)
 # 每个游戏的页面
 for g in GS:
     p=f'{OUT}/{g}/index.html';s=R(p)
-    i=s.index('<script');s=s[:i]+'<script src="../app.js"></script>\n<link rel="stylesheet" href="../app.css">\n'+s[i:]
+    if g=='gary':# 软衣摆和披风
+        s=rp(s,"P.mixer.update(dt);motion(dt);","P.mixer.update(dt);motion(dt);P.mixer.late(rig,st==='run'&&rideT<=0?gary.position.y:rideT>0?-99:0);")
+        s=rp(s,"h.cape('hero')",'h.cape()')
+        s=rp(s,"c.shell.visible=false;H.add(c.shell);sh(c.shell)}","c.shell.visible=false;c.shell.userData.cloth='skirt';H.add(c.shell);sh(c.shell)}")
+        s=rp(s,"+Math.sin(x*11)*.035*v)}e.geometry.computeVertexNormals();return e}","+Math.sin(x*11)*.035*v)}e.geometry.computeVertexNormals();e.userData.cloth='cape';return e}")
+    i=s.index('<script');s=s[:i]+'<script src="../app.js"></script>\n<link rel="stylesheet" href="../app.css">\n<link rel="stylesheet" href="../ui.css">\n'+s[i:]
     s=re.sub(r'<link rel="manifest"[^>]*>','<link rel="manifest" href="../manifest.json">',s)
     s=re.sub(r"register\('sw\.js'(,\{updateViaCache:'none'\})?\)","register('../sw.js',{scope:'../',updateViaCache:'none'})",s)
     s=re.sub(r"^if\(LS\.get\('g3save'\)\).*$",'',s,flags=re.M)
@@ -33,6 +39,7 @@ for g in GS:
         s=s.replace('背带裤小子','街舞小子').replace('🏀','🪩');s=rp(s,'o.material.color.setHex(0x9b9ba2)','o.material.color.setHex(0x1fa7b8)')
     if g=='gary-chess':
         s=rp(s,"a:['运球'","a:['丢迪斯科球'");s=rp(s,"col:{shirt:0xf4f6fa,shoe:0xf4f6fa},f(t){t.bib(0x31405e,0x253250);","col:{shirt:0x7a3fd0,shoe:0xffd23a},f(t){");s=rp(s,'SP(.66,0xf08030,.6)','SP(.66,0xc9d6ff,.12)')
+    s=re.sub(r'"three":"[^"]*three\.module\.min\.js"','"three":"../fx.js"',s)
     W(p,s)
 # 共用文件
 p=f'{OUT}/gary/how.js';s=R(p)
@@ -68,7 +75,7 @@ W(p,s)
 F=[]
 for d,_,fs in os.walk(OUT):
     for f in fs:F.append(os.path.relpath(os.path.join(d,f),OUT).replace(os.sep,'/'))
-F.sort();core=[f for f in F if '/' not in f or f.startswith('gary/') and f not in('gary/xiaoliu.glb','gary/ballball.glb')]
+F.sort();core=[f for f in F if '/' not in f or f.startswith('ui/') or f.startswith('gary/') and f not in('gary/xiaoliu.glb','gary/ballball.glb')]
 s=R('app-src/sw.js').replace('__V__',str(VER)).replace('__CORE__',json.dumps(['./']+[f for f in core if f!='sw.js'])).replace('__REST__',json.dumps([f for f in F if f not in core]+[g+'/' for g in GS]))
 W(f'{OUT}/sw.js',s)
 print('ok',len(F),'个文件')

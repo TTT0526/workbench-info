@@ -36,6 +36,14 @@ window.APP={raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearchParams(
  prog,claim,up(a,b){if(b>=SHOP&&a<SHOP){dot();return['<b>🛍️ 商店开门了！</b>回街上看看，有见面礼']}return[]},
  gate(w){if(!window.HOW)return;HOW.xp(w)}};
 
+/* ---------- 图标：把文字里的表情符号换成自己做的 3D 图标 ---------- */
+const UIB=me?'../ui/':'ui/',EM={'🍎':0,'⭐':'star','🌟':'star','🔥':'fire','🎁':'gift','👑':'crown','🛡':'shield','🏠':'house','🧊':'snow','❄':'snow','🔊':'mute0','🔇':'mute1','⚡':'bolt','❤':'heart','🏆':'trophy','⚔':'swords','♾':'inf','🧲':'magnet','💡':'bulb','🔒':'lock','📖':'book','💀':'skull','❓':'ask','🛒':'cart','🛍':'cart','💎':'gem','💣':'bomb','🪙':'coin','📦':'crate','📢':'horn','📣':'horn','🎯':'target','✅':'check','⏰':'clock','⏱':'clock','⏳':'clock'};
+const RX=/(🍊|⭐|🌟|🔥|🎁|👑|🛡|🏠|🧊|❄|🔊|🔇|⚡|❤|🏆|⚔|♾|🧲|💡|🔒|📖|💀|❓|🛒|🛍|💎|💣|🪙|📦|📢|📣|🎯|✅|⏰|⏱|⏳)\uFE0F?/u,RG=new RegExp(RX.source,'gu');
+const near=/[\d,.kKwW万）)＋+×x%]\s*$/,nxt=/^\s*[＋+×x]?\s*\d/;
+function icon(n){const t=n.nodeValue;if(!RX.test(t))return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.nodeName)||p.closest&&p.closest('[data-noem],svg'))return;const f=document.createDocumentFragment();let i=0;for(const m of t.matchAll(RG)){const a=t.slice(i,m.index),b=t.slice(m.index+m[0].length);if(a)f.appendChild(document.createTextNode(a));const e=document.createElement('x-i');let k=EM[m[1]];if(m[1]==='🍊'){const pv=a||(n.previousSibling&&n.previousSibling.textContent)||'',nx=b||(n.nextSibling&&n.nextSibling.textContent)||'';k=near.test(a.trim()?a:pv)||nxt.test(b.trim()?b:nx)?'orange':'fruit'}e.className='em'+(k==='orange'?' or':'');e.style.backgroundImage=`url(${UIB}${k}.webp)`;f.appendChild(e);i=m.index+m[0].length}const r=t.slice(i);if(r)f.appendChild(document.createTextNode(r));p.replaceChild(f,n)}
+function scan(r){if(r.nodeType===3)return icon(r);if(r.nodeType!==1||!RX.test(r.textContent))return;const w=document.createTreeWalker(r,4),L=[];while(w.nextNode())if(RX.test(w.currentNode.nodeValue))L.push(w.currentNode);L.forEach(icon)}
+const emo=()=>{scan(document.body);new MutationObserver(l=>{for(const m of l)if(m.type==='characterData')icon(m.target);else m.addedNodes.forEach(scan)}).observe(document.body,{childList:true,subtree:true,characterData:true})};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',emo):emo();
 if(!me)return;
 /* ---------- 游戏里面：统一的首页排版 ---------- */
 document.documentElement.classList.add('inapp');document.documentElement.dataset.g=me.k;
@@ -44,9 +52,14 @@ function dress(){
  const nav=document.querySelector('nav.gms');
  const h=document.createElement('a');h.className='aHome';h.href='../';h.setAttribute('aria-label','回街上');h.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 10v9.500h11V10"/><path d="M10 19.500V14h4v5.500"/></svg><span>街上</span>';h.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go('../')});
  if(nav){nav.innerHTML='';nav.appendChild(h)}else{const t=document.getElementById('title');if(t)t.appendChild(h)}
- if(me.k==='run'){const q=document.getElementById('hq'),E=document.querySelector('.ent');for(const p of['acs','msp'])q.appendChild(E.querySelector(`[data-p="${p}"]`));const w_=E.querySelector('[data-p="how"]');if(w_)w_.remove();const ic={evp:'<path d="M4 10h16v10H4zM3 7h18v3.500H3zM12 7v13"/><path d="M12 7C9 7 7.500 5.800 7.500 4.500S10.500 2.800 12 7c1.500-4.200 4.500-3.800 4.500-2.500S15 7 12 7"/>',skp:'<path d="M13.500 2.500 5 13.500h6l-1.500 8 9-11.500h-6z"/>'},nm={evp:'活动',skp:'技能'};for(const p in ic){const b=q.querySelector(`[data-p="${p}"]`);b.innerHTML=`<svg viewBox="0 0 24 24">${ic[p]}</svg><small>${nm[p]}</small>`}const L=document.getElementById('lbb');L.innerHTML='<svg viewBox="0 0 24 24"><path d="M3.500 20.500v-7H9v7M9 20.500V8h6v12.500M15 20.500V11.500h5.500v9M2.500 20.500h19"/></svg><small>排行</small>';q.appendChild(L)}
- const P={up:'<path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/>',rk:'<path d="M3.500 20.500v-7H9v7M9 20.500V8h6v12.500M15 20.500V11.500h5.500v9M2.500 20.500h19"/>',bk:'<path d="M12 6.500C10 5 7 4.500 3.500 5v13.500C7 18 10 18.500 12 20c2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/>',ch:'<circle cx="12" cy="7.500" r="3.800"/><path d="M4.500 20.500c.6-4.400 3.400-6.700 7.500-6.700s6.900 2.300 7.500 6.700"/>',sk:'<path d="M8 3.500 3 7l2.200 3.800L7.500 9.500V21h9V9.500l2.300 1.300L21 7l-5-3.500c-.8 1.700-2.200 2.500-4 2.500S8.800 5.200 8 3.500z"/>',ba:'<circle cx="12" cy="12" r="8.500"/><path d="M4 9.500c5 2.500 11 2.500 16 0M9 4c-2 5-2 11 0 16"/>'},T={'升级':'up','属性':'up','排行':'rk','图鉴':'bk','角色':'ch','造型':'sk','球':'ba'};
- for(const b of document.querySelectorAll('#row button,#trow button'))for(const w in T)if(b.textContent.trim().endsWith(w)){b.innerHTML=`<svg viewBox="0 0 24 24">${P[T[w]]}</svg><span>${w}</span>`;break}
+ const IC=k=>`<x-i class="em" style="background-image:url(${UIB}${k}.webp)"></x-i>`;
+ if(me.k==='run'){const q=document.getElementById('hq'),E=document.querySelector('.ent');for(const p of['acs','msp'])q.appendChild(E.querySelector(`[data-p="${p}"]`));const w_=E.querySelector('[data-p="how"]');if(w_)w_.remove();
+  const set=(r,p,k,n)=>{const b=r.querySelector(`[data-p="${p}"]`);if(!b)return;const o=b.querySelector('svg'),sm=b.querySelector('small');if(o)o.outerHTML=IC(k);else if(n)b.innerHTML=IC(k);if(n&&!b.querySelector('small'))b.insertAdjacentHTML('beforeend',`<small>${n}</small>`)};
+  set(q,'evp','day','活动');set(q,'skp','bolt','技能');for(const p of['evp','skp']){const b=q.querySelector(`[data-p="${p}"]`);b.innerHTML=IC(p==='evp'?'day':'bolt')+`<small>${p==='evp'?'活动':'技能'}</small>`}
+  set(q,'acs','star');set(q,'msp','list');set(E,'chp','who');set(E,'outp','shirt');set(E,'hatp','hat');set(E,'scp','scene');set(E,'vehp','board');
+  const L=document.getElementById('lbb');L.innerHTML=IC('trophy')+'<small>排行</small>';q.appendChild(L)}
+ const T={'升级':'up','属性':'up','排行':'trophy','图鉴':'book','角色':'who','造型':'shirt','球':'globe','陀螺':'top','活动':'day'};
+ for(const b of document.querySelectorAll('#row button,#trow button'))for(const w in T)if(b.textContent.trim().endsWith(w)){b.innerHTML=IC(T[w])+`<span>${w}</span>`;break}
  tidy()}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',dress):dress();
 APP.tidy=tidy;

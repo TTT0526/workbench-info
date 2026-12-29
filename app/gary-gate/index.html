@@ -6,6 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="死守城门">
 <script src="../app.js"></script>
 <link rel="stylesheet" href="../app.css">
+<link rel="stylesheet" href="../ui.css">
 <script src="../gary/music.js"></script>
 <script src="../gary/how.js"></script><title>死守城门 · Gary Games</title><style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}[hidden]{display:none!important}
@@ -88,7 +89,7 @@ html,body{background:#1c1510;color:var(--in)}.ic{width:1.15em;height:1.15em;vert
 <div id="title"><div id="bk"><span data-ic="coin"></span> <b id="tb">0</b></div><button id="mute" aria-label="声音">🔊</button><h1>死守城门</h1><p>亲自带兵上阵，挡住亡灵大军</p><div class="sp"></div><div id="ac"><button class="go" id="go">出征</button><button id="bct" hidden></button><div id="md"><button id="bend"></button><button id="bsw"></button></div></div><div id="nv"><button id="blv"><span data-ic="map"></span> 关卡</button><button id="bup"><span data-ic="anvil"></span> 升级</button><button id="bhp"><span data-ic="book"></span> 怎么玩</button><button id="bgm">其他游戏</button></div></div>
 <div class="ov" id="map2" hidden><div></div></div><div class="ov" id="pre" hidden><div></div></div><div class="ov" id="pk" hidden><div></div></div><div class="ov" id="res" hidden><div></div></div><div class="ov" id="upg" hidden><div></div></div><div class="ov" id="pz" hidden><div></div></div><div class="ov" id="hlp" hidden><div></div></div><div class="ov" id="gmv" hidden><div></div></div>
 <div id="toast"></div><div id="splash"><b>死守城门</b><u><i></i></u><small>正在集合军队…</small></div><div id="err" hidden></div></div>
-<script type="importmap">{"imports":{"three":"../gary/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"../fx.js"}}</script>
 <script type="module">
 import * as T from 'three';
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
