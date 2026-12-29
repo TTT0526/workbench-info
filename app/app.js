@@ -34,7 +34,7 @@ function toast(h,ms=3200){let e=document.getElementById('aToast');if(!e){e=docum
 /* 离开画面：橘色圆圈收起来，再去下一个地方 */
 function go(u){let e=document.getElementById('aGo');if(!e){e=document.createElement('div');e.id='aGo';document.body.appendChild(e)}e.className='';void e.offsetWidth;e.className='on';setTimeout(()=>location.href=u,430)}
 window.APP={PAY,raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearchParams(location.search).has('new'),
- prog,claim,up(a,b){if(b>=SHOP&&a<SHOP){dot();return['<b>🛍️ 商店开门了！</b>回街上看看，有见面礼']}return[]},
+ prog,claim,up(a,b){if(b>=SHOP&&a<SHOP){dot();return['<b>🛍️ 商店开门了！</b>回岛上看看，有见面礼']}return[]},
  gate(w){if(!window.HOW)return;HOW.xp(w)}};
 
 /* ---------- 图标：把文字里的表情符号换成自己做的 3D 图标 ---------- */
@@ -51,7 +51,7 @@ document.documentElement.classList.add('inapp');document.documentElement.dataset
 function tidy(){const w=document.querySelector('.hwr');if(w){w.querySelector('.h').textContent='怎么玩';const m=w.querySelector('.m');if(m)m.textContent='更多玩法';const q=document.getElementById('hq');if(me.k==='run'&&q)w.after(q)}}
 function dress(){
  const nav=document.querySelector('nav.gms');
- const h=document.createElement('a');h.className='aHome';h.href='../';h.setAttribute('aria-label','回街上');h.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 10v9.500h11V10"/><path d="M10 19.500V14h4v5.500"/></svg><span>街上</span>';h.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go('../')});
+ const h=document.createElement('a');h.className='aHome';h.href='../';h.setAttribute('aria-label','回岛上');h.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 10v9.500h11V10"/><path d="M10 19.500V14h4v5.500"/></svg><span>街上</span>';h.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go('../')});
  if(nav){nav.innerHTML='';nav.appendChild(h)}else{const t=document.getElementById('title');if(t)t.appendChild(h)}
  const IC=k=>`<x-i class="em" style="background-image:url(${UIB}${k}.webp)"></x-i>`;
  if(me.k==='run'){const q=document.getElementById('hq'),E=document.querySelector('.ent');for(const p of['acs','msp'])q.appendChild(E.querySelector(`[data-p="${p}"]`));const w_=E.querySelector('[data-p="how"]');if(w_)w_.remove();

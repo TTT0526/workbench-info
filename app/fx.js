@@ -26,6 +26,7 @@ float gH(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.
 `;
 /* 角色的材质：皮肤、头发、布料、皮毛、鞋子各有各的做法 */
 const FK=`
+	#ifdef USE_ENVMAP
 	vO0=-vViewPosition;float gW=length(fwidth(vO)),gK=1.-smoothstep(.12,.6,gW*14.);
 	#ifdef KSKIN
 	{float b=gN(vO*2.1)*.5+gN(vO*5.+2.)*.5;diffuseColor.rgb*=vec3(1.+b*.035,1.-b*.02,1.-b*.045);float p=gN(vO*62.)*gK;diffuseColor.rgb*=1.+p*.022;}
@@ -37,15 +38,16 @@ const FK=`
 	{float a=0.;vec3 q=vO*vec3(24.,10.,24.);a=gN(q)*.6+gN(q*2.1+3.)*.4;a*=1.-smoothstep(.12,.6,gW*7.);diffuseColor.rgb*=1.+a*.2+gN(vO*2.7)*.08;}
 	#endif
 	#ifdef KCLOTH
-	{float w=sin((vO.x+vO.z)*88.)*sin(vO.y*88.);w*=1.-smoothstep(.12,.5,gW*24.);float f=gN(vO*vec3(2.6,1.5,2.6)+gN(vO*1.3)*1.6);
+	{float w=sin((vO.x+vO.z)*88.)*sin(vO.y*88.);w*=1.-smoothstep(.1,.32,gW*24.);float f=gN(vO*vec3(2.6,1.5,2.6)+gN(vO*1.3)*1.6);
 	normal=gB(normal,f*.02,1.);diffuseColor.rgb*=1.+w*.06+f*.05;}
 	#endif
 	#ifdef KSHOE
 	{float f=gN(vO*5.);normal=gB(normal,f*.004,1.);diffuseColor.rgb*=1.+f*.05;}
+	#endif
 	#endif`;
 const F1=`
 	float gY=dot(viewMatrix[1].xyz,normal);
-	#if !defined(USE_SKINNING)&&!defined(USE_MAP)
+	#if !defined(USE_SKINNING)&&!defined(USE_MAP)&&defined(USE_ENVMAP)
 	{vec3 a=diffuseColor.rgb;float mx=max(a.r,max(a.g,a.b)),mn=min(a.r,min(a.g,a.b)),sat=(mx-mn)/(mx+.001),fw=length(fwidth(vO));
 	float k1=1.-smoothstep(.25,1.1,fw*2.2),k2=1.-smoothstep(.2,.9,fw*9.),up=smoothstep(.75,.95,gY);
 	float n=gN(vO*1.6)*.055+gN(vO*5.3+4.)*.04*k1;
@@ -94,6 +96,8 @@ C.tonemapping_pars_fragment=rep(C.tonemapping_pars_fragment,`color = ACESOutputM
 let eq=null;function sky(){if(eq)return eq;const w=128,h=64,d=new Float32Array(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=y/(h-1)*2-1,u=x/w,i=(y*w+x)*4;let c;if(v>0){const t=Math.pow(v,.55);c=[1.15-.75*t,1.08-.42*t,.95+.25*t]}else{const t=Math.min(1,-v*3);c=[1.0-.62*t,.86-.52*t,.68-.42*t]}
  const s=(cu,cv,ru,rv,p)=>{const a=Math.min(Math.abs(u-cu),1-Math.abs(u-cu))/ru,b=Math.abs(v-cv)/rv,m=Math.max(0,1-Math.max(a,b)**4);c=c.map((q,j)=>q+m*p[j])};s(.2,.62,.09,.2,[9,8.2,6.6]);s(.68,.5,.06,.26,[3.6,4.4,6]);d.set([...c,1],i)}
  eq=new T.DataTexture(d,w,h,T.RGBAFormat,T.FloatType);eq.mapping=T.EquirectangularReflectionMapping;eq.magFilter=eq.minFilter=T.LinearFilter;eq.needsUpdate=true;return eq}
-export class WebGLRenderer extends T.WebGLRenderer{constructor(o){super(o);const r0=this.render;let env=null,busy=0;this.render=(s,c)=>{if(!busy&&s.isScene&&!this.getRenderTarget()){if(!this.shadowMap.enabled&&this.shadowMap.was){if(s.environment===env)s.environment=null}else if(!s.environment){if(!env&&env!==0){busy=1;try{const p=new T.PMREMGenerator(this);env=p.fromEquirectangular(sky()).texture;p.dispose()}catch(e){env=0}busy=0}if(env)s.environment=env}if(this.shadowMap.enabled)this.shadowMap.was=1}const q=globalThis.__cam;r0.call(this,s,q&&s.isScene&&!this.getRenderTarget()?q(c,s)||c:c)}}}
+export class WebGLRenderer extends T.WebGLRenderer{constructor(o){super(o);const r0=this.render;let env=null,busy=0;/* 小岛和小摊自己没有省电模式：连续卡 3 秒就先降清晰度，再关影子和花纹 */
+let last=0,avg=.016,slow=0,lv=0;const dg=document.documentElement.dataset.g,auto=!dg||dg==='stall';const ease=s=>{const n=performance.now(),d=(n-last)/1e3;last=n;if(d>.4||d<.002||document.hidden)return;avg+=(d-avg)*.05;if(avg<.036){slow=0;return}if((slow+=d)<3)return;slow=0;avg=.03;if(!lv++){this.setPixelRatio(Math.min(1.25,this.getPixelRatio()));return}if(lv===2){this.shadowMap.enabled=false;s.traverse(o=>{for(const m of[].concat(o.material||[]))m.needsUpdate=true})}};
+this.render=(s,c)=>{if(!busy&&s.isScene&&!this.getRenderTarget()){if(auto)ease(s);if(!this.shadowMap.enabled&&this.shadowMap.was){if(s.environment===env)s.environment=null}else if(!s.environment){if(!env&&env!==0){busy=1;try{const p=new T.PMREMGenerator(this);env=p.fromEquirectangular(sky()).texture;p.dispose()}catch(e){env=0}busy=0}if(env)s.environment=env}if(this.shadowMap.enabled)this.shadowMap.was=1}const q=globalThis.__cam;r0.call(this,s,q&&s.isScene&&!this.getRenderTarget()?q(c,s)||c:c)}}}
 
 export {AnimationMixer} from './life.js';

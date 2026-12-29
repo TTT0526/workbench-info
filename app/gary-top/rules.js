@@ -76,7 +76,7 @@ function step(B,dt){B.t+=dt;const L=B.L;for(const p of L)if(p.live){const f=p.f;
 const VEN=[{k:'st',n:'橘子街',e:'🏘️'},{k:'be',n:'沙滩',e:'🏖️'},{k:'fa',n:'老工厂',e:'🏭'},{k:'ic',n:'冰湖',e:'❄️',ice:1,d:'地很滑，不好停'},{k:'vo',n:'火山口',e:'🌋',lava:1,d:'红光亮起来就快闪开'},{k:'sk',n:'天空王座',e:'👑'}];
 const WHO=['dave','granny','cat','penguin','xiaoliu','ballball'],WN={dave:'Dave',granny:'老奶奶',cat:'小猫',penguin:'企鹅',xiaoliu:'小六',ballball:'球球'};
 const POOL=[['pan','donut','chili','chili'],['sushi','wave','cone','cactus'],['mill','burger','saw','drum'],['turtle','fan','cube','icedragon'],['magnet','phoenix','moon','lion'],['galaxy','fox','thunder','god']],BOSS=['mill','turtle','magnet','icedragon','phoenix','thunder'];
-function foeOf(n){const v=Math.floor((n-1)/5)%6,i=(n-1)%5,b=i===4,over=Math.max(0,n-30);const k=b?BOSS[v]:POOL[v][(i+Math.floor(over/6))%4];return{n,v,boss:b,k,lv:Math.min(10,1+Math.floor((n-1)/4)),ai:Math.min(1,.04+(n-1)*.026+(b?.08:0)),buf:1+(b?.06:0)+over*.015,w:b?'dave':WHO[1+(n*7+v)%5]}}
+function foeOf(n){const v=Math.floor((n-1)/5)%6,i=(n-1)%5,b=i===4,over=Math.max(0,n-30);const k=b?BOSS[v]:POOL[v][(i+Math.floor(over/6))%4];return{n,v,boss:b,k,lv:Math.min(10,1+Math.floor((n-1)/4)),ai:Math.min(1,.04+(n-1)*.026+(b?.08:0)),buf:(n<5?[0,.93,.93,.9,.95][n]:1)+(b?.06:0)+over*.015,w:b?'dave':WHO[1+(n*7+v)%5]}}
 const pay=(n,first)=>Math.round((70+n*9)*(foeOf(n).boss?1.8:1)*(first?1.5:.7));
 const upc=(t,lv)=>Math.round([90,130,190,280,400][t.r]*(1+(lv-1)*.85)/10)*10;
 export{TY,BEAT,RAR,TOPS,TP,SKL,stat,AR,GAPS,GW,inGap,mkTop,mkB,launch,near1,dash,skill,step,VEN,WN,WHO,foeOf,pay,upc,UPM};
