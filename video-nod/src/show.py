@@ -46,8 +46,8 @@ def only(o):
     bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
 def bbox(o):
     v=[o.matrix_world@x.co for x in o.data.vertices];return min(p.x for p in v),max(p.x for p in v),min(p.y for p in v),max(p.y for p in v),min(p.z for p in v),max(p.z for p in v)
-def rawline(txt,k,x,y,thick=.24):
-    c=bpy.data.curves.new('t','FONT');c.body=txt;c.font=fnt;c.extrude=thick/2/k;c.bevel_depth=.016/k;c.bevel_resolution=3;c.resolution_u=16;o=bpy.data.objects.new('t',c);S.collection.objects.link(o)
+def rawline(txt,k,x,y,thick=float(os.environ.get('THICK','.24'))):
+    c=bpy.data.curves.new('t','FONT');c.body=txt;c.font=fnt;c.extrude=thick/2/k;c.bevel_depth=.016/k;c.bevel_resolution=3;c.resolution_u=16;c.space_character=float(os.environ.get('TRACK','1'));o=bpy.data.objects.new('t',c);S.collection.objects.link(o)
     o.scale=(k,k,k);o.location=(x,y,0);bpy.context.view_layer.update();only(o);bpy.ops.object.convert(target='MESH');o=bpy.context.object;b=bbox(o);o.data.transform(o.matrix_world@Matrix.Translation(((x-b[0])/k,0,0)));o.matrix_world=Matrix();o.data.materials.clear();o.data.materials.append(ML);return o
 def finish(o,up):
     bpy.context.view_layer.update();x0,x1,y0,y1,z0,z1=bbox(o);o.data.transform(Matrix.Translation((-(x0+x1)/2,-y0,-z0)));o.location=((x0+x1)/2,y0,0);o.rotation_mode='XYZ';o['gold']=0.;o['glow']=0.;ST[o.name]=dict(T=z1-z0,up=up,home=((x0+x1)/2,y0),x1=x1,ev=[]);return o
