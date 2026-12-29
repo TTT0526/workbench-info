@@ -231,6 +231,153 @@
           }
         }
       }
+    },
+    "u": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['n','l','c','k','g','t'])",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 10"
+        },
+        "l": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 999"
+        },
+        "c": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,12}$/)"
+        },
+        "k": {
+          ".validate": "newData.isString() && root.child('fc').child(newData.val()).val() === $uid"
+        },
+        "g": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-z]{0,8}$/)"
+        },
+        "b": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,5}[0-6]$/)"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "fc": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.val() === auth.uid && !newData.exists()))",
+        ".validate": "$code.matches(/^[A-Z2-9]{6}$/)"
+      }
+    },
+    "bl": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$o": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "fr": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$from": {
+          ".write": "auth != null && ((auth.uid === $from && $from !== $uid && (!newData.exists() || !root.child('bl').child($uid).child($from).exists())) || (auth.uid === $uid && !newData.exists()))",
+          ".validate": "newData.val() === now"
+        }
+      }
+    },
+    "fs": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$f": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === $f) && $uid !== $f && (!newData.exists() || (!data.exists() && ((auth.uid === $uid && root.child('fr').child($uid).child($f).exists()) || (auth.uid === $f && root.child('fr').child($f).child($uid).exists()))))",
+          ".validate": "newData.val() === now"
+        }
+      }
+    },
+    "nb": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$from": {
+          ".write": "auth != null && ((auth.uid === $from && (!newData.exists() || root.child('fs').child($uid).child($from).exists())) || (auth.uid === $uid && !newData.exists()))",
+          ".validate": "newData.val() === now"
+        }
+      }
+    },
+    "pr": {
+      "$a": {
+        "$b": {
+          ".read": "auth != null && (auth.uid === $a || auth.uid === $b)",
+          ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && !newData.exists()",
+          "i": {
+            ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && $a < $b && root.child('fs').child($a).child($b).exists() && root.child('fs').child($b).child($a).exists()",
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000 && (data.exists() ? newData.val() >= data.val() && newData.val() <= data.val() + 320 : newData.val() <= 320)"
+          },
+          "h": {
+            "$x": {
+              ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && $a < $b && root.child('fs').child($a).child($b).exists() && root.child('fs').child($b).child($a).exists() && $x === auth.uid",
+              ".validate": "newData.isNumber() && (!data.exists() || newData.val() > data.val())"
+            }
+          },
+          "c": {
+            "$m": {
+              ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && $a < $b && root.child('fs').child($a).child($b).exists() && root.child('fs').child($b).child($a).exists() && (!data.exists() || !newData.exists())",
+              ".validate": "newData.hasChildren(['f','k','t'])",
+              "f": {
+                ".validate": "newData.val() === auth.uid"
+              },
+              "k": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-z][0-9]{1,2}$/)"
+              },
+              "t": {
+                ".validate": "newData.val() === now"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "g": {
+            "$m": {
+              ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && $a < $b && root.child('fs').child($a).child($b).exists() && root.child('fs').child($b).child($a).exists() && ((!data.exists() && newData.child('f').val() === auth.uid) || (data.exists() && data.child('f').val() !== auth.uid && !newData.exists()))",
+              ".validate": "newData.hasChildren(['f','k','t'])",
+              "f": {
+                ".validate": "newData.val() === auth.uid"
+              },
+              "k": {
+                ".validate": "newData.isString() && newData.val().matches(/^(heart|fruit|flower|cake|rocket)$/)"
+              },
+              "t": {
+                ".validate": "newData.val() === now"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "b": {
+            ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && $a < $b && root.child('fs').child($a).child($b).exists() && root.child('fs').child($b).child($a).exists()",
+            ".validate": "newData.hasChildren(['k','f','s']) && data.parent().child('i').val() >= 200 && ((newData.child('s').val() === 0 && newData.child('f').val() === auth.uid && data.child('s').val() !== 1) || (newData.child('s').val() === 1 && data.child('s').val() === 0 && data.child('f').val() !== auth.uid && newData.child('f').val() === data.child('f').val() && newData.child('k').val() === data.child('k').val()))",
+            "k": {
+              ".validate": "newData.isString() && newData.val().matches(/^(bro|sis|duo|food|sifu|fam)$/)"
+            },
+            "f": {
+              ".validate": "newData.isString()"
+            },
+            "s": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
 # 由现在的七个游戏生成商业版（app/）。原本的七个文件夹只读不改，朋友测试用的链接永远照旧。
 import os,shutil,re,json
-GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=4
+GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=5
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
     os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
@@ -43,6 +43,10 @@ for g in GS:
     if g=='gary-chess':
         s=rp(s,"a:['运球'","a:['丢迪斯科球'");s=rp(s,"col:{shirt:0xf4f6fa,shoe:0xf4f6fa},f(t){t.bib(0x31405e,0x253250);","col:{shirt:0x7a3fd0,shoe:0xffd23a},f(t){");s=rp(s,'SP(.66,0xf08030,.6)','SP(.66,0xc9d6ff,.12)')
     s=re.sub(r'"three":"[^"]*three\.module\.min\.js"','"three":"../fx.js"',s)
+    # 好友：守城没有账号文件，一起补上
+    if 'acct.js"></script>' in s:s=re.sub(r'(<script src="[^"]*acct\.js"></script>)',r'\1\n<script src="../social.js"></script>',s,count=1)
+    else:s=rp(s,'<script src="../gary/how.js"></script>','<script src="../gary/how.js"></script>\n<script src="../gary/acct.js"></script>\n<script src="../social.js"></script>')
+    assert 'social.js' in s
     W(p,s)
 TOPR="""top:{n:'陀螺大战',goal:'让对手的陀螺先停下来，或是把他撞出场。先拿 3 分就赢。',
  op:[['👆','按住再放手','白圈跟绿圈一样大时放手，发射最有力'],['👉','拖屏幕','往哪拖，陀螺就往哪跑'],['⚡','点「冲」','冲过去撞他，他的转速就掉'],['⭐','点紫色的键','怒气满了放绝招，每颗陀螺都不一样']],
@@ -81,7 +85,7 @@ s=rp(s,"if(nav){btn=","if(0){btn=")
 s=rp(s,'<button class="gaL gaO">退出账号</button>','<button class="gaL gaO">退出账号</button><button class="gaL gaD">删除账号</button>')
 s=rp(s,"q('.gaO').addEventListener('click',out);","q('.gaO').addEventListener('click',out);q('.gaD').addEventListener('click',wipe);")
 s=rp(s,"/* 界面 */","""/* 删除账号：云端进度、排行榜纪录、登录资料全部删掉 */
-let sure=0;async function wipe(){if(!sure){sure=1;q('.gaD').textContent='真的要删？再点一次';say('进度、橘子、排行榜纪录会全部删掉，找不回来');return}lock(1);busy=1;say('正在删除…');try{const t=await token();for(const n of['lb2','lb3','lb4','lb5','lb6','lb7','lb8'])await req(DB+'/'+n+'/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'}).catch(e=>{if(n!=='lb8'||e.net)throw e});await req(DB+'/save/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'});await req('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:t})});const set={};for(const k of KEYS)set[k]=null;ls.set('gaccP',JSON.stringify({set,acc:null}));location.href=location.pathname.replace(/gary[^/]*\\/$/,'')}catch(e){sure=0;busy=null;lock(0);say(e.net?'连不上网络，等一下再试':'没删成功，退出后重新登录再试一次')}}
+let sure=0;async function wipe(){if(!sure){sure=1;q('.gaD').textContent='真的要删？再点一次';say('进度、橘子、排行榜纪录会全部删掉，找不回来');return}lock(1);busy=1;say('正在删除…');try{const t=await token();if(window.SOC)await SOC.wipe().catch(e=>{if(e.net)throw e});for(const n of['lb2','lb3','lb4','lb5','lb6','lb7','lb8'])await req(DB+'/'+n+'/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'}).catch(e=>{if(n!=='lb8'||e.net)throw e});await req(DB+'/save/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'});await req('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:t})});const set={};for(const k of KEYS)set[k]=null;ls.set('gaccP',JSON.stringify({set,acc:null}));location.href=location.pathname.replace(/gary[^/]*\\/$/,'')}catch(e){sure=0;busy=null;lock(0);say(e.net?'连不上网络，等一下再试':'没删成功，退出后重新登录再试一次')}}
 /* 界面 */""")
 s=s.replace('六个游戏通用','所有游戏通用').replace('六个游戏共用一个号','所有游戏共用一个号').replace('../gary-privacy.html','https://ttt0526.github.io/workbench-info/gary-privacy.html')
 W(p,s)
@@ -89,7 +93,7 @@ W(p,s)
 F=[]
 for d,_,fs in os.walk(OUT):
     for f in fs:F.append(os.path.relpath(os.path.join(d,f),OUT).replace(os.sep,'/'))
-F.sort();core=[f for f in F if '/' not in f or f.startswith('ui/') or f.startswith('gary/') and f not in('gary/xiaoliu.glb','gary/ballball.glb')]
+F.sort();core=[f for f in F if '/' not in f or f.startswith('ui/') or f.startswith('av/') or f.startswith('gary/') and f not in('gary/xiaoliu.glb','gary/ballball.glb')]
 s=R('app-src/sw.js').replace('__V__',str(VER)).replace('__CORE__',json.dumps(['./']+[f for f in core if f!='sw.js'])).replace('__REST__',json.dumps([f for f in F if f not in core]+[g+'/' for g in GS+['gary-top']]))
 W(f'{OUT}/sw.js',s)
 print('ok',len(F),'个文件')
