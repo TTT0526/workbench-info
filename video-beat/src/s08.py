@@ -3,7 +3,7 @@ import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from score import VSP,VLN
 G0,G1=563,675;S=reset();setup(S);gworld((1.,.93,.85),.05,(1.,.95,.88),.5);random.seed(6)
-setm(plane(90),woodm((.014,.008,.005),(.06,.028,.014),(.6,14,14),.24,.9))
+setm(plane(90),woodm((.014,.008,.005),(.06,.028,.014),(.6,14,14),.5,.2))
 SY=[1.2,.4,-.4,-1.2];SZ=.52;STm=[M('steel',(.80,.81,.83),.18,metal=1),M('steel2',(.80,.81,.83),.18,metal=1),M('wound',(.80,.62,.36),.3,metal=1),M('wound2',(.72,.52,.28),.3,metal=1)];NS=80;X0,X1=-13.,5.2;SO=[]
 for i,y in enumerate(SY):
     o=cyl(.022+.009*i,1.,(0,0,0),10);only(o);bpy.ops.object.modifier_apply(modifier='e');bpy.data.objects.remove(o)

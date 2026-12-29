@@ -22,6 +22,6 @@ for g in range(G0-6,G1+4):
     else:
         t=b-60;z=max(ZF+.46,.46+ZF*cl(t/.22)) if t<.22 else ZF+.46+.9*hop((t-.22)/.5)+.3*hop((t-.72)/.3)
     x=C.x+(3.2-C.x)*sm((b-60)/1.0);y=C.y+(-.05-C.y)*sm((b-60)/1.0);B.location=(x,y,z);key(B,g,'location')
-    lkey(lt,g,1000*sm((b-59.3)/.6)*(1-sm((b-62.5)/.7)))
+    lkey(lt,g,230*sm((b-59.3)/.6)*(1-sm((b-62.5)/.7)))
     look(cam,E0+Vector((0,0,-1.1*sm((b-60)/3.5))),(0,1e-4,0));cam.rotation_quaternion=QDOWN.copy();key(cam,g)
 print('BUILT s11',round(time.time()-T0,1),flush=True);render(S,G0,G1,pre,tag='end',mpre=4,mpost=0)
