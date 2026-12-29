@@ -1,0 +1,126 @@
+import bpy,sys,os,math,time,random
+from math import sin,cos,pi,radians
+from mathutils import Vector,Matrix,Quaternion
+HERE=os.path.dirname(os.path.abspath(__file__));FD=os.path.join(HERE,'fonts')
+A=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
+OUT=os.path.abspath(A[0]);REQ=set(int(x) for x in A[1].split('+')) if len(A)==4 else set(range(int(A[1]),int(A[2])));PCT,SMP=int(A[-2]),int(A[-1])
+LIM=float(os.environ.get('LIM','1e9'));T0=time.time();FPS=30;SPB=FPS*60/130.61
+cl=lambda x,a=0.,b=1.:min(b,max(a,x));sm=lambda u:(lambda u:u*u*(3-2*u))(cl(u));eo=lambda u:1-(1-cl(u))**3
+def back(u,c=1.4):u=cl(u);return 1+(c+1)*(u-1)**3+c*(u-1)**2
+def nodf(u):return 0. if u<=0 or u>=1 else sin(pi*u**.55)**1.4
+def hop(u):return 0. if u<=0 or u>=1 else 4*u*(1-u)
+KK=lambda s:[s,s+1,s+2,s+2.75,s+3.5]
+EASE={'sm':sm,'out':eo,'lin':cl,'in':lambda u:cl(u)**2,'back':back}
+def track(keys):
+    ks=[(t,Vector(v) if isinstance(v,(tuple,list)) else float(v),d,e) for t,v,d,e in keys]
+    def f(b):
+        v=ks[0][1]
+        for t,val,d,e in ks[1:]:
+            if b<=t:break
+            u=EASE[e]((b-t)/d) if d>0 else 1.;v=v.lerp(val,u) if isinstance(v,Vector) else v+(val-v)*u
+        return v
+    return f
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True);bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR';_PQ.clear();_cap.clear();return bpy.context.scene
+def setup(S,mblur=True,view='AgX - Medium High Contrast',bounces=None):
+    S.render.engine='CYCLES';S.cycles.samples=SMP;S.cycles.use_denoising=True;S.render.resolution_x=1080;S.render.resolution_y=810;S.render.resolution_percentage=PCT;S.render.fps=FPS
+    S.render.use_motion_blur=mblur;S.render.motion_blur_shutter=.5;S.render.use_persistent_data=True
+    if os.environ.get('GPU'):
+        try:
+            p=bpy.context.preferences.addons['cycles'].preferences;p.compute_device_type=os.environ['GPU'];p.get_devices()
+            for dv in p.devices:dv.use=dv.type!='CPU'
+            S.cycles.device='GPU';S.cycles.denoising_use_gpu=True
+        except Exception as e:print('gpu fail',e)
+    else:S.render.threads_mode='FIXED';S.render.threads=4
+    try:S.view_settings.view_transform='AgX';S.view_settings.look=view
+    except Exception as e:print('look',e)
+    S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=95
+def render(S,g0,g1,pre=None):
+    os.makedirs(OUT,exist_ok=True);n=0
+    for g in sorted(REQ):
+        if not g0<=g<g1:continue
+        p=os.path.join(OUT,f'{g:04d}.jpg')
+        if os.path.exists(p):continue
+        if time.time()-T0>LIM:print('LIMIT at',g,flush=True);return False
+        if pre:pre(g)
+        S.frame_set(g);S.render.filepath=p;bpy.ops.render.render(write_still=True);n+=1
+    print('DONE',g0,g1,n,round(time.time()-T0,1),flush=True);return True
+def want(g0,g1):return any(g0<=g<g1 and not os.path.exists(os.path.join(OUT,f'{g:04d}.jpg')) for g in REQ)
+# ---------- geometry
+_cap={}
+def fnt(n):return bpy.data.fonts.load(os.path.join(FD,n),check_existing=True)
+def only(o):
+    bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
+def _curve(S,txt,fn,size,ext,bev,trk,res,bres,fill,offset):
+    c=bpy.data.curves.new('t','FONT');c.body=txt;c.font=fnt(fn);c.size=size;c.space_character=trk;c.resolution_u=res;c.extrude=ext/2;c.bevel_depth=bev;c.bevel_resolution=bres;c.offset=offset
+    if not fill:c.fill_mode='NONE'
+    o=bpy.data.objects.new('t',c);bpy.context.scene.collection.objects.link(o);return o
+def capH(fn):
+    if fn not in _cap:
+        o=_curve(None,'H',fn,1,0,0,1,4,0,True,0);bpy.context.view_layer.update();_cap[fn]=o.dimensions.y;bpy.data.objects.remove(o)
+    return _cap[fn]
+def text(txt,fn,cap=1.,ext=.1,bev=.01,trk=1.,res=12,bres=3,fill=True,offset=0.,to='MESH',width=None):
+    size=cap/capH(fn);o=_curve(None,txt,fn,size,ext,bev,trk,res,bres,fill,offset)
+    if width:bpy.context.view_layer.update();o.data.size=size*width/o.dimensions.x
+    if to:only(o);bpy.ops.object.convert(target=to);o=bpy.context.object
+    return o
+def bbl(o):
+    bpy.context.view_layer.update();v=[Vector(c) for c in o.bound_box];return [min(p[i] for p in v) for i in range(3)],[max(p[i] for p in v) for i in range(3)]
+def place(o,anchor=(.5,0,0),at=(0,0,0)):                # put the bbox anchor at the object origin, then move the object
+    lo,hi=bbl(o);o.data.transform(Matrix.Translation([-(lo[i]+(hi[i]-lo[i])*anchor[i]) for i in range(3)]));o.location=at;return o
+def split(o,anchor=(.5,0,0)):                           # one object per glyph, left to right
+    only(o);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.separate(type='LOOSE');bpy.ops.object.mode_set(mode='OBJECT')
+    P=sorted(bpy.context.selected_objects,key=lambda q:(q.matrix_world@Vector(bbl(q)[0])).x);G=[]
+    for p in P:
+        lo,hi=bbl(p);x1=(p.matrix_world@Vector(hi)).x
+        if G and x1<G[-1][1]+.02*abs(o.scale.x):G[-1][0].append(p)
+        else:G.append([[p],x1])
+    L=[]
+    for g,_ in G:
+        if len(g)>1:
+            bpy.ops.object.select_all(action='DESELECT')
+            for q in g:q.select_set(True)
+            bpy.context.view_layer.objects.active=g[0];bpy.ops.object.join()
+        q=g[0];only(q);bpy.ops.object.transform_apply(location=True,rotation=True,scale=True);lo,hi=bbl(q);c=[lo[i]+(hi[i]-lo[i])*anchor[i] for i in range(3)];q.data.transform(Matrix.Translation([-x for x in c]));q.location=c;L.append(q)
+    return L
+def plane(size=1,loc=(0,0,0),sx=1,sy=1):
+    bpy.ops.mesh.primitive_plane_add(size=size,location=loc);o=bpy.context.object;o.scale=(sx,sy,1);return o
+def sphere(r,loc=(0,0,0)):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=32,radius=r,location=loc);o=bpy.context.object;bpy.ops.object.shade_smooth();return o
+# ---------- look
+def M(name,col,rough=.6,metal=0.,coat=0.,bump=None,emit=None,spec=None,sheen=0.):
+    m=bpy.data.materials.new(name);m.use_nodes=True;T=m.node_tree;b=T.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*col,1);b.inputs['Roughness'].default_value=rough;b.inputs['Metallic'].default_value=metal
+    if coat:b.inputs['Coat Weight'].default_value=coat;b.inputs['Coat Roughness'].default_value=.05
+    if spec is not None:b.inputs['Specular IOR Level'].default_value=spec
+    if sheen:b.inputs['Sheen Weight'].default_value=sheen
+    if emit:b.inputs['Emission Color'].default_value=(*emit[0],1);b.inputs['Emission Strength'].default_value=emit[1]
+    if bump:
+        t=T.nodes.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=bump[0];t.inputs['Detail'].default_value=9;bp=T.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=bump[1];bp.inputs['Distance'].default_value=.02
+        T.links.new(t.outputs['Fac'],bp.inputs['Height']);T.links.new(bp.outputs['Normal'],b.inputs['Normal'])
+    return m
+def setm(o,m):o.data.materials.clear();o.data.materials.append(m);return o
+def world(col,strength=1.):
+    w=bpy.data.worlds.new('w');w.use_nodes=True;bg=w.node_tree.nodes['Background'];bg.inputs[0].default_value=(*col,1);bg.inputs[1].default_value=strength;bpy.context.scene.world=w;return bg
+_PQ={}
+def look(o,eye,tgt,roll=0.):
+    eye=Vector(eye);q=(Vector(tgt)-eye).to_track_quat('-Z','Y')@Quaternion((0,0,1),roll);p=_PQ.get(o.name)
+    if p is not None and p.dot(q)<0:q.negate()
+    _PQ[o.name]=q.copy();o.rotation_mode='QUATERNION';o.location=eye;o.rotation_quaternion=q
+def key(o,g,*paths):
+    for p in paths or('location','rotation_quaternion' if o.rotation_mode=='QUATERNION' else 'rotation_euler','scale'):o.keyframe_insert(p,frame=g)
+def camera(lens=85,ortho=None):
+    c=bpy.data.cameras.new('c');c.lens=lens;c.sensor_fit='HORIZONTAL';c.sensor_width=36
+    if ortho:c.type='ORTHO';c.ortho_scale=ortho
+    o=bpy.data.objects.new('c',c);bpy.context.scene.collection.objects.link(o);bpy.context.scene.camera=o;o.rotation_mode='QUATERNION';return o
+def area(loc,tgt,power,size,col=(1,1,1),sy=None,spread=None):
+    l=bpy.data.lights.new('l','AREA');l.energy=power;l.size=size;l.color=col
+    if sy:l.shape='RECTANGLE';l.size_y=sy
+    if spread:l.spread=spread
+    o=bpy.data.objects.new('l',l);bpy.context.scene.collection.objects.link(o);look(o,loc,tgt);return o
+def sun(d,energy,angle=1.,col=(1,1,1)):
+    l=bpy.data.lights.new('s','SUN');l.energy=energy;l.angle=radians(angle);l.color=col;o=bpy.data.objects.new('s',l);bpy.context.scene.collection.objects.link(o);look(o,(0,0,0),d);return o
+def orbit(tgt,dist,az,el):
+    a,e=radians(az),radians(el);return Vector(tgt)+Vector((sin(a)*cos(e),-cos(a)*cos(e),sin(e)))*dist
+RED=((.36,.02,.015),.18)
+def redball(r):
+    o=sphere(r);setm(o,M('dot',RED[0],RED[1],coat=1));return o
