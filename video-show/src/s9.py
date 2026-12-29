@@ -24,16 +24,22 @@ def japan(G0=221,G1=248):
         a=join(L[0]+L[1]);only(a);bpy.ops.object.transform_apply(location=True);a.data.materials.clear();a.data.materials.append(IN[r%3]);a.data.materials.append(WH)
         for p in a.data.polygons:p.material_index=0 if any(abs(a.data.vertices[p.vertices[0]].co.z-(z+j*.004))<.0012 or abs(a.data.vertices[p.vertices[0]].co.z-(z+j*.004+.004))<.0012 for j in(0,2,4)) and not any(abs(a.data.vertices[p.vertices[0]].co.z-(z+j*.004))<.0012 for j in(1,3)) else 1
         ROWS.append((a,y))
-    cam=camera(85)
+    cam=camera(85);w_=20.6*36/85;h_=w_*.75;pm,ptx=pipmat(emit=.6,rough=.7,back=(.80,.76,.66));V0,V1=.80,.20
+    PA=piece(((0,V0),(1,V1),(1,1),(0,1)),w_,h_,(0,-.3),.14);PB=piece(((0,0),(1,0),(1,V1),(0,V0)),w_,h_,(0,-.3),.14);setm(PA,pm);setm(PB,pm);CA,CB=Vector(PA.location),Vector(PB.location)
+    dv=Vector((w_,(V1-V0)*h_,0)).normalized();nv=Vector((-dv.y,dv.x,0));mid=Vector((0,-.3+((V0+V1)/2-.5)*h_,.22));kt=empty(mid);kt.rotation_euler=(0,0,math.atan2(dv.y,dv.x))
+    ST=M('hagane',(.80,.81,.83),.16,metal=1);BK=M('tsuka',(.02,.02,.025),.6);GDm=M('tsuba',(.55,.40,.16),.35,metal=1);n_=40;top=[(7.6*k/n_,.10*sin(pi*k/n_)+.085*(1-(k/n_)**6)) for k in range(n_+1)];botm=[(7.6*k/n_,.10*sin(pi*k/n_)-.085*(1-(k/n_)**6)) for k in range(n_+1)]
+    kb=prism(botm+top[::-1],.022);setm(kb,ST);kb.parent=kt;kg=disc(.24,(-.02,0,-.01),28,.045);setm(kg,GDm);kg.parent=kt;kh=bars([((-1.75,0),(-.12,0))],.15,.07,-.02);setm(kh,BK);kh.parent=kt
     for g in range(G0-6,G1+6):
-        b=g/SPB;s=back((b-15.96)/.42,1.6) if b>15.96 else 0.;SUN.scale=(max(s,.001),max(s,.001),1);key(SUN,g,'scale')
+        b=g/SPB;sl=-13+26*cl((b-15.97)/.26);kt.location=mid+dv*(sl-3.8);key(kt,g,'location');sp=.22*eo((b-16.1)/.3)+11*cl((b-16.4)/.5)**2
+        PA.location=CA+nv*sp+dv*sp*.35;PB.location=CB-nv*sp-dv*sp*.35;PA.rotation_euler=(0,0,.03*sp);PB.rotation_euler=(0,0,-.03*sp);key(PA,g,'location','rotation_euler');key(PB,g,'location','rotation_euler')
+        s=back((b-16.05)/.42,1.6) if b>16.05 else 0.;SUN.scale=(max(s,.001),max(s,.001),1);key(SUN,g,'scale')
         for i,o in enumerate(CH):
-            u=(b-(16.12+.22*i))/.2;v=eo(u) if u>0 else 0.;o.scale=(1.35-.35*v,1.35-.35*v,1) if u>0 else (.001,.001,1);o.location.z=.04+.6*(1-v);key(o,g,'scale','location')
+            u=(b-(16.5,16.64,16.78,16.92)[i])/.2;v=eo(u) if u>0 else 0.;o.scale=(1.35-.35*v,1.35-.35*v,1) if u>0 else (.001,.001,1);o.location.z=.04+.6*(1-v);key(o,g,'scale','location')
         for r,(a,y) in enumerate(ROWS):
             u=(b-(16.94+.07*r))/.34;a.location.y=-(3.6+r*.2)*(1-back(u,1.3)) if u>0 else -(3.6+r*.2);key(a,g,'location')
         u=(b-17.5)/.16;v=eo(u) if u>0 else 0.;hk.scale=(1.5-.5*v,1.5-.5*v,1) if u>0 else (.001,.001,1);hk.location.z=.035+.5*(1-v);hk.rotation_euler=(0,0,radians(-4));key(hk,g,'scale','location')
-        look(cam,(.25*sm((b-16)/2)-.1,-.35,20.6-.9*cl((b-16)/2)),(-.1+.25*sm((b-16)/2),-.3,0));key(cam,g)
-    print('BUILT japan',flush=True);return render(S,G0,G1,None,'jpn')
+        d_=.2*sm((b-16.1)/1.5);e_=Vector((d_,-.3,20.6-.9*cl((b-16.1)/1.5)));t_=Vector((d_,-.299,0));v=cl((b-17.58)/.42)**2.4;look(cam,lerp(e_,(.95,.62,1.25),v),lerp(t_,(.95,.621,0),v));key(cam,g)
+    print('BUILT japan',flush=True);return render(S,G0,G1,lambda g:pipset(ptx,'fra',g),'jpn')
 def china(G0=248,G1=276):
     S=reset();setup(S);gworld((.03,.02,.02),1.,(1.,.82,.6),.55);setm(plane(80),M('lacquer',(.25,.008,.006),.36,coat=.3,bump=(3,.05)))
     GD=M('gold',(.93,.60,.17),.34,metal=1,bump=(90,.12));JADE=M('jade',(.05,.30,.16),.2,coat=1)
@@ -60,7 +66,7 @@ def china(G0=248,G1=276):
             u=(b-(t-.14))/.2;v=eo(u) if u>0 else 0.;sc=1.3-.3*v+.05*hop((b-t-.06)/.25);o.scale=(sc,sc,1) if u>0 else (.001,.001,.001);o.location.z=1.4*(1-v);key(o,g,'scale','location')
         lat.location=Vector((.35*(b-18)+.25*sum(eo((b-t)/.3) for t in(18,18.75,19.5)),.1*(b-18),GZ))+sh;key(lat,g,'location')
         B.location=(2.98,-1.08,.24+9.*(1-cl((b-19.2)/.3))**2+.3*hop((b-19.5)/.3)+3.*cl((b-19.75)/.25)**2);key(B,g,'location')
-        u=sm((b-18)/2);look(cam,orbit((.1,0,0),15.4-.8*u,-12+10*u,63+4*u),(.1,0,0));key(cam,g)
-    print('BUILT china',flush=True);return render(S,G0,G1,None,'chn')
+        u=sm((b-18)/2);v=eo((b-18.0)/.75);camblend(cam,(.7,-.9,1.25),QDOWN,orbit((.1,0,0),15.4-.8*u,-12+10*u,63+4*u),(.1,0,0),v);key(cam,g)
+    print('BUILT china',flush=True);return render(S,G0,G1,None,'chn',mpost=8)
 for f,(a,b),t in((japan,(221,248),'jpn'),(china,(248,276),'chn')):
     if want(a,b,t) and f() is False:break

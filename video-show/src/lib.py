@@ -36,17 +36,50 @@ def setup(S,mblur=True,view='AgX - Medium High Contrast',bounces=None):
     except Exception as e:print('look',e)
     S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=95
 MARG=4
-def render(S,g0,g1,pre=None,tag='x'):
+def render(S,g0,g1,pre=None,tag='x',mpre=MARG,mpost=MARG):
     d=os.path.join(OUT,tag);os.makedirs(d,exist_ok=True);n=0
     for g in sorted(REQ):
-        if not g0-MARG<=g<g1+MARG:continue
+        if not g0-mpre<=g<g1+mpost:continue
         p=os.path.join(d,f'{g:04d}.jpg')
         if os.path.exists(p):continue
         if time.time()-T0>LIM:print('LIMIT at',tag,g,flush=True);return False
         if pre:pre(g)
         S.frame_set(g);S.render.filepath=p;bpy.ops.render.render(write_still=True);n+=1
     print('DONE',tag,g0,g1,n,round(time.time()-T0,1),flush=True);return True
-def want(g0,g1,tag='x'):return any(g0-MARG<=g<g1+MARG and not os.path.exists(os.path.join(OUT,tag,f'{g:04d}.jpg')) for g in REQ)
+def want(g0,g1,tag='x',mpre=MARG,mpost=MARG):return any(g0-mpre<=g<g1+mpost and not os.path.exists(os.path.join(OUT,tag,f'{g:04d}.jpg')) for g in REQ)
+def fpath(tag,g):                                   # the frame of another scene, or the nearest one that exists (freeze)
+    d=os.path.join(OUT,tag)
+    for k in list(range(0,90))+[-i for i in range(1,60)]:
+        p=os.path.join(d,f'{g-k:04d}.jpg')
+        if os.path.exists(p):return p
+    return None
+def pipmat(emit=.6,rough=.55,window=False,coat=0.,back=None):   # a surface that shows another scene: as a print (UV) or as a window onto it (screen space)
+    m=bpy.data.materials.new('pip');m.use_nodes=True;T=m.node_tree;P=T.nodes['Principled BSDF'];tx=T.nodes.new('ShaderNodeTexImage');tx.extension='EXTEND';P.inputs['Roughness'].default_value=rough
+    if window:tc=T.nodes.new('ShaderNodeTexCoord');T.links.new(tc.outputs['Window'],tx.inputs['Vector'])
+    if coat:P.inputs['Coat Weight'].default_value=coat;P.inputs['Coat Roughness'].default_value=.04
+    src=tx.outputs['Color']
+    if back is not None:
+        ge=T.nodes.new('ShaderNodeNewGeometry');mx=T.nodes.new('ShaderNodeMix');mx.data_type='RGBA';mx.inputs[7].default_value=(*back,1);T.links.new(ge.outputs['Backfacing'],mx.inputs[0]);T.links.new(tx.outputs['Color'],mx.inputs[6]);src=mx.outputs[2]
+        em=T.nodes.new('ShaderNodeMath');em.operation='SUBTRACT';em.inputs[0].default_value=1.;T.links.new(ge.outputs['Backfacing'],em.inputs[1]);ml=T.nodes.new('ShaderNodeMath');ml.operation='MULTIPLY';ml.inputs[1].default_value=emit;T.links.new(em.outputs[0],ml.inputs[0]);T.links.new(ml.outputs[0],P.inputs['Emission Strength']);m['emul']=ml.name
+    T.links.new(src,P.inputs['Base Color']);T.links.new(src,P.inputs['Emission Color'])
+    if back is None:P.inputs['Emission Strength'].default_value=emit
+    return m,tx
+def pipemit(m,v):
+    T=m.node_tree
+    if 'emul' in m.keys():T.nodes[m['emul']].inputs[1].default_value=v
+    else:T.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=v
+def pipset(tx,tag,g):
+    p=fpath(tag,g)
+    if p is None:return
+    old=tx.image;img=bpy.data.images.load(p,check_existing=True);tx.image=img
+    if old is not None and old!=img and old.users==0:bpy.data.images.remove(old)
+def quad(x0,y0,x1,y1,z=0.,uv=(0,0,1,1)):
+    me=bpy.data.meshes.new('q');me.from_pydata([(x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z)],[],[(0,1,2,3)]);u=me.uv_layers.new(name='UVMap')
+    for i,c in enumerate(((uv[0],uv[1]),(uv[2],uv[1]),(uv[2],uv[3]),(uv[0],uv[3]))):u.data[i].uv=c
+    o=bpy.data.objects.new('q',me);bpy.context.scene.collection.objects.link(o);return o
+def empty(loc=(0,0,0),parent=None):
+    e=bpy.data.objects.new('e',None);bpy.context.scene.collection.objects.link(e);e.location=loc;e.parent=parent;return e
+lerp=lambda a,b,u:Vector(a)+(Vector(b)-Vector(a))*u
 # ---------- geometry
 _cap={}
 def fnt(n):return bpy.data.fonts.load(os.path.join(FD,n),check_existing=True)
@@ -161,3 +194,18 @@ def gworld(dcol,ds,gcol,gs):
     b2=T.nodes.new('ShaderNodeBackground');b2.inputs[0].default_value=(*gcol,1);b2.inputs[1].default_value=gs;lp=T.nodes.new('ShaderNodeLightPath');mx=T.nodes.new('ShaderNodeMixShader')
     T.links.new(lp.outputs['Is Glossy Ray'],mx.inputs[0]);T.links.new(bg.outputs[0],mx.inputs[1]);T.links.new(b2.outputs[0],mx.inputs[2]);T.links.new(mx.outputs[0],T.nodes['World Output'].inputs['Surface']);bpy.context.scene.world=w
 def emis(m):return m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+
+QDOWN=Quaternion((1,0,0,0))
+def camblend(cam,e0,q0,e1,t1,v,roll=0.):            # from a pose locked onto a picture (e0,q0) into a normal look-at move, without the roll snapping
+    e1=Vector(e1);q1=(Vector(t1)-e1).to_track_quat('-Z','Y')@Quaternion((0,0,1),roll)
+    if q0.dot(q1)<0:q1.negate()
+    q=q0.slerp(q1,v);p=_PQ.get(cam.name)
+    if p is not None and p.dot(q)<0:q.negate()
+    _PQ[cam.name]=q.copy();cam.rotation_mode='QUATERNION';cam.location=lerp(e0,e1,v);cam.rotation_quaternion=q
+
+def piece(uv,w,h,c,z):                               # one cut-out part of a picture sheet (uv polygon), origin at its own centre
+    cu=sum(p[0] for p in uv)/len(uv);cv=sum(p[1] for p in uv)/len(uv);me=bpy.data.meshes.new('pc');me.from_pydata([((u-cu)*w,(v-cv)*h,0) for u,v in uv],[],[list(range(len(uv)))]);l=me.uv_layers.new(name='UVMap')
+    for i,p in enumerate(uv):l.data[i].uv=p
+    o=bpy.data.objects.new('pc',me);bpy.context.scene.collection.objects.link(o);o.location=(c[0]+(cu-.5)*w,c[1]+(cv-.5)*h,z);return o
+def torus(R,r,loc=(0,0,0),seg=64):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R,minor_radius=r,major_segments=seg,minor_segments=20,location=loc);o=bpy.context.object;bpy.ops.object.shade_smooth();return o
