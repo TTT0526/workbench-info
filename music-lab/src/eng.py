@@ -114,8 +114,8 @@ class Song:
         """real recordings mapped by pitch; notes (beat,dur,midi,vel)"""
         F=glob.glob(VS+folder+'/'+pat+'.wav');M={}
         for f in F:
-            m=re.search(r'_([A-G][#b]?-?\d)_v(\d)',os.path.basename(f))
-            if m:M.setdefault(n2m(m[1]),{}).setdefault(int(m[2]),[]).append(f)
+            m=re.search(r'_([A-G][#b]?-?\d)_(?:v(\d)|(mf|pp|ff|p|f)\b)',os.path.basename(f))
+            if m:M.setdefault(n2m(m[1]),{}).setdefault(int(m[2]) if m[2] else {'pp':1,'p':1,'mf':2,'f':3,'ff':3}[m[3]],[]).append(f)
         ks=sorted(M);o=np.zeros((s.N,2));assert ks,folder
         off=octoff(folder+pat,M)
         M={k+off:v for k,v in M.items()};ks=sorted(M)
