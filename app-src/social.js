@@ -22,22 +22,29 @@ const on=p=>!!p&&!!p.g&&now()-p.t<150000;
 /* 好友清单：名片加亲密度 */
 async function list(){const u=ME();const f=await q('GET','fs/'+u.uid)||{},ks=Object.keys(f).slice(0,60);D=(await Promise.all(ks.map(async k=>{const[p,i,b]=await Promise.all([q('GET','u/'+k).catch(()=>null),q('GET','pr/'+pid(u.uid,k)+'/i').catch(()=>0),q('GET','pr/'+pid(u.uid,k)+'/b').catch(()=>null)]);return{uid:k,p,i:i||0,b,since:f[k]}}))).filter(x=>x.p||(kill(x.uid),0));D.sort((a,b)=>on(b.p)-on(a.p)||b.i-a.i);return D}
 const reqs=async()=>(await Promise.all(Object.keys(N.fr).slice(0,30).map(async k=>({uid:k,p:await q('GET','u/'+k).catch(()=>null)})))).filter(x=>x.p||(q('DELETE','fr/'+ME().uid+'/'+x.uid).catch(()=>{}),0));
-const wipePair=(a,b)=>({['fs/'+a+'/'+b]:null,['fs/'+b+'/'+a]:null,['pr/'+pid(a,b)]:null,['nb/'+a+'/'+b]:null,['nb/'+b+'/'+a]:null});
+const wipePair=(a,b)=>({['fs/'+a+'/'+b]:null,['fs/'+b+'/'+a]:null,['pr/'+pid(a,b)]:null,['nb/'+a+'/'+b]:null,['nb/'+b+'/'+a]:null,['iv/'+a+'/'+b]:null,['iv/'+b+'/'+a]:null,['vs/'+pid(a,b)]:null});
 const kill=(k,bl)=>{const m=ME().uid;return q('PATCH','',{...wipePair(m,k),...(bl?{['bl/'+m+'/'+k]:true,['fr/'+m+'/'+k]:null}:{})})};
 const MAX=50;
-const api={on,now,list,look,reqs,kill,day,get shut(){return shut},reset(){shut=0},get me(){return me},get N(){return N},get inv(){return!!mem().inv},mem,card:()=>card(where()),max:MAX,
+/* 找人对战：对方每 15 秒看一次有没有人找，90 秒内有效 */
+const seen={};async function calls(){const u=ME();if(!u||shut||document.hidden||!off&&!me)return;const o=await q('GET','iv/'+u.uid)||{};for(const k in o){if(seen[k]===o[k])continue;seen[k]=o[k];if(now()-o[k]>90000){q('DELETE','iv/'+u.uid+'/'+k).catch(()=>{});continue}const p=await q('GET','u/'+k);if(p)ring(k,p)}}
+const esc=s=>String(s).replace(/[<>&"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function ring(k,p){const n=esc(Acct.nm?Acct.nm(p.n):p.n),hub=!APP.me,T=document.getElementById('title');if(new URLSearchParams(location.search).get('vs')===k||window.VSON===k){q('DELETE','iv/'+ME().uid+'/'+k).catch(()=>{});return}if(hub?document.getElementById('ui').hidden:APP.me.k!=='top'||!T||T.hidden||window.VSON){APP.toast(n+' 找你打陀螺，回岛上就能迎战',4200);delete seen[k];seen[k]=0;return}
+ let e=document.getElementById('ring');if(e)e.remove();e=document.createElement('div');e.id='ring';e.innerHTML=`<i style="background-image:url(${hub?'':'../'}av/${/^[a-z]+$/.test(p.c)?p.c:'gary'}.webp)"></i><p><b>${n}</b>找你打陀螺！</p><button class="y">迎战</button><button class="n">等一下</button>`;document.body.appendChild(e);const no=()=>{e.remove();q('DELETE','iv/'+ME().uid+'/'+k).catch(()=>{})};e.querySelector('.n').onclick=no;e.querySelector('.y').onclick=()=>{no();APP.go((hub?'':'../')+'gary-top/?vs='+k)};setTimeout(()=>e.remove(),40000)}
+const api={q,pid,DB,on,now,list,look,reqs,kill,day,get shut(){return shut},reset(){shut=0},get me(){return me},get N(){return N},get inv(){return!!mem().inv},mem,card:()=>card(where()),max:MAX,
  async add(c){c=String(c).toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6||/[^A-Z2-9]/.test(c))return'好友码是 6 个字，检查一下';const m=ME().uid;if(me&&c===me.k)return'这是你自己的码，要填朋友的';const k=await q('GET','fc/'+c);if(!k)return'找不到这个码，再问一次朋友';if(D&&D.some(x=>x.uid===k))return'你们已经是好友了';if(D&&D.length>=MAX)return'好友满了，最多 '+MAX+' 个';if(N.fr[k]){await api.yes(k);return'';}try{await q('PUT','fr/'+k+'/'+m,T)}catch(e){if(e.net)throw e;return'现在不能加这个人'}return''},
  yes(k){const m=ME().uid;return q('PATCH','',{['fs/'+m+'/'+k]:T,['fs/'+k+'/'+m]:T,['fr/'+m+'/'+k]:null})},no:k=>q('DELETE','fr/'+ME().uid+'/'+k),
  async room(k){const r=await q('GET','pr/'+pid(ME().uid,k))||{};if(N.nb[k]){delete N.nb[k];q('DELETE','nb/'+ME().uid+'/'+k).catch(()=>{})}return r},
  /* 发一句：同一天前 10 句各加 1 亲密度；超过 40 句删掉最旧的 */
  say(k,w,room){const m=ME().uid,P='pr/'+pid(m,k),u={[P+'/c/'+id()]:{f:m,k:w,t:T},['nb/'+k+'/'+m]:T};const d=day();let up=0;mem(s=>{if(s.d!==d){s.d=d;s.s={};s.hc=0}s.s=s.s||{};if((s.s[k]||0)<10){s.s[k]=(s.s[k]||0)+1;up=1}});if(up)u[P+'/i']=(room.i||0)+1;const c=Object.entries(room.c||{}).sort((a,b)=>a[1].t-b[1].t);for(const[x]of c.slice(0,Math.max(0,c.length-39)))u[P+'/c/'+x]=null;return q('PATCH','',u)},
  gift(k,g,n,room){const m=ME().uid,P='pr/'+pid(m,k),u={[P+'/g/'+id()]:{f:m,k:g,t:T},[P+'/i']:(room.i||0)+n,['nb/'+k+'/'+m]:T};if(g==='heart')u[P+'/h/'+m]=day();return q('PATCH','',u)},
+ /* 找他打陀螺：聊天里留一张战帖，对方在线会跳出来 */
+ call(k){const m=ME().uid;return q('PATCH','',{['iv/'+k+'/'+m]:T,['nb/'+k+'/'+m]:T,['pr/'+pid(m,k)+'/c/'+id()]:{f:m,k:'d0',t:T}})},
  take(k,g){return q('DELETE','pr/'+pid(ME().uid,k)+'/g/'+g)},
  bond(k,b){const m=ME().uid;return q('PATCH','',{['pr/'+pid(m,k)+'/b']:b,['nb/'+k+'/'+m]:T})},
  hide(v){mem(s=>{s.inv=v?1:0});return card(where(),1)},title(b){mem(s=>{if(b)s.b=b;else delete s.b});return card(where(),1)},
  async blocked(){return Promise.all(Object.keys(await q('GET','bl/'+ME().uid)||{}).slice(0,30).map(async k=>({uid:k,p:await q('GET','u/'+k).catch(()=>null)})))},unblock:k=>q('DELETE','bl/'+ME().uid+'/'+k),
  /* 删除账号时一起清干净 */
- async wipe(){const u=ME();if(!u||shut)return;const f=await q('GET','fs/'+u.uid)||{},s=mem(),o={['u/'+u.uid]:null};for(const k in f)Object.assign(o,wipePair(u.uid,k));for(const n of Object.keys(await q('GET','fr/'+u.uid)||{}))o['fr/'+u.uid+'/'+n]=null;for(const n of Object.keys(await q('GET','bl/'+u.uid)||{}))o['bl/'+u.uid+'/'+n]=null;const k=(me&&me.k)||s.k;if(k)o['fc/'+k]=null;await q('PATCH','',o);R.del('gsoc')}};
+ async wipe(){const u=ME();if(!u||shut)return;const f=await q('GET','fs/'+u.uid)||{},s=mem(),o={['u/'+u.uid]:null};for(const k in f)Object.assign(o,wipePair(u.uid,k));for(const n of Object.keys(await q('GET','iv/'+u.uid).catch(()=>null)||{}))o['iv/'+u.uid+'/'+n]=null;for(const n of Object.keys(await q('GET','fr/'+u.uid)||{}))o['fr/'+u.uid+'/'+n]=null;for(const n of Object.keys(await q('GET','bl/'+u.uid)||{}))o['bl/'+u.uid+'/'+n]=null;const k=(me&&me.k)||s.k;if(k)o['fc/'+k]=null;await q('PATCH','',o);R.del('gsoc')}};
 window.SOC=api;
-const start=()=>{if(!window.Acct)return;setTimeout(beat,1800);setInterval(beat,60000);addEventListener('gary-acct',()=>{me=null;beat()});document.addEventListener('visibilitychange',()=>document.hidden?bye():beat());addEventListener('pagehide',bye)};
+const start=()=>{if(!window.Acct)return;setTimeout(beat,1800);setInterval(beat,60000);setInterval(()=>calls().catch(()=>{}),15000);setTimeout(()=>calls().catch(()=>{}),4500);addEventListener('gary-acct',()=>{me=null;beat()});document.addEventListener('visibilitychange',()=>document.hidden?bye():beat());addEventListener('pagehide',bye)};
 document.readyState==='complete'?start():addEventListener('load',start)})();

@@ -375,6 +375,50 @@
           },
           "$other": {
             ".validate": false
+          },
+          "w": {
+            "$x": {
+              ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && $a < $b && root.child('fs').child($a).child($b).exists() && root.child('fs').child($b).child($a).exists() && $x === auth.uid",
+              ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() + 1 : newData.val() === 1)"
+            }
+          }
+        }
+      }
+    },
+    "iv": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$from": {
+          ".write": "auth != null && ((auth.uid === $from && (!newData.exists() || root.child('fs').child($uid).child($from).exists())) || (auth.uid === $uid && !newData.exists()))",
+          ".validate": "newData.val() === now"
+        }
+      }
+    },
+    "vs": {
+      "$a": {
+        "$b": {
+          ".read": "auth != null && (auth.uid === $a || auth.uid === $b)",
+          ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && !newData.exists()",
+          "$x": {
+            ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && $a < $b && $x === auth.uid && (!newData.exists() || (root.child('fs').child($a).child($b).exists() && root.child('fs').child($b).child($a).exists()))",
+            "s": {
+              ".validate": "newData.hasChildren(['d','t'])",
+              "d": {
+                ".validate": "newData.isString() && newData.val().length <= 600"
+              },
+              "t": {
+                ".validate": "newData.val() === now"
+              },
+              "$other": {
+                ".validate": false
+              }
+            },
+            "q": {
+              ".validate": "newData.isString() && newData.val().length <= 2600"
+            },
+            "$other": {
+              ".validate": false
+            }
           }
         }
       }
