@@ -1,0 +1,23 @@
+/* 高级衣服的专属特效：脚下的光阵、往上飘的粒子、背后的光。贴着身体，不挡路。 */
+import * as T from 'three';
+const N=110;
+/* s=粒子样子 0 圆光 1 火苗 2 雪花 3 花瓣 4 星星 5 电；a、b=颜色；v=上升速度；n=多少；d=光阵样子 */
+const FX={moto:{s:1,a:0xff7a1a,b:0xffd86a,v:1.3,n:.35,d:0},gold:{s:4,a:0xffc53d,b:0xfff3b0,v:1,n:.5,d:1},gal:{s:4,a:0x8a6aff,b:0x7af0ff,v:.8,n:.7,d:2},drag:{s:1,a:0xffb02a,b:0xff4a1a,v:1.5,n:.6,d:1},lava:{s:1,a:0xff3a0a,b:0xffb02a,v:2,n:.9,d:3},neon:{s:0,a:0x3af0ff,b:0xff4ad8,v:1.2,n:.6,d:2},samu:{s:3,a:0xff8ab0,b:0xffd8e6,v:.55,n:.7,d:1},frost:{s:2,a:0xffffff,b:0x9ae4ff,v:.5,n:.8,d:2},reap:{s:0,a:0x8a3aff,b:0x3a1a6a,v:1.1,n:.8,d:3},mech:{s:5,a:0x3ad0ff,b:0xeaffff,v:1.6,n:.6,d:2},angel:{s:4,a:0xfff0b0,b:0xffffff,v:1,n:.9,d:4},voidk:{s:0,a:0xb030ff,b:0xff5ae0,v:1.6,n:1,d:3}};
+export const has=x=>!!FX[x];
+export function makeGlow(){
+ const g=new T.Group(),geo=new T.BufferGeometry(),P=new Float32Array(N*3),C=new Float32Array(N*4),Z=new Float32Array(N),L=[...Array(N)].map(()=>({l:0}));for(const[n,a,k]of[['position',P,3],['aC',C,4],['aS',Z,1]]){const b=new T.BufferAttribute(a,k);b.setUsage(T.DynamicDrawUsage);geo.setAttribute(n,b)}
+ const pm=new T.ShaderMaterial({uniforms:{h:{value:800},s:{value:0}},vertexShader:'attribute vec4 aC;attribute float aS;varying vec4 c;varying float r;uniform float h;void main(){c=aC;r=position.x*3.+position.y*2.;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=aS*h/-p.z;}',
+ fragmentShader:`varying vec4 c;varying float r;uniform float s;void main(){vec2 q=gl_PointCoord*2.-1.;float co=cos(r),si=sin(r);vec2 k=s>2.5&&s<3.5||s>1.5&&s<2.5?mat2(co,-si,si,co)*q:q;float a;
+ if(s<.5)a=smoothstep(1.,0.,length(q));else if(s<1.5){q.y+=.2;q.x*=1.+max(0.,-q.y)*1.6;a=smoothstep(.75,.1,length(q));}else if(s<2.5){float n=atan(k.y,k.x);a=smoothstep(.14,.02,abs(sin(n*3.))*length(k))*smoothstep(1.,.85,length(k));a=max(a,smoothstep(.3,.05,length(k)));}else if(s<3.5){k.x*=1.9;k.y+=k.x*k.x*.35;a=smoothstep(.72,.55,length(k));}else if(s<4.5){a=smoothstep(.9,.0,abs(q.x)*abs(q.y)*14.+length(q)*.75);}else a=smoothstep(.16,.02,abs(q.x-.35*sign(sin(q.y*7.+r))*abs(fract(q.y*1.6)-.5)))*step(abs(q.y),.95);
+ gl_FragColor=vec4(c.rgb,c.a*a);}`,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+ const pt=new T.Points(geo,pm);pt.frustumCulled=false;pt.renderOrder=4;
+ const dm=new T.ShaderMaterial({uniforms:{t:{value:0},a:{value:new T.Color()},b:{value:new T.Color()},d:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec2 u;uniform float t,d;uniform vec3 a,b;float R(float r,float c,float w){return smoothstep(w,w*.25,abs(r-c));}void main(){float r=length(u),n=atan(u.y,u.x);float k=smoothstep(1.,.1,r)*.34;k+=R(r,.78,.035)*.9;float m=n+t*.9,q=n-t*1.3;
+ if(d>.5&&d<1.5)k+=R(r,.62,.03)*step(.35,fract(m*1.9099))+R(r,.7,.05)*step(.8,fract(q*3.8197));else if(d<.5)k*=.75;else if(d<2.5)k+=R(r,.6+.07*abs(fract(m*.9549)*2.-1.),.03)+R(r,.38,.025)*step(.5,fract(q*1.2732));else if(d<3.5)k+=smoothstep(.5,1.,sin(n*5.+r*9.-t*5.))*smoothstep(.8,.35,r)*.8;else k+=pow(abs(cos(m*4.)),9.)*smoothstep(.8,.2,r)*.8+R(r,.55,.03);
+ gl_FragColor=vec4(mix(a,b,smoothstep(.3,.9,r)),k*(.75+.15*sin(t*4.))*smoothstep(1.,.86,r));}`,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+ const disc=new T.Mesh(new T.PlaneGeometry(1.75,1.75),dm);disc.rotation.x=-Math.PI/2;disc.position.y=.035;disc.renderOrder=2;g.add(disc,pt);g.visible=false;
+ const ca=new T.Color(),cb=new T.Color();let cur='',i=0,acc=0;
+ return{g,tick(dt,x,o,y,run,h){const f=FX[x];g.visible=!!f;if(!f)return;if(cur!==x){cur=x;pm.uniforms.s.value=f.s;dm.uniforms.a.value.set(f.a);dm.uniforms.b.value.set(f.b);dm.uniforms.d.value=f.d;ca.set(f.a);cb.set(f.b);L.forEach(p=>p.l=0)}
+  g.position.set(o.x,0,o.z);dm.uniforms.t.value+=dt;disc.position.y=(y||0)+.04;disc.visible=y>-50;if(h)pm.uniforms.h.value=h;acc+=dt*(run?62:44)*f.n;
+  while(acc>1){acc--;const k=i=(i+1)%N,p=L[k],a=Math.random()*6.283,r=.3+Math.random()*.42;p.l=p.m=.7+Math.random()*.7;P[k*3]=Math.cos(a)*r;P[k*3+1]=o.y+(f.s===3||f.s===2?.5+Math.random()*1.2:.05+Math.random()*.5);P[k*3+2]=Math.sin(a)*r;p.vx=(Math.random()-.5)*.4;p.vy=(f.s===3||f.s===2?-.35:f.v*(.5+Math.random()*.6));p.vz=run?1.4+Math.random():(Math.random()-.5)*.3;p.z=(f.s===4||f.s===2?.17:f.s===5?.24:.13)*(.6+Math.random()*.8);const q=Math.random()<.5?ca:cb;C[k*4]=q.r;C[k*4+1]=q.g;C[k*4+2]=q.b}
+  for(let k=0;k<N;k++){const p=L[k];if(p.l<=0){Z[k]=0;C[k*4+3]=0;continue}p.l-=dt;const q=Math.max(0,p.l/p.m);P[k*3]+=(p.vx+Math.sin(p.l*7+k)*.25)*dt;P[k*3+1]+=p.vy*dt;P[k*3+2]+=p.vz*dt;Z[k]=p.z*(.4+.6*q);C[k*4+3]=Math.min(1,q*2.2)*.85}for(const n of['position','aC','aS'])geo.attributes[n].needsUpdate=true}}}

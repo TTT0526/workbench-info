@@ -33,7 +33,7 @@ const dot=()=>{const a=document.querySelector('.aHome');if(a)a.classList.add('do
 function toast(h,ms=3200){let e=document.getElementById('aToast');if(!e){e=document.createElement('div');e.id='aToast';document.body.appendChild(e);void e.offsetWidth}e.innerHTML=h;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms)}
 /* 离开画面：橘色圆圈收起来，再去下一个地方 */
 function go(u){let e=document.getElementById('aGo');if(!e){e=document.createElement('div');e.id='aGo';document.body.appendChild(e)}e.className='';void e.offsetWidth;e.className='on';setTimeout(()=>location.href=u,430)}
-window.APP={raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearchParams(location.search).has('new'),
+window.APP={PAY,raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearchParams(location.search).has('new'),
  prog,claim,up(a,b){if(b>=SHOP&&a<SHOP){dot();return['<b>🛍️ 商店开门了！</b>回街上看看，有见面礼']}return[]},
  gate(w){if(!window.HOW)return;HOW.xp(w)}};
 

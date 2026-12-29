@@ -4,16 +4,45 @@ import * as T from './gary/three.module.min.js';
 export * from './gary/three.module.min.js';
 const C=T.ShaderChunk,rep=(s,a,b)=>{if(!s.includes(a))throw Error('fx '+a);return s.replace(a,()=>b)};
 /* 细节：vO 是物体自己的坐标（算上缩放），所以会动的东西花纹不会滑 */
-const VP=`varying vec3 vO;\n`,VM=`
+const VP=`varying vec3 vO;
+#if defined(KSKIN)||defined(KHAIR)||defined(KFUR)||defined(KCLOTH)||defined(KSHOE)
+#define KP
+attribute vec3 kP;
+#endif
+`,VM=`
 	{vec3 oS=vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));
 	#ifdef USE_INSTANCING
 	oS*=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
 	#endif
-	vO=position*oS;}`;
+	vO=position*oS;}
+#ifdef KP
+	vO=kP;
+#endif`;
 const FP=`varying vec3 vO;
+vec3 vO0;
 float gN(vec3 p){return sin(p.x*1.1+sin(p.y*1.7+p.z*.6)*1.3)*sin(p.z*1.3+sin(p.x*.9+1.7)*1.4+p.y*.8);}
+vec3 gB(vec3 n,float h,float k){vec3 px=dFdx(vO0),py=dFdy(vO0),r1=cross(py,n),r2=cross(n,px);float d=dot(px,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*n-k*g);}
 float gH(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 `;
+/* 角色的材质：皮肤、头发、布料、皮毛、鞋子各有各的做法 */
+const FK=`
+	vO0=-vViewPosition;float gW=length(fwidth(vO)),gK=1.-smoothstep(.12,.6,gW*14.);
+	#ifdef KSKIN
+	{float b=gN(vO*2.1)*.5+gN(vO*5.+2.)*.5;diffuseColor.rgb*=vec3(1.+b*.035,1.-b*.02,1.-b*.045);float p=gN(vO*62.)*gK;diffuseColor.rgb*=1.+p*.022;}
+	#endif
+	#ifdef KHAIR
+	{float a=sin(vO.x*34.+gN(vO*3.)*3.)*.5+sin(vO.x*71.+vO.z*47.+gN(vO*6.)*2.)*.5;a*=1.-smoothstep(.1,.5,gW*9.);diffuseColor.rgb*=1.+a*.3+gN(vO*3.3)*.12;normal=gB(normal,a*.005,1.);}
+	#endif
+	#ifdef KFUR
+	{float a=0.;vec3 q=vO*vec3(24.,10.,24.);a=gN(q)*.6+gN(q*2.1+3.)*.4;a*=1.-smoothstep(.12,.6,gW*7.);diffuseColor.rgb*=1.+a*.2+gN(vO*2.7)*.08;}
+	#endif
+	#ifdef KCLOTH
+	{float w=sin((vO.x+vO.z)*88.)*sin(vO.y*88.);w*=1.-smoothstep(.12,.5,gW*24.);float f=gN(vO*vec3(2.6,1.5,2.6)+gN(vO*1.3)*1.6);
+	normal=gB(normal,f*.02,1.);diffuseColor.rgb*=1.+w*.06+f*.05;}
+	#endif
+	#ifdef KSHOE
+	{float f=gN(vO*5.);normal=gB(normal,f*.004,1.);diffuseColor.rgb*=1.+f*.05;}
+	#endif`;
 const F1=`
 	float gY=dot(viewMatrix[1].xyz,normal);
 	#if !defined(USE_SKINNING)&&!defined(USE_MAP)
@@ -37,6 +66,15 @@ const F2=`
 	reflectedLight.directDiffuse*=tint;reflectedLight.indirectDiffuse*=tint;
 	float fr=1.-saturate(dot(normal,normalize(vViewPosition)));fr*=fr*fr;
 	float flat_=smoothstep(.93,.995,gY);
+	#ifdef KSKIN
+	/* 光透过皮肤：明暗交界带一点红，边缘像水蜜桃 */
+	reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(.62,.13,.05)*smoothstep(.05,.45,lv)*smoothstep(1.25,.45,lv)*.55;reflectedLight.indirectDiffuse*=vec3(1.07,1.,.97);
+	reflectedLight.directDiffuse+=fr*vec3(1.,.72,.55)*(diffuseColor.rgb*.6+.04)*.5;
+	#endif
+	#if defined(KCLOTH)||defined(KFUR)||defined(KHAIR)
+	/* 布和毛的绒边 */
+	{float fz=1.-saturate(dot(normal,normalize(vViewPosition)));reflectedLight.directDiffuse+=pow(fz,2.2)*(diffuseColor.rgb*.9+.035)*(.25+.5*min(lv,1.2));}
+	#endif
 	reflectedLight.directDiffuse+=fr*(1.-flat_)*smoothstep(-.35,.6,gY)*(diffuseColor.rgb*.75+.05)*vec3(1.05,1.,.95)*min(lv,1.4);
 	#ifdef USE_ENVMAP
 	reflectedLight.indirectSpecular*=(.55+.45*fr)*(1.-.7*flat_*step(.55,roughnessFactor))*clamp(lv*1.1,.25,1.2);
@@ -44,7 +82,7 @@ const F2=`
 	}`;
 for(const k of['standard','physical']){const L=T.ShaderLib[k];
  L.vertexShader=rep(rep(L.vertexShader,'void main() {',VP+'void main() {'),'#include <fog_vertex>','#include <fog_vertex>'+VM);
- L.fragmentShader=rep(rep(rep(L.fragmentShader,'void main() {',FP+'void main() {'),'#include <normal_fragment_maps>','#include <normal_fragment_maps>'+F1),'#include <lights_fragment_end>','#include <lights_fragment_end>'+F2)}
+ L.fragmentShader=rep(rep(rep(L.fragmentShader,'void main() {',FP+'void main() {'),'#include <normal_fragment_maps>','#include <normal_fragment_maps>'+FK+F1),'#include <lights_fragment_end>','#include <lights_fragment_end>'+F2)}
 /* 环境图只拿来反光，不加亮整个场景 */
 C.lights_fragment_maps=rep(C.lights_fragment_maps,'iblIrradiance += getIBLIrradiance( geometryNormal );','');
 /* 调色：颜色更饱满，暗部干净 */

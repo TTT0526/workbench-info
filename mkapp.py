@@ -16,6 +16,9 @@ for g in GS:
     p=f'{OUT}/{g}/index.html';s=R(p)
     if g=='gary':# 软衣摆和披风
         s=rp(s,"P.mixer.update(dt);motion(dt);","P.mixer.update(dt);motion(dt);P.mixer.late(rig,st==='run'&&rideT<=0?gary.position.y:rideT>0?-99:0);")
+        s=rp(s,"rideT>0?-99:0);if(P.hats","rideT>0?-99:0);GLOW.tick(dt,rig.visible&&gary.visible&&OUT[cur('out')]?OUT[cur('out')].x:'',gary.position,rideT>0?-99:0,st==='run',innerHeight*R.getPixelRatio()/(2*Math.tan(cam.fov*Math.PI/360)));if(P.hats")
+        s=rp(s,"import {GLTFLoader} from './GLTFLoader.js';","import {GLTFLoader} from './GLTFLoader.js';\nimport {makeGlow} from '../glow.js';")
+        s=rp(s,"gary.add(rig);scene.add(gary);","gary.add(rig);scene.add(gary);const GLOW=makeGlow();scene.add(GLOW.g);")
         s=rp(s,"h.cape('hero')",'h.cape()')
         s=rp(s,"c.shell.visible=false;H.add(c.shell);sh(c.shell)}","c.shell.visible=false;c.shell.userData.cloth='skirt';H.add(c.shell);sh(c.shell)}")
         s=rp(s,"+Math.sin(x*11)*.035*v)}e.geometry.computeVertexNormals();return e}","+Math.sin(x*11)*.035*v)}e.geometry.computeVertexNormals();e.userData.cloth='cape';return e}")
