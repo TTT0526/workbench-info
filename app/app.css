@@ -1,0 +1,43 @@
+:root{--f:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+#aToast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:98;transform:translate(-50%,30px);opacity:0;transition:.25s;pointer-events:none;background:#2f2118;color:#fff;font:800 15px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;border-radius:16px;padding:12px 18px;width:max-content;max-width:86vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}#aToast.on{opacity:1;transform:translate(-50%,0)}
+#aGo{position:fixed;inset:0;z-index:99;pointer-events:none;background:radial-gradient(circle at 50% 45%,#ffb03a,#f0641e);clip-path:circle(0 at 50% 50%)}#aGo.on{animation:aGo .42s ease-in forwards;pointer-events:auto}@keyframes aGo{to{clip-path:circle(120% at 50% 50%)}}
+/* ---------- 每个游戏的首页：同一套排版 ---------- */
+.inapp{--h:44px}
+.inapp nav.gms{position:static!important;margin:0!important;display:block!important}
+.inapp .aHome{position:fixed!important;left:calc(12px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));z-index:6;width:var(--h);height:var(--h);padding:0!important;display:grid!important;place-items:center;border-radius:15px!important;background:#fffaf0!important;color:#2f2620!important;box-shadow:0 4px 0 rgba(0,0,0,.26)!important;pointer-events:auto!important;text-decoration:none}
+.inapp .aHome:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.26)!important}
+.inapp .aHome svg{width:25px;height:25px}.inapp .aHome span{display:none}
+.inapp .aHome svg,.inapp #row svg,.inapp #trow svg,.inapp #hq svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.inapp .aHome.dot:after{content:'';position:absolute;right:-4px;top:-4px;width:13px;height:13px;border-radius:50%;background:#e5372f;border:2px solid #fff}
+.inapp #bank,.inapp #tbank,.inapp[data-g=gate] #bk{left:calc(66px + env(safe-area-inset-left))!important;top:calc(10px + env(safe-area-inset-top))!important;height:var(--h);display:inline-flex!important;align-items:center;box-sizing:border-box}
+.inapp #title #mute,.inapp #tmute{position:absolute!important;right:12px!important;top:calc(10px + env(safe-area-inset-top))!important;width:var(--h)!important;height:var(--h)!important;margin:0!important;border-radius:15px!important}
+.inapp #stn{left:auto!important;right:66px;transform:none!important;top:calc(10px + env(safe-area-inset-top))!important;height:var(--h);display:flex;align-items:center;box-sizing:border-box}
+.inapp #title{padding-top:calc(66px + env(safe-area-inset-top))!important}
+/* 大按钮下面那排：三个一样宽 */
+.inapp .hwr{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px!important;width:min(100%,370px);margin:14px auto 0!important}
+.inapp .hwr button{height:44px!important;padding:0 4px!important;border-radius:14px!important;font-size:14px!important;background:#fffaf0!important;color:#2f2620!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important;white-space:nowrap}
+.inapp .hwr button.l{background:#3a2a52!important;color:#fff!important}.inapp .hwr button.m{background:#e2413f!important;color:#fff!important}
+/* 最底：图标栏 */
+.inapp #row,.inapp #trow{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:0!important;width:min(100%,370px);margin:14px auto 0!important;background:rgba(255,250,240,.97);border-radius:20px;padding:5px 4px;box-shadow:0 4px 0 rgba(0,0,0,.16),0 10px 22px rgba(0,0,0,.18);box-sizing:border-box}
+.inapp #row button,.inapp #trow button{background:none!important;box-shadow:none!important;border:0;border-radius:14px;height:52px;padding:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:800 12px/1 var(--f)!important;color:#5a4a3c!important;position:relative;min-width:0}
+.inapp #row button:active,.inapp #trow button:active{background:#f1e7d6!important}.inapp #row button[hidden],.inapp #row #btu,.inapp #trow #thow{display:none!important}
+.inapp #row svg,.inapp #trow svg{width:25px;height:25px}
+.inapp #row .dot:after,.inapp #trow .dot:after{right:calc(50% - 21px)!important;top:3px!important;width:11px!important;height:11px!important}
+.inapp .go{border-radius:22px}
+@media(orientation:portrait) and (min-height:640px){.inapp:not([data-g=run]) #title{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.inapp #row,.inapp #trow{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-width:450px;margin:0 auto!important}}
+/* 跑酷 */
+.inapp #hq{display:grid!important;grid-template-columns:repeat(5,1fr);gap:7px!important;width:min(100%,370px);margin:10px auto 0!important}
+.inapp #hq button,.inapp #hq #lbb{position:relative!important;inset:auto!important;width:auto!important;height:52px!important;min-width:0;border:0;padding:0!important;margin:0!important;border-radius:15px!important;background:#fffaf0!important;color:#3a2f28!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:auto;transform:none!important}
+.inapp #hq svg{width:23px;height:23px;stroke:currentColor}.inapp #hq small{font:800 11.5px/1 var(--f);color:#5a4a3c;position:static;background:none;padding:0;transform:none}
+.inapp .ent small{font-size:12px}
+.inapp #card:has(#cb:not([hidden])) .aHome{position:static!important;width:auto;height:40px;margin:10px auto 0;padding:0 18px!important;display:inline-flex!important;gap:7px;font:900 14.5px/1 var(--f)}.inapp #card:has(#cb:not([hidden])) .aHome span{display:inline}
+.inapp #card p#abp{margin-top:auto;border-radius:15px;max-width:min(100%,370px);box-sizing:border-box}.inapp #card button#go{margin-top:10px}
+.inapp #mute{width:44px;height:44px;border-radius:15px}
+/* 守城：同样的位置，保留中世纪的皮和铜 */
+.inapp[data-g=gate] .aHome,.inapp[data-g=gate] #title #mute{background:linear-gradient(#5f4122,#3a2410)!important;color:#f6e2b4!important;border:2px solid #a07c40!important;border-radius:9px!important;box-shadow:0 3px 0 #1c1008!important;box-sizing:border-box}
+.inapp[data-g=gate] #bgm{display:none!important}.inapp[data-g=gate] #nv{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:min(390px,100%)}.inapp[data-g=gate] #nv button{padding:12px 4px;font-size:15px;white-space:nowrap}
+.inapp[data-g=gate] .aLvs{display:none}
+/* 还锁着的按钮 */
+.inapp .aLk{opacity:1!important;filter:grayscale(1)}.inapp .aLk>*{opacity:.3}.inapp .hwr .aLk{color:rgba(47,38,32,.35)!important;background:#e9dfcd!important}
+.inapp .aLk:before{content:'🔒 ' attr(data-lk);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;font:900 11.5px/1 var(--f);color:#2f2620;background:#fff;border-radius:99px;padding:5px 7px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25)}.inapp .hwr button{position:relative}
+.inapp .hwr .aLk{font-size:0!important}
