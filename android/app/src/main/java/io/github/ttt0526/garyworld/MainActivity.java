@@ -225,7 +225,7 @@ public class MainActivity extends Activity {
             goneAt = now;
             open(gone < 3 ? HOME : "about:blank");
             if (gone >= 3) new AlertDialog.Builder(MainActivity.this).setTitle("画面打不开").setMessage("先关掉别的 App，再试一次。还是不行的话，去 Play 商店更新「Android System WebView」。进度不会不见。")
-                    .setCancelable(false).setPositiveButton("再试一次", (d, w) -> { gone = 0; web.loadUrl(HOME); }).setNegativeButton("离开", (d, w) -> finish()).show();
+                    .setCancelable(false).setPositiveButton("再试一次", (q, w) -> { gone = 0; web.loadUrl(HOME); }).setNegativeButton("离开", (q, w) -> finish()).show();
             return true;
         }
     }
