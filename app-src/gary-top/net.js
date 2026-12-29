@@ -27,9 +27,4 @@ export function guestSide(B,rd,o={}){B.g=1;let n=0,le=0,seq=0,H=[],dn=0,sn=0,ck=
   for(const e of out)if(e.p||e.e==='end')B.ev.push(e);return 1},
  ease(dt){const k=Math.exp(-dt*11);for(const p of B.L){p.ox=(p.ox||0)*k;p.oy=(p.oy||0)*k}}};
  function keep(i){const a=B.ev.splice(i);for(const e of a)if(e.e==='hit'){if(ck-lh>.1){lh=ck;B.ev.push(e)}}else if(e.e==='wall'||e.e==='dash'&&e.p===me)B.ev.push(e)}}
-/* 管道：s 是慢的（谁在、选什么、准备好没），q 是快的（每秒十几次的位置和操作） */
-export async function link(peer,cb){const me=Acct.user.uid,P='vs/'+SOC.pid(me,peer),u=x=>SOC.DB+'/'+P+'/'+x+'.json';let es=null,dead=0,fly=0,last='';const got=(k,v)=>{if(k==='s')cb.s(v&&v.d?{...J(v.d),t:v.t}:null);else if(k==='q'&&typeof v==='string')cb.q(J(v))};const J=x=>{try{return JSON.parse(x)}catch(e){return null}};
- await SOC.q('DELETE',P+'/'+me);const open=async()=>{if(dead)return;const t=await Acct.token();if(dead)return;es=new EventSource(u(peer)+'?auth='+encodeURIComponent(t));const f=e=>{const d=J(e.data);if(!d)return;const p=d.path.split('/').filter(Boolean);if(!p.length){const v=d.data||{};if(e.type==='patch'){for(const k in v)got(k,v[k])}else{got('s',v.s);got('q',v.q)}}else if(p.length===1)got(p[0],d.data);else if(p[0]==='s')SOC.q('GET',P+'/'+peer+'/s').then(v=>got('s',v)).catch(()=>{})};es.addEventListener('put',f);es.addEventListener('patch',f);const re=()=>{es.close();setTimeout(open,1200)};es.addEventListener('auth_revoked',re);es.addEventListener('cancel',re);es.onerror=()=>{if(es.readyState===2)re()}};await open();
- return{slow(o){last=JSON.stringify(o);return SOC.q('PUT',P+'/'+me+'/s',{d:last,t:{'.sv':'timestamp'}})},
-  async fast(x){if(fly>3||dead)return;fly++;try{const t=await Acct.token();await fetch(u(me+'/q')+'?print=silent&auth='+encodeURIComponent(t),{method:'PUT',body:JSON.stringify(x),cache:'no-store'})}catch(e){}finally{fly--}},
-  close(){if(dead)return;dead=1;if(es)es.close();SOC.q('DELETE',P+'/'+me,undefined,1).catch(()=>{})}}}
+export {link} from '../link.js';
