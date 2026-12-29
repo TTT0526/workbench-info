@@ -175,6 +175,9 @@ for f in range(NF+1):
         o.location=Vector(p)+sh;o.keyframe_insert('location',frame=f)
 S.render.engine='CYCLES';S.cycles.samples=SMP;S.cycles.use_denoising=True;S.render.resolution_x=1080;S.render.resolution_y=1920;S.render.resolution_percentage=PCT;S.render.fps=FPS;S.frame_start=0;S.frame_end=NF
 S.render.use_motion_blur=True;S.render.motion_blur_shutter=.5
+S.render.use_persistent_data=True
+try:S.cycles.denoising_use_gpu=True
+except Exception as e:print('dn',e)
 if os.environ.get('GPU'):
     try:
         p=bpy.context.preferences.addons['cycles'].preferences;p.compute_device_type=os.environ['GPU'];p.get_devices()
@@ -189,5 +192,5 @@ for f in FR:
     p=os.path.join(os.path.abspath(OUT),f'{f:04d}.jpg')
     if os.path.exists(p):continue
     if time.time()-T0>LIM:print('LIMIT at',f);break
-    S.frame_set(f);S.render.filepath=p;bpy.ops.render.render(write_still=True)
+    t1=time.time();S.frame_set(f);S.render.filepath=p;bpy.ops.render.render(write_still=True);print('FRAME',f,round(time.time()-t1,1),flush=True)
 print('DONE',len([f for f in FR if os.path.exists(os.path.join(os.path.abspath(OUT),f'{f:04d}.jpg'))]),'of',len(FR),flush=True)
