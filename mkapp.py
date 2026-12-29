@@ -1,6 +1,6 @@
 # 由现在的七个游戏生成商业版（app/）。原本的七个文件夹只读不改，朋友测试用的链接永远照旧。
 import os,shutil,re,json
-GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=6
+GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=7
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
     os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
@@ -28,6 +28,7 @@ for g in GS:
     s=re.sub(r"^if\(LS\.get\('g3save'\)\).*$",'',s,flags=re.M)
     if g=='gary':
         s=rp(s,'function daily(){if(S.day===TODAY)return;','function daily(){if(S.day===TODAY||!S.bs&&!best)return;')
+    s=s.replace('https://ttt0526.github.io/workbench-info/gary-ball/','https://ttt0526.github.io/workbench-info/app/')
     if g=='gary-chess':s=rp(s,'if(S.n&&!S.v2)','if(0)')
     if g=='gary-gate':
         s=rp(s,"tut:0,hero:'knight'","tut:0,hero:'gary'");s=rp(s,"S.hero==='dino'?'bers':'knight'","S.hero==='dino'?'bers':'gary'")

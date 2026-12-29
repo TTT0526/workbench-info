@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+// 每次上传 Play 商店，versionCode 都要加一
+android {
+    namespace 'io.github.ttt0526.garyworld'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.ttt0526.garyworld'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    // 游戏文件直接用仓库里的 app/，不另外存一份
+    sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir('web')]
+    // 签名钥匙不放进仓库：用环境变量告诉它在哪
+    signingConfigs {
+        upload {
+            def k = System.getenv('GARY_KEYSTORE')
+            if (k) { storeFile file(k); storePassword System.getenv('GARY_KEYPASS'); keyAlias 'upload'; keyPassword System.getenv('GARY_KEYPASS') }
+        }
+    }
+    buildTypes { release { minifyEnabled false; if (System.getenv('GARY_KEYSTORE')) signingConfig signingConfigs.upload } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+def web = tasks.register('copyWeb', Sync) {
+    from(rootProject.file('../app')) { into 'app'; exclude 'sw.js' }
+    into layout.buildDirectory.dir('web')
+}
+tasks.named('preBuild') { dependsOn web }

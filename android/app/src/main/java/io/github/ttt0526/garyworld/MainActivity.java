@@ -1,0 +1,226 @@
+package io.github.ttt0526.garyworld;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.view.View;
+import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.HashMap;
+import java.util.Map;
+
+/** 游戏文件全部装在 App 里，没有网络也能玩。网址和网页版一样，好友链接两边通用。 */
+public class MainActivity extends Activity {
+    static final String HOST = "ttt0526.github.io", ROOT = "/workbench-info/", HOME = "https://" + HOST + ROOT + "app/";
+    private WebView web;
+    private long backAt;
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams p = getWindow().getAttributes();
+            p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(p);
+        }
+        open(HOME);
+        oldWebView();
+    }
+
+    /** 太旧的 WebView 跑不动 3D 画面，请玩家去更新 */
+    private void oldWebView() {
+        PackageInfo p = WebView.getCurrentWebViewPackage();
+        int v = 999;
+        try {
+            if (p != null) v = Integer.parseInt(p.versionName.split("\\.")[0]);
+        } catch (RuntimeException e) {
+            return;
+        }
+        if (v >= 95) return;
+        new AlertDialog.Builder(this).setTitle("要先更新一下").setMessage("这台手机的「Android System WebView」太旧，游戏可能打不开。去 Play 商店更新后再玩。")
+                .setPositiveButton("去更新", (d, w) -> outside(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + p.packageName))))
+                .setNegativeButton("先试试", null).show();
+    }
+
+    private void open(String url) {
+        web = new WebView(this);
+        web.setBackgroundColor(getColor(R.color.bg));
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        web.setLongClickable(false);
+        web.setOnLongClickListener(v -> true);
+        web.setHapticFeedbackEnabled(false);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setTextZoom(100);
+        s.setSupportZoom(false);
+        web.addJavascriptInterface(new Bridge(), "GApp");
+        web.setWebViewClient(new Client());
+        setContentView(web, new ViewGroup.LayoutParams(-1, -1));
+        web.loadUrl(url);
+        full();
+    }
+
+    /** 全屏，状态栏和导航条收起来 */
+    private void full() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c != null) {
+                c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                c.hide(WindowInsets.Type.systemBars());
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean has) {
+        super.onWindowFocusChanged(has);
+        if (has) full();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        web.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        web.onResume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        web.destroy();
+        super.onDestroy();
+    }
+
+    /** 返回键先关掉打开的框，再回岛上，最后才离开 */
+    @Override
+    public void onBackPressed() {
+        web.evaluateJavascript("window.BACK?BACK():0", r -> {
+            if ("1".equals(r)) return;
+            long now = System.currentTimeMillis();
+            if (now - backAt < 2500) {
+                finish();
+                return;
+            }
+            backAt = now;
+            Toast.makeText(this, "再按一次离开游戏", Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    private void outside(Intent i) {
+        try {
+            startActivity(i);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "没有可以打开的 App", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    final class Bridge {
+        /** 只有自己的页面能叫到这里：别的网址都在浏览器打开。 */
+        @JavascriptInterface
+        public void share(String text, String jpg) {
+            Intent i = new Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, text).setType("text/plain");
+            if (jpg != null && !jpg.isEmpty() && Build.VERSION.SDK_INT >= 29) try {
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.Images.Media.DISPLAY_NAME, "gary-" + System.currentTimeMillis() + ".jpg");
+                v.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+                v.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Gary");
+                Uri u = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                if (u != null) {
+                    try (OutputStream o = getContentResolver().openOutputStream(u)) {
+                        o.write(Base64.decode(jpg, Base64.DEFAULT));
+                    }
+                    i.setType("image/jpeg").putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                }
+            } catch (IOException | RuntimeException e) {
+                // 图片存不了就只分享文字
+            }
+            runOnUiThread(() -> outside(Intent.createChooser(i, null)));
+        }
+    }
+
+    final class Client extends WebViewClient {
+        private final Map<String, String> types = new HashMap<>();
+
+        Client() {
+            String[] t = {"html", "text/html", "js", "text/javascript", "css", "text/css", "json", "application/json", "txt", "text/plain",
+                    "png", "image/png", "jpg", "image/jpeg", "webp", "image/webp", "glb", "model/gltf-binary"};
+            for (int i = 0; i < t.length; i += 2) types.put(t[i], t[i + 1]);
+        }
+
+        private boolean ours(Uri u) {
+            return "https".equals(u.getScheme()) && HOST.equals(u.getHost()) && u.getPath() != null && u.getPath().startsWith(ROOT + "app/");
+        }
+
+        @Override
+        public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+            Uri u = r.getUrl();
+            if (!ours(u)) return null;
+            String p = u.getPath().substring(ROOT.length());
+            if (p.endsWith("/")) p += "index.html";
+            Map<String, String> h = new HashMap<>();
+            h.put("Cache-Control", "no-cache");
+            try {
+                InputStream in = getAssets().open(p);
+                String m = types.get(p.substring(p.lastIndexOf('.') + 1));
+                boolean text = m != null && (m.startsWith("text/") || m.endsWith("json"));
+                return new WebResourceResponse(m == null ? "application/octet-stream" : m, text ? "utf-8" : null, 200, "OK", h, in);
+            } catch (IOException e) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h, new ByteArrayInputStream(new byte[0]));
+            }
+        }
+
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+            if (ours(r.getUrl())) return false;
+            if ("https".equals(r.getUrl().getScheme())) outside(new Intent(Intent.ACTION_VIEW, r.getUrl()));
+            return true;
+        }
+
+        /** 手机记忆体不够时画面会被系统收掉：重新打开，不要整个闪退 */
+        @Override
+        public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+            if (v != web) return true;
+            ((ViewGroup) v.getParent()).removeView(v);
+            v.destroy();
+            open(HOME);
+            return true;
+        }
+    }
+}
