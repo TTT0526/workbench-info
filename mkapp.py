@@ -1,8 +1,8 @@
 # 由现在的七个游戏生成商业版（app/）。原本的七个文件夹只读不改，朋友测试用的链接永远照旧。
 import os,sys,shutil,re,json
 sys.path.insert(0,'app-tools');sys.dont_write_bytecode=True
-import coop
-GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=9
+import coop,ballnet,runnet,chessnet,stallnet
+GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=10
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
     os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
@@ -39,6 +39,10 @@ for g in GS:
         s=rp(s,"const _x=0,cp=B.cp","const cp=B.cp")
         i=s.index('/* ---------- 规则');j=s.index('/* ---------- 图标');s=s[:i]+coop.rules(s[i:j],rp)+s[j:];s=coop.view(s,rp)
         s=rp(s,"const save=()=>LS.set(SK,JSON.stringify(S));","const save=()=>LS.set(SK,JSON.stringify(S));HOW.bind({S,sk:SK,save,pay(n){S.bank+=n}});")
+    if g=='gary-ball':s=ballnet.view(s,rp)
+    if g=='gary':s=runnet.view(s,rp)
+    if g=='gary-chess':s=chessnet.view(s,rp)
+    if g=='gary-stall':s=stallnet.view(s,rp)
     # 上架版不放「背带裤小子」：跑酷、滚大球拿掉，合成牌和自走棋换成原创的街舞小子
     if g=='gary':s,n=re.subn(r"\{k:'idol',n:[^}]*\},",'',s);assert n==1
     if g=='gary-ball':s,n=re.subn(r"\{k:'idol',n:.*?b:\{[^}]*\}\},",'',s);assert n==1

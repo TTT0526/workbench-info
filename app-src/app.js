@@ -35,7 +35,7 @@ function toast(h,ms=3200){let e=document.getElementById('aToast');if(!e){e=docum
 function go(u){let e=document.getElementById('aGo');if(!e){e=document.createElement('div');e.id='aGo';document.body.appendChild(e)}e.className='';void e.offsetWidth;e.className='on';setTimeout(()=>location.href=u,430)}
 /* 安卓版：真钱商品先收起来，等接好 Google 付款再开；分享和返回键交给手机 */
 const NAT=!!window.GApp;if(NAT){const sh=async d=>{let b='';if(d.files&&d.files[0])b=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=j;f.readAsDataURL(d.files[0])});GApp.share([d.text,d.url].filter(Boolean).join('\n'),b)};navigator.share=sh;navigator.canShare=()=>true}
-let bkT=0;window.BACK=()=>{const v=e=>e&&!e.hidden&&e.getClientRects().length,X=[...document.querySelectorAll('#ga .gaX,#ga .gaG,.ov .x,.pg [data-a=x],.pg .rb')].filter(v);if(X.length){X[X.length-1].click();return 1}if(!me)return 0;if(Date.now()-bkT<2500){go('../');return 1}bkT=Date.now();toast('再按一次，回到岛上');return 1};
+let bkT=0;window.BACK=()=>{const v=e=>e&&!e.hidden&&e.getClientRects().length,X=[...document.querySelectorAll('#ga .gaX,#ga .gaG,.ov .x,.rmv .x,.pg [data-a=x],.pg .rb')].filter(v);if(X.length){X[X.length-1].click();return 1}if(!me)return 0;if(Date.now()-bkT<2500){go('../');return 1}bkT=Date.now();toast('再按一次，回到岛上');return 1};
 window.APP={NAT,PAY,raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearchParams(location.search).has('new'),
  prog,claim,up(a,b){if(b>=SHOP&&a<SHOP){dot();return['<b>🛍️ 商店开门了！</b>回岛上看看，有见面礼']}return[]},
  gate(w){if(!window.HOW)return;HOW.xp(w)}};

@@ -422,6 +422,36 @@
           }
         }
       }
+    },
+    "rm": {
+      "$h": {
+        ".read": "auth != null && (auth.uid === $h || root.child('fs').child($h).child(auth.uid).exists())",
+        ".write": "auth != null && auth.uid === $h && !newData.exists()",
+        "s": {
+          "$u": {
+            ".write": "auth != null && auth.uid === $u && (auth.uid === $h || !newData.exists() || root.child('fs').child($h).child(auth.uid).exists())",
+            ".validate": "newData.hasChildren(['d','t'])",
+            "d": {
+              ".validate": "newData.isString() && newData.val().length <= 3000"
+            },
+            "t": {
+              ".validate": "newData.val() === now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "q": {
+          "$u": {
+            ".write": "auth != null && auth.uid === $u && (auth.uid === $h || !newData.exists() || root.child('fs').child($h).child(auth.uid).exists())",
+            ".validate": "newData.isString() && newData.val().length <= 3000"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     }
   }
 }
