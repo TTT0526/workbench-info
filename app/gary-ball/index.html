@@ -200,6 +200,7 @@ const o_=(r,c,x=0,y=0,z=0,sx=1,sy=1,sz=1,rx,ry,rz)=>CG.push([gs,c,mm(x,y,z,rx,ry
 /* 圆柱：k 是上面比下面小多少，0 就是圆锥 */
 const C=(k,r,h,c,x=0,y=0,z=0,n=12,rx,ry,rz)=>CG.push([cylG(k,n),c,mm(x,y,z,rx,ry,rz,r,h,r)]);
 const RING=(R_,r,c,x,y,z,rx,ry,n=20)=>CG.push([gC['t'+R_+r]||(gC['t'+R_+r]=new T.TorusGeometry(R_,r,6,n)),c,mm(x,y,z,rx,ry,0,1,1,1)]);
+{const g0=geo;geo=function(f){return T.ao7(g0(f))}}
 function geo(f){CG=[];f();const p=[],n=[],c=[],ix=[],col=new T.Color(),N=new T.Matrix3();for(const[g,cc,m]of CG){const P=g.attributes.position,A=g.attributes.normal,I=g.index,b=p.length/3;N.getNormalMatrix(m);const h=typeof cc==='object'?cc.c:cc,k=typeof cc==='object'?cc.m:1;col.setHex(h);
     for(let i=0;i<P.count;i++){V.fromBufferAttribute(P,i).applyMatrix4(m);p.push(V.x,V.y,V.z);V.fromBufferAttribute(A,i).applyMatrix3(N).normalize();n.push(V.x,V.y,V.z);c.push(col.r*k,col.g*k,col.b*k)}for(let i=0;i<I.count;i++)ix.push(b+I.getX(i))}
   const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('normal',new T.Float32BufferAttribute(n,3));G.setAttribute('color',new T.Float32BufferAttribute(c,3));G.setIndex(ix);G.computeBoundingBox();return G}

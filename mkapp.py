@@ -14,6 +14,7 @@ for f in os.listdir('app-src'):
     if os.path.isdir('app-src/'+f):shutil.copytree('app-src/'+f,OUT+'/'+f)
     elif f!='firebase-rules.json':shutil.copy2('app-src/'+f,OUT+'/'+f)
 cardsbuild.build(OUT+'/gary-cards')
+_p=OUT+'/gary-cards/game.js';_s=open(_p,encoding='utf-8').read();_s=_s.replace('function geo(f){','{const g0=geo;geo=function(f){return T.ao7(g0(f))}}\nfunction geo(f){',1).replace('async function bakeP(','{const b0=bakeP;bakeP=async function(...a){const r=await b0(...a);try{T.ao7(r.F[0],.8)}catch(e){}return r}}\nasync function bakeP(',1);open(_p,'w',encoding='utf-8').write(_s)
 import seabuild
 seabuild.build(OUT+'/gary-sea')
 # 每个游戏的页面
@@ -59,6 +60,9 @@ for g in GS:
     else:s=rp(s,'<script src="../gary/how.js"></script>','<script src="../gary/how.js"></script>\n<script src="../gary/acct.js"></script>\n<script src="../social.js"></script>')
     assert 'social.js' in s
     s=pics.view(g,s,rp);s=land.view(g,s,rp)
+    if g=='gary-zombie':s=rp(s,'grp=(...a)=>{const g=new T.Group();g.add(...a);return g}','grp=(...a)=>{const g=new T.Group();if(a.length)g.add(...a);return g}')
+    if g in('gary-ball','gary-chess','gary-gate'):s=rp(s,'function geo(f){','{const g0=geo;geo=function(f){return T.ao7(g0(f))}}\nfunction geo(f){')
+    if g=='gary-chess':s=rp(s,'async function bakeP(','{const b0=bakeP;bakeP=async function(...a){const r=await b0(...a);try{T.ao7(r.F[0],.8)}catch(e){}return r}}\nasync function bakeP(')
     if g=='gary-stall':s=stallscene.view(s,rp)
     if g=='gary-zombie':s=zombieboss.view(zombieguns.view(zombiescene.view(s,rp),rp),rp)
     W(p,s)
