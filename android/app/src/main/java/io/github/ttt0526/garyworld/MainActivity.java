@@ -18,6 +18,8 @@ import android.view.WindowManager;
 import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ServiceWorkerClient;
+import android.webkit.ServiceWorkerController;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -26,6 +28,7 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -48,8 +51,26 @@ public class MainActivity extends Activity {
             p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             getWindow().setAttributes(p);
         }
+        noWorker();
         open(HOME);
         oldWebView();
+    }
+
+    /** 网页版的离线缓存（Service Worker）会绕过包里的文件，去拿网站的旧文件。开画面之前清掉，也不让它再装。存档在别的文件夹，不会动到。 */
+    private void noWorker() {
+        for (String p : new String[]{"app_webview/Default/Service Worker", "app_webview/Service Worker"}) wipe(new File(getDataDir(), p));
+        ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebResourceRequest r) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", new HashMap<>(), new ByteArrayInputStream(new byte[0]));
+            }
+        });
+    }
+
+    private static void wipe(File f) {
+        File[] l = f.listFiles();
+        if (l != null) for (File x : l) wipe(x);
+        f.delete();
     }
 
     /** 太旧的 WebView 跑不动 3D 画面，请玩家去更新 */

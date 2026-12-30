@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gary 的世界">
 <title>Gary 的世界</title>
+<script>/* 手机 App：还被以前的离线缓存管着，就清掉再开一次 */if(window.GApp&&navigator.serviceWorker&&navigator.serviceWorker.controller&&(+sessionStorage.swx||0)<3){sessionStorage.swx=(+sessionStorage.swx||0)+1;document.documentElement.style.visibility='hidden';Promise.all([navigator.serviceWorker.getRegistrations().then(l=>Promise.all(l.map(r=>r.unregister()))),caches.keys().then(l=>Promise.all(l.map(k=>caches.delete(k))))]).catch(()=>{}).then(()=>location.reload())}</script>
 <script src="app.js"></script>
 <script src="tips.js"></script>
 <script src="gary/acct.js"></script>
