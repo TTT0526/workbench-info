@@ -480,6 +480,62 @@
           ".validate": false
         }
       }
+    },
+    "mq": {
+      "top": {
+        ".read": "auth != null",
+        ".indexOn": [
+          "t"
+        ],
+        "$uid": {
+          ".write": "auth != null && (auth.uid === $uid || (data.exists() && newData.exists() && !data.child('w').exists() && newData.child('w').val() === auth.uid && newData.child('r').val() === data.child('r').val() && newData.child('t').val() === data.child('t').val() && newData.child('v').val() === data.child('v').val() && data.child('t').val() > now - 40000 && root.child('mq').child('top').child(auth.uid).exists() && !root.child('mq').child('top').child(auth.uid).child('w').exists() && !newData.parent().child(auth.uid).exists() && !root.child('bl').child($uid).child(auth.uid).exists()))",
+          ".validate": "newData.hasChildren(['r','t','v'])",
+          "r": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999"
+          },
+          "t": {
+            ".validate": "newData.val() === now || newData.val() === data.val()"
+          },
+          "v": {
+            ".validate": "newData.isNumber()"
+          },
+          "w": {
+            ".validate": "newData.isString() && $uid !== newData.val() && (newData.val() === auth.uid || newData.val() === data.val())"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "mt": {
+      "$a": {
+        "$b": {
+          ".read": "auth != null && (auth.uid === $a || auth.uid === $b)",
+          ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && !newData.exists()",
+          "$x": {
+            ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && $a < $b && $x === auth.uid && (!newData.exists() || (root.child('mq').child('top').child($a).child('w').val() === $b || root.child('mq').child('top').child($b).child('w').val() === $a))",
+            "s": {
+              ".validate": "newData.hasChildren(['d','t'])",
+              "d": {
+                ".validate": "newData.isString() && newData.val().length <= 600"
+              },
+              "t": {
+                ".validate": "newData.val() === now"
+              },
+              "$other": {
+                ".validate": false
+              }
+            },
+            "q": {
+              ".validate": "newData.isString() && newData.val().length <= 2600"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
     }
   }
 }

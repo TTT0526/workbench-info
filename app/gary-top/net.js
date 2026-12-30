@@ -28,3 +28,4 @@ export function guestSide(B,rd,o={}){B.g=1;let n=0,le=0,seq=0,H=[],dn=0,sn=0,ck=
  ease(dt){const k=Math.exp(-dt*11);for(const p of B.L){p.ox=(p.ox||0)*k;p.oy=(p.oy||0)*k}}};
  function keep(i){const a=B.ev.splice(i);for(const e of a)if(e.e==='hit'){if(ck-lh>.1){lh=ck;B.ev.push(e)}}else if(e.e==='wall'||e.e==='dash'&&e.p===me)B.ev.push(e)}}
 export {link} from '../link.js';
+export * from '../match.js';
