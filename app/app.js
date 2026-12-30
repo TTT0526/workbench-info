@@ -15,15 +15,15 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
 /* 八个游戏，一开始全部能玩。ms=进度的五个目标，v=现在到哪，t=怎么写 */
 const GS=[
- {k:'sea',d:'gary-sea',n:'橘子海大冒险',s:'开船闯十三座岛，打大王、收伙伴',sv:'gsea1',c:'#1f86d8',ms:[4,13,22,37,54],v:s=>s.q||0,t:n=>'故事第 '+n+' 段'},
- {k:'run',d:'gary',n:'街头快跑',s:'躲开满街的水果，看你能跑多远',sv:'gpsave',c:'#f0842a',ms:[2000,8000,20000,50000,100000],v:s=>s.bs||0,t:n=>n.toLocaleString('en-US')+' 分'},
- {k:'stall',d:'gary-stall',n:'汉堡小摊',s:'照着单子叠汉堡，别让客人等太久',sv:'gstall1',c:'#d9443a',ms:[3,7,14,25,40],v:s=>s.day>1?s.day:0,t:n=>'第 '+n+' 天'},
- {k:'zombie',d:'gary-zombie',n:'大战僵尸',s:'丢橘子一路打到天亮，打倒僵尸王',sv:'gzombie1',c:'#4a6a8a',ms:[3,6,10,15,20],v:s=>s.n>1?s.n:0,t:n=>'第 '+n+' 夜'},
- {k:'ball',d:'gary-ball',n:'滚大球',s:'见什么粘什么，把整座城卷走',sv:'gball1',c:'#3f8fd9',ms:[10,30,60,100,140],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
- {k:'cards',d:'gary-cards',n:'大乱斗',s:'三张牌选一张，看他们打翻天',sv:'gidle1',c:'#c8508a',ms:[3,8,14,21,30],v:s=>s.bs||0,t:n=>'第 '+n+' 关'},
- {k:'chess',d:'gary-chess',n:'自走棋',s:'八个人一起下，活到最后的赢',sv:'gchess1',c:'#7a5fd0',ms:[100,300,700,1200,2000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
- {k:'gate',d:'gary-gate',n:'死守城门',s:'Gary 骑士带兵，挡住亡灵大军',sv:'ggate1',c:'#9a2f22',ms:[2,4,6,8,10],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'},
- {k:'top',d:'gary-top',n:'陀螺大战',s:'拉绳发射，把对手撞出场',sv:'gtop1',c:'#7a3fd0',ms:[3,8,15,22,30],v:s=>s.best||0,t:n=>'打赢 '+n+' 关'}],PAY=[200,300,500,900,1500];
+ {k:'sea',d:'gary-sea',n:'橘子海大冒险',s:'黄金大橘子被抢走了！Gary 推出小船，出海去要回来',sv:'gsea1',c:'#1f86d8',ms:[4,13,22,37,54],v:s=>s.q||0,t:n=>'故事第 '+n+' 段'},
+ {k:'run',d:'gary',n:'街头快跑',s:'Gary 只想走路回家，满街的水果却活了过来',sv:'gpsave',c:'#f0842a',ms:[2000,8000,20000,50000,100000],v:s=>s.bs||0,t:n=>n.toLocaleString('en-US')+' 分'},
+ {k:'stall',d:'gary-stall',n:'汉堡小摊',s:'整条街的人都来排队，厨师却只有 Gary 一个',sv:'gstall1',c:'#d9443a',ms:[3,7,14,25,40],v:s=>s.day>1?s.day:0,t:n=>'第 '+n+' 天'},
+ {k:'zombie',d:'gary-zombie',n:'大战僵尸',s:'天一黑，邻居全变成僵尸，Gary 手上只有橘子',sv:'gzombie1',c:'#4a6a8a',ms:[3,6,10,15,20],v:s=>s.n>1?s.n:0,t:n=>'第 '+n+' 夜'},
+ {k:'ball',d:'gary-ball',n:'滚大球',s:'Gary 捡到一颗会粘东西的橘子，越滚越停不下来',sv:'gball1',c:'#3f8fd9',ms:[10,30,60,100,140],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
+ {k:'cards',d:'gary-cards',n:'大乱斗',s:'Dave 摆开牌桌，谁赢，橘子就全归谁',sv:'gidle1',c:'#c8508a',ms:[3,8,14,21,30],v:s=>s.bs||0,t:n=>'第 '+n+' 关'},
+ {k:'chess',d:'gary-chess',n:'自走棋',s:'奖杯是纯金的，八个人里只有一个能抱回家',sv:'gchess1',c:'#7a5fd0',ms:[100,300,700,1200,2000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
+ {k:'gate',d:'gary-gate',n:'死守城门',s:'亡灵大军来到城下，门后只剩 Gary 骑士',sv:'ggate1',c:'#9a2f22',ms:[2,4,6,8,10],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'},
+ {k:'top',d:'gary-top',n:'陀螺大战',s:'全街的人都带着陀螺来了，最后站着的才是王',sv:'gtop1',c:'#7a3fd0',ms:[3,8,15,22,30],v:s=>s.best||0,t:n=>'打赢 '+n+' 关'}],PAY=[200,300,500,900,1500];
 const prog=g=>{const v=g.v(J(R.get(g.sv))||{}),n=g.ms.filter(x=>v>=x).length;return{v,n,go:g.ms[n]}};
 /* 每个游戏自己的进度到了目标，就送橘子（只送一次） */
 const claim=()=>{const out=[];edit(h=>{h.mg=h.mg||{};for(const g of GS){const n=prog(g).n;for(let i=h.mg[g.k]||0;i<n;i++){h.w=(h.w||0)+PAY[i];out.push({g:g.n,t:g.t(g.ms[i]),o:PAY[i]})}h.mg[g.k]=Math.max(n,h.mg[g.k]||0)}});return out};
