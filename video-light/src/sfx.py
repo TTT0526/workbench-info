@@ -20,7 +20,7 @@ for k in range(11):put(clack(1500+60*k)*.6,T(8.0+.05*k+.2),-30,.5-k*.1)         
 put(crackle(.42*60/128,900)*np.linspace(.4,1,int(.42*60/128*SR)),T(16.0),-25)                 # paper crumples
 for i in range(10):put(clack(420+25*i),T(20.0+.05*i+.4),-27,-.6+i*.13)                       # ten tiles fall
 n=int(T(1.1)*SR);put(crackle(T(1.1),500)+.5*swish(800,5000,T(1.1))*1,T(24.0),-26)            # the picture burns away
-d=T(35.95)-T(32.7);n=int(d*SR);u=np.arange(n)/n;hiss=(bp(rg.normal(0,1,n),3000,11000)*.5+crackle(d,260)[:n]*1.6)*(.25+.75*u**1.5);hiss[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR));put(hiss,T(32.7),-19) # the fuse
+d=T(35.95)-T(32.7);n=int(d*SR);u=np.arange(n)/n;hiss=(bp(rg.normal(0,1,n),3000,11000)*.5+crackle(d,260)[:n]*1.6)*(.25+.75*u**1.5);hiss[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR));put(hiss,T(32.7),-13) # the fuse
 def px(p):
     while p<60+TR:p+=12
     while p>84+TR:p-=12
@@ -28,10 +28,10 @@ def px(p):
 TOP={}
 for bt,dd,p,v in PIANO:
     if 36<=bt<44.5:TOP[bt]=max(TOP.get(bt,0),p)
-for bt,p in TOP.items():u=px(p);put(plip(700+500*u,1300+700*u),T(bt),-27,(u-.5)*1.2)        # a drop per piano note
+for bt,p in TOP.items():u=px(p);put(plip(700+500*u,1300+700*u),T(bt),-23,(u-.5)*1.2)        # a drop per piano note
 put(swish(1500,7000,T(.3)),T(44.0),-25);put(swish(1500,7000,T(.5))[::-1],T(44.38),-26)        # iris closes, opens
 for k in range(6):put(clack(700+40*k)*.6,T(52.0+.1*k+.25),-30,-.5+k*.2)                      # puzzle tiles slide off
-put(tink((1870,3120,4410,6200),.3),T(60),-20);th=int(.25*SR);t=np.arange(th)/SR;put(np.sin(2*pi*70*t*np.exp(-t*3))*np.exp(-t/.06),T(60)+1.01,-22,.3) # bulb is hit; the ball lands in the dark
+put(tink((1870,3120,4410,6200),.3),T(60),-18);th=int(.25*SR);t=np.arange(th)/SR;put(np.sin(2*pi*70*t*np.exp(-t*3))*np.exp(-t/.06),T(60)+1.01,-22,.3) # bulb is hit; the ball lands in the dark
 y=x+fx;pk=np.abs(y).max();y=y/max(pk/.94,1.);sf.write('light128_fx.wav',y,SR,subtype='PCM_16')
 r=lambda a:20*np.log10(np.sqrt((a**2).mean())+1e-9)
 print('sr',SR,'peak before',round(pk,3));W=[('lamps',0,2.5),('blind',8,9),('crumple',16,16.5),('tiles',20,21),('burn',24,25.1),('fuse',32.7,35.95),('drops',36,44.5),('iris',44,45),('end',60,62.5)]
