@@ -28,7 +28,7 @@ chess:{n:'Gary 自走棋',goal:'买角色、摆上棋盘，他们会自己打。
  inf:'金币用不完，输了也不扣血，想试什么阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'},
 top:{n:'陀螺大战',goal:'让对手的陀螺先停下来，或是把他撞出场。先拿 3 分就赢。',
  op:[['👆','按住再放手','白圈跟绿圈一样大时放手，发射最有力'],['👉','拖屏幕','往哪拖，陀螺就往哪跑'],['⚡','点「冲」','冲过去撞他，他的转速就掉'],['⭐','点紫色的键','怒气满了放绝招，每颗陀螺都不一样']],
- ru:[['🎯','对手停了得 1 分，被撞出场得 2 分'],['🚪','场边有三个缺口，地上画着红色箭头，别被推过去'],['🔄','攻击克持久，持久克防守，防守克攻击'],['📅','每天来领橘子，连续来越领越多'],['⬆️','橘子可以升级陀螺，也可以买新的'],['🏠','每 5 关有一个大王，打赢就开新场地']],
+ ru:[['🎯','对手停了得 1 分，被撞出场得 2 分。每回合都能换一颗陀螺'],['🚪','场边有三个缺口，地上画着红色箭头，别被推过去'],['🔄','金克木，木克土，土克水，水克火，火克金。克到他，撞起来更痛'],['🔨','上盖、核心、脚可以自己换，搭好存起来'],['📅','每天来领橘子，连续来越领越多'],['⬆️','橘子可以升级陀螺，也可以买新的'],['🏠','每 5 关有一个大王，打赢就开新场地']],
  inf:'转速不会见底，对手一个接一个来，想打几个就打几个。',wild:'五颗陀螺一起抢场，怒气涨得飞快，最后一颗留着的赢。',u:'颗'}};
 const st=document.createElement('style');st.textContent=`
 .hwr{display:flex;gap:8px;justify-content:center;margin-top:10px;pointer-events:auto;flex:none}.hwr button{pointer-events:auto!important;width:auto!important;height:auto!important;border:0;border-radius:99px;background:#fffaf0!important;color:#2f2620!important;font:900 13.5px/1.2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;padding:10px 15px;box-shadow:0 3px 0 rgba(0,0,0,.28);letter-spacing:0;text-shadow:none!important;animation:none!important;margin:0!important}.hwr button.m{background:linear-gradient(90deg,#ff3d77,#ff8a1f)!important;color:#fff!important}.hwr button:active{transform:translateY(2px)}
