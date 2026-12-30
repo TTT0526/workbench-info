@@ -1,8 +1,8 @@
 # 由现在的七个游戏生成商业版（app/）。原本的七个文件夹只读不改，朋友测试用的链接永远照旧。
 import os,sys,shutil,re,json
 sys.path.insert(0,'app-tools');sys.dont_write_bytecode=True
-import coop,ballnet,runnet,chessnet,stallnet,pics
-GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=10
+import coop,ballnet,runnet,chessnet,stallnet,pics,bigmap,cardsfx
+GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=11
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
     os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
@@ -39,7 +39,8 @@ for g in GS:
         s=rp(s,"const _x=0,cp=B.cp","const cp=B.cp")
         i=s.index('/* ---------- 规则');j=s.index('/* ---------- 图标');s=s[:i]+coop.rules(s[i:j],rp)+s[j:];s=coop.view(s,rp)
         s=rp(s,"const save=()=>LS.set(SK,JSON.stringify(S));","const save=()=>LS.set(SK,JSON.stringify(S));HOW.bind({S,sk:SK,save,pay(n){S.bank+=n}});")
-    if g=='gary-ball':s=ballnet.view(s,rp)
+    if g=='gary-ball':s=ballnet.view(bigmap.view(s,rp),rp)
+    if g=='gary-cards':s=cardsfx.view(s,rp)
     if g=='gary':s=runnet.view(s,rp)
     if g=='gary-chess':s=chessnet.view(s,rp)
     if g=='gary-stall':s=stallnet.view(s,rp)
