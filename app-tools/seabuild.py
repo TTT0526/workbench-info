@@ -1,7 +1,7 @@
 """主游戏「橘子海大冒险」：角色引擎跟大乱斗同一套，加上 app-src/gary-sea 的各个部分，拼成一个 game.js。"""
 import os
 import cardsbuild
-PARTS=['core','solid','world','data','more1','hero','mobs','story','sail','race','hoop','shot','dice','home','more2','more3','more4','more5','more6','more7','more8','more9','more10','main']
+PARTS=['core','look7','solid','world','data','more1','hero','mobs','story','sail','race','hoop','shot','dice','home','more2','more3','more4','more5','more6','more7','more8','more9','more10','main']
 def build(out):
     e=cardsbuild.engine()
     # 不同身材：手臂、手掌、腿、鞋子的粗细可以每个角色自己定（OF[k].lm）
