@@ -22,4 +22,5 @@ def view(s,rp):
     s=rp(s,"'</div><h2>随身道具</h2>","'</div><h2>僵尸</h2><div class=\"rows\">'+Object.keys(ZTIP).map(k=>`<div><span><b>${ZN[k]}</b><i>${ZTIP[k]}</i></span></div>`).join('')+'</div><h2>十个僵尸王</h2><div class=\"rows\">'+BOS.map((b,i)=>`<div><span><b>${b.n}</b><i>在${PLC[i].n}等你。血剩一半会变身，多一招</i></span></div>`).join('')+'</div><h2>随身道具</h2>")
     s=rp(s,"E=$('bkb').querySelectorAll('.rows');","E=[...$('bkb').querySelectorAll('.rows')].filter((_,i)=>i===0||i===3);")
     s=rp(s,'window.G={SG,','window.G={get bo(){return boss},FD,BOS,BM,WP,PA,Z:()=>Z,spawn,bossIn,EX,resume,finish,hurt,kindX,SG,')
+    s=rp(s,"{const f=fence(AR*2+1);f.rotation.y=r;g.add(at(f,x,0,z))}","{if(z>AR){for(const q of[-1,1])g.add(at(fence(AR-3),q*(AR/2+2),0,z));continue}const f=fence(AR*2+1);f.rotation.y=r;g.add(at(f,x,0,z))}")
     return s
