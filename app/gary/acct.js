@@ -2,7 +2,7 @@
    KEY 是 Firebase 的网页标识，本来就是公开的，真正的保护在数据库规则里。 */
 (()=>{
 const KEY='AIzaSyCbQDCd_cdGiQu_wYzuQTT_bf_RRgkMyg0',DB='https://gary-1ca20-default-rtdb.asia-southeast1.firebasedatabase.app',MAIL='@gary.example.com';
-const KEYS=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','ahub','gtop1','gsea1'],BEST={g3save:'g3best',gpsave:'gpbest'};
+const KEYS=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','ahub','gtop1','gsea1','gfruit1'],BEST={g3save:'g3best',gpsave:'gpbest'};
 const ls=APP.raw;
 const J=x=>{try{return JSON.parse(x)}catch(e){return null}},esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))|0;return s.length+'.'+h};
@@ -13,11 +13,11 @@ function pack(k){const s=ls.get(k);if(!s)return null;return BEST[k]?JSON.stringi
 function unpack(k,d){const o=J(d);if(!o||typeof o.s!=='string'||!J(o.s))return;ls.set(k,o.s);if(BEST[k])ls.set(BEST[k],String(+o.b||0))}
 const keep=()=>ls.set('gacc',JSON.stringify(A)),dirty=k=>{const d=pack(k);return!!d&&(!A.base[k]||A.base[k].h!==hash(d))};
 /* 每日奖励会在打开时自动改存档，所以第一次比对看的是打开那一刻有没有没上传的改动 */
-let D0=A?Object.fromEntries(KEYS.map(k=>[k,dirty(k)])):null;const NM={ahub:'钱包',ggate1:'守城',gtop1:'陀螺',gsea1:'大冒险',gpsave:'跑酷',gstall1:'小摊',gzombie1:'大战僵尸',gball1:'滚大球',gidle1:'合成牌',gchess1:'自走棋'};
+let D0=A?Object.fromEntries(KEYS.map(k=>[k,dirty(k)])):null;const NM={ahub:'钱包',ggate1:'守城',gtop1:'陀螺',gsea1:'大冒险',gfruit1:'消消乐',gpsave:'跑酷',gstall1:'小摊',gzombie1:'大战僵尸',gball1:'滚大球',gidle1:'合成牌',gchess1:'自走棋'};
 /* 每份存档用一句话说清楚；triv 表示几乎没玩过，不值得拿来问人 */
 function info(k,d){const r=info0(k,d);r.t=r.t.replace(/^0 橘子，?/,'')||'玩过';return r}
 function info0(k,d){const o=J(d),s=o&&J(o.s)||{},n=x=>Math.floor(+x||0).toLocaleString('en-US');if(k==='g3save'||k==='gpsave'){const b=+(o&&o.b)||0,m=(s.chOwn||[]).length>1||(s.own||[]).length>1||(s.outOwn||[]).length>1;return{t:`${n(s.bank)} 橘子`+(s.bs?`，最高 ${n(s.bs)} 分`:b?`，最远 ${n(b)} 米`:''),triv:!s.bs&&b<150&&!m&&(s.bank||0)<=200}}
-  if(k==='ahub')return{t:`${n(s.w)} 橘子`,triv:(s.w||0)<=600&&Object.keys(s.gf||{}).length<2};if(k==='ggate1')return{t:`第 ${(+s.lv||0)+1} 关`,triv:!(s.lv>1)};if(k==='gtop1')return{t:`打赢 ${+s.best||0} 关`,triv:!(s.best>0)};if(k==='gsea1')return{t:`${+s.lv||1} 级，故事 ${+s.q||0}`,triv:!(s.q>0)};
+  if(k==='ahub')return{t:`${n(s.w)} 橘子`,triv:(s.w||0)<=600&&Object.keys(s.gf||{}).length<2};if(k==='ggate1')return{t:`第 ${(+s.lv||0)+1} 关`,triv:!(s.lv>1)};if(k==='gfruit1')return{t:`过了 ${Math.max(0,(+s.lv||1)-1)} 关`,triv:!(s.lv>2)};if(k==='gtop1')return{t:`打赢 ${+s.best||0} 关`,triv:!(s.best>0)};if(k==='gsea1')return{t:`${+s.lv||1} 级，故事 ${+s.q||0}`,triv:!(s.q>0)};
   if(k==='gball1')return{t:`${n(s.bank)} 橘子，最大 ${(+s.best||0).toFixed(1)} 米`,triv:!(s.best>3)&&(s.bank||0)<=200&&(s.own||[]).length<2};
   if(k==='gchess1')return{t:`${n(s.bank)} 橘子，最高段位分 ${n(s.top)}`,triv:!(s.n>0)&&(s.bank||0)<=200};
   if(k==='gidle1')return{t:`${n(s.bank)} 橘子，过了 ${n(s.bs||0)} 关`,triv:!(s.bs>0)&&!(s.best>2)&&(s.bank||0)<=200&&(s.own||[]).length<8};
@@ -25,7 +25,7 @@ function info0(k,d){const o=J(d),s=o&&J(o.s)||{},n=x=>Math.floor(+x||0).toLocale
 async function req(u,o={},ms=12000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);let r;try{r=await fetch(u,{...o,signal:c.signal,cache:'no-store'})}catch(e){const x=new Error('net');x.net=1;throw x}finally{clearTimeout(t)}const j=await r.json().catch(()=>null);if(!r.ok){const x=new Error(j&&j.error&&(j.error.message||j.error)||'HTTP '+r.status);x.code=r.status;throw x}return j}
 async function token(){if(!A)return'';if(tok&&Date.now()<exp)return tok;try{const j=await req('https://securetoken.googleapis.com/v1/token?key='+KEY,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(A.rt)});tok=j.id_token;exp=Date.now()+(+j.expires_in-120)*1000;A.rt=j.refresh_token;keep();return tok}catch(e){if(!e.net&&e.code===400){A.bad=1;keep();label()}throw e}}
 const path=async p=>DB+'/save/'+A.uid+p+'.json?auth='+encodeURIComponent(await token());
-async function up(k){if(k!=='gtop1'&&k!=='gsea1')return up0(k);try{await up0(k);delete FL[k]}catch(e){if(e.net)throw e;FL[k]=1}}
+async function up(k){if(k!=='gtop1'&&k!=='gsea1'&&k!=='gfruit1')return up0(k);try{await up0(k);delete FL[k]}catch(e){if(e.net)throw e;FL[k]=1}}
 /* 云端拒绝收的存档：记下来，老实告诉玩家，也绝不清掉手机上的 */const FL={},flN=()=>Object.keys(FL).map(k=>'「'+NM[k]+'」').join('');
 async function up0(k){const d=pack(k);if(!d)return;const j=await req(await path('/a_'+k),{method:'PUT',body:JSON.stringify({d,t:{'.sv':'timestamp'}})});A.base[k]={t:j.t,h:hash(d)};keep()}
 const home=()=>{const n=document.querySelector('nav.gms');return!n||n.offsetParent!==null&&getComputedStyle(n).visibility!=='hidden'};
@@ -53,7 +53,7 @@ async function enter(mode){const n=clean(q('.gaN').value),pw=q('.gaP').value;if(
   catch(e){say(ERR(e.message))}lock(0)}
 let outS=0;async function out(){lock(1);say('正在保存…');try{await sync();for(const k of KEYS)if(dirty(k))await up(k)}catch(e){if(!A.bad){lock(0);return say('进度还没存上去，连上网再退出，不然会丢')}}if(flN()&&!outS){outS=1;lock(0);return say(flN()+'还没存上云端。再点一次会退出，这份进度会留在这台手机')}const set={};if(!A.bad)for(const k of KEYS)if(!FL[k])set[k]=null;ls.set('gaccP',JSON.stringify({set,acc:null}));location.reload()}
 /* 删除账号：云端进度、排行榜纪录、登录资料全部删掉 */
-let sure=0;async function wipe(){if(!sure){sure=1;q('.gaD').textContent='真的要删？再点一次';say('进度、橘子、排行榜纪录会全部删掉，找不回来');return}lock(1);busy=1;say('正在删除…');try{const t=await token();if(window.SOC)await SOC.wipe().catch(e=>{if(e.net)throw e});for(const n of['lb2','lb3','lb4','lb5','lb6','lb7','lb8','lb9'])await req(DB+'/'+n+'/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'}).catch(e=>{if(n!=='lb8'||e.net)throw e});await req(DB+'/save/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'});await req('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:t})});const set={};for(const k of KEYS)set[k]=null;ls.set('gaccP',JSON.stringify({set,acc:null}));location.href=location.pathname.replace(/gary[^/]*\/$/,'')}catch(e){sure=0;busy=null;lock(0);say(e.net?'连不上网络，等一下再试':'没删成功，退出后重新登录再试一次')}}
+let sure=0;async function wipe(){if(!sure){sure=1;q('.gaD').textContent='真的要删？再点一次';say('进度、橘子、排行榜纪录会全部删掉，找不回来');return}lock(1);busy=1;say('正在删除…');try{const t=await token();if(window.SOC)await SOC.wipe().catch(e=>{if(e.net)throw e});for(const n of['lb2','lb3','lb4','lb5','lb6','lb7','lb8','lb9','lb10','lb11'])await req(DB+'/'+n+'/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'}).catch(e=>{if(!/^lb(8|1.)$/.test(n)||e.net)throw e});await req(DB+'/save/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'});await req('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:t})});const set={};for(const k of KEYS)set[k]=null;ls.set('gaccP',JSON.stringify({set,acc:null}));location.href=location.pathname.replace(/gary[^/]*\/$/,'')}catch(e){sure=0;busy=null;lock(0);say(e.net?'连不上网络，等一下再试':'没删成功，退出后重新登录再试一次')}}
 /* 界面 */
 const q=s=>el.querySelector(s),say=x=>{const m=el&&el.querySelector('.gaM');if(m)m.textContent=x||''},lock=v=>el&&el.querySelectorAll('button,input').forEach(b=>b.disabled=!!v),hide=()=>{if(el){el.remove();el=null}};
 function show(h){hide();el=document.createElement('div');el.id='ga';el.innerHTML='<div>'+h+'</div>';for(const e of['keydown','keyup','pointerdown','pointerup','touchstart','touchmove','mousedown','click'])el.addEventListener(e,x=>x.stopPropagation(),{passive:true});document.body.appendChild(el)}

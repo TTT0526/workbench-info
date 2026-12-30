@@ -33,7 +33,11 @@ top:{n:'陀螺大战',goal:'让对手的陀螺先停下来，或是把他撞出�
 sea:{n:'橘子海大冒险',goal:'开船闯岛，打赢八个大王，找回被偷走的味道。',
  op:[['🕹️','左边拖','走路。一直跑会骑上大鹅'],['🥄','按「打」','按住会一直连招'],['💨','按「闪」','翻滚躲开。刚好躲开会变慢动作，下一击超痛'],['⚡','按住「气」','攒力，放开喷橘子光波。气满了可以变身']],
  ru:[['🔴','地上亮红圈，就是要打你了，快离开'],['🐱','救出来的伙伴可以随时换，每个人的招式不一样'],['⛵','有船以后可以开去十三座岛，也会遇到海盗船和大章鱼'],['🏁','赛车、灌篮、喷果汁、丢骰子，第一次赢会送装备'],['🏠','敲树和石头，回自己的岛盖房子，晚上守住橘子树'],['👑','打赢大王，就能变成他'],['❤️','倒下了会在附近醒来，东西都不会掉']],
- inf:'一波比一波强，每 5 波来一个大王，看你能撑几波。',wild:'一直变身，技能几乎不用等，敌人多一倍，打个痛快。',u:'波'}};
+ inf:'一波比一波强，每 5 波来一个大王，看你能撑几波。',wild:'一直变身，技能几乎不用等，敌人多一倍，打个痛快。',u:'波'},
+fruit:{n:'果园消消乐',goal:'把三颗一样的水果连成一条线，就能收下。收齐上面写的就过关。',
+ op:[['👆','滑一下，或点两颗','把旁边两颗换个位置。也可以点一颗，再点它旁边那颗'],['💡','按「提示」','告诉你能换哪里。不用钱，想按几次都行'],['🔨','按「敲一颗」','再点一颗水果，直接敲掉'],['🔄','按「洗一洗」','所有水果重新排一次']],
+ ru:[['🐢','没有时间限制，想多久都可以'],['4️⃣','四颗连起来，会变出有箭头的水果，收下它就清掉一整条'],['💥','连成 L 或 T，会变出星星水果，一炸一大片'],['🌈','五颗连起来，会变出彩虹球，跟谁换就收光谁'],['🧊','在冰上面收水果，冰就化了；箱子要在旁边收'],['🐝','剩下一两个收不到，小蜜蜂会来帮忙']],
+ inf:'没有步数，也没有目标，想收多久就收多久。',wild:'一共 40 步，天上一直掉有本事的水果，看能收几颗。',u:'颗'}};
 const st=document.createElement('style');st.textContent=`
 .hwr{display:flex;gap:8px;justify-content:center;margin-top:10px;pointer-events:auto;flex:none}.hwr button{pointer-events:auto!important;width:auto!important;height:auto!important;border:0;border-radius:99px;background:#fffaf0!important;color:#2f2620!important;font:900 13.5px/1.2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;padding:10px 15px;box-shadow:0 3px 0 rgba(0,0,0,.28);letter-spacing:0;text-shadow:none!important;animation:none!important;margin:0!important}.hwr button.m{background:linear-gradient(90deg,#ff3d77,#ff8a1f)!important;color:#fff!important}.hwr button:active{transform:translateY(2px)}
 #hwo{position:fixed;inset:0;z-index:90;background:rgba(18,12,30,.72);display:grid;place-items:center;padding:12px;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}#hwo[hidden]{display:none}#hwo>div{position:relative;background:#fffaf0;color:#2f2620;border-radius:24px;width:min(440px,100%);max-height:min(94vh,94dvh);overflow:auto;padding:18px 16px 16px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
@@ -52,7 +56,7 @@ document.head.appendChild(st);
 /* ---------- 玩家等级：所有游戏共用 ----------
    每个游戏把在自己这里赚的经验（glx）、领过的最高等级（glr）、今天的任务（gld）记在自己的存档里，
    六份加起来就是总经验。这样登录后会跟着账号走，不用改数据库规则。 */
-const SV=['g3save','gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','gtop1','gsea1'],need=l=>90+35*(l-1),J_=k=>{try{return JSON.parse(localStorage[k]||'null')||{}}catch(e){return{}}};
+const SV=['g3save','gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','gtop1','gsea1','gfruit1'],need=l=>90+35*(l-1),J_=k=>{try{return JSON.parse(localStorage[k]||'null')||{}}catch(e){return{}}};
 const TT=[[1,'🐣','刚出门'],[3,'🍊','捡橘子的'],[5,'👟','街头小子'],[8,'🍔','汉堡常客'],[12,'🧟','僵尸克星'],[16,'🔮','滚球高手'],[20,'🃏','牌桌怪才'],[25,'♟️','棋盘将军'],[30,'🔥','停不下来'],[36,'👑','Dave 的对手'],[43,'⚡','闪电 Gary'],[50,'🌋','整座城的主人'],[60,'🌌','银河橘子王'],[75,'🐉','神话级玩家'],[100,'🍊','真正的 Gary']];
 let CX=null;const all=()=>SV.reduce((a,k)=>{const s=CX&&CX.sk===k?CX.S:J_(k);a.x+=+s.glx||0;a.r=Math.max(a.r,+s.glr||1);if(s.gld&&s.gld.d===DAY())for(const t in s.gld.p)a.p[t]=(a.p[t]||0)+s.gld.p[t],a.g[k+t]=1;if(s.gld&&s.gld.d===DAY())for(const t in s.gld.k||{})a.k[t]=1;return a},{x:0,r:1,p:{},g:{},k:{}}),DAY=()=>{const d=new Date;return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
 const lvOf=x=>{let l=1;while(l<999&&x>=need(l)){x-=need(l);l++}return{l,x,n:need(l)}},ttl=l=>TT.filter(t=>t[0]<=l).pop(),pay=l=>Math.min(400,40+l*10)*(TT.some(t=>t[0]===l)?3:1);
@@ -78,14 +82,15 @@ function intro(g,c){const T_=TOUR[g],go=()=>tour(T_.home,{no:'跳过',yes:'知�
   if(!seen(g+'_h')&&(c.fresh||seen(g)))calm(()=>seen(g)&&c.home()&&(c.played?c.played():true),go)}
 const LVT=['.hwr .l','这是你的<b>等级</b>。玩完一局就有经验，升级送橘子和称号。所有游戏一起算。'],MDT=['.sub2 .m','想更爽？这里有<b>无限</b>和<b>乱斗</b>，不怕输，随便玩。'],HWT=['.hwr .h','忘记怎么玩，点这里。我随时可以再教你一次。'],GMT=['.aHome','点这里回<b>街上</b>。每个游戏都有自己的故事！'];
 const TOUR={
-run:{hi:['嗨，我是 <b>Gary</b>！我只是想出门走走，结果满街的水果都来挡我的路。','我来跑，你来<b>滑手指</b>帮我躲。我先带你走一遍，不到一分钟！'],home:[['.aHome','跑得不错！点这里回<b>街上</b>，还有七个地方可以玩。']]},
+run:{hi:['嗨，我是 <b>Gary</b>！我只是想出门走走，结果满街的水果都来挡我的路。','我来跑，你来<b>滑手指</b>帮我躲。我先带你走一遍，不到一分钟！'],home:[['.aHome','跑得不错！点这里回<b>街上</b>，还有很多地方可以玩。']]},
 stall:{hi:['嗨，我是 <b>Gary</b>！我今天摆摊卖汉堡，可是我一个人忙不过来。','客人头上会写他要什么，你来<b>叠汉堡</b>。我先带你做三个！'],home:[['#go','按这里就开张。赚到目标就能开下一天。'],MDT,GMT]},
 zombie:{hi:['嘘……我是 <b>Gary</b>。天一黑，整条街的人都变成僵尸了！','你带我<b>走</b>，我来<b>丢橘子</b>。一路闯到天亮就赢。先跟我练一次！'],home:[['#go','按这里就开打。一夜一夜往下打。'],MDT,['#bup','这里用橘子加<b>属性</b>，攻击、血量都能永久变强。'],['#bbk','<b>图鉴</b>：每种武器是什么、怎么进化，都写在这里。'],GMT]},
 ball:{hi:['嗨，我是 <b>Gary</b>！我捡到一颗会粘东西的橘子，越滚越大！','你来<b>推球</b>，先粘小的，再粘大的，最后连大楼都卷走。我教你！'],home:[['#go','按这里就开滚。选地方在上面。'],MDT,['#bbl','这里换<b>球</b>。越稀有的球，本事越强。'],['#bup','这里用橘子加<b>属性</b>，永久变强。'],GMT]},
 cards:{hi:['嗨，我是 <b>Gary</b>！Dave 摆了一张大牌桌，说赢了就把橘子全给我。','你只要<b>选牌</b>，打架交给我们。先来一场试试！'],home:[['#go','按这里就开打。'],['#bch','这里换<b>上场的角色</b>，橘子可以买新的，也可以升级。'],MDT,GMT]},
 chess:{hi:['嗨，我是 <b>Gary</b>！八个人一起下棋，活到最后的赢。棋子就是我和我的朋友。','你负责<b>买人、摆位置</b>，打架交给我们。第一局我边打边教你！'],home:[['#go','按这里就开一局，一共八个人。'],MDT,['#rkb','这是你的<b>段位</b>。打进前四名就会加分。'],GMT]},
 top:{hi:['嗨，我是 <b>Gary</b>！我捡到一颗旧陀螺，结果整条街的人都来找我比。','你来<b>发射</b>、<b>推陀螺</b>，我在旁边喊加油。先跟 Dave 练一场！'],home:[['#go','按这里就开打。先拿 3 分的赢。'],['#tc','这是你的<b>陀螺</b>。按左右换一颗看看，橘子可以升级。'],['#bday','<b>每天来领橘子</b>，连续七天越领越多。'],MDT,GMT]},
-sea:{hi:['嗨，我是 <b>Gary</b>！我的橘子船被抢了，人还被冲到一座小岛上。','跟我一起<b>出海</b>，把黄金大橘子抢回来！'],home:[['#go','按这里就<b>继续冒险</b>。'],['#bge','打到的<b>装备</b>在这里换，也可以强化。'],['#bac','各座岛的<b>比赛</b>在这里。'],MDT,GMT]}};
+sea:{hi:['嗨，我是 <b>Gary</b>！我的橘子船被抢了，人还被冲到一座小岛上。','跟我一起<b>出海</b>，把黄金大橘子抢回来！'],home:[['#go','按这里就<b>继续冒险</b>。'],['#bge','打到的<b>装备</b>在这里换，也可以强化。'],['#bac','各座岛的<b>比赛</b>在这里。'],MDT,GMT]},
+fruit:{hi:['嗨，我是 <b>Gary</b>！老奶奶的果园大丰收，水果多到收不完。','把<b>三颗一样的</b>排在一起就能收下。<b>不赶时间</b>，我教你！'],home:[['#go','按这里就继续玩。'],['#bit','这里有<b>道具</b>，过关会送，也可以用橘子买。'],['#bday','每天来领一篮水果。'],MDT,GMT]}};
 let O=null;const box=()=>{if(!O){O=document.createElement('div');O.id='hwo';O.hidden=true;document.body.appendChild(O);O.addEventListener('click',e=>{if(e.target===O&&!O.lock)O.hidden=true});for(const v of['pointerdown','pointerup','pointermove','touchstart'])O.addEventListener(v,e=>e.stopPropagation())}return O};
 const rec=g=>{try{return JSON.parse(localStorage['gmode_'+g]||'{}')}catch(e){return{}}},f=v=>v>=1000?Math.round(v).toLocaleString('en-US'):''+(Math.round(v*10)/10);
 function show(h,on){const o=box();o.innerHTML='<div>'+h+'</div>';o.hidden=false;o.firstElementChild.scrollTop=0;{const x=o.querySelector('.x');if(x)x.onclick=()=>o.hidden=true;o.lock=!x}for(const b of o.querySelectorAll('[data-a]'))b.onclick=()=>{o.hidden=true;on(b.dataset.a)}}

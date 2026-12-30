@@ -1,7 +1,7 @@
 /* 商业版共用底层：独立存档、八个游戏共用一个橘子钱包、升级解锁。
    每个页面最先载入它，游戏本身照旧用 localStorage，不用知道自己在 App 里。 */
 (()=>{
-const PX='app:',SV=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','gtop1','gsea1'],MT=['gm','gsm','gbm','gcm','gqm','ggm'];
+const PX='app:',SV=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','gtop1','gsea1','gfruit1'],MT=['gm','gsm','gbm','gcm','gqm','ggm'];
 let raw;try{raw=window.localStorage;raw.getItem('x')}catch(e){const m={};raw={getItem:k=>k in m?m[k]:null,setItem(k,v){m[k]=''+v},removeItem(k){delete m[k]}}}
 const J=x=>{try{return JSON.parse(x)}catch(e){return null}},R={get:k=>raw.getItem(PX+k),set:(k,v)=>raw.setItem(PX+k,v),del:k=>raw.removeItem(PX+k)};
 const hub=()=>J(R.get('ahub'))||{w:0},put=h=>R.set('ahub',JSON.stringify(h)),edit=f=>{const h=hub();f(h);put(h);return h};
@@ -17,6 +17,7 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 const GS=[
  {k:'sea',d:'gary-sea',n:'橘子海大冒险',s:'黄金大橘子被抢走了！Gary 推出小船，出海去要回来',sv:'gsea1',c:'#1f86d8',ms:[4,13,22,37,53],v:s=>s.q||0,t:n=>'故事第 '+n+' 段'},
  {k:'run',d:'gary',n:'街头快跑',s:'Gary 只想走路回家，满街的水果却活了过来',sv:'gpsave',c:'#f0842a',ms:[2000,8000,20000,50000,100000],v:s=>s.bs||0,t:n=>n.toLocaleString('en-US')+' 分'},
+ {k:'fruit',d:'gary-fruit',n:'果园消消乐',s:'老奶奶的果园大丰收，三颗一样就能收下。不赶时间，慢慢玩',sv:'gfruit1',c:'#3f9a3a',ms:[5,20,50,100,180],v:s=>s.lv>1?s.lv-1:0,t:n=>'过了 '+n+' 关'},
  {k:'stall',d:'gary-stall',n:'汉堡小摊',s:'整条街的人都来排队，厨师却只有 Gary 一个',sv:'gstall1',c:'#d9443a',ms:[3,7,14,25,40],v:s=>s.day>1?s.day:0,t:n=>'第 '+n+' 天'},
  {k:'zombie',d:'gary-zombie',n:'大战僵尸',s:'天一黑，邻居全变成僵尸，Gary 手上只有橘子',sv:'gzombie1',c:'#4a6a8a',ms:[3,6,10,15,20],v:s=>s.n>1?s.n:0,t:n=>'第 '+n+' 夜'},
  {k:'ball',d:'gary-ball',n:'滚大球',s:'Gary 捡到一颗会粘东西的橘子，越滚越停不下来',sv:'gball1',c:'#3f8fd9',ms:[10,30,60,100,140],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
@@ -84,7 +85,7 @@ function dress(){
   set(q,'evp','day','活动');set(q,'skp','bolt','技能');for(const p of['evp','skp']){const b=q.querySelector(`[data-p="${p}"]`);b.innerHTML=IC(p==='evp'?'day':'bolt')+`<small>${p==='evp'?'活动':'技能'}</small>`}
   set(q,'acs','star');set(q,'msp','list');set(E,'chp','who');set(E,'outp','shirt');set(E,'hatp','hat');set(document,'scp','scene');set(E,'vehp','board');
   const L=document.getElementById('lbb');L.innerHTML=IC('trophy')+'<small>排行</small>';q.appendChild(L)}
- const T={'升级':'up','属性':'up','排行':'trophy','图鉴':'book','角色':'who','造型':'shirt','球':'globe','陀螺':'top','活动':'day','场景':'scene'};
+ const T={'升级':'up','属性':'up','排行':'trophy','图鉴':'book','角色':'who','造型':'shirt','球':'globe','陀螺':'top','活动':'day','场景':'scene','关卡':'list','道具':'hammer'};
  for(const b of document.querySelectorAll('#row button,#trow button'))for(const w in T)if(b.textContent.trim().endsWith(w)){b.innerHTML=IC(T[w])+`<span>${w}</span>`;break}
  tidy()}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',dress):dress();

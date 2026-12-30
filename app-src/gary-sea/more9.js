@@ -22,7 +22,7 @@ function swSave(){const o=LS.get('gsea1_b'),n=o?JSON.parse(o):{};save();window.N
 IT.orgC=['圆橘子','',()=>{CG.push([new T.SphereGeometry(1,64,44),0xff8a14,mm(0,0,0,0,0,0,1,1,1)])}];
 IT.orgB=['圆橘子','',()=>{CG.push([new T.SphereGeometry(1,64,44),0xff9420,mm(0,0,0,0,0,0,1,1,1)]);C(1,.05,.16,0x6a4428,0,1.05,0,10);for(const e of[-1,1])O_(.26,0x5cb848,e*.24,1.06,0,1.1,.16,.55,0,0,e*.3)}];
 /* 封面摄影棚：app-tools/cover.js 用 */
-function cover(o){const X=235,Z=60,mh=(k,f,x,y,z,a,h,rx=0,rz=0,c)=>{const d=figD(k,0,1);if(!d)return;const s=h/d.h;man(k,3,f,X+x,y,Z+z,a,s,s,c,rx,rz)},L=cA=>cA.setRGB(1.22,1.16,1.08);
+function cover(o){if(o.m==='fruit')return coverF(o);const X=235,Z=60,mh=(k,f,x,y,z,a,h,rx=0,rz=0,c)=>{const d=figD(k,0,1);if(!d)return;const s=h/d.h;man(k,3,f,X+x,y,Z+z,a,s,s,c,rx,rz)},L=cA=>cA.setRGB(1.22,1.16,1.08);
  ACT={k:'cine',own:1,safe:1,pos:[X,Z],sky:{sky:o.m==='icon'?['#1f8cf0','#9fe4ff']:['#2a7cf0','#ffd9a0'],su:0xffe2b0,si:3.6,hi:2},step(){},press(){},cam(){const c=cam;if(o.m==='icon'){c.position.set(X+.1,2.1,Z+3.3);c.fov=33;c.updateProjectionMatrix();c.lookAt(X,1.98,Z)}else if(o.m==='girl'){c.position.set(X,2.3+(o.y||0),Z+(o.d||4.6));c.fov=36;c.updateProjectionMatrix();c.lookAt(X,2.1+(o.y||0),Z)}else if(o.m==='base'){c.position.set(X,2.3,Z+(o.d||5.1));c.fov=36;c.updateProjectionMatrix();c.lookAt(X,2.12,Z)}else{c.position.set(X+.2,2.5,Z+8.6);c.fov=46;c.updateProjectionMatrix();c.lookAt(X,2.65,Z)}},
   draw(){if(o.m==='icon'){prop('orgB',X,2.06,Z-1.7,1.32,.5);mh('gary',7,0,.62,0,.12,1.9,-.05,.06,L(cA));return}
    if(o.m==='base'){prop('orgC',X,-14,Z-.6,15,.4);const f=o.f||0;mh('gary',f,-1.55,.98,.2,.1,2.3,0,0,L(cA));{const d=figD('gary',1,2);if(d){const q=2.3/d.h;at3(inst('fSK'+f,d.F[f],CHS,2),X,.98,Z+.35,q,q,q,0,0,0,L(cA))}}mh('momo',f,1.55,.98,.2,-.1,2.3,0,0,L(cA));return}
@@ -30,3 +30,8 @@ function cover(o){const X=235,Z=60,mh=(k,f,x,y,z,a,h,rx=0,rz=0,c)=>{const d=figD
    prop('pship',X+5.4,.1,Z-11,1.45,-.45,0,.1);mh('dave',7,5.4,2.2,-10.5,-.3,2.3);prop('panH',X+5.4,4.4,Z-10.5,1.4,-.3,0,0,cA.setHex(0xffd860));
    const at_=(k,f,x,z,a,h,up=0,rz=-x*.09)=>mh(k,f,x,oy(x,z)-.04+up,z,a,h,0,rz,L(cA));at_('granny',0,-2.35,-.5,.3,1.75);at_('knight',1,2.35,-.5,-.3,1.8);at_('pumpkin',7,-1.25,-1.7,.12,1.85,.55);at_('astro',7,1.2,-1.7,-.12,1.85,.6);at_('cat',7,-1.35,1.35,.3,1.4,.12);at_('penguin',0,1.35,1.35,-.3,1.35);at_('gary',7,0,.9,0,2.3,0,.03);prop('spnG',X-.78,oy(0,.9)+1.02,Z+1,1.18,.3,.02,.3);prop('spir',X+2.6,4.35,Z-.4,1.25,-.4,0,-.15);
    let q=3;const r=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<13;i++){const a=r()*6.28,d=3+r()*3;prop('orange',X+Math.cos(a)*d,1.2+Math.abs(Math.sin(a))*d*.95,Z-2-r()*3,.8+r()*.9,r()*6,r()*6)}}};st='play';bars(0)}
+
+/* 消消乐的封面：果园里，老奶奶和 Gary 抱着一大篮水果 */
+function coverF(o){const[X,Z]=V7(-28,17.5),y0=hAt(X,Z),L=cA=>cA.setRGB(1.24,1.18,1.1),mh=(k,f,x,z,a,h)=>{const d=figD(k,0,1);if(!d)return;const s=h/d.h;man(k,3,f,X+x,hAt(X+x,Z+z),Z+z,a,s,s,L(cA),0,0)};
+ ACT={k:'cine',own:1,safe:1,pos:[X,Z],sky:{sky:['#4ab4f4','#fff0c8'],su:0xfff0c8,si:3.4,hi:2.1},step(){},press(){},cam(){const c=cam;c.position.set(X+.1,y0+2.05,Z+(o.d||6.4));c.fov=o.v||44;c.updateProjectionMatrix();c.lookAt(X,y0+(o.y||1.55),Z)},draw(){mh('granny',7,-1.35,.2,.22,1.95);mh('gary',7,1.3,.1,-.22,2.15);mh('cat',7,2.5,.9,-.5,1.3);mh('penguin',0,-2.6,.8,.5,1.25);
+  for(const[x,z,s]of[[-3.1,-1,1],[3.3,-.8,1.1]])prop('crate',X+x,hAt(X+x,Z+z),Z+z,s,.3)}};st='play';bars(0)}
