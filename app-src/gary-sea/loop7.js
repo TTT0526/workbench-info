@@ -1,0 +1,2 @@
+/* 循环动作（待机、跑步）的结尾慢慢接回开头，不会每隔几秒抽一下 */
+function lp7(c,n){if(n!=='idle'&&n!=='run')return c;const L=n==='idle'?.9:.16,q=new T.Quaternion(),z=new T.Quaternion();for(const t of c.tracks){const N=t.getValueSize(),V=t.values,D=t.times[t.times.length-1];for(let i=0;i<t.times.length;i++){let u=(t.times[i]-(D-L))/L;if(u<=0)continue;u=u*u*(3-2*u);if(N===4){q.fromArray(V,i*4).slerp(z.fromArray(V,0),u).toArray(V,i*4)}else for(let j=0;j<N;j++)V[i*N+j]+=(V[j]-V[i*N+j])*u}}return c}

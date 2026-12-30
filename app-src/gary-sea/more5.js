@@ -3,7 +3,7 @@
 const RQ=new T.Quaternion(),RQ2=new T.Quaternion(),RV=new T.Vector3(),RAX=[[1,0,0],[0,1,0],[0,0,1]];
 const BN={head:['Gary_|_Head','Dog_head'],spine:['Spine','Dog_body'],legR:['Leg1'],legL:['Leg-1'],calR:['Calf1'],calL:['Calf-1'],tail:['tail'],neck:['neck'],fl:['leg_FL','wing_FL'],fr:['leg_FR','wing_FR'],bl:['leg_BL','foot_BL'],br:['leg_BR','foot_BR'],cap:['Gary_|_Red_cap']};
 function rotB(h,b,ax,an){const o=h.n[(BN[b]||[b]).find(n=>h.n[n])];if(!o||!an)return;h.f.getWorldQuaternion(RQ);RV.fromArray(RAX[ax]).applyQuaternion(RQ);o.parent.getWorldQuaternion(RQ2).invert();RV.applyQuaternion(RQ2).normalize();o.quaternion.premultiply(RQ.setFromAxisAngle(RV,an))}
-const S_=(t,f,a=1)=>Math.sin(t*f)*a,HMP=u=>Math.sin(cl(u,0,1)*PI),INO=(u,e=.12)=>ss(0,e,u)*(1-ss(1-e,1,u));
+const S_=(t,f,a=1)=>Math.sin(t*f)*a,HMP=u=>Math.sin(cl(u,0,1)*PI),INO=(u,e=.16)=>ss(0,e,u)*(1-ss(1-e,1,u));
 /* 发呆动作：名字、几秒、姿势 f(u 进度, t 秒, 工具, k 淡入淡出) */
 const EMO={
  gary:[['抓肚子',3,(u,t,q,k)=>{q.R([.25,-.15+S_(t,15,.14),1],k);q.L([-1,.1,.1],k*.4);q.F.rotation.x-=.14*k;q.r('head',2,S_(t,3,.12)*k)}],
@@ -48,7 +48,7 @@ let HITN=0;
 function motion(F,h,dt,set){const w=P.wk=(P.wk||0)+dt*(6.5+P.sp*1.15),A=P.act,q={F,r:(b,a,v)=>rotB(h,b,a,v),R:(d,k)=>set(1,d,k),L:(d,k)=>set(-1,d,k),say:(s,c)=>{if(TT-(q_say||-9)>.4){q_say=TT;num(P.x,P.y+2.3,P.z,s,c,22)}},hand(k,s,sd){const a=P.a,o=sd?.3:0;prop(k,P.x+Math.sin(a)*.5+Math.cos(a)*o,P.y+1.05,P.z+Math.cos(a)*.5-Math.sin(a)*o,s,a)}};h.w.updateMatrixWorld(true);
  if(A&&A.p){ATKP[A.p](q,cl(A.t/A.T,0,1),A.t);return}
  if(IDA&&P.sp<.5&&!A){const u=IDA.t/IDA.e[1];IDA.e[2](u,IDA.t,q,INO(u));return}
- if(P.sp>.8&&!A&&!P.air&&!P.goose&&!(P.ch>0)){(RUNP[P.k]||RUNP.gary)(q,w,P.sp/6.2);return}
+ if(P.sp>.8&&!A&&!P.ar7&&!P.goose&&!(P.ch>0)){(RUNP[P.k]||RUNP.gary)(q,w,P.sp/6.2);return}
  if(P.wob>0){P.wob-=dt;const k=P.wob/.7;q.F.rotation.z+=S_(TT,17,.26)*k;q.R([1,.3+S_(TT,24,.6),.1],k);q.L([-1,.3-S_(TT,24,.6),.1],k)}
  else if(!A&&!P.air&&!(P.ch>0)&&P.k==='gary')q.r('head',1,S_(TT,.7,.14))}
 let q_say=0;

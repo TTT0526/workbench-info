@@ -66,3 +66,4 @@ function setBtns(L){BT=L;$('btns').innerHTML=L.map(b=>`<button data-b="${b.k}" c
 const btE=k=>document.querySelector(`#btns [data-b="${k}"]`),btCD=(k,p,t)=>{const e=btE(k);if(!e)return;e.style.setProperty('--p',cl(p,0,1)*360+'deg');e.classList.toggle('cd',p>0);const s=e.lastElementChild,v=t>0?t<1?t.toFixed(1):''+Math.ceil(t):'';if(s.textContent!==v)s.textContent=v};
 const tx=(id,v)=>{const e=$(id);if(e&&e.textContent!==''+v)e.textContent=v};
 let ACT=null,DLG=null;
+

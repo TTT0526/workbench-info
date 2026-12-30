@@ -32,7 +32,7 @@ function moveFeel(dt,vx,vz,free){if(!free){P.vlx=vx;P.vlz=vz;return[vx,vz]}const
 /* 身体的弹性，画的时候叠上去 */
 function bodyFeel(F,h,dt,arms){P.sv+=(-P.sq*330-P.sv*17)*dt;P.sq=cl(P.sq+P.sv*dt,-.34,.34);const sy=1+P.sq,sx=1/Math.sqrt(Math.max(.4,sy));F.scale.x*=sx;F.scale.z*=sx;F.scale.y*=sy;
  const a=aD(P.pa??P.a,P.a);P.pa=P.a;P.tl=lerp(P.tl,cl(-a/Math.max(dt,.004)*.035*Math.min(1,P.sp/5),-.3,.3),Math.min(1,dt*9));if(P.sp>1&&!P.act)F.rotation.z+=P.tl;const ac=cl((P.sp-(P.ps||0))/Math.max(dt,.004)*.006,-.22,.22);P.ps=P.sp;P.ln=lerp(P.ln||0,ac,Math.min(1,dt*8));if(!P.act)F.rotation.x+=P.ln+(P.sp>4&&!P.air?.07:0);
- if(P.air&&!P.act){if(P.fl>0)F.rotation.x+=(1-P.fl/.42)*2*PI;else F.rotation.x+=cl(P.vy*.016,-.2,.22);if(P.gp){F.rotation.x=P.vy>0?-.5:0;F.position.y+=.05}const u=cl(P.vy/10,-1,1);if(P.gp)arms([.35,1.2,-.1],[-.35,1.2,-.1]);else if(P.vy>0)arms([.5,.9*u+.15,.35],[-.5,.5*u-.1,-.4]);else arms([.95,.45+Math.sin(TT*24)*.22,0],[-.95,.45-Math.sin(TT*24)*.22,0])}}
+ if(P.ar7&&!P.act){if(P.fl>0)F.rotation.x+=(1-P.fl/.42)*2*PI;else F.rotation.x+=cl(P.vy*.016,-.2,.22);if(P.gp){F.rotation.x=P.vy>0?-.5:0;F.position.y+=.05}const u=cl(P.vy/10,-1,1);if(P.gp)arms([.35,1.2,-.1],[-.35,1.2,-.1]);else if(P.vy>0)arms([.5,.9*u+.15,.35],[-.5,.5*u-.1,-.4]);else arms([.95,.45+Math.sin(TT*24)*.22,0],[-.95,.45-Math.sin(TT*24)*.22,0])}}
 /* 落点的影子 */
 const SHM=new T.MeshBasicMaterial({color:0x0a1a2a,transparent:true,opacity:.34,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
 /* ---------- 橘子湾 ---------- */

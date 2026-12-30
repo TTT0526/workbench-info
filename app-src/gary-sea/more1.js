@@ -60,6 +60,6 @@ CAMP.push(
  ['cast',-20,36,11,43,'pepp pepp pepp chili'],['cast',24,32,10,44,'pepp pepp salt'],['cast',-36,2,10,45,'pepp pepp flame salt','pt0'],['cast',36,-2,10,45,'salt pepp* pepp chili','pt1'],['cast',2,40,9,44,'pepp pepp ghos ghos'],['cast',-48,20,8,45,'pepp chili chili'],['cast',48,16,8,46,'salt* pepp pepp'],['cast',0,8,9,47,'pepp* pepp* bolt bolt','pt2']);
 CHEST.push(['ice',-36,36,'shoe3',500],['ice',46,-2,'cane1',560],['ice',-46,-10,'vest4',560],['ice',18,42,null,700],['ice',-20,-36,null,700],
  ['sand',46,30,'skew1',700],['sand',-52,-4,'vest5',700],['sand',-18,46,null,820],['sand',30,-34,'cha7',760],['sand',8,-46,null,900],
- ['ghost',-36,30,'vest6',820],['ghost',40,-18,'cha8',820],['ghost',-14,-46,null,1000],['ghost',50,2,null,960],
+ ['ghost',-36,30,'vest6',820],['ghost',40,-18,'cha8',820],['ghost',-17,-44,null,1000],['ghost',50,2,null,960],
  ['sky',-44,24,null,1100],['sky',42,-22,'vest7',1100],['sky',-38,-28,'cha9',1100],['sky',26,40,null,1200],
  ['cast',-54,12,'lase1',1500],['cast',54,8,null,1500],['cast',-24,-48,null,1600],['cast',28,-50,null,1600],['cast',36,46,null,1400]);

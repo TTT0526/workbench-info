@@ -15,3 +15,7 @@ const FREE_=/^(shell|flower|coco|grass|cld|feat|lolli$|candy|star|torch|umb|mush
 const solid7=(I,k,x,z,s,ry)=>{const f=foot7(k);if(!f)return;const c=Math.cos(ry),n=Math.sin(ry);for(const[a,b,r]of f)I.col.push({x:I.x+x+(a*c+b*n)*s,z:I.z+z+(b*c-a*n)*s,r:r*s,k:'s_'})};
 /* 会动的：村民、敌人、大王都占地方，走过去会被轻轻顶开 */
 function body7(){if(P.zp||P.air&&P.y>hAt(P.x,P.z)+1.3||SAIL||ACT&&ACT.own)return;const pu=(x,z,r,k=1)=>{const dx=P.x-x,dz=P.z-z,d=hyp(dx,dz),q=r+.36;if(d<q&&d>.001){const m=(q-d)*k/d,u=P.x+dx*m,v=P.z+dz*m;if(hAt(u,v)>.05){P.x=u;P.z=v}}};const I=islAt(P.x,P.z);if(I)for(const n of NPC)if(n.i===I.k&&!(n.q&&S.q<7))pu(I.x+n.x,I.z+n.z,.42);for(const v of VIL)pu(v.x,v.z,.32);if(!(P.dash>0)&&!(P.act&&P.act.mv)&&!(P.burst>0)){for(const m of M)if(!m.dead&&!m.lp)pu(m.x,m.z,(m.rad||.45)*.78,.5);if(BS&&!BS.dead&&!BS.hid&&!BS.mvG)pu(BS.x,BS.z,BS.rad*.9,.6)}}
+
+{const m=mdl('umb'),p=m.g.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)>1.2)p.setY(i,p.getY(i)+.38);p.needsUpdate=true;m.g.computeBoundingBox();m.g.computeBoundingSphere()}
+/* 树冠抬高一点，人可以从树下走过，不会一头钻进叶子里 */
+for(const[k,u]of[['tree',.62],['tree2',.62],['big',.5]]){const m=mdl(k),p=m.g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);if(y>.25)p.setY(i,y+u*Math.min(1,(y-.25)/.6))}p.needsUpdate=true;m.g.computeBoundingBox();m.g.computeBoundingSphere();m.h+=u}

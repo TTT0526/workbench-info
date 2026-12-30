@@ -11,7 +11,7 @@ const NPC=[
 for(const n of NPC)if(n.i==='vil'){const[a,b]=V7(n.x,n.z);n.x=a;n.z=b}
 /* 任务：n 标题 d 要做什么 at 去哪里 c 次数 on 事件 l 做完至少几级 o 橘子 */
 /* 先去海滩的营地；那里清完就指向最近的下一只，不会叫人对着空地等 */const crabAt=()=>{const c=CP_[0],near=(a,b)=>hyp(a.x-P.x,a.z-P.z)-hyp(b.x-P.x,b.z-P.z);if(c.t<=0&&!c.clr&&!c.on)return[c.x,c.z];const V=CP_.filter(c=>c.i==='vil'&&!rgAt(c.x,c.z)),m=M.filter(m=>!m.dead&&m.k==='crab'&&V.includes(m.camp)).sort(near)[0];if(m)return[m.x,m.z];const n=V.filter(c=>c.t<=0&&!c.on&&c.l.some(s=>s.startsWith('crab'))).sort(near)[0]||V.filter(c=>c.t>0).sort((a,b)=>a.t-b.t)[0]||c;return[n.x,n.z]};
-/* 指着小树林里最近、还能砍的那棵 */const treeG=()=>{const g=V7(-14,24);let b=null,q=1e9;for(const c of IS[0].col){if(c.off||!/^tree2?$/.test(c.k)||hyp(c.x-g[0],c.z-g[1])>12)continue;const d=hyp(c.x-P.x,c.z-P.z);if(d<q){q=d;b=c}}return b?[b.x,b.z]:g};
+/* 指着小树林里最近、还能砍的那棵 */const treeG=()=>{const g=V7(-14,24);let b=null,q=1e9;for(const c of IS[0].col){if(c.off||(c.hT||0)>TT+1||!/^tree2?$/.test(c.k)||hyp(c.x-g[0],c.z-g[1])>12)continue;const d=hyp(c.x-P.x,c.z-P.z);if(d<q){q=d;b=c}}return b?[b.x,b.z]:g};
 const vilG=()=>W('vil',2.6,-1.6);
 const Q=[
  {n:'一觉醒来在海边',d:'找胖达村长说话',at:vilG,t:'panda',l:1,o:50,s:[['panda','哎呀，你就是睡在沙滩上那个人！打呼噜，全村都听见了。'],['gary','我的橘子呢？我有一船橘子！'],['panda','被「锅盖船长」抢走啦！他把传说中的<b>黄金大橘子</b>切成三块，藏在三座岛上。'],['gary','切橘子？！太过分了，橘子要整颗吃！'],['panda','海滩上有几只小钳兵在捣乱，你拿着我的大汤勺，先去教训他们！']]},
