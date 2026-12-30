@@ -219,7 +219,7 @@
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid",
         "$game": {
-          ".validate": "$game.matches(/^(a_)?(g3save|gpsave|gstall1|gzombie1|gball1|gidle1|gchess1|ggate1|gtop1|ahub)$/) && newData.hasChildren(['d','t'])",
+          ".validate": "$game.matches(/^(a_)?(g3save|gpsave|gstall1|gzombie1|gball1|gidle1|gchess1|ggate1|gtop1|gsea1|ahub)$/) && newData.hasChildren(['d','t'])",
           "d": {
             ".validate": "newData.isString() && newData.val().length < 60000"
           },
@@ -447,6 +447,34 @@
             ".write": "auth != null && auth.uid === $u && (auth.uid === $h || !newData.exists() || root.child('fs').child($h).child(auth.uid).exists())",
             ".validate": "newData.isString() && newData.val().length <= 3000"
           }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "lb9": {
+      ".read": true,
+      ".indexOn": [
+        "s"
+      ],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+        ".validate": "newData.hasChildren(['n','s','d','c','t'])",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 10"
+        },
+        "s": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "d": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9999"
+        },
+        "c": {
+          ".validate": "newData.isString() && newData.val().length <= 12"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
         },
         "$other": {
           ".validate": false

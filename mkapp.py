@@ -14,6 +14,8 @@ for f in os.listdir('app-src'):
     if os.path.isdir('app-src/'+f):shutil.copytree('app-src/'+f,OUT+'/'+f)
     elif f!='firebase-rules.json':shutil.copy2('app-src/'+f,OUT+'/'+f)
 cardsbuild.build(OUT+'/gary-cards')
+import seabuild
+seabuild.build(OUT+'/gary-sea')
 # 每个游戏的页面
 for g in GS:
     p=f'{OUT}/{g}/index.html';s=R(p)
@@ -64,17 +66,22 @@ TOPR="""top:{n:'陀螺大战',goal:'让对手的陀螺先停下来，或是把�
  op:[['👆','按住再放手','白圈跟绿圈一样大时放手，发射最有力'],['👉','拖屏幕','往哪拖，陀螺就往哪跑'],['⚡','点「冲」','冲过去撞他，他的转速就掉'],['⭐','点紫色的键','怒气满了放绝招，每颗陀螺都不一样']],
  ru:[['🎯','对手停了得 1 分，被撞出场得 2 分。每回合都能换一颗陀螺'],['🚪','场边有三个缺口，地上画着红色箭头，别被推过去'],['🔄','金克木，木克土，土克水，水克火，火克金。克到他，撞起来更痛'],['🔨','上盖、核心、脚可以自己换，搭好存起来'],['📅','每天来领橘子，连续来越领越多'],['⬆️','橘子可以升级陀螺，也可以买新的'],['🏠','每 5 关有一个大王，打赢就开新场地']],
  inf:'转速不会见底，对手一个接一个来，想打几个就打几个。',wild:'五颗陀螺一起抢场，怒气涨得飞快，最后一颗留着的赢。',u:'颗'}"""
+SEAR="""sea:{n:'橘子海大冒险',goal:'开船闯岛，打赢八个大王，找回被偷走的味道。',
+ op:[['🕹️','左边拖','走路。一直跑会骑上大鹅'],['🥄','按「打」','按住会一直连招'],['💨','按「闪」','翻滚躲开。刚好躲开会变慢动作，下一击超痛'],['⚡','按住「气」','攒力，放开喷橘子光波。气满了可以变身']],
+ ru:[['🔴','地上亮红圈，就是要打你了，快离开'],['🐱','救出来的伙伴可以随时换，每个人的招式不一样'],['⛵','有船以后可以开去十三座岛，也会遇到海盗船和大章鱼'],['🏁','赛车、灌篮、喷果汁、丢骰子，第一次赢会送装备'],['🏠','敲树和石头，回自己的岛盖房子，晚上守住橘子树'],['👑','打赢大王，就能变成他'],['❤️','倒下了会在附近醒来，东西都不会掉']],
+ inf:'一波比一波强，每 5 波来一个大王，看你能撑几波。',wild:'一直变身，技能几乎不用等，敌人多一倍，打个痛快。',u:'波'}"""
+SEAT="""sea:{hi:['嗨，我是 <b>Gary</b>！我的橘子船被抢了，人还被冲到一座小岛上。','跟我一起<b>出海</b>，把黄金大橘子抢回来！'],home:[['#go','按这里就<b>继续冒险</b>。'],['#bge','打到的<b>装备</b>在这里换，也可以强化。'],['#bac','各座岛的<b>比赛</b>在这里。'],LVT,MDT,GMT]}"""
 TOPT="""top:{hi:['嗨，我是 <b>Gary</b>！我捡到一颗旧陀螺，结果整条街的人都来找我比。','你来<b>发射</b>、<b>推陀螺</b>，我在旁边喊加油。先跟 Dave 练一场！'],home:[['#go','按这里就开打。先拿 3 分的赢。'],['#tc','这是你的<b>陀螺</b>。按左右换一颗看看，橘子可以升级。'],['#bday','<b>每天来领橘子</b>，连续七天越领越多。'],LVT,MDT,GMT]}"""
 # 共用文件
 p=f'{OUT}/gary/how.js';s=R(p);s=s.replace('goal:\'撑到天亮','goal:\'一路闯三个地方，撑到天亮',1).replace('撑到天亮就赢。','一路闯到天亮就赢。',1)
-s=rp(s,"'gidle1','gchess1'],need=","'gidle1','gchess1','ggate1','gtop1'],need=")
+s=rp(s,"'gidle1','gchess1'],need=","'gidle1','gchess1','ggate1','gtop1','gsea1'],need=")
 s=rp(s,'function xp(n,md,rn=1){if(!CX||!(n>0))return;','function xp(n,md,rn=1){if(!CX||!(n>0))return;n=APP.xp(n,rn);')
 s=rp(s,"if(CX.snd)CX.snd()}CX.save();chip()}","if(CX.snd)CX.snd()}CX.save();chip();for(const h of APP.up(b.l,L.l))xSay(h,0,3600)}")
 s=rp(s,"window.HOW={R,open,modes,","window.HOW={R,open,modes,bind(c){CX=c},info(){const L=lvOf(all().x);return{l:L.l,x:L.x,n:L.n,t:ttl(L.l)[2]}},need(l){let n=0;for(let i=1;i<l;i++)n+=need(i);return Math.max(0,n-all().x)},")
 s=rp(s,"GMT=['nav.gms','这些是我其他的游戏，点了就能去。']","GMT=['.aHome','点这里回<b>街上</b>。每个游戏都有自己的故事！']")
 n0=len(s);s=re.sub(r"(\nrun:\{hi:\[.*?\],home:)\[.*?GMT\]\}",r"\1[['.aHome','跑得不错！点这里回<b>街上</b>，还有七个地方可以玩。']]}",s,count=1);assert len(s)<n0
-s=rp(s,"阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'}};","阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'},\n"+TOPR+"};")
-s=rp(s,"GMT]}};","GMT]},\n"+TOPT+"};")
+s=rp(s,"阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'}};","阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'},\n"+TOPR+",\n"+SEAR+"};")
+s=rp(s,"GMT]}};","GMT]},\n"+TOPT+",\n"+SEAT+"};")
 s=s.replace('HWT,GMT]','GMT]').replace('LVT,MDT','MDT').replace("MDT=['.hwr .m'","MDT=['.sub2 .m'")
 s=s.replace('六个游戏','所有游戏')
 CDR="""cards:{n:'三选一大乱斗',goal:'三张牌选一张，角色自己打。先打倒对面的大王就赢。',
@@ -93,19 +100,19 @@ W(p,s)
 p=f'{OUT}/gary/acct.js';s=R(p)
 s=rp(s,'橘子，最高第 ${n(s.best)} 层`,triv:!(s.best>2)&&(s.bank||0)<=200&&(s.own||[]).length<4}','橘子，过了 ${n(s.bs||0)} 关`,triv:!(s.bs>0)&&!(s.best>2)&&(s.bank||0)<=200&&(s.own||[]).length<8}')
 s=rp(s,"const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};","const ls=APP.raw;")
-s=rp(s,"const KEYS=['g3save','gpsave','gstall1','gzombie1','gball1','gidle1','gchess1']","const KEYS=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','ahub','gtop1']")
-s=rp(s,"async function up(k){","async function up(k){if(k==='gtop1')return up0(k).catch(e=>{if(e.net)throw e});return up0(k)}\nasync function up0(k){")
+s=rp(s,"const KEYS=['g3save','gpsave','gstall1','gzombie1','gball1','gidle1','gchess1']","const KEYS=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','ahub','gtop1','gsea1']")
+s=rp(s,"async function up(k){","async function up(k){if(k==='gtop1'||k==='gsea1')return up0(k).catch(e=>{if(e.net)throw e});return up0(k)}\nasync function up0(k){")
 s=rp(s,"await path('/'+k)","await path('/a_'+k)");s=rp(s,"await path('/'+k+'/t')","await path('/a_'+k+'/t')");s=rp(s,"'/save/'+A.uid+'/'+k+'.json","'/save/'+A.uid+'/a_'+k+'.json")
 s=rp(s,"const l=pack(k),r=c[k];","const l=pack(k),r=c['a_'+k];")
-s=rp(s,"const NM={g3save:'跑酷',","const NM={ahub:'钱包',ggate1:'守城',gtop1:'陀螺',")
+s=rp(s,"const NM={g3save:'跑酷',","const NM={ahub:'钱包',ggate1:'守城',gtop1:'陀螺',gsea1:'大冒险',")
 s=rp(s,"function info(k,d){const o=J(d)","function info(k,d){const r=info0(k,d);r.t=r.t.replace(/^0 橘子，?/,'')||'玩过';return r}\nfunction info0(k,d){const o=J(d)")
-s=rp(s,"if(k==='gball1')return","if(k==='ahub')return{t:`${n(s.w)} 橘子`,triv:(s.w||0)<=600&&Object.keys(s.gf||{}).length<2};if(k==='ggate1')return{t:`第 ${(+s.lv||0)+1} 关`,triv:!(s.lv>1)};if(k==='gtop1')return{t:`打赢 ${+s.best||0} 关`,triv:!(s.best>0)};\n  if(k==='gball1')return")
+s=rp(s,"if(k==='gball1')return","if(k==='ahub')return{t:`${n(s.w)} 橘子`,triv:(s.w||0)<=600&&Object.keys(s.gf||{}).length<2};if(k==='ggate1')return{t:`第 ${(+s.lv||0)+1} 关`,triv:!(s.lv>1)};if(k==='gtop1')return{t:`打赢 ${+s.best||0} 关`,triv:!(s.best>0)};if(k==='gsea1')return{t:`${+s.lv||1} 级，故事 ${+s.q||0}`,triv:!(s.q>0)};\n  if(k==='gball1')return")
 s=rp(s,"else if(!g&&navigator.onLine!==false)open();","")
 s=rp(s,"if(nav){btn=","if(0){btn=")
 s=rp(s,'<button class="gaL gaO">退出账号</button>','<button class="gaL gaO">退出账号</button><button class="gaL gaD">删除账号</button>')
 s=rp(s,"q('.gaO').addEventListener('click',out);","q('.gaO').addEventListener('click',out);q('.gaD').addEventListener('click',wipe);")
 s=rp(s,"/* 界面 */","""/* 删除账号：云端进度、排行榜纪录、登录资料全部删掉 */
-let sure=0;async function wipe(){if(!sure){sure=1;q('.gaD').textContent='真的要删？再点一次';say('进度、橘子、排行榜纪录会全部删掉，找不回来');return}lock(1);busy=1;say('正在删除…');try{const t=await token();if(window.SOC)await SOC.wipe().catch(e=>{if(e.net)throw e});for(const n of['lb2','lb3','lb4','lb5','lb6','lb7','lb8'])await req(DB+'/'+n+'/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'}).catch(e=>{if(n!=='lb8'||e.net)throw e});await req(DB+'/save/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'});await req('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:t})});const set={};for(const k of KEYS)set[k]=null;ls.set('gaccP',JSON.stringify({set,acc:null}));location.href=location.pathname.replace(/gary[^/]*\\/$/,'')}catch(e){sure=0;busy=null;lock(0);say(e.net?'连不上网络，等一下再试':'没删成功，退出后重新登录再试一次')}}
+let sure=0;async function wipe(){if(!sure){sure=1;q('.gaD').textContent='真的要删？再点一次';say('进度、橘子、排行榜纪录会全部删掉，找不回来');return}lock(1);busy=1;say('正在删除…');try{const t=await token();if(window.SOC)await SOC.wipe().catch(e=>{if(e.net)throw e});for(const n of['lb2','lb3','lb4','lb5','lb6','lb7','lb8','lb9'])await req(DB+'/'+n+'/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'}).catch(e=>{if(n!=='lb8'||e.net)throw e});await req(DB+'/save/'+A.uid+'.json?auth='+encodeURIComponent(t),{method:'DELETE'});await req('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:t})});const set={};for(const k of KEYS)set[k]=null;ls.set('gaccP',JSON.stringify({set,acc:null}));location.href=location.pathname.replace(/gary[^/]*\\/$/,'')}catch(e){sure=0;busy=null;lock(0);say(e.net?'连不上网络，等一下再试':'没删成功，退出后重新登录再试一次')}}
 /* 界面 */""")
 s=s.replace('六个游戏通用','所有游戏通用').replace('六个游戏共用一个号','所有游戏共用一个号').replace('../gary-privacy.html','https://ttt0526.github.io/workbench-info/gary-privacy.html')
 W(p,s)
@@ -114,6 +121,6 @@ F=[]
 for d,_,fs in os.walk(OUT):
     for f in fs:F.append(os.path.relpath(os.path.join(d,f),OUT).replace(os.sep,'/'))
 F.sort();core=[f for f in F if '/' not in f or f.startswith('ui/') or f.startswith('av/') or f.startswith('gary/') and f not in('gary/xiaoliu.glb','gary/ballball.glb')]
-s=R('app-src/sw.js').replace('__V__',str(VER)).replace('__CORE__',json.dumps(['./']+[f for f in core if f!='sw.js'])).replace('__REST__',json.dumps([f for f in F if f not in core]+[g+'/' for g in GS+['gary-top','gary-cards']]))
+s=R('app-src/sw.js').replace('__V__',str(VER)).replace('__CORE__',json.dumps(['./']+[f for f in core if f!='sw.js'])).replace('__REST__',json.dumps([f for f in F if f not in core]+[g+'/' for g in GS+['gary-top','gary-cards','gary-sea']]))
 W(f'{OUT}/sw.js',s)
 print('ok',len(F),'个文件')

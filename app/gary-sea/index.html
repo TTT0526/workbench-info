@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1f78c8">
+<title>Gary 橘子海大冒险</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-512.png">
+<script src="../app.js"></script>
+<script src="../tips.js"></script>
+<link rel="stylesheet" href="../app.css"><link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="../land.css"><link rel="stylesheet" href="sea.css">
+<script src="../gary/acct.js"></script><script src="../social.js"></script><script src="../gary/music.js"></script><script src="../gary/how.js"></script>
+</head>
+<body>
+<div id="app"><canvas id="c"></canvas><div id="flash"></div><canvas id="o"></canvas>
+<div id="title" hidden><div id="bank"><span id="bkn">0</span></div><button class="sq" id="mute">🔊</button><nav class="gms"></nav>
+ <h1><em>Gary</em>橘子海大冒险</h1><p id="sgl"></p>
+ <button class="go" id="go">出发！</button>
+ <div id="row"><button id="btm">🧢 伙伴</button><button id="bge"><x-i class="em" style="background-image:url(../ui/swords.webp)"></x-i>装备</button><button id="bac"><x-i class="em" style="background-image:url(../ui/target.webp)"></x-i>比赛</button><button id="blb">🏆 排行</button></div></div>
+<div id="hud" hidden><div id="pad"></div>
+ <div id="me"><img id="mim" alt=""><i id="mlv">1</i><div><div class="hb"><u id="mhp"></u><s id="mhn"></s></div><div class="kib" id="ki"><u></u></div><div class="xb"><u id="mxp"></u></div></div></div>
+ <div id="cur"><span class="c1" id="mon">0</span><span class="c2" id="mwd">0</span><span class="c3" id="mst">0</span></div>
+ <button id="qst"></button><div id="pty"></div>
+ <canvas id="mini" width="200" height="200"></canvas><button class="sq" id="menu" aria-label="菜单">☰</button>
+ <div id="acb" hidden><b id="acA"></b><span id="acB"></span></div><div id="dpl" hidden></div><div id="dsay"></div>
+ <div id="bossbar" hidden><b id="bn"></b><div><u id="bhg"></u><i id="bhp"></i></div></div>
+ <div id="cmb" hidden><b>0</b><span>连击</span></div>
+ <div id="qar" hidden><i></i><b id="qad"></b></div>
+ <div id="xh" hidden></div><div id="achp" hidden><i></i></div><div id="met" hidden><i></i><s></s></div>
+ <div id="joy"><i></i></div><div id="btns"></div><button id="ia" hidden><b id="ian"></b></button><p id="atip" hidden></p></div>
+<div id="cut" hidden></div><div id="big"></div>
+<div id="tip" hidden><img src="../icon-192.png" alt=""><p></p></div>
+<div id="ask" hidden></div>
+<div id="dlg" hidden><div><img id="dim" alt=""><b id="dnm"></b><p id="dtx"></p><button id="dgo">继续 ▶</button><button id="dsk">跳过</button></div></div>
+<div id="got" hidden></div>
+<div class="ov" id="pg_" hidden><div class="wd"><button class="x" data-x>✕</button><h1 id="pgt"></h1><div id="pgb"></div></div></div>
+<div class="ov" id="lb" hidden><div class="wd"><button class="x" data-x>✕</button><h1>🏆 冒险王</h1><div id="lbb"></div></div></div>
+<div class="ov" id="res" hidden></div>
+<div id="fade"></div><div id="toast"></div>
+<div id="splash"><b>Gary<br>橘子海大冒险</b><u><i></i></u><small>正在把船推下水…</small></div><div id="err" hidden></div></div>
+<script type="importmap">{"imports":{"three":"../fx.js"}}</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

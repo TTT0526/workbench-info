@@ -1,7 +1,7 @@
 /* 商业版共用底层：独立存档、八个游戏共用一个橘子钱包、升级解锁。
    每个页面最先载入它，游戏本身照旧用 localStorage，不用知道自己在 App 里。 */
 (()=>{
-const PX='app:',SV=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','gtop1'],MT=['gm','gsm','gbm','gcm','gqm','ggm'];
+const PX='app:',SV=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','gtop1','gsea1'],MT=['gm','gsm','gbm','gcm','gqm','ggm'];
 let raw;try{raw=window.localStorage;raw.getItem('x')}catch(e){const m={};raw={getItem:k=>k in m?m[k]:null,setItem(k,v){m[k]=''+v},removeItem(k){delete m[k]}}}
 const J=x=>{try{return JSON.parse(x)}catch(e){return null}},R={get:k=>raw.getItem(PX+k),set:(k,v)=>raw.setItem(PX+k,v),del:k=>raw.removeItem(PX+k)};
 const hub=()=>J(R.get('ahub'))||{w:0},put=h=>R.set('ahub',JSON.stringify(h)),edit=f=>{const h=hub();f(h);put(h);return h};
@@ -15,6 +15,7 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
 /* 八个游戏，一开始全部能玩。ms=进度的五个目标，v=现在到哪，t=怎么写 */
 const GS=[
+ {k:'sea',d:'gary-sea',n:'橘子海大冒险',s:'开船闯十三座岛，打大王、收伙伴',sv:'gsea1',c:'#1f86d8',ms:[4,13,22,37,54],v:s=>s.q||0,t:n=>'故事第 '+n+' 段'},
  {k:'run',d:'gary',n:'街头快跑',s:'躲开满街的水果，看你能跑多远',sv:'gpsave',c:'#f0842a',ms:[2000,8000,20000,50000,100000],v:s=>s.bs||0,t:n=>n.toLocaleString('en-US')+' 分'},
  {k:'stall',d:'gary-stall',n:'汉堡小摊',s:'照着单子叠汉堡，别让客人等太久',sv:'gstall1',c:'#d9443a',ms:[3,7,14,25,40],v:s=>s.day>1?s.day:0,t:n=>'第 '+n+' 天'},
  {k:'zombie',d:'gary-zombie',n:'大战僵尸',s:'丢橘子一路打到天亮，打倒僵尸王',sv:'gzombie1',c:'#4a6a8a',ms:[3,6,10,15,20],v:s=>s.n>1?s.n:0,t:n=>'第 '+n+' 夜'},
