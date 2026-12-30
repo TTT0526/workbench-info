@@ -1,8 +1,8 @@
 # 由现在的七个游戏生成商业版（app/）。原本的七个文件夹只读不改，朋友测试用的链接永远照旧。
 import os,sys,shutil,re,json
 sys.path.insert(0,'app-tools');sys.dont_write_bytecode=True
-import coop,ballnet,runnet,chessnet,stallnet,pics,bigmap,cardsfx,land,stallscene,zombiescene,zombieguns,zombieboss
-GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=11
+import coop,ballnet,runnet,chessnet,stallnet,pics,bigmap,cardsbuild,land,stallscene,zombiescene,zombieguns,zombieboss
+GS=['gary','gary-stall','gary-zombie','gary-ball','gary-chess','gary-gate'];OUT='app';VER=11
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
     os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
@@ -13,6 +13,7 @@ for g in GS:shutil.copytree(g,f'{OUT}/{g}',ignore=shutil.ignore_patterns('sw.js'
 for f in os.listdir('app-src'):
     if os.path.isdir('app-src/'+f):shutil.copytree('app-src/'+f,OUT+'/'+f)
     elif f!='firebase-rules.json':shutil.copy2('app-src/'+f,OUT+'/'+f)
+cardsbuild.build(OUT+'/gary-cards')
 # 每个游戏的页面
 for g in GS:
     p=f'{OUT}/{g}/index.html';s=R(p)
@@ -40,14 +41,13 @@ for g in GS:
         i=s.index('/* ---------- 规则');j=s.index('/* ---------- 图标');s=s[:i]+coop.rules(s[i:j],rp)+s[j:];s=coop.view(s,rp)
         s=rp(s,"const save=()=>LS.set(SK,JSON.stringify(S));","const save=()=>LS.set(SK,JSON.stringify(S));HOW.bind({S,sk:SK,save,pay(n){S.bank+=n}});")
     if g=='gary-ball':s=ballnet.view(bigmap.view(s,rp),rp)
-    if g=='gary-cards':s=cardsfx.view(s,rp)
     if g=='gary':s=runnet.view(s,rp)
     if g=='gary-chess':s=chessnet.view(s,rp)
     if g=='gary-stall':s=stallnet.view(s,rp)
     # 上架版不放「背带裤小子」：跑酷、滚大球拿掉，合成牌和自走棋换成原创的街舞小子
     if g=='gary':s,n=re.subn(r"\{k:'idol',n:[^}]*\},",'',s);assert n==1
     if g=='gary-ball':s,n=re.subn(r"\{k:'idol',n:.*?b:\{[^}]*\}\},",'',s);assert n==1
-    if g in('gary-cards','gary-chess'):
+    if g=='gary-chess':
         s=s.replace('背带裤小子','街舞小子').replace('🏀','🪩');s=rp(s,'o.material.color.setHex(0x9b9ba2)','o.material.color.setHex(0x1fa7b8)')
     if g=='gary-chess':
         s=rp(s,"a:['运球'","a:['丢迪斯科球'");s=rp(s,"col:{shirt:0xf4f6fa,shoe:0xf4f6fa},f(t){t.bib(0x31405e,0x253250);","col:{shirt:0x7a3fd0,shoe:0xffd23a},f(t){");s=rp(s,'SP(.66,0xf08030,.6)','SP(.66,0xc9d6ff,.12)')
@@ -77,6 +77,13 @@ s=rp(s,"阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放
 s=rp(s,"GMT]}};","GMT]},\n"+TOPT+"};")
 s=s.replace('HWT,GMT]','GMT]').replace('LVT,MDT','MDT').replace("MDT=['.hwr .m'","MDT=['.sub2 .m'")
 s=s.replace('六个游戏','所有游戏')
+CDR="""cards:{n:'三选一大乱斗',goal:'三张牌选一张，角色自己打。先打倒对面的大王就赢。',
+ op:[['👆','三张牌，点一张','每 12 秒选一次，其他的不用管'],['🧢','光圈满了，点 Gary','他会丢一颗超级大橘子'],['🔄','点「换三张」','三张都不喜欢就换，一局有 2 次'],['🤖','点「自动选」','懒得选，就让 Gary 帮你选']],
+ ru:[['⭐','选到一样的角色会升星，★★★ 又大又痛'],['💪','「强化」整局都有用，可以叠很多张'],['💥','「疯狂」马上发威：变巨人、橘子雨、大鹅冲锋'],['💫','倒下的人过几秒会自己回来'],['⏰','打到两分半进入决战，越打越痛']],
+ inf:'大王一个接一个来，越来越强，看你能打倒几个。',wild:'大家一开场就是 ★★，每 6 秒选一次牌，疯狂牌特别多。',u:'个'},
+chess:"""
+s,n=re.subn(r"cards:\{n:'Gary 合成牌'.*?\nchess:",lambda m:CDR,s,count=1,flags=re.S);assert n==1
+s,n=re.subn(r"\ncards:\{hi:.*?GMT\]\},",lambda m:"\ncards:{hi:['嗨，我是 <b>Gary</b>！Dave 摆了一张大牌桌，说赢了就把橘子全给我。','你只要<b>选牌</b>，打架交给我们。先来一场试试！'],home:[['#go','按这里就开打。'],['#bch','这里换<b>上场的角色</b>，橘子可以买新的，也可以升级。'],MDT,GMT]},",s,count=1,flags=re.S);assert n==1
 s=rp(s,'if(!seen(g)&&c.fresh){calm(',"if(APP.first&&g==='run'){const t=setInterval(()=>{if((APP.hub().gf||{}).run){clearInterval(t);mark(g)}},700)}else if(APP.first&&c.fresh){calm(c.home,()=>{mark(g);mark(g+'_w');c.onTut()})}else if(!seen(g)&&c.fresh){calm(")
 s=rp(s,'chip();intro(g,c);return e}','chip();APP.tidy();intro(g,c);return e}')
 W(p,s)
@@ -84,6 +91,7 @@ p=f'{OUT}/gary/music.js';s=R(p)
 s=rp(s,"SG.menu=","/* 陀螺大战：祭典大鼓加笛子，一路往前冲 */\nSG.top={g:-6.2,key:-3,b:[104,138,146],ld:['koto','whis','brass','koto','chip'],cp:['pizz','x..x..x...x..x..','x..x..x.x..x..x.'],bs:['bass','R...5...R...5...','R.RR..R.R.55..a.'],b2:'syn',ar:'harp',pd:'str',dr:{T:['x.....x.x.......','x..x..x.x..x.xxx'],K:['x.......x.......','x..x....x..x....'],s:['....x.......x...','....x..o....x.oo'],w:['x..x..x.........','..x...x...x..x..'],t:['x.o.x.o.x.o.x.o.']},\nA:sec('Am|Am|G|G|F|G|Am|Am',\"a a c' a e2 g2|a c' d' c' a4|b b d' b g2 d2|g a b d' b4|c' c' a f c'2 a2|d' d' b g d'2 b2|e' d' c' b a2 e2|a4 .4\"),B:sec('F|G|Em|Am|F|G|E7|E7',\"f'3 e' c'2 a2|g'3 f' d'2 b2|e'2 b2 g2 b2|c' b a e a4|f' e' c' a c'2 f'2|d' e' f' d' g'4|e'2 d' b g#2 b2|e'4 .4\"),C:sec('Dm|G|C|Am|Dm|G|E7|E7',\"d' f' d' a f2 a2|b d' b g d2 g2|e' g' e' c' g2 c'2|a c' e' c' a4|f'2 e' d' a4|g'2 f' d' b4|g#2 b2 d'2 e'2|g#'4 e'4\")};\nSG.menu=")
 W(p,s)
 p=f'{OUT}/gary/acct.js';s=R(p)
+s=rp(s,'橘子，最高第 ${n(s.best)} 层`,triv:!(s.best>2)&&(s.bank||0)<=200&&(s.own||[]).length<4}','橘子，过了 ${n(s.bs||0)} 关`,triv:!(s.bs>0)&&!(s.best>2)&&(s.bank||0)<=200&&(s.own||[]).length<8}')
 s=rp(s,"const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};","const ls=APP.raw;")
 s=rp(s,"const KEYS=['g3save','gpsave','gstall1','gzombie1','gball1','gidle1','gchess1']","const KEYS=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','ahub','gtop1']")
 s=rp(s,"async function up(k){","async function up(k){if(k==='gtop1')return up0(k).catch(e=>{if(e.net)throw e});return up0(k)}\nasync function up0(k){")
@@ -106,6 +114,6 @@ F=[]
 for d,_,fs in os.walk(OUT):
     for f in fs:F.append(os.path.relpath(os.path.join(d,f),OUT).replace(os.sep,'/'))
 F.sort();core=[f for f in F if '/' not in f or f.startswith('ui/') or f.startswith('av/') or f.startswith('gary/') and f not in('gary/xiaoliu.glb','gary/ballball.glb')]
-s=R('app-src/sw.js').replace('__V__',str(VER)).replace('__CORE__',json.dumps(['./']+[f for f in core if f!='sw.js'])).replace('__REST__',json.dumps([f for f in F if f not in core]+[g+'/' for g in GS+['gary-top']]))
+s=R('app-src/sw.js').replace('__V__',str(VER)).replace('__CORE__',json.dumps(['./']+[f for f in core if f!='sw.js'])).replace('__REST__',json.dumps([f for f in F if f not in core]+[g+'/' for g in GS+['gary-top','gary-cards']]))
 W(f'{OUT}/sw.js',s)
 print('ok',len(F),'个文件')

@@ -37,12 +37,12 @@ body.play #qB,body.res #qB,body.run #qB{display:none}
 /* ---------- 横着拿 ---------- */
 @media(orientation:landscape){
  .inapp:is([data-g=stall],[data-g=zombie]) #app{width:100vw}
- .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title{max-width:none!important;align-items:flex-end!important;justify-content:center;gap:0;padding:10px calc(16px + var(--sr)) calc(12px + var(--sB)) 0!important}
- .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title :is(#hero,#ngt,.pk,#dsel,.go,.sub2,#row,#trow){position:static!important;width:var(--cw)!important;max-width:none!important;margin:0 0 9px!important;box-sizing:border-box;flex:none}
- .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title h1{position:absolute;left:calc(16px + var(--sl));top:calc(66px + var(--sT));margin:0;font-size:min(48px,11.5vh);line-height:1.02;text-align:left}
- .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title .go{height:56px;font-size:25px;margin-bottom:13px!important}
- .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title .sub2{margin-bottom:13px!important}
- .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title :is(#row,#trow){margin-bottom:0!important}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #title{max-width:none!important;align-items:flex-end!important;justify-content:center;gap:0;padding:10px calc(16px + var(--sr)) calc(12px + var(--sB)) 0!important}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #title :is(#sgb,#hero,#ngt,.pk,#dsel,.go,.sub2,#row,#trow){position:static!important;width:var(--cw)!important;max-width:none!important;margin:0 0 9px!important;box-sizing:border-box;flex:none}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #title h1{position:absolute;left:calc(16px + var(--sl));top:calc(66px + var(--sT));margin:0;font-size:min(48px,11.5vh);line-height:1.02;text-align:left}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #title .go{height:56px;font-size:25px;margin-bottom:13px!important}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #title .sub2{margin-bottom:13px!important}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #title :is(#row,#trow){margin-bottom:0!important}
  .inapp #title :is(#row,#trow) button{height:50px!important;gap:2px!important}.inapp :is(#row,#trow,.ent) .em{width:24px!important;height:24px!important}.inapp .ent button{gap:2px!important}
  .inapp #title #tsub{display:none}
  .inapp #title :is(#hc,#plc,#dcard){flex:1;max-width:none;min-width:0;padding:7px 12px}
@@ -82,15 +82,14 @@ body.play #qB,body.res #qB,body.run #qB{display:none}
  .inapp[data-g=gate] #ac{display:flex!important;flex-wrap:nowrap;gap:12px;align-items:center;justify-content:center;width:min(720px,94vw)!important;margin:0 auto}.inapp[data-g=gate] #ac .go{width:240px!important;margin:0!important}.inapp[data-g=gate] #ac .sub2{width:300px;margin:0}.inapp[data-g=gate] #ac #bct{width:180px!important;margin:0!important}
 }
 @media(orientation:landscape) and (max-height:400px){
- .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title .go{height:52px}.inapp[data-g=ball] #title .pk .ar{height:44px}.inapp[data-g=ball] #title .pk{margin-bottom:7px!important}.inapp[data-g=ball] #title .df button{height:28px!important}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #title .go{height:52px}.inapp[data-g=ball] #title .pk .ar{height:44px}.inapp[data-g=ball] #title .pk{margin-bottom:7px!important}.inapp[data-g=ball] #title .df button{height:28px!important}
  .inapp .sub2>button{height:44px!important;font-size:15.5px!important}
 }
 /* 合成牌、自走棋：横着时字大一点，角落的键跟其他游戏一样大 */
 @media(orientation:landscape) and (max-height:559px){
- .inapp:is([data-g=cards],[data-g=chess]) #title{zoom:.76;padding-top:12px!important}
- .inapp:is([data-g=cards],[data-g=chess]) #title>:is(#qB,#mute,#bank),.inapp:is([data-g=cards],[data-g=chess]) #title .aHome{zoom:1.3158;position:fixed!important}
- .inapp:is([data-g=cards],[data-g=chess]) #title #bank{left:calc(66px + var(--sl))!important;top:calc(10px + var(--sT))!important;right:auto!important;margin:0!important}
- .inapp[data-g=cards] .low #btns button{padding:0 9px!important;font-size:13px!important}
+ .inapp[data-g=chess] #title{zoom:.76;padding-top:12px!important}
+ .inapp[data-g=chess] #title>:is(#qB,#mute,#bank),.inapp[data-g=chess] #title .aHome{zoom:1.3158;position:fixed!important}
+ .inapp[data-g=chess] #title #bank{left:calc(66px + var(--sl))!important;top:calc(10px + var(--sT))!important;right:auto!important;margin:0!important}
  .inapp[data-g=top] #title{padding:10px calc(16px + var(--sr)) 14px!important}.inapp[data-g=top] #title .sub2{width:min(372px,46vw)!important;margin:12px 0 0 auto!important;align-self:flex-end}.inapp[data-g=top] #title h1{font-size:38px}.inapp[data-g=top] #title #row{margin-top:12px!important}.inapp[data-g=top] #title .go{height:50px}
 }
 .inapp[data-g=stall] #title h1{visibility:hidden}
@@ -103,8 +102,8 @@ body.play #qB,body.res #qB,body.run #qB{display:none}
 .inapp[data-g=top] #tip:not([hidden])~* .tx,.inapp[data-g=top] body:has(#tip:not([hidden])) #ln .tx{display:none}.inapp[data-g=top] #tip{z-index:9}
 /* 弹窗：横着时放宽，一行多放几个 */
 @media(orientation:landscape){
- .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) .ov>div{max-width:min(660px,86vw)!important;max-height:94dvh!important;padding:18px 20px!important}
- .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) .ov h1{font-size:28px;margin:0 0 6px}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) .ov>div{max-width:min(660px,86vw)!important;max-height:94dvh!important;padding:18px 20px!important}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) .ov h1{font-size:28px;margin:0 0 6px}
  .inapp[data-g=ball] .mpg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  .inapp[data-g=run] #sheet>div{max-width:min(760px,94vw)!important;width:94vw!important}
  .inapp[data-g=run] #sheet :is(#chs,#hats,#outs,#vehs){grid-template-columns:repeat(5,minmax(0,1fr))!important}.inapp[data-g=run] #sheet #scs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
@@ -115,12 +114,12 @@ body.play #qB,body.res #qB,body.run #qB{display:none}
  .inapp[data-g=zombie] #cds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.inapp[data-g=zombie] #cds .cd{flex-direction:column;text-align:center;margin:0;gap:6px;padding:14px 8px;min-height:172px;justify-content:flex-start}
  .inapp[data-g=zombie] #lv h1{margin-bottom:10px}.inapp[data-g=zombie] #up .rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}.inapp[data-g=zombie] #up .rows>*{margin:0!important}
  .inapp[data-g=ball] .bgr{grid-template-columns:repeat(4,minmax(0,1fr))!important}.inapp[data-g=ball] #up .rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #res>div{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;align-items:center}.inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #res>div>*{grid-column:1;margin-top:3px;margin-bottom:3px}.inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #res>div>:is(.btn,.two){grid-column:2}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #res>div{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;align-items:center}.inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #res>div>*{grid-column:1;margin-top:3px;margin-bottom:3px}.inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #res>div>:is(.btn,.two){grid-column:2}
  .inapp:is([data-g=stall],[data-g=zombie]) #res>div{grid-template-rows:repeat(3,auto) 1fr}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn{align-self:start}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:nth-last-child(3){grid-row:1/3}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:nth-last-child(2){grid-row:3}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:last-child{grid-row:4}
  .inapp[data-g=ball] #res>div>.btn{grid-row:1/3}.inapp[data-g=ball] #res>div>.two{grid-row:3/5}
 }
 .inapp[data-g=zombie] #rr{background:var(--btC);color:#5a3214;border:2.5px solid #5e3212}
-@media(orientation:landscape){.inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #res>div{padding-right:74px!important}
+@media(orientation:landscape){.inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #res>div{padding-right:74px!important}
  .inapp[data-g=ball] #tip{bottom:14px}.inapp[data-g=ball] #fin{top:52%}}
 /* 成就提示：别盖住标题和成绩 */
 .inapp[data-g=run] body:not(.run) #acb{top:50%;transform:translate(-50%,-800px)}.inapp[data-g=run] body:not(.run) #acb.on{transform:translate(-50%,0)}

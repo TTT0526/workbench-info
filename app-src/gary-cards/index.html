@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#3a1450">
+<title>三选一大乱斗</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-512.png">
+<script src="../app.js"></script>
+<script src="../tips.js"></script>
+<link rel="stylesheet" href="../app.css"><link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="../land.css"><link rel="stylesheet" href="cards.css">
+<script src="../gary/acct.js"></script><script src="../social.js"></script><script src="../gary/music.js"></script><script src="../gary/how.js"></script>
+</head>
+<body>
+<div id="app"><canvas id="c"></canvas><canvas id="o"></canvas><div id="fl"></div>
+<div id="title" hidden><div id="bank"><span>0</span></div><button class="sq" id="mute">🔊</button><nav class="gms"></nav>
+ <h1><em>三选一</em>大乱斗</h1>
+ <button id="sgb"></button>
+ <button class="go" id="go" disabled>载入中…</button>
+ <div id="row"><button id="bch">🧢 角色</button><button id="bcd"><x-i class="em" style="background-image:url(art/rain.webp)"></x-i>牌册</button><button id="bmp"><x-i class="em" style="background-image:url(../ui/scene.webp)"></x-i>关卡</button><button id="blb">🏆 排行</button></div></div>
+<div id="hud" hidden><div class="kb" id="pa"><img id="ia" alt=""><div><b id="nm"></b><div class="br"><u id="hga"></u><i id="ha"></i><s id="na"></s></div></div></div><button class="sq" id="pause" aria-label="暂停">⏸</button><div class="kb fo" id="pb"><div><b id="nf"></b><div class="br"><u id="hgb"></u><i id="hb"></i><s id="nb"></s></div></div><img id="ib" alt=""></div>
+ <div id="nx"><span id="stg"></span><div><i id="tb"></i><b>下一轮选牌</b></div></div><div id="fp"></div><div id="bf"></div>
+ <div id="qs"><button id="sp"></button><button id="au"></button></div><button id="ul" aria-label="Gary 的绝招"><img alt="" src="art/c-gary.webp"><b>绝招</b></button></div>
+<div id="cut" hidden></div><div id="big"></div>
+<div id="off" hidden></div>
+<div id="tip" hidden><img src="../icon-192.png" alt=""><p></p></div>
+<div id="ld" hidden><div id="ldt"></div><p id="lds"></p><u><i id="ldb"></i></u></div>
+<div class="ov" id="res" hidden><div></div></div>
+<div class="ov" id="pz" hidden><div><h1>暂停</h1><p>他们会自己打，你只要选牌，还有放绝招。</p><button class="btn" id="pg">继续</button><button class="btn b2" id="pm">🔊 声音开关</button><button class="btn b2" id="ph">不打了，回首页</button></div></div>
+<div class="ov" id="mp" hidden><div class="wd"><button class="x" data-x>✕</button><h1>选关卡</h1><div id="mpb"></div></div></div>
+<div class="ov" id="ch" hidden><div class="wd"><button class="x" data-x>✕</button><h1>角色 <small id="chn"></small></h1><div id="chd"></div><div id="chg"></div></div></div>
+<div class="ov" id="cd" hidden><div class="wd"><button class="x" data-x>✕</button><h1>牌册</h1><div id="cdb"></div></div></div>
+<div class="ov" id="lb" hidden><div class="wd"><button class="x" data-x>✕</button><h1>🏆 打得最远</h1><div id="lbb"></div></div></div>
+<div id="toast"></div>
+<div id="splash"><b>三选一<br>大乱斗</b><u><i></i></u><small>正在洗牌…</small></div><div id="err" hidden></div></div>
+<script type="importmap">{"imports":{"three":"../fx.js"}}</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
