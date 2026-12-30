@@ -1,4 +1,4 @@
-# PRISM (beats 52-60), drawn as a cartoon: flat colour, thick ink outlines, halftone dots, a prism with a face. The last picture is a sliding puzzle whose tiles slide away. One white beam goes in; a colour comes out on every brass stab and, in the next bar, each colour pops its own letter.
+# PRISM (beats 52-60), drawn as a cartoon: flat colour, thick ink outlines, halftone dots, a crystal with a face. The last picture is a sliding puzzle whose tiles slide away. One white beam goes in; a colour comes out on every brass stab and, in the next bar, each colour pops its own letter.
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from score import BR,KB
@@ -9,7 +9,7 @@ INK=FL('ink',(0,0,0),0.);WH=FL('white',(1,1,1),1.6)
 sh([rect(-40,-15,40,25)],gradY('bg',[(0,(.006,.008,.04)),(.6,(.02,.01,.07)),(1,(.04,.014,.09))],0.,8.),-3.)
 sh([circ(-7.2+.44*i+(.22 if j%2 else 0),-.4+.38*j,.02+.15*max(0,1-j/20.)**1.4,10) for j in range(22) for i in range(34)],FL('dots',(.05,.035,.16)),-2.9)
 SB=grp(-.3,4.5,-2.6);sh([[(0,0),(16*cos(2*pi*k/14-.1),16*sin(2*pi*k/14-.1)),(16*cos(2*pi*k/14+.1),16*sin(2*pi*k/14+.1))] for k in range(14)],FL('burst',(.040,.022,.11)),0,par=SB)
-PR=grp(-.3,4.55,.3);tri=[(-1.3,-1.0),(1.3,-1.0),(0,1.3)];cg=(0,-.23);sh([[(cg[0]+(x-cg[0])*1.2,cg[1]+(y-cg[1])*1.2) for x,y in tri]],INK,0,par=PR);sh([tri],gradY('glass',[(0,(.30,.70,1.)),(1,(.86,.97,1.))],-1.,1.3,1.25),.01,par=PR)
+PR=grp(-.3,4.55,.3);tri=[(-.85,-1.05),(.85,-1.05),(1.35,.15),(.6,1.3),(-.6,1.3),(-1.35,.15)];cg=(0,.13);sh([[(cg[0]+(x-cg[0])*1.14,cg[1]+(y-cg[1])*1.14) for x,y in tri]],INK,0,par=PR);sh([rect(-1.3,.13,1.3,.17),[(-.62,1.3),(-.58,1.3),(-.28,.15),(-.32,.15)],[(.58,1.3),(.62,1.3),(.32,.15),(.28,.15)]],FL('facet',(.25,.55,.95),1.),.015,par=PR);sh([tri],gradY('glass',[(0,(.30,.70,1.)),(1,(.86,.97,1.))],-1.,1.3,1.25),.01,par=PR)
 sh([[(-.86,-.82),(-.62,-.82),(-.06,.86),(-.14,.98)]],WH,.02,par=PR);EY=grp(0,-.28,.03);EY.parent=PR;sh([circ(-.34,0,.2,22,.82),circ(.34,0,.2,22,.82)],WH,0,par=EY);sh([circ(-.30,-.03,.09,14),circ(.38,-.03,.09,14)],INK,.01,par=EY)
 sh([[(.22*cos(a),-.66+.13*sin(a)) for a in [pi+pi*k/10 for k in range(11)]]+[(.22*cos(a),-.66+.06*sin(a)) for a in [2*pi-pi*k/10 for k in range(11)]]],INK,.03,par=PR)
 WBe=grp(-8.,4.6,.2);sh([rect(0,-.21,7.05,.21)],INK,0,par=WBe);sh([rect(0,-.13,7.02,.13)],WH,.01,par=WBe)
@@ -35,6 +35,6 @@ for g in range(G0-6,G1+24):
         u=b-S2[i];a=sm((b-52.5-.08*i)/.3);s=a*(1+.45*math.exp(-u*5)*cos(u*9) if u>=0 else 1)*(1+.04*pk);le.scale=(max(s,.001),max(a*(1-.3*math.exp(-u*5)*cos(u*9)) if u>=0 else a,.001),1);key(le,g,'scale');f1.scale=(1,1,1) if u>=0 else (.001,.001,.001);key(f1,g,'scale')
         s=back(u/.14,2.)*(1-sm((u-.3)/.5)) if u>=0 else 0;st.scale=(max(s,.001),max(s,.001),1);st.rotation_euler=(0,0,.5*u);key(st,g,'scale','rotation_euler')
     T=[51.5]+S2+[59.55];i=max(k for k,t in enumerate(T) if b>=t) if b>=T[0] else 0;t0,t1=T[i],T[min(i+1,len(T)-1)];u=cl((b-t0)/max(t1-t0,1e-6));P=[Vector((-5.6,1.))]+[Vector((x,2.5)) for x in LX]+[Vector((2.9,2.5))];pa,pb=P[i],P[min(i+1,len(P)-1)];p=pa.lerp(pb,u)
-    z=cl((b-59.55)/.45)**2;BE.location=(p.x*(1-z),(p.y+(.55+.8*(t1-t0))*hop(u)*(1 if i<6 else 0))*(1-z)+3.6*z,1.2+4*z);sq=1+.3*hop(min(u*5,1))*(1 if 0<i<6 else 0);BE.scale=(sq*(1+15*z),(1+15*z)/sq,1);key(BE,g,'location','scale')
+    z=cl((b-59.55)/.45)**2;BE.location=(p.x,p.y+(.55+.8*(t1-t0))*hop(u)*(1 if i<6 else 0)+7.5*z,1.2);sq=1+.3*hop(min(u*5,1))*(1 if 0<i<6 else 0);BE.scale=(sq*(1-.25*z),(1+.6*z)/sq,1);key(BE,g,'location','scale')
     w=wflow(b,52,60);v=sm((b-52.15)/1.2);camblend(cam,E0,Q0,orb(E0+Vector((0,1.3*w,-.25*w)),(0,0,3.6-.15*w),radians(-6+12*w)),(0,0,3.6-.15*w),v);key(cam,g)
 print('BUILT s10',round(time.time()-T0,1),flush=True);render(S,G0,G1,lambda g:pipset(ptx,'focus',g),tag='prism',mpost=4)
