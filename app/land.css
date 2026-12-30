@@ -116,7 +116,7 @@ body.play #qB,body.res #qB,body.run #qB{display:none}
  .inapp[data-g=zombie] #lv h1{margin-bottom:10px}.inapp[data-g=zombie] #up .rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}.inapp[data-g=zombie] #up .rows>*{margin:0!important}
  .inapp[data-g=ball] .bgr{grid-template-columns:repeat(4,minmax(0,1fr))!important}.inapp[data-g=ball] #up .rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #res>div{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;align-items:center}.inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #res>div>*{grid-column:1;margin-top:3px;margin-bottom:3px}.inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #res>div>:is(.btn,.two){grid-column:2}
- .inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:nth-last-child(3){grid-row:1/3}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:nth-last-child(2){grid-row:3/5}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:last-child{grid-row:5/7}
+ .inapp:is([data-g=stall],[data-g=zombie]) #res>div{grid-template-rows:repeat(3,auto) 1fr}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn{align-self:start}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:nth-last-child(3){grid-row:1/3}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:nth-last-child(2){grid-row:3}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:last-child{grid-row:4}
  .inapp[data-g=ball] #res>div>.btn{grid-row:1/3}.inapp[data-g=ball] #res>div>.two{grid-row:3/5}
 }
 .inapp[data-g=zombie] #rr{background:var(--btC);color:#5a3214;border:2.5px solid #5e3212}
@@ -128,3 +128,4 @@ body.play #qB,body.res #qB,body.run #qB{display:none}
  .inapp[data-g=run] #card:has(#cb[hidden]) #cp{display:block!important;text-align:center;font-size:14.5px}}
 #hwx{margin-top:env(safe-area-inset-top)}#hwx:not(.on){visibility:hidden}
 .inapp #nrh{left:calc(10px + var(--sl))}.inapp #nrb{left:calc(16px + var(--sl))}
+@media(orientation:landscape){.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.rows{grid-row:4/7}}
