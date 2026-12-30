@@ -18,7 +18,7 @@ const GS=[
  {k:'run',d:'gary',n:'街头快跑',s:'躲开满街的水果，看你能跑多远',sv:'gpsave',c:'#f0842a',ms:[2000,8000,20000,50000,100000],v:s=>s.bs||0,t:n=>n.toLocaleString('en-US')+' 分'},
  {k:'stall',d:'gary-stall',n:'汉堡小摊',s:'照着单子叠汉堡，别让客人等太久',sv:'gstall1',c:'#d9443a',ms:[3,7,14,25,40],v:s=>s.day>1?s.day:0,t:n=>'第 '+n+' 天'},
  {k:'zombie',d:'gary-zombie',n:'大战僵尸',s:'丢橘子撑到天亮，打倒僵尸王',sv:'gzombie1',c:'#4a6a8a',ms:[3,6,10,15,20],v:s=>s.n>1?s.n:0,t:n=>'第 '+n+' 夜'},
- {k:'ball',d:'gary-ball',n:'滚大球',s:'见什么粘什么，把整座城卷走',sv:'gball1',c:'#3f8fd9',ms:[3,8,20,45,80],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
+ {k:'ball',d:'gary-ball',n:'滚大球',s:'见什么粘什么，把整座城卷走',sv:'gball1',c:'#3f8fd9',ms:[10,30,60,100,140],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
  {k:'cards',d:'gary-cards',n:'合成牌',s:'两张一样的牌，合成更强的',sv:'gidle1',c:'#c8508a',ms:[5,10,16,24,40],v:s=>s.best||0,t:n=>'第 '+n+' 层'},
  {k:'chess',d:'gary-chess',n:'自走棋',s:'八个人一起下，活到最后的赢',sv:'gchess1',c:'#7a5fd0',ms:[100,300,700,1200,2000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
  {k:'gate',d:'gary-gate',n:'死守城门',s:'Gary 骑士带兵，挡住亡灵大军',sv:'ggate1',c:'#9a2f22',ms:[2,4,6,8,10],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'},
