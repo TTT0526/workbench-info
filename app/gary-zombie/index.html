@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gary 大战僵尸">
 <script src="../app.js"></script>
+<script src="../tips.js"></script>
 <link rel="stylesheet" href="../app.css">
 <link rel="stylesheet" href="../ui.css">
 <script src="../gary/acct.js"></script>
@@ -354,6 +355,10 @@ function parade(){for(let i=0;i<9;i++){const a=i/8*2.2-1.1;spawn(['walk','run','
 let selC=CH.findIndex(c=>c.k===S.ch);async function setHero(k){for(const q in HERO)if(HERO[q])HERO[q].g.visible=false;if(!HERO[k]){const c=await mkChar(k);HERO[k]=c}if(CH[selC].k!==k)return;hero=HERO[k];heroK=k;hero.g.visible=true;playOn(hero,st==='title'?'wave':'idle',.1)}
 function ui(){const c=CH[selC],own=S.own.includes(c.k);$('bank').firstElementChild.textContent=S.bank;$('hc').innerHTML=`<b>${WP[c.w].i} ${c.n}</b><small>${c.d}</small>`;$('ngt').querySelector('b').textContent='第 '+selN+' 夜 · '+SEAS[(selN-1)%4].n;$('np').disabled=selN<=1;$('nn').disabled=selN>=S.n;const g=$('go');g.disabled=!ready||!own&&S.bank<c.c;g.classList.toggle('buy',!own);g.textContent=!ready?'载入中…':own?'开打':S.bank>=c.c?'解锁 '+c.c+' 🍊':'还差 '+(c.c-S.bank)+' 🍊';$('bup').classList.toggle('dot',ATT.some(a=>(S.at[a.k]||0)<a.m&&S.bank>=cost(a)));if(st==='title')season((selN-1)%4)}
 const cost=a=>Math.round(a.c*(1+(S.at[a.k]||0)*.8)/5)*5;
+window.TIPS=el=>{const b=el.closest('#cds button,#up .rows>div,#hc');if(!b)return;
+ if(b.id==='hc'){const c=CH[selC],w=WP[c.w];return{t:c.n,p:'../av/'+c.k+'.webp',ct:1,d:c.d,s:[['武器',w.i+' '+w.n],['武器满级',w.d[5]],['进化成',w.e+'（要配 '+PA[w.p].n+'）'],['多少钱',S.own.includes(c.k)?'已经有了':c.c+' 橘子']]}}
+ if(b.closest('#up')){const a=ATT[[...b.parentElement.children].indexOf(b)],l=S.at[a.k]||0;return{t:a.n,e:a.i,d:a.d,s:[['现在',l+' / '+a.m+' 级'],l<a.m?['下一级',cost(a)+' 橘子']:0]}}
+ const o=cur[+b.dataset.i];if(o.t==='w'){const w=WP[o.k];return{t:w.n,e:w.i,d:o.d,s:[...w.d.map((x,i)=>[(i+1)+' 级',x]),['进化成',w.e+'（要配 '+PA[w.p].n+'）']]}}if(o.t==='p'){const w=Object.values(WP).filter(x=>x.p===o.k);return{t:o.n,e:o.i,d:PA[o.k].d,s:[['现在',(pl[o.k]||0)+' 级'],['能让谁进化',w.map(x=>x.i+x.n).join('、')]]}}return{t:o.n,e:o.i,d:o.d}};
 function upUI(){const E=$('up').firstElementChild;E.querySelector('p').textContent='你有 '+S.bank+' 🍊。加了就一直有，每个角色都能用。';E.querySelector('.rows').innerHTML=ATT.map(a=>{const l=S.at[a.k]||0;return`<div><span>${a.i} <b>${a.n}</b> ${l}/${a.m}<i>${a.d}</i></span>${l>=a.m?'<small>满级</small>':`<button data-k="${a.k}" ${S.bank<cost(a)?'disabled':''}>${cost(a)} 🍊</button>`}</div>`}).join('')}
 $('up').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const a=ATT.find(x=>x.k===b.dataset.k),c=cost(a);if(S.bank<c||(S.at[a.k]||0)>=a.m)return;S.bank-=c;S.at[a.k]=(S.at[a.k]||0)+1;save();SFX.pick();upUI();ui();const r=$('rbk');if(r)r.textContent=S.bank+' 🍊'});
 /* 玩过朋友版跑酷的，回到朋友版，橘子数量才对得上 */

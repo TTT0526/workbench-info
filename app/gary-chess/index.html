@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gary 自走棋">
 <script src="../app.js"></script>
+<script src="../tips.js"></script>
 <link rel="stylesheet" href="../app.css">
 <link rel="stylesheet" href="../ui.css">
 <script src="../gary/acct.js"></script>
@@ -888,6 +889,11 @@ function hud(){const p=me(),r=G.round;$('rd').innerHTML=(isMon(r)?'🐾 ':'⚔�
   $('bs').innerHTML=`🛒 买角色<small>${p.shop.filter(Boolean).length} 个在卖</small>`;if(!$('shp').hidden)shopUI();chkT();
   plr();trUI(view);itUI()}
 function plr(){$('pls').innerHTML=[...G.P].sort((a,b)=>b.hp-a.hp||a.i-b.i).map(p=>`<button data-p="${p.i}" class="${p.i===ME?'me':''} ${p.hp<=0?'x':''} ${view===p.i?'v':''}"><i>${p.hp<=0?'💀':p.av}</i><span><u style="width:${p.hp}%"></u></span><b>${p.hp<=0?'第'+p.place:p.hp}</b></button>`).join('')}
+window.TIPS=el=>{const b=el.closest('#shop .sc[data-i],#trs button,#its button,#bk .ps>span');if(!b)return;if(b.closest('#bk')){const n=b.querySelector('small').textContent,p=PC.find(z=>z.n===n);if(!p)return;b.dataset.k=p.k}const U=k=>{const p=PO[k],r=rol(p);return{t:p.n,p:'../av/'+k+'.webp',ct:1,r:p.t+' 费',c:TCOL[p.t],d:p.sk[1]+' <b>'+p.sk[0]+'</b>：'+p.sk[2],s:[['普通攻击',p.a[0]+'：'+p.a[1]],['适合',r[0]+'，'+(farQ(p)?'远程':'近战')+'，'+r[2]],['羁绊',TR[p.o][1]+TR[p.o][0]+'、'+TR[p.j][1]+TR[p.j][0]],['搭档',PC.filter(z=>z.d===p.d&&z.k!==k).map(z=>z.n).join('、')]]}};
+ if(b.closest('#bk'))return U(b.dataset.k);
+ if(b.closest('#shop'))return U(me().shop[+b.dataset.i]);
+ if(b.closest('#trs')){const c=TR[b.dataset.t];return{t:c[0],e:c[1],d:'场上有几个这种角色，就有对应的加成。',s:c[2].map((n,i)=>[n+' 个',c[3][i]])}}
+ if(b.closest('#its')){const t=IT_[me().items[+b.dataset.i]];return{t:t[0],e:t[1],r:ITN[t[3]],c:ITC[t[3]],d:t[2]+'。拖到角色身上就装上。'}}};
 function trUI(i){const T_=traits(W&&st==='fight'?W.A:G.P[i].board),L=Object.entries(T_).sort((a,b)=>b[1].l-a[1].l||b[1].n-a[1].n);$('trs').innerHTML=L.filter(([k,q])=>q.l||!DUO[k]&&st!=='fight').slice(0,st==='fight'?6:8).map(([k,q])=>{const c=TR[k],nx=c[2].find(x=>x>q.n)||c[2].at(-1);if(k[0]==='d'&&DUO[k]&&!q.l)return'';return`<button data-t="${k}" class="l${q.l}${DUO[k]?' du':''}">${c[1]}<em>${DUO[k]?'搭档':c[0]}</em><b>${q.n}/${q.l&&q.n>=c[2].at(-1)?c[2].at(-1):nx}</b></button>`}).join('')}
 function itUI(){const p=me();$('its').innerHTML=(p.items.length?'<small>装备</small>':'')+p.items.slice(0,9).map((k,i)=>`<button data-i="${i}" style="--c:${ITC[IT_[k][3]]}" class="${SEL&&SEL.it===i?'on':''}">${IT_[k][1]}</button>`).join('')+(p.items.length>9?`<small>还有 ${p.items.length-9}</small>`:'')}
 const inf=(h)=>{const e=$('inf');if(!h){e.hidden=true;return}e.innerHTML=h;e.hidden=false};

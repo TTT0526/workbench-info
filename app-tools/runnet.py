@@ -3,6 +3,7 @@ def view(s,rp):
     s=rp(s,"function loadChar(k){return loaded[k]||(loaded[k]=new Promise(","function loadChar(k,ck=k){return loaded[ck]||(loaded[ck]=new Promise(")
     s=rp(s,"const n=Math.max(0,Math.min(2,lane+d));if(n!==lane){","const n=Math.max(0,Math.min(NR?3:2,lane+d));if(n!==lane){")
     s=rp(s,"mvLane(d);beep(380,.06,'triangle',.04)}}","mvLane(d);beep(380,.06,'triangle',.04);if(NR)nrBump(d)}}")
+    s=rp(s,'async function chase(T_){if(W.big)return;','async function chase(T_){if(W.big||NR)return;')
     s=rp(s,"const cl_=l=>Math.max(0,Math.min(2,l|0));","const cl_=l=>Math.max(0,Math.min(NR?3:2,l|0));") if "const cl_=l=>Math.max(0,Math.min(2,l|0));" in s else s
     s=rp(s,"function fruitLine(l,z,ft,item){if(!item&&","function fruitLine(l,z,ft,item){if(item==='_')item='';else if(!item&&")
     s=rp(s,"const put=(k,l,z,x)=>{const K=KIND[k],m=mkO(K);","const put=(k,l,z,x)=>{const K=KIND[k],m=mkO(K);if(NR)m.scale.x*=.86;")

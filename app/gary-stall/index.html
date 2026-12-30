@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gary 的小摊">
 <script src="../app.js"></script>
+<script src="../tips.js"></script>
 <link rel="stylesheet" href="../app.css">
 <link rel="stylesheet" href="../ui.css">
 <script src="../gary/acct.js"></script>
@@ -552,6 +553,9 @@ function toTitle(){st='title';HARD=0;if(tut)closeTut();$('tdone').hidden=true;pa
 let selDay=S.day;
 function titleUI(){if(st==='title')setSeason(seaOf(selDay));$('tbank').textContent=S.bank;$('dname').textContent='第 '+selDay+' 天';const n=S.st[selDay]||0;$('dstar').textContent='⭐'.repeat(n)+'☆'.repeat(3-n);$('dinfo').textContent=(evOf(selDay)?EVN[evOf(selDay)][0]+' · ':'')+'目标 '+goalOf(selDay)+' 🍊'+(S.hi[selDay]?' · 最高 '+S.hi[selDay]:'');$('dprev').disabled=selDay<=1;$('dnext').disabled=selDay>=S.day;$('go').textContent=GARY&&ready?'开张':'载入中…';$('go').disabled=!(GARY&&ready);
   $('bshop').classList.toggle('dot',UPS.some(u=>lv(u.k)<u.c.length&&S.bank>=u.c[lv(u.k)]))}
+window.TIPS=el=>{const b=el.closest('#ups>div,#skn button,#btns button,#panel button');if(!b)return;
+ if(b.closest('#ups')){const u=UPS[[...b.parentElement.children].indexOf(b)],l=lv(u.k);return{t:u.n,e:'⬆️',d:u.d,s:[['现在',l+' / '+u.c.length+' 级'],...u.c.map((c,i)=>['第 '+(i+1)+' 级',i<l?'已经有了':c+' 橘子'])]}}
+ if(b.closest('#skn')){const k=SKN[+b.dataset.i];return{t:k[0]+'摊子',e:`<i style="display:inline-block;width:100px;height:64px;border-radius:14px 14px 4px 4px;background:repeating-linear-gradient(90deg,#${k[1].toString(16).padStart(6,'0')} 0 20px,#fff 20px 40px)"></i>`,d:'换摊子棚子的颜色，只是好看，不影响赚钱。',s:[['多少钱',S.so.includes(+b.dataset.i)?'已经有了':k[2]+' 橘子']]}}};
 function shopUI(){$('sbank').textContent='你有 '+S.bank+' 🍊。每天赚的橘子都会存下来。';$('ups').innerHTML=UPS.map(u=>{const l=lv(u.k),mx=l>=u.c.length;return`<div><span><b>${u.n}</b> ${'●'.repeat(l)}${'○'.repeat(u.c.length-l)}<i>${u.d}</i></span>${mx?'<small>满级</small>':`<button data-k="${u.k}" ${S.bank<u.c[l]?'disabled':''}>${u.c[l]} 🍊</button>`}</div>`}).join('');$('skn').innerHTML=SKN.map((k,i)=>`<button data-i="${i}" class="${S.sk===i?'on':''}"><i style="--k:#${k[1].toString(16).padStart(6,'0')}"></i>${k[0]}<small>${S.sk===i?'使用中':S.so.includes(i)?'已有':k[2]+' 🍊'}</small></button>`).join('')}
 $('skn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,p=SKN[i][2];if(!S.so.includes(i)){if(S.bank<p){nope(b,'还差 '+(p-S.bank)+' 颗橘子');return}S.bank-=p;S.so.push(i);SFX.cash()}S.sk=i;save();skin();shopUI();titleUI()});
 $('ups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=UPS.find(x=>x.k===b.dataset.k),l=lv(u.k);if(l>=u.c.length||S.bank<u.c[l])return;S.bank-=u.c[l];S.up[u.k]=l+1;save();SFX.cash();shopUI();titleUI();toast('升级好了：'+u.n)});

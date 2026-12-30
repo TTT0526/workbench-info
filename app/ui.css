@@ -95,3 +95,5 @@ html:not([data-g=gate]) :is(#kb,.wal){position:relative}
 #res .mine{background:#fff0b8;border-radius:10px}
 #res .rows>div>span>.bi{display:inline-block;vertical-align:middle}
 #rk:has(.nn){width:142px}
+
+button.rmbtn#bnt,button.rmbtn{background:linear-gradient(#6cc4ff,#2f7fd6)!important;color:#fff!important}
