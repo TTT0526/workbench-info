@@ -430,7 +430,7 @@ let MUS=null;
 function music(){if(!mOn||MUTE||!AC||AC.state!=='running'||paused||!window.GM)return;
   MUS=MUS||GM.make(AC,mGain);
   MUS.tick('stall',st==='play'?(rush?2:1):0)}
-addEventListener('pointerdown',()=>{if(!mOn)musicOn()},true);
+addEventListener('pointerdown',()=>{if(!mOn)musicOn()},true);APP.snd(()=>{if(!mOn)musicOn()});
 function setMute(v){MUTE=v;LS.set('gsm',v?'1':'0');$('tmute').textContent=v?'🔇':'🔊';if(mGain)mGain.gain.value=v?0:1.1}setMute(MUTE);
 
 /* ---------- 存档和每天的安排 ---------- */

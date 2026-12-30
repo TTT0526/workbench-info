@@ -44,7 +44,7 @@ let MUS=null,ULM=0;/* 大招之后音乐热一阵子 */
 function music(){if(!mOn||MUTE||!AC||AC.state!=='running'||paused||!window.GM)return;
   MUS=MUS||GM.make(AC,mGain);
   window.mTick(MUS)}
-addEventListener('pointerdown',()=>{if(!mOn)musicOn()},true);
+addEventListener('pointerdown',()=>{if(!mOn)musicOn()},true);APP.snd(()=>{if(!mOn)musicOn()});
 function setMute(v){MUTE=v;LS.set('gcm',v?'1':'0');$('mute').textContent=v?'🔇':'🔊';if(mGain)mGain.gain.value=v?0:1.1}
 const sT={};const once=(k,g,f)=>{const n=performance.now();if(n-(sT[k]||0)<g)return;sT[k]=n;f()};
 /* ---------- 跑酷搬来的角色和新角色 ---------- */

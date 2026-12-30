@@ -101,7 +101,10 @@ p=f'{OUT}/gary/acct.js';s=R(p)
 s=rp(s,'橘子，最高第 ${n(s.best)} 层`,triv:!(s.best>2)&&(s.bank||0)<=200&&(s.own||[]).length<4}','橘子，过了 ${n(s.bs||0)} 关`,triv:!(s.bs>0)&&!(s.best>2)&&(s.bank||0)<=200&&(s.own||[]).length<8}')
 s=rp(s,"const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};","const ls=APP.raw;")
 s=rp(s,"const KEYS=['g3save','gpsave','gstall1','gzombie1','gball1','gidle1','gchess1']","const KEYS=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','ahub','gtop1','gsea1']")
-s=rp(s,"async function up(k){","async function up(k){if(k==='gtop1'||k==='gsea1')return up0(k).catch(e=>{if(e.net)throw e});return up0(k)}\nasync function up0(k){")
+s=rp(s,"async function up(k){","async function up(k){if(k!=='gtop1'&&k!=='gsea1')return up0(k);try{await up0(k);delete FL[k]}catch(e){if(e.net)throw e;FL[k]=1}}\n/* 云端拒绝收的存档：记下来，老实告诉玩家，也绝不清掉手机上的 */const FL={},flN=()=>Object.keys(FL).map(k=>'「'+NM[k]+'」').join('');\nasync function up0(k){")
+s=rp(s,"say(el?'存好了 ✓':'')","say(el?flN()?flN()+'云端还收不了，进度先留在这台手机。其他都存好了':'存好了 ✓':'')")
+s=rp(s,"const set={};if(!A.bad)for(const k of KEYS)set[k]=null;","if(flN()&&!outS){outS=1;lock(0);return say(flN()+'还没存上云端。再点一次会退出，这份进度会留在这台手机')}const set={};if(!A.bad)for(const k of KEYS)if(!FL[k])set[k]=null;")
+s=rp(s,"async function out(){","let outS=0;async function out(){")
 s=rp(s,"await path('/'+k)","await path('/a_'+k)");s=rp(s,"await path('/'+k+'/t')","await path('/a_'+k+'/t')");s=rp(s,"'/save/'+A.uid+'/'+k+'.json","'/save/'+A.uid+'/a_'+k+'.json")
 s=rp(s,"const l=pack(k),r=c[k];","const l=pack(k),r=c['a_'+k];")
 s=rp(s,"const NM={g3save:'跑酷',","const NM={ahub:'钱包',ggate1:'守城',gtop1:'陀螺',gsea1:'大冒险',")
@@ -116,6 +119,14 @@ let sure=0;async function wipe(){if(!sure){sure=1;q('.gaD').textContent='真的�
 /* 界面 */""")
 s=s.replace('六个游戏通用','所有游戏通用').replace('六个游戏共用一个号','所有游戏共用一个号').replace('../gary-privacy.html','https://ttt0526.github.io/workbench-info/gary-privacy.html')
 W(p,s)
+# 音乐：App 里一进游戏就响，网页上浏览器准的话也一样
+mc=0
+for d,_,fs in os.walk(OUT):
+    for f in fs:
+        if not f.endswith(('.html','.js')):continue
+        q=os.path.join(d,f);t=R(q);k="addEventListener('pointerdown',()=>{if(!mOn)musicOn()},true)"
+        if k in t:W(q,t.replace(k,k+";APP.snd(()=>{if(!mOn)musicOn()})"));mc+=1
+assert mc==8,mc
 # 离线：先存首页和第一个游戏，其他的在背景慢慢存
 F=[]
 for d,_,fs in os.walk(OUT):

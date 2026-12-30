@@ -15,7 +15,7 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
 /* 八个游戏，一开始全部能玩。ms=进度的五个目标，v=现在到哪，t=怎么写 */
 const GS=[
- {k:'sea',d:'gary-sea',n:'橘子海大冒险',s:'黄金大橘子被抢走了！Gary 推出小船，出海去要回来',sv:'gsea1',c:'#1f86d8',ms:[4,13,22,37,54],v:s=>s.q||0,t:n=>'故事第 '+n+' 段'},
+ {k:'sea',d:'gary-sea',n:'橘子海大冒险',s:'黄金大橘子被抢走了！Gary 推出小船，出海去要回来',sv:'gsea1',c:'#1f86d8',ms:[4,13,22,37,53],v:s=>s.q||0,t:n=>'故事第 '+n+' 段'},
  {k:'run',d:'gary',n:'街头快跑',s:'Gary 只想走路回家，满街的水果却活了过来',sv:'gpsave',c:'#f0842a',ms:[2000,8000,20000,50000,100000],v:s=>s.bs||0,t:n=>n.toLocaleString('en-US')+' 分'},
  {k:'stall',d:'gary-stall',n:'汉堡小摊',s:'整条街的人都来排队，厨师却只有 Gary 一个',sv:'gstall1',c:'#d9443a',ms:[3,7,14,25,40],v:s=>s.day>1?s.day:0,t:n=>'第 '+n+' 天'},
  {k:'zombie',d:'gary-zombie',n:'大战僵尸',s:'天一黑，邻居全变成僵尸，Gary 手上只有橘子',sv:'gzombie1',c:'#4a6a8a',ms:[3,6,10,15,20],v:s=>s.n>1?s.n:0,t:n=>'第 '+n+' 夜'},
@@ -42,7 +42,13 @@ function go(u){let e=document.getElementById('aGo');if(!e){e=document.createElem
  window.requestAnimationFrame=f=>{Q.set(++id,f);if(!on){on=1;raf(run)}return id};window.cancelAnimationFrame=i=>{Q.delete(i)}}
 const NAT=!!window.GApp;/* 手机 App 的文件都在包里：不装离线缓存，以前装过的也清掉，不然会混进网站的旧文件 */if(NAT&&'serviceWorker' in navigator)try{navigator.serviceWorker.register=()=>new Promise(()=>{});navigator.serviceWorker.getRegistrations().then(l=>l.forEach(r=>r.unregister())).catch(()=>{});window.caches&&caches.keys().then(l=>l.forEach(k=>caches.delete(k))).catch(()=>{})}catch(e){}if(NAT){const sh=async d=>{let b='';if(d.files&&d.files[0])b=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=j;f.readAsDataURL(d.files[0])});GApp.share([d.text,d.url].filter(Boolean).join('\n'),b)};navigator.share=sh;navigator.canShare=()=>true}
 let bkT=0;window.BACK=()=>{const v=e=>e&&!e.hidden&&e.getClientRects().length,X=[...document.querySelectorAll('#ga .gaX,#ga .gaG,.ov .x,.rmv .x,.pg [data-a=x],.pg .rb')].filter(v);if(X.length){X[X.length-1].click();return 1}if(!me)return 0;if(Date.now()-bkT<2500){go('../');return 1}bkT=Date.now();toast('再按一次，回到岛上');return 1};
-window.APP={NAT,PAY,raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearchParams(location.search).has('new'),
+/* 声音能不能自己响：App 可以；网页要玩家碰过屏幕，先偷偷问一下浏览器 */
+const snd=f=>{const go=()=>{try{f()}catch(e){}};if(NAT)return setTimeout(go,60);try{const a=new(window.AudioContext||webkitAudioContext)();setTimeout(()=>{const ok=a.state==='running';a.close();if(ok)go()},200)}catch(e){}};
+/* ---------- 加载画面：每个游戏一进来先看到封面、故事和进度条，准备好了才拉开 ---------- */
+const TIP=['Gary 只是想出门走走。','老奶奶织的护盾，挡得住一辆车。','Dave 说橘子都是他的。没有人信。','小猫很急，但是小费很大方。','僵尸也喜欢吃橘子，只是接不住。','按住任何东西一会儿，可以看详细说明。','手机发热的话，设定里有省电模式。'],tipR=()=>TIP[Math.floor(Math.random()*TIP.length)];
+const ldH=(pic,t,s)=>`<div class="lb" style="background-image:url(${pic})"></div><div class="lp" style="background-image:url(${pic})"></div><div class="lt"><h2>${t}</h2><p>${s}</p><u><i></i></u><small>${tipR()}</small></div>`;
+if(me&&!/[?&]nold/.test(location.search)){const e=document.createElement('div');e.id='ldr';e.style.setProperty('--c',me.c);e.innerHTML=ldH('../k-'+me.k+'.jpg',me.n,me.s);document.documentElement.appendChild(e);const b=e.querySelector('i');let v=6,n=0;const iv=setInterval(()=>{n++;const q=i=>document.getElementById(i),sp=q('splash'),go=q('go'),er=q('err'),w=sp&&sp.querySelector('u i'),bad=er&&!er.hidden,rd=bad||document.readyState!=='loading'&&(sp?sp.classList.contains('off')||sp.hidden:go&&!go.disabled)||document.readyState==='complete'&&!sp&&!go;v=Math.max(v+(94-v)*.02,w?Math.min(94,parseFloat(w.style.width)||0):0);b.style.width=v+'%';if(bad||rd&&n>12||n>300){clearInterval(iv);b.style.width='100%';setTimeout(()=>{e.classList.add('off');setTimeout(()=>e.remove(),500)},bad?0:180)}},80)}
+window.APP={snd,ldH,NAT,PAY,raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearchParams(location.search).has('new'),
  prog,claim,up(a,b){if(b>=SHOP&&a<SHOP){dot();return['<b>🛍️ 商店开门了！</b>回岛上看看，有见面礼']}return[]},
  gate(w){if(!window.HOW)return;HOW.xp(w)}};
 

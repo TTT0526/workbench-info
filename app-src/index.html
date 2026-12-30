@@ -82,7 +82,7 @@ button{font-family:inherit;border:0;color:inherit;cursor:pointer;padding:0;backg
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="boot"><div class="logo">Gary<b>的世界</b></div><div id="bar"><i></i></div><small id="tip"></small><small class="rst">玩一会儿就休息一下，明天再来也不迟</small></div>
+<div id="boot"><div class="lb" style="background-image:url(k-all.jpg)"></div><div class="lp" style="background-image:url(k-all.jpg)"></div><div class="lt"><div class="logo">Gary<b>的世界</b></div><div id="bar"><i></i></div><small id="tip"></small></div><small class="rst">玩一会儿就休息一下，明天再来也不迟</small></div>
 <div id="story" hidden><button id="skip">跳过</button><div id="cap"></div><div id="dots"></div><div id="fin" hidden><div class="logo">Gary<b>的世界</b></div><button class="cta" id="start">进去看看</button></div></div>
 <div id="ui" hidden><div id="tags" hidden></div><button id="pv" class="sd"><i>◀</i><b></b></button><button id="nx" class="sd"><b></b><i>▶</i></button><div id="bub"></div>
  <div id="top"><button id="lvb"></button><div id="wal" role="button" aria-label="橘子，去商店"><i class="or"></i><span></span></div><button class="rb" id="set" aria-label="设定"><x-i class="em" style="background-image:url(ui/gear.webp)"></x-i></button></div>
@@ -100,7 +100,7 @@ import {makeScore} from './score.js';
 import {makeTown} from './town.js';
 import {makeFriends} from './friends.js';
 const $=i=>document.getElementById(i),{GS,SHOP,PAY,hub,edit,raw}=APP,fmt=n=>Math.round(n).toLocaleString('en-US'),J=x=>{try{return JSON.parse(x)}catch(e){return null}};
-const TIPS=['Gary 只是想出门走走。','老奶奶织的护盾，挡得住一辆车。','Dave 说橘子都是他的。没有人信。','小猫很急，但是小费很大方。','僵尸也喜欢吃橘子，只是接不住。'];$('tip').textContent=TIPS[Math.floor(Math.random()*TIPS.length)];
+const TIPS_=['Gary 只是想出门走走。','老奶奶织的护盾，挡得住一辆车。','Dave 说橘子都是他的。没有人信。','小猫很急，但是小费很大方。','僵尸也喜欢吃橘子，只是接不住。'];$('tip').textContent=TIPS_[Math.floor(Math.random()*TIPS_.length)];
 const prog=v=>$('bar').firstElementChild.style.width=v+'%';prog(12);
 /* ---------- 声音 ---------- */
 let CS=null;let MUTE=localStorage.getItem('gm')==='1',AC=null,mg=null,mb=null,SC=null,MUS=null,song='town',lvl=0;
@@ -221,8 +221,14 @@ function addQ(){const c=hub().addc;if(!c||mode!=='home'||$('ui').hidden||!$('dlg
 const open=()=>{$('ui').hidden=false;home();mode='home';snap=true;news();setTimeout(addQ,900)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();return navigator.serviceWorker.ready}).then(r=>setTimeout(()=>r.active&&r.active.postMessage('rest'),6000)).catch(()=>{});
 requestAnimationFrame(frame);
-(async()=>{const first=!hub().st;try{const a=need(['gary']).then(()=>{GA=A.gary;prog(first?60:90)});if(first)need(ST.intro.use).catch(()=>{});await a;if(first)await need(ST.intro.use)}catch(e){if(first)edit(h=>{h.st=1})}prog(100);
- setTimeout(()=>{if(GA&&!hub().st){$('bar').hidden=true;$('tip').innerHTML='<b>点一下开始</b>';$('boot').classList.add('rdy');$('boot').addEventListener('click',()=>{try{ac()}catch(e){}$('boot').classList.remove('rdy');story('intro',title)},{once:true})}else{$('boot').classList.add('off');open();GA&&GA.play('wave',.2)}},hub().st?60:350);window.HB=1;setTimeout(()=>need(['dave','cat','penguin']).then(()=>need(['granny'])).then(()=>need(['zdave','zgranny'])).catch(()=>{}),2500)})();
+/* 打开 App：先看加载画面，音乐同时响起；准备好了点一下进去。玩完游戏回来就不用再点 */
+APP.snd(()=>{if(!AC)ac()});
+(async()=>{const first=!hub().st,t0=performance.now(),wt=t=>new Promise(r=>setTimeout(r,t));let back=0;try{back=sessionStorage.hb1;sessionStorage.hb1=1}catch(e){}let pv=12;const tk=setInterval(()=>{pv+=(92-pv)*.05;prog(pv)},70);
+ try{const a=need(['gary']).then(()=>{GA=A.gary});if(first)need(ST.intro.use).catch(()=>{});await a;if(first)await need(ST.intro.use);else await Promise.race([need(['dave','cat','penguin']).catch(()=>{}),wt(2200)])}catch(e){if(first)edit(h=>{h.st=1})}
+ await wt(Math.max(0,(back?700:1700)-(performance.now()-t0)));clearInterval(tk);prog(100);await wt(180);
+ const go=()=>{if(GA&&!hub().st)story('intro',title);else{$('boot').classList.add('off');open();GA&&GA.play('wave',.2)}};
+ if(back&&hub().st)go();else{$('bar').hidden=true;$('tip').innerHTML='<b>点一下开始</b>';$('boot').classList.add('rdy');$('boot').addEventListener('click',()=>{try{ac()}catch(e){}$('boot').classList.remove('rdy');go()},{once:true})}
+ window.HB=1;setTimeout(()=>need(['dave','cat','penguin']).then(()=>need(['granny'])).then(()=>need(['zdave','zgranny'])).catch(()=>{}),2500)})();
 window.G={PALS,TW,pickB,goTo,get cu(){return cu},get gu(){return gu},get sel(){return sel},get mode(){return mode},R,get snd(){return AC},get mg(){return mg},A,home,news,shop,give,PK,next,story,watch,enter,title,open,ST,cam,scene,get shot(){return shot},jump(i){shot=i-1;next()},set snap(v){snap=v},big};
 </script>
 </body>

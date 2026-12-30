@@ -753,7 +753,7 @@ let MUS=null;const WSONG={metro:'night',sky:'snow',chute:'candy',mine:'desert',s
 /* 曲子和乐器都在 music.js，六个游戏共用；这里只告诉它放哪首、多紧张 */
 function music(){if(!mOn||MUTE||!AC||AC.state!=='running'||paused||!window.GM)return;MUS=MUS||GM.make(AC,mGain,{on8(t0,sp,n){mT=t0;mStep=n;const i=n%8,bar=(n>>3)%8;if(!PUB&&st==='run'&&P&&P.k==='idol'&&!paused){const rp=[1,1,0,1,1,0,1,1][i];if(rp){const f=[210,250,190,230,280,200,240,180][(mStep*3+bar)%8];for(const dd of[0,sp/2]){const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,mT+dd);o.frequency.exponentialRampToValueAtTime(f*(.8+((mStep+dd*9)%3)*.15),mT+dd+sp*.4);g.gain.setValueAtTime(.0001,mT+dd);g.gain.linearRampToValueAtTime(.05,mT+dd+.01);g.gain.exponentialRampToValueAtTime(.0001,mT+dd+sp*.42);const fl=AC.createBiquadFilter();fl.type='bandpass';fl.frequency.value=[900,1300,700,1600][(mStep+bar)%4];fl.Q.value=3;o.connect(fl).connect(g).connect(mGain);o.start(mT+dd);o.stop(mT+dd+sp*.5)}}if(i%4===2)tone(2200,mT,.05,'square',.02)}}});
   const r=st==='run';MUS.tick(r&&WLD?WSONG[WLD.k]||song:song,r?(bossT>0||starT>0?2:1):0)}
-addEventListener('pointerdown',()=>{if(!mOn)musicOn()},true);addEventListener('keydown',()=>{if(!mOn)musicOn()},true);
+addEventListener('pointerdown',()=>{if(!mOn)musicOn()},true);APP.snd(()=>{if(!mOn)musicOn()});addEventListener('keydown',()=>{if(!mOn)musicOn()},true);
 
 /* ---------- 状态 ---------- */
 const QUOTES=['我只是想出门买个东西。','今天本来很顺利的。','这条路以前没有这些。','我要回家了。','谁把车停在路中间？','早知道就不出门了。','我没事。我只是想躺一下。','下次我走另一边。','Dave，是不是你。','事情不会更糟了。大概。'];
