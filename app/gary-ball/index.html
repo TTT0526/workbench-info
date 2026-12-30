@@ -15,6 +15,7 @@
 <script src="../tips.js"></script>
 <link rel="stylesheet" href="../app.css">
 <link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="../land.css">
 <script src="../gary/acct.js"></script>
 <script src="../social.js"></script>
 <script src="../gary/music.js"></script>
@@ -743,7 +744,7 @@ const FR=new T.Frustum(),SPH=new T.Sphere(),PV=new T.Matrix4(),cam0=new T.Vector
 function camera(raw,now){const b=ME;if(!b)return;const pl=st==='play',tg=pl?b.r+Math.min(1,b.y*.25):b.r;if(!camS)camS=tg;camS+=(tg-camS)*Math.min(1,raw*2.2);const wide=W/H>1?.86:1,D=(pl?7.7+camS*8.5:st==='res'?1+camS*(W/H>1?5.2:6.6):6.4)*wide,k=pl?Math.min(1,raw*7):Math.min(1,raw*3.5);
   if(pl){V.set(b.x+b.vx*.12,D*.86+b.y*.4,b.z+D*.7+b.vz*.1)}else if(st==='res'){const a=now/4200;V.set(b.x+Math.sin(a)*D*.92,b.r+D*.36,b.z+Math.cos(a)*D*.92)}else V.set(Math.sin(now/3800)*.6,2.2,D);
   if(snap){cam0.copy(V)}else cam0.lerp(V,k);if(pl)V.set(b.x+b.vx*.16,b.r*.55+b.y*.4,b.z-D*.055+b.vz*.12);else if(st==='res')V.set(b.x,W/H>1?b.r:-b.r*.55,b.z);else V.set(0,W/H>1?1.15:.55,0);if(snap){camL.copy(V);snap=0}else camL.lerp(V,k);
-  cam.position.copy(cam0);if(NB&&shake>.8)shake=.8;if(shake>0){cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake;shake=Math.max(0,shake-raw*(1+shake*5))}cam.near=Math.max(.1,D*.07);cam.far=D*6+430;cam.updateProjectionMatrix();cam.lookAt(camL);cam.updateMatrixWorld();
+  cam.position.copy(cam0);if(NB&&shake>.8)shake=.8;if(shake>0){cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake;shake=Math.max(0,shake-raw*(1+shake*5))}cam.near=Math.max(.1,D*.07);cam.far=D*6+430;vo(st==='title'?.21:0);cam.updateProjectionMatrix();cam.lookAt(camL);cam.updateMatrixWorld();
   scene.fog.near=D*1.5+30;scene.fog.far=D*4+190;const e=D*(W/H>1?1.05:.8);if(Math.abs(e/shS-1)>.06||!shS){shS=e;Object.assign(sun.shadow.camera,{left:-e,right:e,top:e*1.1,bottom:-e,near:1,far:e*5+30});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.012*e**.7}sun.target.position.set(b.x,0,b.z-D*.1);sun.position.set(b.x-shS*1.1,shS*2.3+4,b.z+shS*.9);sun.target.updateMatrixWorld();
   V.set(b.x,b.y+b.r,b.z);const vd=cam.position.distanceTo(V);V.project(cam);CUT.uB.value.set((V.x+1)/2*W*PR,(V.y+1)/2*H*PR);CUT.uR.value=pl&&b.out<=0?b.r*1.75/(vd*Math.tan(cam.fov*Math.PI/360))*H/2*PR:0;CUT.uZ.value=vd-b.r*.2;CUT.uP.value.set(b.x,b.y+b.r,b.z,b.r*1.12);if(CUT.uR.value===0)CUT.uZ.value=-1;return D}
 let snap=1;
@@ -903,6 +904,7 @@ function nbPause(){J.on=false;J.dx=J.dy=0;$('ph').textContent='离开，回首�
 function nbQuit(){const n=NB;NB=null;if(ROM)ROM.leave();if(ROM)ROM.hide();return n}
 $('bnt').addEventListener('click',()=>nbOpen());
 /* ---------- 每一帧 ---------- */
+const vo=(k)=>{const x=k&&W>H?Math.round(W*k):0;if(x){if(!cam.view||!cam.view.enabled||cam.view.offsetX!==x||cam.view.fullWidth!==W||cam.view.fullHeight!==H)cam.setViewOffset(W,H,x,-Math.round(H*.13),W,H)}else if(cam.view&&cam.view.enabled)cam.clearViewOffset()};
 let last=0,fpsT=0,fpsN=0,fidT=4,noR=0;
 function frame(now){const raw=Math.min(.1,(now-last)/1000||0);last=now;let dt=Math.min(.034,raw);if(slow>0){slow-=raw;dt*=.35}const pl=st==='play'&&!paused;if(pl)step(dt);if(ME){if(st==='title'){ME.q.premultiply(qB_.setFromAxisAngle(UP,raw*.5));if((fidT-=raw)<=0&&CR[ME.k]){fidT=5+Math.random()*3;playOn(CR[ME.k],rnd(FID),.3)}}
     if(st==='res'){for(const b of BS)b.vx=b.vz=0}const D=camera(raw,now);if(!noR){if(PHQ.length&&st!=='play')shoot(PHQ.shift());if(st==='res'&&(fwT-=raw)<0&&ME.r*2>=goal(PLN)[1]){fwT=.38;const a=now/4200+(Math.random()-.5)*1.6+3.14,d=ME.r*(2+Math.random()*2);for(let i=0;i<2;i++)puff(ME.x+Math.sin(a)*d,ME.r*(2.4+Math.random()*1.6),ME.z+Math.cos(a)*d,26,rnd([0xffd04a,0xff6a9a,0x6ad8ff,0x8af07a,0xc08aff]),ME.r*2.6,ME.r*1.3)}draw(paused?0:dt,now,D);over2(paused?0:dt);if(st==='play'&&(hT-=raw)<=0){hT=.12;hud()}R.render(scene,cam);if(shotQ){const f=shotQ;shotQ=null;f()}}}

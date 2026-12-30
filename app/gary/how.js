@@ -72,15 +72,15 @@ function intro(g,c){const T_=TOUR[g],go=()=>tour(T_.home,{no:'跳过',yes:'知�
   if(APP.first&&g==='run'){const t=setInterval(()=>{if((APP.hub().gf||{}).run){clearInterval(t);mark(g)}},700)}else if(APP.first&&c.fresh){calm(c.home,()=>{mark(g);mark(g+'_w');c.onTut()})}else if(!seen(g)&&c.fresh){calm(c.home,()=>{mark(g);tour(T_.hi.map(x=>['',x]),{no:'我会玩',ask:1,yes:'好，教我！',end(k){if(k){c.onTut();mark(g+'_w')}else go()}})})}
   /* 第一局玩完回到首页，再介绍首页上每个按钮 */
   if(!seen(g+'_h')&&(c.fresh||seen(g)))calm(()=>seen(g)&&c.home()&&(c.played?c.played():true),go)}
-const LVT=['.hwr .l','这是你的<b>等级</b>。玩完一局就有经验，升级送橘子和称号。所有游戏一起算。'],MDT=['.hwr .m','想更爽？这里有<b>无限</b>和<b>乱斗</b>，不怕输，随便玩。'],HWT=['.hwr .h','忘记怎么玩，点这里。我随时可以再教你一次。'],GMT=['.aHome','点这里回<b>街上</b>。每个游戏都有自己的故事！'];
+const LVT=['.hwr .l','这是你的<b>等级</b>。玩完一局就有经验，升级送橘子和称号。所有游戏一起算。'],MDT=['.sub2 .m','想更爽？这里有<b>无限</b>和<b>乱斗</b>，不怕输，随便玩。'],HWT=['.hwr .h','忘记怎么玩，点这里。我随时可以再教你一次。'],GMT=['.aHome','点这里回<b>街上</b>。每个游戏都有自己的故事！'];
 const TOUR={
 run:{hi:['嗨，我是 <b>Gary</b>！我只是想出门走走，结果满街的水果都来挡我的路。','我来跑，你来<b>滑手指</b>帮我躲。我先带你走一遍，不到一分钟！'],home:[['.aHome','跑得不错！点这里回<b>街上</b>，还有七个地方可以玩。']]},
-stall:{hi:['嗨，我是 <b>Gary</b>！我今天摆摊卖汉堡，可是我一个人忙不过来。','客人头上会写他要什么，你来<b>叠汉堡</b>。我先带你做三个！'],home:[['#go','按这里就开张。赚到目标就能开下一天。'],LVT,MDT,GMT]},
-zombie:{hi:['嘘……我是 <b>Gary</b>。天一黑，整条街的人都变成僵尸了！','你带我<b>走</b>，我来<b>丢橘子</b>。撑到天亮就赢。先跟我练一次！'],home:[['#go','按这里就开打。一夜一夜往下打。'],LVT,MDT,['#bup','这里用橘子加<b>属性</b>，攻击、血量都能永久变强。'],['#bbk','<b>图鉴</b>：每种武器是什么、怎么进化，都写在这里。'],GMT]},
-ball:{hi:['嗨，我是 <b>Gary</b>！我捡到一颗会粘东西的橘子，越滚越大！','你来<b>推球</b>，先粘小的，再粘大的，最后连大楼都卷走。我教你！'],home:[['#go','按这里就开滚。选地方在上面。'],LVT,MDT,['#bbl','这里换<b>球</b>。越稀有的球，本事越强。'],['#bup','这里用橘子加<b>属性</b>，永久变强。'],GMT]},
-cards:{hi:['嗨，我是 <b>Gary</b>！Dave 住在塔顶，我要带两个朋友上去找他算账。','你来<b>出牌</b>，我们来打。两张一样的牌会合成更强的。先打一场试试！'],home:[['#go','按这里就出发。一层一层往上爬。'],['#sq','这是你的<b>队伍</b>，三个人。点一下可以换人，换人就换打法。'],LVT,MDT,['#bat','这里用橘子加<b>属性</b>，永久变强。'],GMT]},
-chess:{hi:['嗨，我是 <b>Gary</b>！八个人一起下棋，活到最后的赢。棋子就是我和我的朋友。','你负责<b>买人、摆位置</b>，打架交给我们。第一局我边打边教你！'],home:[['#go','按这里就开一局，一共八个人。'],LVT,MDT,['#rkb','这是你的<b>段位</b>。打进前四名就会加分。'],GMT]},
-top:{hi:['嗨，我是 <b>Gary</b>！我捡到一颗旧陀螺，结果整条街的人都来找我比。','你来<b>发射</b>、<b>推陀螺</b>，我在旁边喊加油。先跟 Dave 练一场！'],home:[['#go','按这里就开打。先拿 3 分的赢。'],['#tc','这是你的<b>陀螺</b>。按左右换一颗看看，橘子可以升级。'],['#bday','<b>每天来领橘子</b>，连续七天越领越多。'],LVT,MDT,GMT]}};
+stall:{hi:['嗨，我是 <b>Gary</b>！我今天摆摊卖汉堡，可是我一个人忙不过来。','客人头上会写他要什么，你来<b>叠汉堡</b>。我先带你做三个！'],home:[['#go','按这里就开张。赚到目标就能开下一天。'],MDT,GMT]},
+zombie:{hi:['嘘……我是 <b>Gary</b>。天一黑，整条街的人都变成僵尸了！','你带我<b>走</b>，我来<b>丢橘子</b>。撑到天亮就赢。先跟我练一次！'],home:[['#go','按这里就开打。一夜一夜往下打。'],MDT,['#bup','这里用橘子加<b>属性</b>，攻击、血量都能永久变强。'],['#bbk','<b>图鉴</b>：每种武器是什么、怎么进化，都写在这里。'],GMT]},
+ball:{hi:['嗨，我是 <b>Gary</b>！我捡到一颗会粘东西的橘子，越滚越大！','你来<b>推球</b>，先粘小的，再粘大的，最后连大楼都卷走。我教你！'],home:[['#go','按这里就开滚。选地方在上面。'],MDT,['#bbl','这里换<b>球</b>。越稀有的球，本事越强。'],['#bup','这里用橘子加<b>属性</b>，永久变强。'],GMT]},
+cards:{hi:['嗨，我是 <b>Gary</b>！Dave 住在塔顶，我要带两个朋友上去找他算账。','你来<b>出牌</b>，我们来打。两张一样的牌会合成更强的。先打一场试试！'],home:[['#go','按这里就出发。一层一层往上爬。'],['#sq','这是你的<b>队伍</b>，三个人。点一下可以换人，换人就换打法。'],MDT,['#bat','这里用橘子加<b>属性</b>，永久变强。'],GMT]},
+chess:{hi:['嗨，我是 <b>Gary</b>！八个人一起下棋，活到最后的赢。棋子就是我和我的朋友。','你负责<b>买人、摆位置</b>，打架交给我们。第一局我边打边教你！'],home:[['#go','按这里就开一局，一共八个人。'],MDT,['#rkb','这是你的<b>段位</b>。打进前四名就会加分。'],GMT]},
+top:{hi:['嗨，我是 <b>Gary</b>！我捡到一颗旧陀螺，结果整条街的人都来找我比。','你来<b>发射</b>、<b>推陀螺</b>，我在旁边喊加油。先跟 Dave 练一场！'],home:[['#go','按这里就开打。先拿 3 分的赢。'],['#tc','这是你的<b>陀螺</b>。按左右换一颗看看，橘子可以升级。'],['#bday','<b>每天来领橘子</b>，连续七天越领越多。'],MDT,GMT]}};
 let O=null;const box=()=>{if(!O){O=document.createElement('div');O.id='hwo';O.hidden=true;document.body.appendChild(O);O.addEventListener('click',e=>{if(e.target===O&&!O.lock)O.hidden=true});for(const v of['pointerdown','pointerup','pointermove','touchstart'])O.addEventListener(v,e=>e.stopPropagation())}return O};
 const rec=g=>{try{return JSON.parse(localStorage['gmode_'+g]||'{}')}catch(e){return{}}},f=v=>v>=1000?Math.round(v).toLocaleString('en-US'):''+(Math.round(v*10)/10);
 function show(h,on){const o=box();o.innerHTML='<div>'+h+'</div>';o.hidden=false;o.firstElementChild.scrollTop=0;{const x=o.querySelector('.x');if(x)x.onclick=()=>o.hidden=true;o.lock=!x}for(const b of o.querySelectorAll('[data-a]'))b.onclick=()=>{o.hidden=true;on(b.dataset.a)}}

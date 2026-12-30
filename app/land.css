@@ -1,0 +1,130 @@
+/* ---------- 每个游戏首页的统一排版 ----------
+   只留：选择、大大的开始、「更多玩法／找朋友」、最多五格的底栏。其他的收进「更多」。
+   横着拿：画面在左，按钮排在右边一栏。所有东西都让开镜头孔。 */
+.inapp{--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);--sT:env(safe-area-inset-top);--sB:env(safe-area-inset-bottom);--cw:min(360px,46vw)}
+.inapp .hwr{display:none!important}
+.inapp .sub2{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:9px;width:min(100%,370px);margin:13px auto 0;pointer-events:auto;flex:none;box-sizing:border-box}
+.inapp .sub2>button{all:unset;box-sizing:border-box!important;display:flex!important;align-items:center;justify-content:center;gap:7px;width:100%!important;height:48px!important;margin:0!important;padding:0 6px!important;border-radius:15px!important;border:3px solid #4a0a04!important;background:var(--btR)!important;color:#fff!important;font:900 16.5px/1 var(--f)!important;letter-spacing:0!important;white-space:nowrap;cursor:pointer;text-align:center;text-shadow:0 1.5px 0 #6a0f06,1px 0 0 #6a0f06,-1px 0 0 #6a0f06,0 -1px 0 #6a0f06!important;box-shadow:inset 0 0 0 2px rgba(255,215,200,.8),0 3px 0 #7c1408,0 4px 0 1px #4a0a04!important}
+.inapp .sub2>button.rmbtn,.inapp .sub2>button.fr{border-color:#0c3a66!important;background:linear-gradient(#6cc4ff,#2f7fd6)!important;text-shadow:0 1.5px 0 #0c3a66,1px 0 0 #0c3a66,-1px 0 0 #0c3a66,0 -1px 0 #0c3a66!important;box-shadow:inset 0 0 0 1.5px rgba(220,245,255,.9),0 3px 0 #0f4a80,0 4px 0 1px #0c3a66!important}
+.inapp .sub2>button:active{transform:translateY(2px)}.inapp .sub2 small,.inapp .sub2 span,.inapp .sub2 i{display:none!important}.inapp .sub2 b{font:inherit!important}.inapp .sub2 .rmbtn::before{width:30px;height:23px}
+/* 右上：声音、怎么玩 */
+.inapp #qB{position:fixed;right:calc(64px + var(--sr));top:calc(10px + var(--sT));z-index:6;width:44px;height:44px;padding:0;font:900 22px/1 var(--f);pointer-events:auto;cursor:pointer}
+.inapp #title #mute,.inapp #tmute{right:calc(12px + var(--sr))!important}
+.inapp button#qB{margin:0!important}.inapp[data-g=top] #title #row{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:1fr}
+.inapp #stn{display:none!important}
+body.play #qB,body.res #qB,body.run #qB{display:none}
+/* 更多 */
+#moB .em{background-image:none!important}
+#moP,#mdP{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(24,12,4,.62);pointer-events:auto}#moP[hidden],#mdP[hidden]{display:none}
+#moP>div,#mdP>div{position:relative;width:min(350px,100%);box-sizing:border-box;border:4px solid var(--bk);border-radius:26px;background:radial-gradient(120% 80% at 50% 0,#fffaf0,#fdeccb 78%,#f6dcab);box-shadow:inset 0 0 0 3px #ffcf5e,0 7px 0 #3a1806,0 22px 50px rgba(20,8,0,.5);padding:18px 16px 18px;animation:moin .22s cubic-bezier(.2,1.4,.4,1)}@keyframes moin{from{transform:scale(.85);opacity:0}}
+#moP h2,#mdP h2{margin:0 0 14px;font:900 24px/1.2 var(--f);color:#4a2a12;text-align:center}
+#moP .x,#mdP .x{position:absolute;right:-9px;top:-11px;width:44px;height:44px;border-radius:14px;border:3px solid #4a0a04;background:var(--btR);color:#fff;font:900 19px/1 var(--f);box-shadow:inset 0 0 0 2px rgba(255,215,200,.8),0 3px 0 #4a0a04;padding:0;cursor:pointer}
+.inapp #moP #hq{display:grid!important;position:static!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;width:100%!important;margin:0!important}
+.inapp #moP #hq button{height:76px!important;border-radius:17px!important;position:relative!important;width:auto!important;margin:0!important;padding:0!important}.inapp #moP #hq .em{width:38px!important;height:38px!important}.inapp #moP #hq small{font-size:14px!important;position:static!important;transform:none!important;background:none!important;padding:0!important}
+.inapp .ent button.dot:after{content:'';position:absolute;right:4px;top:3px;width:12px;height:12px;border-radius:50%;background:#e5323a;border:2px solid #fff}
+/* 跑酷：结果页的回家键也固定在左上；玩的时候只留橘子和暂停 */
+.inapp #card:has(#cb:not([hidden])) .aHome{position:fixed!important;width:var(--h);height:var(--h);margin:0;padding:0!important;display:grid!important}.inapp #card:has(#cb:not([hidden])) .aHome span{display:none}
+.inapp[data-g=run] body.run #mute{display:none!important}
+.inapp[data-g=run] body.run #hud .r{display:flex;flex-direction:row-reverse;align-items:center;gap:10px}.inapp[data-g=run] body.run #hud .r br{display:none}.inapp[data-g=run] body.run #pause{margin:0}
+.inapp[data-g=run] body.run #hud{left:calc(12px + var(--sl));right:calc(12px + var(--sr))}
+.inapp[data-g=run] body:not(.run) #hud{left:calc(66px + var(--sl))!important;right:calc(12px + var(--sr))!important}
+.inapp[data-g=run] #wd{right:calc(12px + var(--sr));top:calc(66px + var(--sT))}
+.inapp[data-g=run] #sk{right:calc(16px + var(--sr))}
+.inapp[data-g=run] #chips{left:calc(14px + var(--sl))}
+.inapp[data-g=run] body:not(.run) #hud #best{display:none}
+.inapp[data-g=run] #card p#abp{font-size:13.5px}
+
+/* ---------- 横着拿 ---------- */
+@media(orientation:landscape){
+ .inapp:is([data-g=stall],[data-g=zombie]) #app{width:100vw}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title{max-width:none!important;align-items:flex-end!important;justify-content:center;gap:0;padding:10px calc(16px + var(--sr)) calc(12px + var(--sB)) 0!important}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title :is(#hero,#ngt,.pk,#dsel,.go,.sub2,#row,#trow){position:static!important;width:var(--cw)!important;max-width:none!important;margin:0 0 9px!important;box-sizing:border-box;flex:none}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title h1{position:absolute;left:calc(16px + var(--sl));top:calc(66px + var(--sT));margin:0;font-size:min(48px,11.5vh);line-height:1.02;text-align:left}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title .go{height:56px;font-size:25px;margin-bottom:13px!important}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title .sub2{margin-bottom:13px!important}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title :is(#row,#trow){margin-bottom:0!important}
+ .inapp #title :is(#row,#trow) button{height:50px!important;gap:2px!important}.inapp :is(#row,#trow,.ent) .em{width:24px!important;height:24px!important}.inapp .ent button{gap:2px!important}
+ .inapp #title #tsub{display:none}
+ .inapp #title :is(#hc,#plc,#dcard){flex:1;max-width:none;min-width:0;padding:7px 12px}
+ .inapp[data-g=stall] #dcard{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:2px 14px}.inapp[data-g=stall] #dcard small{grid-column:1/-1}
+ .inapp[data-g=ball] #title .pk small{display:none}.inapp[data-g=ball] #title #plc small{display:block}.inapp[data-g=ball] #title .pk u{margin-left:8px}
+ /* 角落 */
+ .inapp #qB,.inapp #title #mute,.inapp #tmute{top:auto!important;right:auto!important;bottom:calc(14px + var(--sB))!important}
+ .inapp #title #mute,.inapp #tmute{left:calc(12px + var(--sl))!important}.inapp #qB{left:calc(66px + var(--sl))}
+ body.play #toast,body.run #toast{left:50%}body:not(.play):not(.run) #toast,body:not(.play):not(.run) #acb{left:27%}
+ /* 跑酷 */
+ .inapp[data-g=run] #card>div{align-items:flex-end!important;justify-content:center;padding:10px calc(16px + var(--sr)) calc(92px + var(--sB)) 0!important;box-sizing:border-box}
+ .inapp[data-g=run] #card>div>:is(#cp,#cb,#cq,#abp,#dcp,#go,#gohd,.sub2){width:var(--cw)!important;max-width:none!important;margin:0 0 9px!important;box-sizing:border-box}
+ .inapp[data-g=run] #card button#go{height:58px!important;margin-bottom:13px!important}
+ .inapp[data-g=run] #card #gohd{position:static!important}
+ .inapp[data-g=run] #card h1#ct{width:var(--cw);text-align:center;margin:0 0 4px;font-size:34px!important}
+ .inapp[data-g=run] #card:has(#cb[hidden]) h1#ct{position:absolute;left:calc(16px + var(--sl));top:calc(66px + var(--sT));width:auto;font-size:min(46px,11.5vh)!important}
+ .inapp[data-g=run] #card:has(#cb[hidden]) #cp,.inapp[data-g=run] #card #cq{display:none}
+ .inapp[data-g=run] #card #cb{font-size:44px;line-height:1.05}
+ .inapp[data-g=run] .ent{left:auto!important;right:calc(16px + var(--sr))!important;width:var(--cw);box-sizing:border-box;bottom:calc(12px + var(--sB))!important}.inapp[data-g=run] .ent button{height:50px}
+ .inapp[data-g=run] body:not(.run) #hud #mute{position:fixed;left:calc(12px + var(--sl));right:auto;top:auto;bottom:calc(14px + var(--sB))}
+ .inapp[data-g=run] #tu{top:calc(8px + var(--sT));width:min(330px,44vw);padding:8px 12px;font-size:18px;border-width:3px;border-radius:17px}.inapp[data-g=run] #tu small{font-size:13px}
+ .inapp[data-g=run] #ev{top:calc(60px + var(--sT))}
+ /* 小摊：料理台在右边，客人在左边 */
+ .inapp[data-g=stall]{--pw:min(400px,48vw)}
+ .inapp[data-g=stall] #panel{left:auto;top:0;bottom:0;width:var(--pw);box-sizing:border-box;border-radius:26px 0 0 26px;display:flex;flex-direction:column;justify-content:center;padding:10px calc(12px + var(--sr)) 14px 14px;transform:translateX(106%);box-shadow:-6px 0 0 rgba(0,0,0,.12)}.inapp[data-g=stall] body.play #panel{transform:none}
+ .inapp[data-g=stall] #hud{left:calc(10px + var(--sl));right:calc(var(--pw) + 10px)}
+ .inapp[data-g=stall] #tip{left:calc(12px + var(--sl));right:calc(var(--pw) + 12px);bottom:14px!important}.inapp[data-g=stall] body.tut #tip b{font-size:15.5px;padding:8px 14px}
+ .inapp[data-g=stall] body.play #tskip{left:auto;right:calc(var(--pw) + 66px)}
+ .inapp[data-g=stall] body.play :is(#toast,#kbar,#sur){left:calc((100vw - var(--pw) + var(--sl))/2)}.inapp[data-g=stall] body.play #toast{bottom:16px!important}
+ .inapp[data-g=stall] body.play #big{right:var(--pw);font-size:34px}
+ .inapp[data-g=stall] #combo{left:calc(14px + var(--sl));bottom:14px!important}
+ /* 僵尸、滚大球：四个角 */
+ .inapp:is([data-g=zombie],[data-g=ball]) #hud{left:calc(12px + var(--sl));right:calc(12px + var(--sr))}
+ .inapp[data-g=zombie] #tip{bottom:14px}.inapp[data-g=zombie] #tip b{font-size:16px;padding:8px 16px}
+ .inapp[data-g=zombie] #fin{top:58%}
+ /* 守城 */
+ .inapp[data-g=gate] #ac{display:flex!important;flex-wrap:nowrap;gap:12px;align-items:center;justify-content:center;width:min(720px,94vw)!important;margin:0 auto}.inapp[data-g=gate] #ac .go{width:240px!important;margin:0!important}.inapp[data-g=gate] #ac .sub2{width:300px;margin:0}.inapp[data-g=gate] #ac #bct{width:180px!important;margin:0!important}
+}
+@media(orientation:landscape) and (max-height:400px){
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #title .go{height:52px}.inapp[data-g=ball] #title .pk .ar{height:44px}.inapp[data-g=ball] #title .pk{margin-bottom:7px!important}.inapp[data-g=ball] #title .df button{height:28px!important}
+ .inapp .sub2>button{height:44px!important;font-size:15.5px!important}
+}
+/* 合成牌、自走棋：横着时字大一点，角落的键跟其他游戏一样大 */
+@media(orientation:landscape) and (max-height:559px){
+ .inapp:is([data-g=cards],[data-g=chess]) #title{zoom:.76;padding-top:12px!important}
+ .inapp:is([data-g=cards],[data-g=chess]) #title>:is(#qB,#mute,#bank),.inapp:is([data-g=cards],[data-g=chess]) #title .aHome{zoom:1.3158;position:fixed!important}
+ .inapp:is([data-g=cards],[data-g=chess]) #title #bank{left:calc(66px + var(--sl))!important;top:calc(10px + var(--sT))!important;right:auto!important;margin:0!important}
+ .inapp[data-g=cards] .low #btns button{padding:0 9px!important;font-size:13px!important}
+ .inapp[data-g=top] #title{padding:10px calc(16px + var(--sr)) 14px!important}.inapp[data-g=top] #title .sub2{width:min(372px,46vw)!important;margin:12px 0 0 auto!important;align-self:flex-end}.inapp[data-g=top] #title h1{font-size:38px}.inapp[data-g=top] #title #row{margin-top:12px!important}.inapp[data-g=top] #title .go{height:50px}
+}
+.inapp[data-g=stall] #title h1{visibility:hidden}
+.inapp[data-g=run] body.run #best{display:none!important}
+/* 守城的皮 */
+.inapp[data-g=gate] .sub2>button{border:2px solid #a07c40!important;border-radius:9px!important;background:linear-gradient(#5f4122,#3a2410)!important;color:#f6e2b4!important;text-shadow:0 1px 0 #000!important;box-shadow:0 3px 0 #1c1008!important}
+.inapp[data-g=gate] #qB{background:linear-gradient(#5f4122,#3a2410);color:#f6e2b4;border:2px solid #a07c40;border-radius:9px;box-shadow:0 3px 0 #1c1008}
+#mdP #md{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;width:100%!important;margin:0!important}#mdP #md button{width:100%!important;padding:14px 10px!important;font-size:18px!important}
+/* 陀螺教学：字和白圈不要叠 */
+.inapp[data-g=top] #tip:not([hidden])~* .tx,.inapp[data-g=top] body:has(#tip:not([hidden])) #ln .tx{display:none}.inapp[data-g=top] #tip{z-index:9}
+/* 弹窗：横着时放宽，一行多放几个 */
+@media(orientation:landscape){
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) .ov>div{max-width:min(660px,86vw)!important;max-height:94dvh!important;padding:18px 20px!important}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) .ov h1{font-size:28px;margin:0 0 6px}
+ .inapp[data-g=ball] .mpg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .inapp[data-g=run] #sheet>div{max-width:min(760px,94vw)!important;width:94vw!important}
+ .inapp[data-g=run] #sheet :is(#chs,#hats,#outs,#vehs){grid-template-columns:repeat(5,minmax(0,1fr))!important}.inapp[data-g=run] #sheet #scs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #hwo>div{width:min(680px,92vw)!important;max-width:none!important}
+ .inapp[data-g=stall] #shop #ups{display:grid;grid-template-columns:1fr 1fr;gap:8px}.inapp[data-g=stall] #shop #ups>*{margin:0!important}
+}
+@media(orientation:landscape){
+ .inapp[data-g=zombie] #cds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.inapp[data-g=zombie] #cds .cd{flex-direction:column;text-align:center;margin:0;gap:6px;padding:14px 8px;min-height:172px;justify-content:flex-start}
+ .inapp[data-g=zombie] #lv h1{margin-bottom:10px}.inapp[data-g=zombie] #up .rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}.inapp[data-g=zombie] #up .rows>*{margin:0!important}
+ .inapp[data-g=ball] .bgr{grid-template-columns:repeat(4,minmax(0,1fr))!important}.inapp[data-g=ball] #up .rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #res>div{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;align-items:center}.inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #res>div>*{grid-column:1;margin-top:3px;margin-bottom:3px}.inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #res>div>:is(.btn,.two){grid-column:2}
+ .inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:nth-last-child(3){grid-row:1/3}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:nth-last-child(2){grid-row:3/5}.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.btn:last-child{grid-row:5/7}
+ .inapp[data-g=ball] #res>div>.btn{grid-row:1/3}.inapp[data-g=ball] #res>div>.two{grid-row:3/5}
+}
+.inapp[data-g=zombie] #rr{background:var(--btC);color:#5a3214;border:2.5px solid #5e3212}
+@media(orientation:landscape){.inapp:is([data-g=stall],[data-g=zombie],[data-g=ball]) #res>div{padding-right:74px!important}
+ .inapp[data-g=ball] #tip{bottom:14px}.inapp[data-g=ball] #fin{top:52%}}
+/* 成就提示：别盖住标题和成绩 */
+.inapp[data-g=run] body:not(.run) #acb{top:50%;transform:translate(-50%,-800px)}.inapp[data-g=run] body:not(.run) #acb.on{transform:translate(-50%,0)}
+@media(orientation:landscape){.inapp[data-g=run] body:not(.run) #acb{top:60%}
+ .inapp[data-g=run] #card:has(#cb[hidden]) #cp{display:block!important;text-align:center;font-size:14.5px}}
+#hwx{margin-top:env(safe-area-inset-top)}#hwx:not(.on){visibility:hidden}
+.inapp #nrh{left:calc(10px + var(--sl))}.inapp #nrb{left:calc(16px + var(--sl))}

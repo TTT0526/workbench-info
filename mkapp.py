@@ -1,7 +1,7 @@
 # 由现在的七个游戏生成商业版（app/）。原本的七个文件夹只读不改，朋友测试用的链接永远照旧。
 import os,sys,shutil,re,json
 sys.path.insert(0,'app-tools');sys.dont_write_bytecode=True
-import coop,ballnet,runnet,chessnet,stallnet,pics,bigmap,cardsfx
+import coop,ballnet,runnet,chessnet,stallnet,pics,bigmap,cardsfx,land
 GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=11
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
@@ -24,7 +24,7 @@ for g in GS:
         s=rp(s,"h.cape('hero')",'h.cape()')
         s=rp(s,"c.shell.visible=false;H.add(c.shell);sh(c.shell)}","c.shell.visible=false;c.shell.userData.cloth='skirt';H.add(c.shell);sh(c.shell)}")
         s=rp(s,"+Math.sin(x*11)*.035*v)}e.geometry.computeVertexNormals();return e}","+Math.sin(x*11)*.035*v)}e.geometry.computeVertexNormals();e.userData.cloth='cape';return e}")
-    i=s.index('<script');s=s[:i]+'<script src="../app.js"></script>\n<script src="../tips.js"></script>\n<link rel="stylesheet" href="../app.css">\n<link rel="stylesheet" href="../ui.css">\n'+s[i:]
+    i=s.index('<script');s=s[:i]+'<script src="../app.js"></script>\n<script src="../tips.js"></script>\n<link rel="stylesheet" href="../app.css">\n<link rel="stylesheet" href="../ui.css">\n<link rel="stylesheet" href="../land.css">\n'+s[i:]
     s=re.sub(r'<link rel="manifest"[^>]*>','<link rel="manifest" href="../manifest.json">',s)
     s=re.sub(r"register\('sw\.js'(,\{updateViaCache:'none'\})?\)","register('../sw.js',{scope:'../',updateViaCache:'none'})",s)
     s=re.sub(r"^if\(LS\.get\('g3save'\)\).*$",'',s,flags=re.M)
@@ -56,7 +56,7 @@ for g in GS:
     if 'acct.js"></script>' in s:s=re.sub(r'(<script src="[^"]*acct\.js"></script>)',r'\1\n<script src="../social.js"></script>',s,count=1)
     else:s=rp(s,'<script src="../gary/how.js"></script>','<script src="../gary/how.js"></script>\n<script src="../gary/acct.js"></script>\n<script src="../social.js"></script>')
     assert 'social.js' in s
-    s=pics.view(g,s,rp)
+    s=pics.view(g,s,rp);s=land.view(g,s,rp)
     W(p,s)
 TOPR="""top:{n:'陀螺大战',goal:'让对手的陀螺先停下来，或是把他撞出场。先拿 3 分就赢。',
  op:[['👆','按住再放手','白圈跟绿圈一样大时放手，发射最有力'],['👉','拖屏幕','往哪拖，陀螺就往哪跑'],['⚡','点「冲」','冲过去撞他，他的转速就掉'],['⭐','点紫色的键','怒气满了放绝招，每颗陀螺都不一样']],
@@ -73,7 +73,7 @@ s=rp(s,"GMT=['nav.gms','这些是我其他的游戏，点了就能去。']","GMT
 n0=len(s);s=re.sub(r"(\nrun:\{hi:\[.*?\],home:)\[.*?GMT\]\}",r"\1[['.aHome','跑得不错！点这里回<b>街上</b>，还有七个地方可以玩。']]}",s,count=1);assert len(s)<n0
 s=rp(s,"阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'}};","阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'},\n"+TOPR+"};")
 s=rp(s,"GMT]}};","GMT]},\n"+TOPT+"};")
-s=s.replace('HWT,GMT]','GMT]')
+s=s.replace('HWT,GMT]','GMT]').replace('LVT,MDT','MDT').replace("MDT=['.hwr .m'","MDT=['.sub2 .m'")
 s=s.replace('六个游戏','所有游戏')
 s=rp(s,'if(!seen(g)&&c.fresh){calm(',"if(APP.first&&g==='run'){const t=setInterval(()=>{if((APP.hub().gf||{}).run){clearInterval(t);mark(g)}},700)}else if(APP.first&&c.fresh){calm(c.home,()=>{mark(g);mark(g+'_w');c.onTut()})}else if(!seen(g)&&c.fresh){calm(")
 s=rp(s,'chip();intro(g,c);return e}','chip();APP.tidy();intro(g,c);return e}')

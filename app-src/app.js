@@ -51,7 +51,17 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',emo
 if(!me)return;
 /* ---------- 游戏里面：统一的首页排版 ---------- */
 document.documentElement.classList.add('inapp');document.documentElement.dataset.g=me.k;
-function tidy(){const w=document.querySelector('.hwr');if(w){w.querySelector('.h').textContent='怎么玩';const m=w.querySelector('.m');if(m)m.textContent='更多玩法';const q=document.getElementById('hq');if(me.k==='run'&&q)w.after(q)}}
+/* 首页只留几个键：开始、更多玩法、找朋友、底栏；「怎么玩」是右上的问号，其他收进「更多」 */
+const D_=i=>document.getElementById(i);
+function pop(id,t,el){const P=document.createElement('div');P.id=id;P.hidden=true;P.innerHTML=`<div><button class="x" aria-label="关掉">✕</button><h2>${t}</h2></div>`;P.firstElementChild.appendChild(el);document.body.appendChild(P);for(const v of['pointerdown','pointerup','pointermove','touchstart','touchend'])P.addEventListener(v,e=>e.stopPropagation());P.addEventListener('click',e=>{e.stopPropagation();if(e.target===P||e.target.closest('button'))P.hidden=true});return P}
+function tidy(){const w=document.querySelector('.hwr'),go=D_('go');if(!go||D_('qB')||!w&&me.k!=='gate')return;
+ const s=document.createElement('div');s.className='sub2';
+ if(w){const m=w.querySelector('.m');if(m){m.textContent='更多玩法';s.appendChild(m)}}
+ if(me.k==='gate'&&D_('md')){const m=document.createElement('button');m.className='m';m.textContent='更多玩法';const P=pop('mdP','更多玩法',D_('md'));m.onclick=()=>P.hidden=false;s.appendChild(m)}
+ const b=D_('bnt')||D_('bco')||D_('bdu');if(b){if(b.id!=='bnt'){const x=document.createElement('button');x.className='rmbtn';x.id='bfrd';x.onclick=()=>b.click();b.style.display='none';s.appendChild(x);x.innerHTML='<b>找朋友玩</b>'}else{b.querySelector('b').textContent='找朋友玩';s.appendChild(b)}}
+ if(s.children.length)(D_('bct')||go).after(s);
+ const q=document.createElement('button');q.id='qB';q.className='sq';q.textContent='?';q.setAttribute('aria-label','怎么玩');q.onclick=e=>{e.stopPropagation();const h=w?w.querySelector('.h'):D_('bhp');if(h)h.click()};(D_('title')||D_('card').firstElementChild).appendChild(q);
+ if(me.k==='run'){const E=document.querySelector('.ent'),h=D_('hq'),sc=E.querySelector('[data-p="scp"]');h.insertBefore(sc,h.firstChild);const P=pop('moP','更多',h),n=document.createElement('button');n.id='moB';n.innerHTML=`<svg viewBox="0 0 24 24" style="width:29px;height:29px;fill:#8e5324;stroke:none"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg><small>更多</small>`;n.onclick=()=>P.hidden=false;E.appendChild(n);const d=()=>n.classList.toggle('dot',!!h.querySelector('.dot'));d();new MutationObserver(d).observe(h,{subtree:true,attributes:true,attributeFilter:['class']})}}
 function dress(){
  const nav=document.querySelector('nav.gms');
  const h=document.createElement('a');h.className='aHome';h.href='../';h.setAttribute('aria-label','回岛上');h.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 10v9.500h11V10"/><path d="M10 19.500V14h4v5.500"/></svg><span>街上</span>';h.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go('../')});
@@ -60,7 +70,7 @@ function dress(){
  if(me.k==='run'){const q=document.getElementById('hq'),E=document.querySelector('.ent');for(const p of['acs','msp'])q.appendChild(E.querySelector(`[data-p="${p}"]`));const w_=E.querySelector('[data-p="how"]');if(w_)w_.remove();
   const set=(r,p,k,n)=>{const b=r.querySelector(`[data-p="${p}"]`);if(!b)return;const o=b.querySelector('svg'),sm=b.querySelector('small');if(o)o.outerHTML=IC(k);else if(n)b.innerHTML=IC(k);if(n&&!b.querySelector('small'))b.insertAdjacentHTML('beforeend',`<small>${n}</small>`)};
   set(q,'evp','day','活动');set(q,'skp','bolt','技能');for(const p of['evp','skp']){const b=q.querySelector(`[data-p="${p}"]`);b.innerHTML=IC(p==='evp'?'day':'bolt')+`<small>${p==='evp'?'活动':'技能'}</small>`}
-  set(q,'acs','star');set(q,'msp','list');set(E,'chp','who');set(E,'outp','shirt');set(E,'hatp','hat');set(E,'scp','scene');set(E,'vehp','board');
+  set(q,'acs','star');set(q,'msp','list');set(E,'chp','who');set(E,'outp','shirt');set(E,'hatp','hat');set(document,'scp','scene');set(E,'vehp','board');
   const L=document.getElementById('lbb');L.innerHTML=IC('trophy')+'<small>排行</small>';q.appendChild(L)}
  const T={'升级':'up','属性':'up','排行':'trophy','图鉴':'book','角色':'who','造型':'shirt','球':'globe','陀螺':'top','活动':'day','场景':'scene'};
  for(const b of document.querySelectorAll('#row button,#trow button'))for(const w in T)if(b.textContent.trim().endsWith(w)){b.innerHTML=IC(T[w])+`<span>${w}</span>`;break}
