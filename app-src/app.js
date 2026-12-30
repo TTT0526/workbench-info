@@ -35,6 +35,11 @@ function toast(h,ms=3200){let e=document.getElementById('aToast');if(!e){e=docum
 /* 离开画面：橘色圆圈收起来，再去下一个地方 */
 function go(u){let e=document.getElementById('aGo');if(!e){e=document.createElement('div');e.id='aGo';document.body.appendChild(e)}e.className='';void e.offsetWidth;e.className='on';setTimeout(()=>location.href=u,430)}
 /* 安卓版：真钱商品先收起来，等接好 Google 付款再开；分享和返回键交给手机 */
+/* 不让手机发烫：高刷屏也只画一秒 60 次，像素不画得比眼睛看得到的还细；省电模式再减半 */
+{const LP=!!hub().lp,D=Math.max(1,window.devicePixelRatio||1),touch=matchMedia('(pointer:coarse)').matches,cap=LP?1.25:touch?1.7:2,gap=1000/(LP?30:60),raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window);
+ if(D>cap)try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:()=>cap})}catch(e){}
+ let Q=new Map(),id=0,on=0,last=0;const run=t=>{on=0;if(t-last<gap-3){on=1;raf(run);return}last=t;const q=Q;Q=new Map();for(const f of q.values())try{f(t)}catch(e){setTimeout(()=>{throw e})}};
+ window.requestAnimationFrame=f=>{Q.set(++id,f);if(!on){on=1;raf(run)}return id};window.cancelAnimationFrame=i=>{Q.delete(i)}}
 const NAT=!!window.GApp;/* 手机 App 的文件都在包里：不装离线缓存，以前装过的也清掉，不然会混进网站的旧文件 */if(NAT&&'serviceWorker' in navigator)try{navigator.serviceWorker.register=()=>new Promise(()=>{});navigator.serviceWorker.getRegistrations().then(l=>l.forEach(r=>r.unregister())).catch(()=>{});window.caches&&caches.keys().then(l=>l.forEach(k=>caches.delete(k))).catch(()=>{})}catch(e){}if(NAT){const sh=async d=>{let b='';if(d.files&&d.files[0])b=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=j;f.readAsDataURL(d.files[0])});GApp.share([d.text,d.url].filter(Boolean).join('\n'),b)};navigator.share=sh;navigator.canShare=()=>true}
 let bkT=0;window.BACK=()=>{const v=e=>e&&!e.hidden&&e.getClientRects().length,X=[...document.querySelectorAll('#ga .gaX,#ga .gaG,.ov .x,.rmv .x,.pg [data-a=x],.pg .rb')].filter(v);if(X.length){X[X.length-1].click();return 1}if(!me)return 0;if(Date.now()-bkT<2500){go('../');return 1}bkT=Date.now();toast('再按一次，回到岛上');return 1};
 window.APP={NAT,PAY,raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearchParams(location.search).has('new'),
