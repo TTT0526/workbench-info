@@ -44,7 +44,7 @@ for g in GS:
         i=s.index('/* ---------- 规则');j=s.index('/* ---------- 图标');s=s[:i]+coop.rules(s[i:j],rp)+s[j:];s=coop.view(s,rp)
         s=rp(s,"const save=()=>LS.set(SK,JSON.stringify(S));","const save=()=>LS.set(SK,JSON.stringify(S));HOW.bind({S,sk:SK,save,pay(n){S.bank+=n}});")
     if g=='gary-ball':s=ballnet.view(bigmap.view(s,rp),rp)
-    if g=='gary':s=runnet.view(s,rp)
+    if g=='gary':s=runnet.view(s,rp);import wardrobe;s=wardrobe.view(s,rp)
     if g=='gary-chess':s=chessnet.view(s,rp)
     if g=='gary-stall':s=stallnet.view(s,rp)
     # 上架版不放「背带裤小子」：跑酷、滚大球拿掉，合成牌和自走棋换成原创的街舞小子
