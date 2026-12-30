@@ -58,7 +58,7 @@ const F1=`
 	float st=(1.-smoothstep(.12,.34,sat))*up;
 	if(st>0.){float h=gH(floor(vO*16.));n+=st*k2*(h-.5)*.09;}
 	/* 木头：木纹 */
-	float wd=smoothstep(.0,.05,a.r-a.g)*smoothstep(.0,.03,a.g-a.b)*smoothstep(.45,.7,sat)*(1.-smoothstep(.16,.4,mx));
+	float wd=smoothstep(.0,.05,a.r-a.g)*smoothstep(.0,.03,a.g-a.b)*smoothstep(.45,.7,sat)*(1.-smoothstep(.16,.4,mx))*(1.-smoothstep(3.3,4.1,a.r/(a.g+.001)))*smoothstep(1.7,2.3,a.g/(a.b+.0005))*(1.-smoothstep(11.,17.,a.g/(a.b+.0005)));
 	if(wd>0.)n+=wd*k1*gN(vO*vec3(3.,15.,15.))*.16;
 	diffuseColor.rgb*=1.+n;
 	/* 表面细微起伏 */{float q=(gN(vO*1.6)*.05+gN(vO*5.3+4.)*.035*k1+(wd>0.?wd*k1*gN(vO*vec3(3.,15.,15.))*.12:0.)),dq=max(abs(dFdx(q)),abs(dFdy(q)));q*=1.-smoothstep(.02,.05,dq);normal=gB(normal,q*.3,1.-smoothstep(8.,24.,length(vViewPosition)));}}
