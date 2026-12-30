@@ -76,10 +76,11 @@ button{font-family:inherit;border:0;color:inherit;cursor:pointer;padding:0;backg
 #hwo>div{background:linear-gradient(#fffaf0,#fbe8c4)!important;border:4px solid #4a2008;box-shadow:inset 0 0 0 3px #ffcf5e,0 6px 0 #3a1806,0 20px 46px rgba(20,8,0,.5)}#hwo ol li{background:linear-gradient(#fffdf7,#fdf0d6);border-color:#d9b27c}
 #hwo .bt{font-weight:900;background:linear-gradient(#ffb52e,#ff8a14 48%,#f5700c 50%,#ff8f1e);border:3px solid #6b2a06;color:#fff;text-shadow:0 2px 0 #6b2a06;box-shadow:inset 0 0 0 1.5px rgba(255,240,200,.9),0 4px 0 #8a3406,0 5px 0 1px #6b2a06}
 </style>
+<style>#boot .rst{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;opacity:.75;font-size:14px}</style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="boot"><div class="logo">Gary<b>的世界</b></div><div id="bar"><i></i></div><small id="tip"></small></div>
+<div id="boot"><div class="logo">Gary<b>的世界</b></div><div id="bar"><i></i></div><small id="tip"></small><small class="rst">玩一会儿就休息一下，明天再来也不迟</small></div>
 <div id="story" hidden><button id="skip">跳过</button><div id="cap"></div><div id="dots"></div><div id="fin" hidden><div class="logo">Gary<b>的世界</b></div><button class="cta" id="start">进去看看</button></div></div>
 <div id="ui" hidden><div id="tags" hidden></div><button id="pv" class="sd"><i>◀</i><b></b></button><button id="nx" class="sd"><b></b><i>▶</i></button><div id="bub"></div>
  <div id="top"><button id="lvb"></button><div id="wal" role="button" aria-label="橘子，去商店"><i class="or"></i><span></span></div><button class="rb" id="set" aria-label="设定"><x-i class="em" style="background-image:url(ui/gear.webp)"></x-i></button></div>

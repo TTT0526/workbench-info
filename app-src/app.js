@@ -17,7 +17,7 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 const GS=[
  {k:'run',d:'gary',n:'街头快跑',s:'躲开满街的水果，看你能跑多远',sv:'gpsave',c:'#f0842a',ms:[2000,8000,20000,50000,100000],v:s=>s.bs||0,t:n=>n.toLocaleString('en-US')+' 分'},
  {k:'stall',d:'gary-stall',n:'汉堡小摊',s:'照着单子叠汉堡，别让客人等太久',sv:'gstall1',c:'#d9443a',ms:[3,7,14,25,40],v:s=>s.day>1?s.day:0,t:n=>'第 '+n+' 天'},
- {k:'zombie',d:'gary-zombie',n:'大战僵尸',s:'丢橘子撑到天亮，打倒僵尸王',sv:'gzombie1',c:'#4a6a8a',ms:[3,6,10,15,20],v:s=>s.n>1?s.n:0,t:n=>'第 '+n+' 夜'},
+ {k:'zombie',d:'gary-zombie',n:'大战僵尸',s:'丢橘子一路打到天亮，打倒僵尸王',sv:'gzombie1',c:'#4a6a8a',ms:[3,6,10,15,20],v:s=>s.n>1?s.n:0,t:n=>'第 '+n+' 夜'},
  {k:'ball',d:'gary-ball',n:'滚大球',s:'见什么粘什么，把整座城卷走',sv:'gball1',c:'#3f8fd9',ms:[10,30,60,100,140],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
  {k:'cards',d:'gary-cards',n:'合成牌',s:'两张一样的牌，合成更强的',sv:'gidle1',c:'#c8508a',ms:[5,10,16,24,40],v:s=>s.best||0,t:n=>'第 '+n+' 层'},
  {k:'chess',d:'gary-chess',n:'自走棋',s:'八个人一起下，活到最后的赢',sv:'gchess1',c:'#7a5fd0',ms:[100,300,700,1200,2000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
@@ -41,8 +41,8 @@ window.APP={NAT,PAY,raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearc
  gate(w){if(!window.HOW)return;HOW.xp(w)}};
 
 /* ---------- 图标：把文字里的表情符号换成自己做的 3D 图标 ---------- */
-const UIB=me?'../ui/':'ui/',EM={'🍎':0,'⭐':'star','🌟':'star','🔥':'fire','🎁':'gift','👑':'crown','🛡':'shield','🏠':'house','🧊':'snow','❄':'snow','🔊':'mute0','🔇':'mute1','⚡':'bolt','❤':'heart','🏆':'trophy','⚔':'swords','♾':'inf','🧲':'magnet','💡':'bulb','🔒':'lock','📖':'book','💀':'skull','❓':'ask','🛒':'cart','🛍':'cart','💎':'gem','💣':'bomb','🪙':'coin','📦':'crate','📢':'horn','📣':'horn','🎯':'target','✅':'check','⏰':'clock','⏱':'clock','⏳':'clock'};
-const RX=/(🍊|⭐|🌟|🔥|🎁|👑|🛡|🏠|🧊|❄|🔊|🔇|⚡|❤|🏆|⚔|♾|🧲|💡|🔒|📖|💀|❓|🛒|🛍|💎|💣|🪙|📦|📢|📣|🎯|✅|⏰|⏱|⏳)\uFE0F?/u,RG=new RegExp(RX.source,'gu');
+const UIB=me?'../ui/':'ui/',EM={'🍎':0,'⭐':'star','🌟':'star','🔥':'fire','🎁':'gift','👑':'crown','🛡':'shield','🏠':'house','🧊':'snow','❄':'snow','🔊':'mute0','🔇':'mute1','⚡':'bolt','❤':'heart','🏆':'trophy','⚔':'swords','♾':'inf','🧲':'magnet','💡':'bulb','🔒':'lock','📖':'book','💀':'skull','❓':'ask','🛒':'cart','🛍':'cart','💎':'gem','💣':'bomb','🪙':'coin','📦':'crate','📢':'horn','📣':'horn','🎯':'target','✅':'check','⏰':'clock','⏱':'clock','⏳':'clock','🍳':'zw_pan','🧶':'zw_yarn','🍅':'zw_tom','🦢':'zw_gse','🌶':'zw_chi','🩴':'zw_slip','🐟':'zw_fish','🧤':'zw_glv','🥛':'zw_milk','👟':'zw_shoe','🍔':'zw_brg','🍀':'zw_clo','🔍':'zw_len','🫧':'zw_bub','🍌':'zw_ban','🎳':'zw_bow','🌪':'zw_fan','🐝':'zw_bee','🔦':'zw_lsr','🍭':'zw_cdy','🔋':'zw_bat','🌵':'zw_cac'};
+const RX=/(🍊|🍳|🧶|🍅|🦢|🌶|🩴|🐟|🧤|🥛|👟|🍔|🍀|🔍|🫧|🍌|🎳|🌪|🐝|🔦|🍭|🔋|🌵|⭐|🌟|🔥|🎁|👑|🛡|🏠|🧊|❄|🔊|🔇|⚡|❤|🏆|⚔|♾|🧲|💡|🔒|📖|💀|❓|🛒|🛍|💎|💣|🪙|📦|📢|📣|🎯|✅|⏰|⏱|⏳)\uFE0F?/u,RG=new RegExp(RX.source,'gu');
 const near=/[\d,.kKwW万）)＋+×x%]\s*$/,nxt=/^\s*[＋+×x]?\s*\d/;
 function icon(n){const t=n.nodeValue;if(!RX.test(t))return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.nodeName)||p.closest&&p.closest('[data-noem],svg'))return;const f=document.createDocumentFragment();let i=0;for(const m of t.matchAll(RG)){const a=t.slice(i,m.index),b=t.slice(m.index+m[0].length);if(a)f.appendChild(document.createTextNode(a));const e=document.createElement('x-i');let k=EM[m[1]];if(m[1]==='🍊'){const pv=a||(n.previousSibling&&n.previousSibling.textContent)||'',nx=b||(n.nextSibling&&n.nextSibling.textContent)||'';k=near.test(a.trim()?a:pv)||nxt.test(b.trim()?b:nx)?'orange':'fruit'}e.className='em'+(k==='orange'?' or':'');e.style.backgroundImage=`url(${UIB}${k}.webp)`;f.appendChild(e);i=m.index+m[0].length}const r=t.slice(i);if(r)f.appendChild(document.createTextNode(r));p.replaceChild(f,n)}
 function scan(r){if(r.nodeType===3)return icon(r);if(r.nodeType!==1||!RX.test(r.textContent))return;const w=document.createTreeWalker(r,4),L=[];while(w.nextNode())if(RX.test(w.currentNode.nodeValue))L.push(w.currentNode);L.forEach(icon)}
@@ -77,6 +77,9 @@ function dress(){
  tidy()}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',dress):dress();
 APP.tidy=tidy;
+/* 玩久了提醒休息：连续 45 分钟，等这一局打完才出来，不会打断 */
+{const RS=['我的橘子都累了，你还没累？','站起来，像我一样扭两下！','去喝口水，僵尸我先看着。','看看窗外，最远那棵树有没有橘子？'],now=()=>Date.now();setInterval(()=>{if(document.hidden)return;const h=hub(),r=h.rst||{a:now(),l:now()};if(now()-r.l>9e5)r.a=now();r.l=now();edit(x=>x.rst=r);if(now()-r.a<27e5||document.getElementById('rstC'))return;const v=q=>{const e=document.querySelector(q);return e&&!e.hidden&&e.offsetWidth>0};if(me&&!v('#title')&&!v('#card')&&!v('#res')&&!v('#over'))return;
+ const d=document.createElement('div');d.id='rstC';d.innerHTML=`<div><h2>休息一下吧</h2><p>你已经玩了 ${Math.round((now()-r.a)/6e4)} 分钟。<br>${RS[Math.random()*4|0]}</p><button>好，等下再玩</button><button class="s">再玩一下</button></div>`;d.onclick=e=>{const b=e.target.closest('button');if(!b)return;edit(x=>x.rst={a:now(),l:now()});d.remove();if(!b.className&&me)location.href='../'};document.body.appendChild(d)},2e4)}
 /* 开场故事看完直接进教学，不用再按一次 */
 if(APP.first&&me.k!=='run')history.replaceState(null,'','./');
 if(APP.first&&me.k==='gate'){let n=0;const t=setInterval(()=>{const b=document.getElementById('go');if(++n>300)return clearInterval(t);if(window.G&&b){clearInterval(t);setTimeout(()=>{if(!G.S.tut)b.click()},700)}},100)}

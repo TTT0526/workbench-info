@@ -9,7 +9,7 @@
 .inapp .aHome svg{width:25px;height:25px}.inapp .aHome span{display:none}
 .inapp .aHome svg,.inapp #row svg,.inapp #trow svg,.inapp #hq svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .inapp .aHome.dot:after{content:'';position:absolute;right:-4px;top:-4px;width:13px;height:13px;border-radius:50%;background:#e5372f;border:2px solid #fff}
-.inapp #bank,.inapp #tbank,.inapp[data-g=gate] #bk{left:calc(66px + env(safe-area-inset-left))!important;top:calc(10px + env(safe-area-inset-top))!important;height:var(--h);display:inline-flex!important;align-items:center;box-sizing:border-box}
+.inapp #bank,.inapp #tbank,.inapp[data-g=gate] #bk:not(.ov){left:calc(66px + env(safe-area-inset-left))!important;top:calc(10px + env(safe-area-inset-top))!important;height:var(--h);display:inline-flex!important;align-items:center;box-sizing:border-box}
 .inapp #title #mute,.inapp #tmute{position:absolute!important;right:12px!important;top:calc(10px + env(safe-area-inset-top))!important;width:var(--h)!important;height:var(--h)!important;margin:0!important;border-radius:15px!important}
 .inapp #stn{left:auto!important;right:66px;transform:none!important;top:calc(10px + env(safe-area-inset-top))!important;height:var(--h);display:flex;align-items:center;box-sizing:border-box}
 .inapp #title{padding-top:calc(66px + env(safe-area-inset-top))!important}

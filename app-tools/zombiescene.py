@@ -33,6 +33,6 @@ def view(s,rp):
     s=rp(s,"if(pl_||st==='res')V.set(HX,12.8,HZ+7.8);","const gz=pl_&&SG.o?cl((-HZ-7)/9,0,1)*5:0;if(pl_||st==='res')V.set(HX,12.8,HZ+7.8-gz);")
     s=rp(s,"V.set(HX,.6,HZ-.6);else V.set(0,.75,HZ-2)","V.set(HX,.6,HZ-.6-gz);else V.set(0,.75,HZ-2)")
     s=rp(s,"window.G={mdGo,","window.G={SG,PLC,place,stageOn,enter,solids,mdGo,")
-    s=rp(s,"d:B.d*(1+.055*(night-1))","d:B.d*(1+.055*(night-1))*(MDE?1:.82)")
+    s=rp(s,"d:B.d*(1+.055*(night-1))","d:B.d*(1+.055*(night-1))*(MDE||night>3?1:.82)")
     s=rp(s,"const c=$('clk');","const c=$('clk');c.style.opacity=SG.o&&HZ<-8&&!MDE?0:1;")
     i=s.index('</head>');return s[:i]+CSS+s[i:]

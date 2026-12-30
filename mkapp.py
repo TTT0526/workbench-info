@@ -1,7 +1,7 @@
 # 由现在的七个游戏生成商业版（app/）。原本的七个文件夹只读不改，朋友测试用的链接永远照旧。
 import os,sys,shutil,re,json
 sys.path.insert(0,'app-tools');sys.dont_write_bytecode=True
-import coop,ballnet,runnet,chessnet,stallnet,pics,bigmap,cardsfx,land,stallscene,zombiescene
+import coop,ballnet,runnet,chessnet,stallnet,pics,bigmap,cardsfx,land,stallscene,zombiescene,zombieguns,zombieboss
 GS=['gary','gary-stall','gary-zombie','gary-ball','gary-cards','gary-chess','gary-gate'];OUT='app';VER=11
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
@@ -58,7 +58,7 @@ for g in GS:
     assert 'social.js' in s
     s=pics.view(g,s,rp);s=land.view(g,s,rp)
     if g=='gary-stall':s=stallscene.view(s,rp)
-    if g=='gary-zombie':s=zombiescene.view(s,rp)
+    if g=='gary-zombie':s=zombieboss.view(zombieguns.view(zombiescene.view(s,rp),rp),rp)
     W(p,s)
 TOPR="""top:{n:'陀螺大战',goal:'让对手的陀螺先停下来，或是把他撞出场。先拿 3 分就赢。',
  op:[['👆','按住再放手','白圈跟绿圈一样大时放手，发射最有力'],['👉','拖屏幕','往哪拖，陀螺就往哪跑'],['⚡','点「冲」','冲过去撞他，他的转速就掉'],['⭐','点紫色的键','怒气满了放绝招，每颗陀螺都不一样']],
@@ -66,7 +66,7 @@ TOPR="""top:{n:'陀螺大战',goal:'让对手的陀螺先停下来，或是把�
  inf:'转速不会见底，对手一个接一个来，想打几个就打几个。',wild:'五颗陀螺一起抢场，怒气涨得飞快，最后一颗留着的赢。',u:'颗'}"""
 TOPT="""top:{hi:['嗨，我是 <b>Gary</b>！我捡到一颗旧陀螺，结果整条街的人都来找我比。','你来<b>发射</b>、<b>推陀螺</b>，我在旁边喊加油。先跟 Dave 练一场！'],home:[['#go','按这里就开打。先拿 3 分的赢。'],['#tc','这是你的<b>陀螺</b>。按左右换一颗看看，橘子可以升级。'],['#bday','<b>每天来领橘子</b>，连续七天越领越多。'],LVT,MDT,GMT]}"""
 # 共用文件
-p=f'{OUT}/gary/how.js';s=R(p)
+p=f'{OUT}/gary/how.js';s=R(p);s=s.replace('goal:\'撑到天亮','goal:\'一路闯三个地方，撑到天亮',1).replace('撑到天亮就赢。','一路闯到天亮就赢。',1)
 s=rp(s,"'gidle1','gchess1'],need=","'gidle1','gchess1','ggate1','gtop1'],need=")
 s=rp(s,'function xp(n,md,rn=1){if(!CX||!(n>0))return;','function xp(n,md,rn=1){if(!CX||!(n>0))return;n=APP.xp(n,rn);')
 s=rp(s,"if(CX.snd)CX.snd()}CX.save();chip()}","if(CX.snd)CX.snd()}CX.save();chip();for(const h of APP.up(b.l,L.l))xSay(h,0,3600)}")
