@@ -12,7 +12,7 @@ Object.assign(IT,{
  bocto:['大章鱼','',()=>{O_(2.4,0x9a4ad0,0,2.4,0,1,1.15,1);O_(1.9,0xc88af0,0,1.4,.75,1,.6,.8);for(const s of[-1,1]){O_(.62,0xffffff,s*.85,2.3,1.95);o_(.34,0x1d1b22,s*.8,2.25,2.42);B(1.1,.24,.2,0x5a2a86,s*.9,2.95,2.2,0,0,s*-.35)}C(1,.6,.5,0x1d1b22,0,1.35,2.2,12,1.57);for(let i=0;i<9;i++)o_(.24,0xe0b0ff,Math.sin(i*2.1)*1.9,3.3+Math.cos(i*1.7)*.9,-.4+Math.cos(i*2.1)*1.2)}],
  bten:['触手','',()=>{for(let i=0;i<9;i++){const k=i/8;O_(.62-.42*k,i%2?0x9a4ad0:0xa85ae0,Math.sin(k*2.2)*.9,i*.52,0,1,1.05,1);if(i<8)o_(.16-.08*k,0xf0d0ff,Math.sin(k*2.2)*.9,i*.52,.5-.34*k)}}]});
 const LVK=l=>1+.24*(l-1),ATK_=l=>1+.12*(l-1);
-function mob(k,x,z,lv,camp,el){const D=MT_[k],s=el?1.3:1,hp=Math.round(D.hp*LVK(lv)*(el?2.4:1));const m={k,D,x,z,hx:x,hz:z,y:0,a:Math.random()*6.28,hp,mx:hp,lv,h:D.h*s,s,rad:D.big?.95:.45*s,st:0,cdT:.6+Math.random(),camp,el,at:D.at*ATK_(lv)*(el?1.2:1),gy:hAt(x,z),kx:0,kz:0,big:D.big||el,ph:Math.random()*6};M.push(m);return m}
+function mob(k,x,z,lv,camp,el){const D=MT_[k],s=el?1.3:1,hp=Math.round(D.hp*1.75*LVK(lv)*(el?2.2:1));const m={k,D,x,z,hx:x,hz:z,y:0,a:Math.random()*6.28,hp,mx:hp,lv,h:D.h*s,s,rad:D.big?.95:.45*s,st:0,cdT:.6+Math.random(),camp,el,at:D.at*ATK_(lv)*(el?1.2:1),gy:hAt(x,z),kx:0,kz:0,big:D.big||el,ph:Math.random()*6};M.push(m);return m}
 const danger=o=>{HZ.push({t:0,T:.7,l:.16,dmg:10,c:0xff3a2a,...o})};
 const inHz=(h,x,z)=>{const dx=x-h.x,dz=z-h.z,d=hyp(dx,dz);if(h.k==='c')return d<h.r+.2;if(h.k==='a')return d<h.r+.2&&Math.abs(aD(h.a,Math.atan2(dx,dz)))<h.w;if(h.k==='r')return Math.abs(d-h.R)<.75;const s=Math.sin(h.a),c=Math.cos(h.a),u=dx*s+dz*c;return u>-.3&&u<h.len&&Math.abs(dx*c-dz*s)<h.wd/2+.25};
 function hzStep(dt){for(const h of HZ){h.t+=dt;if(h.m){if(h.m.dead||h.m.act!==h.tag){h.t=1e9;continue}if(h.fol&&h.t<h.T*.7){h.x=h.m.x;h.z=h.m.z}}if(h.trk&&h.t<h.T*.65){h.x=lerp(h.x,P.x,Math.min(1,dt*h.trk));h.z=lerp(h.z,P.z,Math.min(1,dt*h.trk))}
@@ -63,11 +63,11 @@ function mobDraw(){for(const m of M){const d=hyp(m.x-P.x,m.z-P.z);if(d>75)contin
 IT.panH=['锅盖帽','',()=>{C(1,.34,.05,0xb8c2cc,0,0,0,18);O_(.33,0xc8d2dc,0,.01,0,1,.42,1);o_(.07,0x3a3640,0,.17,0)}];
 /* ---------- 大王 ---------- */
 const BOSS={
- crab:{n:'钳老大',t:'背着宝箱的大螃蟹',i:'vil',at:[24,-24],r:13,lv:4,hp:1500,d:15,h:3.1,rad:1.6,form:'crab',gear:'vest1',q:8,part:1,c:'#e0452a',say:['咔嚓咔嚓！这箱金橘子是我捡到的！']},
+ crab:{n:'钳老大',t:'背着宝箱的大螃蟹',i:'vil',at:V7(24,-24),r:13,lv:4,hp:1500,d:15,h:3.1,rad:1.6,form:'crab',gear:'vest1',q:8,part:1,c:'#e0452a',say:['咔嚓咔嚓！这箱金橘子是我捡到的！']},
  ape:{n:'芭蕉王',t:'把整片林子当成自己的',i:'jun',at:[12,-24],r:16,lv:10,hp:3000,d:22,h:4.2,rad:1.5,form:'ape',gear:'guit1',q:12,part:2,c:'#5a7a2a',say:['这里的每一根香蕉都是我的！','橘子？橘子也是我的！']},
  dave:{n:'锅盖船长 Dave',t:'把全世界的锅都抢走的人',i:'vol',at:[2,-14],r:18,lv:17,hp:3600,d:26,h:2.4,rad:.8,form:'mech',gear:'gold1',q:20,part:3,c:'#3a3a56',say:['Gary！你来得正好，我的黄金大橘子火锅就差一味料！','那一味料……就是你！']}};
 const bA=(b,x=P.x,z=P.z)=>Math.atan2(x-b.x,z-b.z);
-function bossOn(k,star=0){const D=BOSS[k],I=IK(D.i),x=I.x+D.at[0],z=I.z+D.at[1],re=S.boss[k]?1:0,lv=re?Math.max(D.lv,S.lv)+Math.max(0,star-1)*3:D.lv,hp=Math.round(D.hp*LVK(lv)*(re?1+.25*Math.max(1,star):1));M=M.filter(m=>hyp(m.x-x,m.z-z)>D.r+6);HZ=[];PJ=[];BS={boss:1,k,D,x,z,cx:x,cz:z,a:0,hp,mx:hp,lv,h:D.h,rad:D.rad,y:0,gy:hAt(x,z),on:1,ph:1,t:1.6,at:D.d*ATK_(lv)*(1+.08*star),star,an:'',aT:0,inv:1.4,re};P.x=x;P.z=z+D.r*.68;P.gy=hAt(P.x,P.z);P.a=PI;cy=PI;cyT=1;healAll();P.ki=Math.max(P.ki,40);SX.roar();shk=.7;big(D.n,D.t,'bs');mus_();btns();$('bossbar').hidden=false;tx('bn',D.n);return BS}
+function bossOn(k,star=0){const D=BOSS[k],I=IK(D.i),x=I.x+D.at[0],z=I.z+D.at[1],re=S.boss[k]?1:0,lv=re?Math.max(D.lv,S.lv)+Math.max(0,star-1)*3:D.lv,hp=Math.round(D.hp*1.35*LVK(lv)*(re?1+.25*Math.max(1,star):1));M=M.filter(m=>hyp(m.x-x,m.z-z)>D.r+6);HZ=[];PJ=[];BS={boss:1,k,D,x,z,cx:x,cz:z,a:0,hp,mx:hp,lv,h:D.h,rad:D.rad,y:0,gy:hAt(x,z),on:1,ph:1,t:1.6,at:D.d*ATK_(lv)*(1+.08*star),star,an:'',aT:0,inv:1.4,re};P.x=x;P.z=z+D.r*.68;P.gy=hAt(P.x,P.z);P.a=PI;cy=PI;cyT=1;healAll();P.ki=Math.max(P.ki,40);SX.roar();shk=.7;big(D.n,D.t,'bs');mus_();btns();$('bossbar').hidden=false;tx('bn',D.n);postOn(BS);return BS}
 function bossOff(){BS=null;HZ=[];$('bossbar').hidden=true;mus_();btns()}
 const bAft=(t,f)=>{const b=BS;aft(t,()=>{if(BS===b&&!b.dead)f(b)})};
 const bDo=(n,T_)=>{BS.an=n;BS.aT=0;BS.aL=T_};
@@ -77,7 +77,7 @@ const bShot=(b,a,v,o={})=>PJ.push({x:b.x+Math.sin(a)*b.rad,z:b.z+Math.cos(a)*b.r
 IT.bub=['泡泡','',()=>{O_(.3,{c:0x9ae4ff,m:1.2},0,0,0);o_(.09,GL(0xffffff),.1,.14,.2)}];
 const BA={
  crab:{sweep(b){const a=bA(b);b.a=a;bDo('sweep',1.25);for(const[j,d]of[[0,0],[1,.5]])bAft(d,()=>{const q=bA(b);b.a=q;danger({k:'a',x:b.x,z:b.z,a:q,r:6.2,w:1.2,T:.68,dmg:b.at,f(){b.sd=j?1:-1;b.sw=.3;fx('arc',b.x,b.gy+1.2,b.z,0xff9a7a,{r:7,ry:q,l:.3});SX.swing();shk=.2}})});return 2.1},
-  dash(b){const n=b.ph>1?3:2;for(let i=0;i<n;i++)bAft(i*1.05,()=>{const a=bA(b),L=Math.min(14,hyp(P.x-b.x,P.z-b.z)+4);b.a=a;bDo('dash',1);const[x,z]=inA(b,b.x+Math.sin(a)*L,b.z+Math.cos(a)*L);danger({k:'l',x:b.x,z:b.z,a,len:L,wd:3.2,T:.72,dmg:b.at*1.1,f(){bGo(b,x,z,.24);SX.dodge();shk=.3}})});return n*1.05+.5},
+  dash(b){const n=b.ph>1?3:2;for(let i=0;i<n;i++)bAft(i*1.05,()=>{if(b.stT>0)return;const a=bA(b),L=Math.min(14,hyp(P.x-b.x,P.z-b.z)+4);b.a=a;bDo('dash',1);const[x,z]=inA(b,b.x+Math.sin(a)*L,b.z+Math.cos(a)*L);danger({k:'l',x:b.x,z:b.z,a,len:L,wd:3.2,T:.72,dmg:b.at*1.1,f(){const q=postHit(b,x,z);if(q){bGo(b,q[0],q[1],.2);b.t+=.3;bAft(.2,()=>postStuck(b))}else bGo(b,x,z,.24);SX.dodge();shk=.3}})});return n*1.05+.5},
   bub(b){bDo('spit',1.4);for(let w=0;w<3;w++)bAft(.35+w*.38,()=>{const a=bA(b);b.a=a;for(let i=-3;i<4;i++)bShot(b,a+i*.24+(w%2)*.12,8.5,{h0:.9});SX.shot()});return 1.9},
   dig(b){bDo('dig',2.6);b.inv=2.2;bAft(.45,()=>{b.hid=1;puff(b.x,b.gy+.2,b.z,16,0xe8d0a0,5,5,.25);danger({k:'c',x:P.x,z:P.z,r:4.2,T:1.6,trk:5,dmg:b.at*1.4,f(h){b.x=h.x;b.z=h.z;b.gy=hAt(b.x,b.z);b.hid=0;b.inv=0;boomF(h.x,b.gy,h.z,4,[0xe8d0a0,0xffe8c0,0xffffff],2);if(b.ph>1)danger({k:'r',x:h.x,z:h.z,r:15,T:.01,l:9,dmg:b.at*.7})}})});return 3.2},
   call(b){bDo('spit',.8);for(let i=0;i<3;i++){const[x,z]=inA(b,b.x+Math.sin(i*2.1)*5,b.z+Math.cos(i*2.1)*5),m=mob('crab',x,z,b.lv,null);m.nr=1;m.ag=true;puff(x,m.gy,z,8,0xe8d0a0)}return 1.4}},
@@ -95,7 +95,7 @@ const BA={
   stomp(b){for(let i=0;i<3;i++)bAft(i*.8,()=>{bDo('stomp',.8);danger({k:'c',x:b.x,z:b.z,r:3.6,T:.62,dmg:b.at*1.2,f(){boomF(b.x,b.gy,b.z,3.2,[0xffa04a,0xffe0a0,0xffffff],2);danger({k:'r',x:b.x,z:b.z,r:17,T:.01,l:9,dmg:b.at*.65,v:11})}})});return 3.2},
   ram(b){for(let i=0;i<3;i++)bAft(i*1,()=>{const a=bA(b);b.a=a;const[x,z]=inA(b,b.x+Math.sin(a)*16,b.z+Math.cos(a)*16);bDo('ram',1);danger({k:'l',x:b.x,z:b.z,a,len:hyp(x-b.x,z-b.z)+2,wd:4,T:.66,dmg:b.at*1.2,f(){bGo(b,x,z,.32);SX.boom(1)}})});return 3.6}}};
 let FALL=[];
-const BSEQ={crab:[['sweep','dash','bub','dig'],['dash','dig','sweep','bub','call','dash']],ape:[['punch','slam','bana','roll'],['slam','roll','drum','punch','bana']],dave:[['combo','boom','lids','call','combo'],['rocket','ram','flame','stomp']]};
+const BSEQ={crab:[['dash','sweep','bub','dash','dig'],['dash','dig','sweep','bub','call','dash']],ape:[['punch','slam','bana','roll'],['slam','roll','drum','punch','bana']],dave:[['combo','boom','lids','call','combo'],['rocket','ram','flame','stomp']]};
 const D_n=b=>b.D.n;function bossStep(dt){const b=BS;if(!b)return;b.gy=hAt(b.x,b.z);if(b.dead){b.dt+=dt;if(b.dt<2&&Math.random()<dt*14)boomF(b.x+(Math.random()-.5)*3,b.gy+Math.random()*2,b.z+(Math.random()-.5)*3,1.6,PARTY);return}
  b.inv-=dt;b.fl=(b.fl||0)-dt;b.sw=(b.sw||0)-dt;b.aT+=dt;b.slowT=(b.slowT||0)-dt;b.stT=(b.stT||0)-dt;
  if(b.mvG){const g=b.mvG;g.t+=dt;const k=cl(g.t/g.T,0,1);b.x=lerp(g.x0,g.x,k);b.z=lerp(g.z0,g.z,k);b.y=Math.sin(k*PI)*g.h;if(k>=1){b.mvG=null;b.y=0}}

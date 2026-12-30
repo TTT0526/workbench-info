@@ -1,0 +1,61 @@
+/* ---------- 有人带路：绕开房子的路标、会说话的小橘、一次只教一样 ---------- */
+SD('kn',null);SD('fc',{});if(!S.kn){S.kn=S.tut?{a:1,j:1,d:1,c:1,sk:S.lv>=4?3:S.lv>=2?2:1}:{};if(S.tut)S.kn.all=1;if(S.tut&&S.q>=9)S.kn.old=1}
+/* 招式跟着等级一个一个学会；旧存档学会的不收回 */
+const SKL=[2,5,8],skOK=i=>S.lv>=SKL[i]||(S.kn.sk||0)>i,skNew=()=>{let n=S.kn.sk||0;for(let i=n;i<3;i++)if(S.lv>=SKL[i]){S.kn.sk=i+1;const s=HERO[P.k].s[i],go=()=>{if(st!=='play'||DLG||CARD||BS||ACT||SAIL)return setTimeout(go,500);card('学会新招式',s[0],art('s-'+P.k+i),{n:['第一招','第二招','大招'][i],c:HERO[P.k].c},s[2],i<2?`下一招 ${SKL[i+1]} 级学会`:'三招都学会了！每个伙伴都有自己的三招',()=>{btns();const e=btE(''+(i+1));if(e){e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),6000)}})};setTimeout(go,900+i*300);break}};
+/* 说话：小橘在上面冒出来讲一句 */
+let G7=null,FL=null,g7t=0,sayT=0,sayQ='';const say7=(h,s=6)=>{if(TU&&!say7.f)return;const e=$('tip');e.querySelector('p').innerHTML=h;e.hidden=false;sayT=s;sayQ=h},hush=()=>{sayT=0;sayQ='';if(!TU&&!FL)$('tip').hidden=true};
+const WHY=['找<b>胖达村长</b>说话。他看见是谁抢走了我们的橘子！','小钳兵在沙滩上捣乱。打倒 <b>5 只</b>，村子就安全了','海浪冲来一个<b>宝箱</b>！去打开，里面有能用的东西','<b>小猫不见了！</b>回村里问胖达村长','小猫被关在营地。<b>打倒所有水手</b>，笼子就会打开','点<b>小猫的头像</b>换他上场，再用一次他的招式','想出海追 Dave，要先有<b>船</b>。走近树，按「打」就有木头','木头够了！拿去给码头的<b>兔子船匠</b>','<b>钳老大</b>抱着第一块黄金橘子。打赢他，就抢回来！','船好了！走到<b>码头</b>，按「上船」'];
+/* 找路：从目标往外铺一层距离，走到哪都能顺着变近的方向走 */
+const NV={k:'',t:0,g:null,x:0,z:0,p:[]};function nvBase(I){const s=I.r>65?1.75:1.4,n=Math.ceil(I.r*2.3/s),o=I.r*1.15,h=new Float32Array(n*n),b=new Uint8Array(n*n);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=j*n+i;h[k]=hAt(I.x-o+i*s,I.z-o+j*s);b[k]=h[k]<.14?1:0}for(const c of I.col){if(c.off)continue;const r=c.r+.5,a=Math.max(0,Math.ceil((c.x-r-I.x+o)/s)),e=Math.min(n-1,Math.floor((c.x+r-I.x+o)/s)),u=Math.max(0,Math.ceil((c.z-r-I.z+o)/s)),v=Math.min(n-1,Math.floor((c.z+r-I.z+o)/s));for(let j=u;j<=v;j++)for(let i=a;i<=e;i++)if(hyp(I.x-o+i*s-c.x,I.z-o+j*s-c.z)<r)b[j*n+i]=1}if(I===IS[0])for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(!b[j*n+i]&&rgAt(I.x-o+i*s,I.z-o+j*s,.7))b[j*n+i]=1;return{I,s,n,o,h,b,d:new Int32Array(n*n)}}
+const NB8=[[1,0,10],[-1,0,10],[0,1,10],[0,-1,10],[1,1,14],[1,-1,14],[-1,1,14],[-1,-1,14]];
+function nvFlood(G,x,z){const{I,s,n,o,h,b,d}=G;d.fill(1e8);const Q_=[],ps=(k,v)=>{(Q_[v]=Q_[v]||[]).push(k)};let R_=0;for(R_=1.5;R_<9&&!Q_.length;R_+=1.5)for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=j*n+i,q=hyp(I.x-o+i*s-x,I.z-o+j*s-z);if(!b[k]&&q<R_){d[k]=Math.round(q*7);ps(k,d[k])}}
+ for(let v=0;v<Q_.length;v++){const L=Q_[v];if(!L)continue;for(const k of L){if(d[k]!==v)continue;const i=k%n,j=k/n|0;for(const[a,c,w]of NB8){const u=i+a,q=j+c;if(u<0||q<0||u>=n||q>=n)continue;const m=q*n+u;if(b[m]||a&&c&&(b[j*n+u]||b[q*n+i]))continue;if(h[k]-h[m]>s*1.45*(w/10))continue;const e=v+w;if(e<d[m]){d[m]=e;ps(m,e)}}}Q_[v]=null}}
+function nvPath(G,x,z){const{I,s,n,o,b,d}=G;let i=Math.round((x-I.x+o)/s),j=Math.round((z-I.z+o)/s),B=-1,bv=1e8;for(let q=-2;q<3;q++)for(let u=-2;u<3;u++){const a=i+u,c=j+q;if(a<0||c<0||a>=n||c>=n)continue;const v=d[c*n+a]+(Math.abs(u)+Math.abs(q))*12;if(v<bv){bv=v;B=c*n+a}}if(B<0||bv>=1e7)return null;const L=[[x,z]];for(let g=0;g<60;g++){const p=B%n,q=B/n|0;let m=B,v=d[B];for(const[a,c]of NB8){const u=p+a,w=q+c;if(u<0||w<0||u>=n||w>=n)continue;const k=w*n+u;if(d[k]<v&&!(a&&c&&(b[q*n+u]||b[w*n+p]))){v=d[k];m=k}}L.push([I.x-o+p*s,I.z-o+q*s]);if(m===B)break;B=m}
+ /* 拉直：能直直走过去就不要拐弯 */const ok=(a,c)=>{const l=hyp(c[0]-a[0],c[1]-a[1]),N=Math.ceil(l/.7);for(let q=1;q<N;q++){const u=Math.round((lerp(a[0],c[0],q/N)-I.x+o)/s),w=Math.round((lerp(a[1],c[1],q/N)-I.z+o)/s);if(b[w*n+u])return false}return true},r=[L[0]];let k=0;while(k<L.length-1){let e=Math.min(L.length-1,k+14);while(e>k+1&&!ok(L[k],L[e]))e--;r.push(L[e]);k=e}return{p:r,d:bv/7}}
+/* 目标在别的岛：先带到这座岛的码头 */
+const gT7=()=>{if(!QT)return null;const I=islAt(P.x,P.z);if(!I)return null;const J_=islAt(QT[0],QT[1]);return J_&&J_!==I&&S.q>=8?[I.din[0],I.din[1],1]:[QT[0],QT[1],0]};
+function nvStep(){const t=gT7(),I=islAt(P.x,P.z);if(!t||!I){NV.p=[];NV.far=0;return}const k=I.k;if(NV.k!==k||!NV.g||TT-NV.bt>12){NV.g=nvBase(I);NV.k=k;NV.bt=TT;NV.x=1e9}if(hyp(t[0]-NV.x,t[1]-NV.z)>1.5){NV.x=t[0];NV.z=t[1];nvFlood(NV.g,t[0],t[1])}const r=nvPath(NV.g,P.x,P.z);if(!r){NV.p=[[P.x,P.z],[t[0],t[1]]];NV.far=hyp(t[0]-P.x,t[1]-P.z)}else{r.p.push([t[0],t[1]]);NV.p=r.p;NV.far=r.d}}
+const nvDir=()=>{const p=NV.p;for(let i=1;i<p.length;i++)if(hyp(p[i][0]-P.x,p[i][1]-P.z)>.9)return Math.atan2(p[i][0]-P.x,p[i][1]-P.z);return QT?Math.atan2(QT[0]-P.x,QT[1]-P.z):P.a};
+const nvAt=l=>{const p=NV.p;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],q=hyp(b[0]-a[0],b[1]-a[1]);if(l<=q)return[lerp(a[0],b[0],l/(q||1)),lerp(a[1],b[1],l/(q||1)),Math.atan2(b[0]-a[0],b[1]-a[1])];l-=q}return null};
+IT.arwG=['路标','',()=>{for(const s of[-1,1]){B(.28,.05,.86,GL(0xffc42a),s*.25,0,0,0,s*-.72);B(.4,.03,.98,0x8a4a10,s*.25,-.025,-.03,0,s*-.72)}}];
+/* 功能课：点亮一个按钮，玩家自己点一次才算学会 */
+const vis=s=>{const e=document.querySelector(s);return e&&e.offsetWidth?e:null},FLS={
+ map:{q:1,s:[['先看地图！点右上角的<b>小地图</b>','#mini',()=>PG==='map'],['黄色圆点就是我们要去的地方。看完按 ✕','#pg_ [data-x]',()=>PG!=='map']]},
+ gear:{q:3,s:[['宝箱里有新东西！点 <b>☰</b>','#menu',()=>PG==='menu'||PG==='gear'],['点<b>装备</b>','[data-p=gear]',()=>PG==='gear'],['穿上的会亮起来，打怪更痛。看完按 ✕','#pg_ [data-x]',()=>PG!=='gear']]},
+ team:{q:5,x:5,s:[['小猫加入了！点他的<b>头像</b>，换他上场','#pty button:not(.on)',()=>P.k==='cat'],['现在按亮起来的<b>招式</b>','#btns [data-b="1"]',()=>S.q>5]]},
+ learn:{q:6,s:[['还有好多好玩的！点 <b>☰</b>','#menu',()=>PG==='menu'||PG==='learn'],['点<b>新手本</b>，每样试一次都有橘子拿','[data-p=learn]',()=>PG==='learn']]}};
+const flGo=k=>{FL={k,i:0,t:0};$('tip').hidden=false;flS()},flS=()=>{const s=FLS[FL.k].s[FL.i];say7.f=1;say7(s[0],99);say7.f=0;FL.t=0},flEnd=()=>{S.kn['f_'+FL.k]=1;FL=null;hl7('');hush();save()};
+let h7='';const hl7=s=>{const e=s?vis(s):null;for(const o of document.querySelectorAll('.hl7'))if(o!==e)o.classList.remove('hl7');if(e&&!e.classList.contains('hl7'))e.classList.add('hl7')};
+/* 新手本：每个功能亲手用一次 */
+const pet0=()=>Object.values(PET).find(p=>p.i==='vil'&&p.p),npW=k=>{const n=NPC.find(n=>n.sh===k);return W(n.i,n.x,n.z)};
+const LRN=[['map','看地图','知道自己在哪、要去哪',0,'globe',()=>S.kn.p_map,()=>page('map')],['gear','换装备','穿上更强的东西',2,'swords',()=>S.kn.p_gear,()=>page('gear')],['emo','做动作','叫 Gary 耍宝',0,'who',()=>S.kn.emo,()=>page('emo')],['photo','拍照','找个好看的地方拍一张',0,'scene',()=>S.kn.photo,()=>{pgX();photoGo()}],['team','看伙伴','每个人有三招，慢慢学会',4,'who',()=>S.kn.p_team,()=>page('team')],['gift','领福利','每天都有一份',4,'gift',()=>S.gd.n>0,()=>page('gift')],
+ ['forge','强化装备','找猪猪铁匠敲一敲',4,'hammer',()=>Object.keys(S.up).length>0,()=>g7Go('forge',npW('forge'),'猪猪铁匠能把装备敲得更强','找猪猪铁匠')],['fish','钓鱼','码头旁边有钓鱼点',4,'cart',()=>Object.keys(S.fs).length>0,()=>g7Go('fish',IK('vil').fp,'走到钓鱼点，按「钓鱼」','去钓第一条鱼')],['pet','养宠物','圆圆鸡肚子饿了',4,'heart',()=>Object.keys(S.pets).length>0,()=>{if(!S.kn.petF){S.kn.petF=1;S.fb+=3;toast('送你 3 条鱼，拿去喂圆圆鸡',2600)}g7Go('pet',pet0().p,'走近圆圆鸡，喂它 3 条鱼','喂圆圆鸡')}],
+ ['side','接委托','帮大家的忙，拿奖励',4,'list',()=>S.kn.p_side,()=>page('side')],['codex','看图鉴','遇过的敌人和鱼都在里面',4,'star',()=>S.kn.p_codex,()=>page('codex')],['ship','改装船','找兔子船匠，开得更快',8,'up',()=>S.ship.h+S.ship.s+S.ship.c>3,()=>g7Go('ship',npW('ship'),'兔子船匠能让船更快、更硬','找兔子船匠')],['act','玩比赛','赛车、打球、对喷、大富豪',9,'trophy',()=>S.kn.p_act_,()=>page('act_')]];
+function g7Go(k,p,t,n){pgX();if(!p||islAt(...p)!==islAt(P.x,P.z))return toast('回到橘子湾再试这个',2400);G7={k,p,t,n};hudQ();say7(t,6);qTurn=null;NV.x=1e9}
+const lrN=()=>LRN.filter(l=>l[5]()).length,lrC=()=>LRN.filter(l=>l[5]()&&!S.kn['r_'+l[0]]).length;
+const learnPg=()=>['新手本',`<p class="nt">每样试一次，拿 80 橘子。会了 ${lrN()}/${LRN.length} 样</p><div class="lr7">${LRN.map((l,i)=>{const o=l[5](),r=S.kn['r_'+l[0]],q=S.q>=l[3];return`<div class="${r?'ok':q?'':'no'}">${im('../ui/'+l[4]+'.webp')}<div><b>${l[1]}</b><small>${q?l[2]:'故事再走一点就会打开'}</small></div>${r?'<em>会了</em>':q?`<button data-l7="${i}" class="${o?'g':''}">${o?'领 80':'去试'}</button>`:''}</div>`}).join('')}</div><button class="btn b2" data-l7="op">再看一次开场</button><button class="btn b2" data-l7="nw">${LS.get('gsea1_b')?'换回原来的进度':'用新进度从头玩'}</button><p class="nt">${LS.get('gsea1_b')?'你原来的进度收得好好的，按上面就换回去':'从头玩不会删掉现在的进度，随时可以换回来'}</p>`];
+let nw7=0;function l7Click(i){if(isNaN(i)){return}const l=LRN[i];if(l[5]()){if(!S.kn['r_'+l[0]]){S.kn['r_'+l[0]]=1;S.bank+=80;SX.fan();if(LRN.every(q=>S.kn['r_'+q[0]])){S.bank+=1000;big('全部学会了！','+1,000 橘子','gr')}save();page('learn')}return}SX.tap();l[6]()}
+const pgSeen=k=>{if(!S.kn['p_'+k]){S.kn['p_'+k]=1;save()}};
+/* 每一帧：决定现在讲哪一句。画面上永远只有一件事 */
+let q7=-1,qn7=0,best7=1e9,idl=0,w7=0,nv7=0;function m7Tick(dt){const e=$('tip');if(st!=='play'){hl7('');return}
+ if(FL){const L=FLS[FL.k].s,s=L[FL.i];FL.t+=dt;if(s[2]()){FL.i++;SX.star();if(FL.i>=L.length)flEnd();else flS()}else if(FL.t>40||BS||ACT||SAIL)flEnd();else{const v=vis(s[1]);hl7(v?s[1]:'');e.classList.toggle('up7',!!PG)}if(FL)return}e.classList.remove('up7');
+ if(paused||DLG||CARD)return;if(ACT||SAIL||BS){if(sayQ)hush();if(TU===null)hl7('');return}
+ if(sayT>0&&!TU){sayT-=dt;if(sayT<=0)hush()}if((nv7-=dt)<0&&!P.air){nv7=.35;nvStep()}
+ if(TU||!S.tut||P.dead>0)return;
+ if(G7&&G7.k&&LRN.find(l=>l[0]===G7.k)[5]()){const k=G7.k;G7=null;S.kn.q=-1;w7=-3;hudQ();NV.x=1e9;hush();SX.fan();toast('学会了！去新手本领 80 橘子',2600);return}
+ const fgt=M.some(m=>!m.dead&&m.ag&&hyp(m.x-P.x,m.z-P.z)<11);w7+=dt;
+ if(q7!==S.q){q7=S.q;w7=0;best7=1e9;idl=0;qn7=S.qn;return}if(qn7!==S.qn){qn7=S.qn;best7=1e9;idl=0}
+ /* 铁匠、船匠：第一次要亲手做一遍 */if(w7>.9&&!fgt&&!S.kn.old&&!G7&&S.q>=4&&!S.kn.lf&&CP_.length){S.kn.lf=1;if(!Object.keys(S.up).length&&S.q<9){S.stone+=4;S.bank+=120;G7={k:'forge',p:npW('forge'),n:'把汤勺敲强一点',t:'去找猪猪铁匠'};hudQ();NV.x=1e9;say7('救小猫以前，先把武器敲强一点！送你 4 颗石头，去找<b>猪猪铁匠</b>',7);qTurn=null;w7=100;return}}
+ if(w7>.9&&!fgt&&!S.kn.old&&!G7&&S.q===9&&!S.kn.ls){S.kn.ls=1;S.wood+=8;S.bank+=220;G7={k:'ship',p:npW('ship'),n:'让船跑快一点',t:'去找兔子船匠'};hudQ();NV.x=1e9;say7('出海以前，先请<b>兔子船匠</b>改装一次！木头我帮你准备好了',7);w7=100;return}
+ if(w7>.9&&!fgt&&!S.kn.old&&S.q===10&&!S.kn.fre){S.kn.fre=1;save();big('海是你的了！','从现在起，想去哪里都可以','isl');say7('迷路也不怕！左上角一直写着<b>接下来做什么</b>，点一下我就带你去',8);w7=100;return}
+ /* 新任务：先讲去哪里、为什么，镜头转过去 */if(w7>.9&&w7<90&&S.kn.q!==S.q&&!fgt&&!G7){S.kn.q=S.q;const q=CQ();if(q){say7(WHY[S.q]||'接下来：<b>'+q.d+'</b>',6.5);if(S.q<12&&NV.p.length)qTurn=nvDir()}w7=100;return}
+ if(w7<=.9)return;if(w7>=100&&w7<103.5||fgt){if(fgt)idl=0;return}
+ /* 该学新动作了吗 */const L=S.q>=1&&!S.kn.d?'dodge':(S.q>1||S.q===1&&S.qn>=2)&&!S.kn.c?'beam':S.q>=2&&!S.kn.j?'jump':0;if(L){tutGo([L]);return}
+ for(const k in FLS){const f=FLS[k];if(S.q>=f.q&&!S.kn['f_'+k]&&!S.kn.old){if(f.x!==undefined&&S.q>f.x){S.kn['f_'+k]=1;continue}flGo(k);return}}
+ if(!S.kn.f&&S.q>=6&&P.ki>=100&&btE('f')){S.kn.f=1;say7('气满了！按<b>变身</b>，会变得超级强',6);const b=btE('f');b.classList.add('hl');setTimeout(()=>b.classList.remove('hl'),6000);return}
+ /* 走错、停太久：出声提醒 */const d=NV.far||0;if(!QT||S.q>=Q.length&&!G7)return;if(d<best7-1.2){best7=d;idl=0}else idl+=dt;if(d>best7+11){best7=d;idl=0;say7('好像走反了！跟着<b>地上的箭头</b>走',5);if(CD.id===null)qTurn=nvDir()}
+ else if(idl>(S.q<9?13:35)){idl=-14;if(d<6)say7(IA?`按画面下面的「<b>${IA.n}</b>」`:WHY[S.q]&&!G7?WHY[S.q]:'就在这附近！看看<b>黄色光柱</b>',6);else{say7('要去的地方还有 '+Math.round(d)+' 米。点左上角的<b>任务</b>，我带你走过去！',7);if(CD.id===null)qTurn=nvDir()}}}
+/* 路标和带路的小橘 */
+let gd7=3,gx7=null;function m7Draw(dt){if(st!=='play'||ACT||SAIL||BS||P.dead>0||!QT){gx7=null;return}if(TU&&TU.L[TU.i]!=='move')return;const p=NV.p;if(p.length<2)return;const show=S.q<13||G7||AW||sayT>0||idl<-2,far=NV.far;
+ if(show&&far>3.5){const o=(TT*1.5)%1.7;for(let l=1.6+o;l<15&&l<far+1;l+=1.7){const a=nvAt(l);if(!a)break;const y=hAt(a[0],a[1]),y2=hAt(a[0]+Math.sin(a[2])*.5,a[1]+Math.cos(a[2])*.5),k=Math.min(1,(l-1.4)/.9,(15-l)/2.5);if(k>.05&&y>.05)prop('arwG',a[0],y+.1,a[1],.92*k,a[2],-Math.atan((y2-y)/.5),0)}}
+ if(S.q<13||G7){gd7=lerp(gd7,P.sp>1?5.4:2.7,Math.min(1,dt*2));const a=nvAt(Math.min(gd7,Math.max(1.2,far-1.4)))||[P.x,P.z,0],t=[a[0]+Math.cos(a[2])*.9,a[1]-Math.sin(a[2])*.9];if(!gx7||hyp(gx7[0]-t[0],gx7[1]-t[1])>14)gx7=[t[0],t[1]];const k=Math.min(1,dt*5);gx7[0]=lerp(gx7[0],t[0],k);gx7[1]=lerp(gx7[1],t[1],k);const h=Math.max(hAt(gx7[0],gx7[1]),.1)+.75+Math.abs(Math.sin(TT*(sayT>0?7:3.2)))*.3;prop('spir',gx7[0],h,gx7[1],1.25,P.sp>1?a[2]:Math.atan2(P.x-gx7[0],P.z-gx7[1]),0,Math.sin(TT*3)*.12);if(Math.random()<dt*9)spark(gx7[0],h+.3,gx7[1],1,JUI,.8,{g:-1,s:.4,l:.6})}}

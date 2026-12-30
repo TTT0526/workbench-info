@@ -2,7 +2,7 @@
 const SK='gsea1';let S;try{S=JSON.parse(LS.get(SK)||'null')}catch(e){}S=S||{};
 const DEF={bank:0,lv:1,xp:0,q:0,qn:0,wood:0,stone:0,part:0,own:['gary'],on:'gary',gear:['spoon0'],eq:{w:'spoon0'},up:{},form:'juice',forms:['juice'],chest:[],boss:{},b2:{},base:{},rec:{},ship:{h:1,s:1,c:1},pos:null,side:{},isl:['vil'],kills:0};
 for(const k in DEF)if(S[k]===undefined||S[k]===null&&k!=='pos')S[k]=JSON.parse(JSON.stringify(DEF[k]));
-const save=()=>{S.done=S.q;LS.set(SK,JSON.stringify(S))};
+const save=()=>{if(window.NOSV)return;S.done=S.q;LS.set(SK,JSON.stringify(S))};
 const fN=v=>Math.round(v).toLocaleString('en-US'),ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},lerp=(a,b,k)=>a+(b-a)*k,hyp=Math.hypot,PI=Math.PI,aD=(a,b)=>{let d=(b-a)%(2*PI);if(d>PI)d-=2*PI;if(d<-PI)d+=2*PI;return d},tA=(a,b,k)=>a+aD(a,b)*k;
 const buz=a=>{try{navigator.vibrate&&navigator.vibrate(a)}catch(e){}},toast=(x,t=2400)=>{const e=$('toast');e.innerHTML=x;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),t)};
 const big=(a,b='',c='')=>{const e=$('big');e.innerHTML=a+(b?`<small>${b}</small>`:'');e.className=c;void e.offsetWidth;e.classList.add('on')};
@@ -21,7 +21,7 @@ const uPl={value:new T.Vector3(0,0,-9)},uT={value:0};
 /* 挡在镜头和主角中间的东西，会自己变成网点，不挡视线 */
 const see=m=>{m.onBeforeCompile=h=>{h.uniforms.uPl=uPl;h.fragmentShader=h.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uPl;').replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
  {vec3 q_=-vViewPosition;if(q_.z>uPl.z+.8){vec2 e_=q_.xy/-q_.z-uPl.xy/-uPl.z;float a_=smoothstep(.10,.26,length(e_*vec2(1.,.85)))*smoothstep(1.2,3.2,-q_.z);vec2 g_=mod(floor(gl_FragCoord.xy),4.);float d_=mod(g_.x*2.+g_.y*3.+mod(g_.x*g_.y,2.)*5.,8.)/8.+.06;if(a_<d_)discard;}}`)};return m};
-const EVM=see(new T.MeshStandardMaterial({vertexColors:true,roughness:.72,metalness:0})),GRM=new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,side:2});
+const EVM=see(new T.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:0})),GRM=new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,side:2});
 GRM.onBeforeCompile=h=>{h.uniforms.uT=uT;h.vertexShader=h.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;').replace('#include <begin_vertex>','#include <begin_vertex>\n{vec4 w_=instanceMatrix*vec4(position,1.);transformed.x+=sin(uT*2.1+w_.x*.35+w_.z*.22)*.16*position.y;transformed.z+=cos(uT*1.7+w_.x*.2)*.08*position.y;}')};
 const GC_={},mdl=k=>GC_[k]||(GC_[k]=(()=>{const g=geo(typeof k==='string'?IT[k][2]:k),b=g.boundingBox;return{g,h:b.max.y-Math.min(0,b.min.y)}})());
 const PL={};function inst(id,g,m,n,sh=true){let p=PL[id];if(!p){p=PL[id]=new T.InstancedMesh(g,m,n);p.castShadow=sh;p.receiveShadow=sh;p.frustumCulled=false;p.setColorAt(0,cW);p.n=0;scene.add(p)}return p}

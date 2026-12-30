@@ -20,7 +20,7 @@ const EMO={
  pumpkin:[['转头',2.6,(u,t,q,k)=>{q.r('head',1,ss(.1,.9,u)*6.283);if(u>.5&&u<.52)q.say('嘻嘻','#ffa04a')}],['吓人',2.4,(u,t,q,k)=>{const b=HMP(u);q.R([.6,.9,.5+S_(t,18,.12)],k);q.L([-.6,.9,.5-S_(t,18,.12)],k);q.F.position.y+=b*.4;q.F.rotation.x+=.2*b;if(u>.4&&u<.42){q.say('哇！','#c8a0ff');spark(P.x,P.y+1.4,P.z,12,[0xc8a0ff,0xffa04a],3)}}],['飘起来',3.4,(u,t,q,k)=>{q.F.position.y+=(.5+S_(t,3,.15))*k;q.F.rotation.z+=S_(t,2,.25)*k;q.R([1,.2,.1],k);q.L([-1,.2,.1],k)}]],
  astro:[['飘浮',3.6,(u,t,q,k)=>{q.F.position.y+=(.7+S_(t,2,.2))*k;q.F.rotation.x+=S_(t,1.2,.4)*k;q.F.rotation.z+=S_(t,.9,.4)*k;q.R([.9,.5,.3],k);q.L([-.9,.2,.5],k);q.r('legR',0,-.4*k);q.r('legL',0,.3*k)}],['插旗子',2.8,(u,t,q,k)=>{q.R([.2,lerp(1.2,-.3,ss(.2,.4,u)),1],k);q.hand('flagA',1,1);if(u>.4&&u<.42)puff(P.x,P.y,P.z,8,0xe8ecf4,2,1)}],['打电话回家',3,(u,t,q,k)=>{q.R([.25,.9,.25],k);q.r('head',2,.3*k);if(u>.3&&u<.32)q.say('喂？有橘子吗？','#b0c8ff')}]]};
 let IDA=null,IDW=6;const emoL=k=>EMO[k]||EMO.gary;
-function emoGo(i){const e=emoL(P.k)[i];if(e)IDA={e,t:0,m:1}}
+function emoGo(i){const e=emoL(P.k)[i];if(e){S.kn.emo=1;IDA={e,t:0,m:1}}}
 function idleStep(dt){const busy=P.sp>.5||P.act||P.ch>0||P.air||P.stun>0||P.dead>0||HOP||P.zp||P.emo>0||P.burst>0||foes().some(m=>m.ag&&hyp(m.x-P.x,m.z-P.z)<14);if(busy){IDA=null;IDW=5+Math.random()*3;return}if(IDA){IDA.t+=dt;if(IDA.t>=IDA.e[1]){IDA=null;IDW=4+Math.random()*5}}else if((IDW-=dt)<0){const L=emoL(P.k);let e=rnd(L);if(e===idleStep.l)e=L[(L.indexOf(e)+1)%L.length];idleStep.l=e;IDA={e,t:0}}}
 /* 每个角色跑起来的样子 */
 const RUNP={
@@ -53,3 +53,5 @@ function motion(F,h,dt,set){const w=P.wk=(P.wk||0)+dt*(6.5+P.sp*1.15),A=P.act,q=
  else if(!A&&!P.air&&!(P.ch>0)&&P.k==='gary')q.r('head',1,S_(TT,.7,.14))}
 let q_say=0;
 const emoPg=()=>['动作',`<p class="nt">${HERO[P.k].n}会的动作。换角色，动作也不一样。</p><div class="mg">${emoL(P.k).map((e,i)=>`<button data-em="${i}">${im(face(P.k))}${e[0]}</button>`).join('')}</div>`];
+/* 武器越稀有，挥起来越夸张：普通的什么都没有，稀有拖光，史诗带星火，传说掀起冲击波 */
+function wpFx(i){if(P.burst>0)return;const g=GEAR[S.eq.w];if(!g||g.r<1)return;const r=g.r,c=parseInt(RAR[r].c.slice(1),16),a=P.a;aft(.11,()=>{const x=P.x+Math.sin(a)*1.1,z=P.z+Math.cos(a)*1.1;fx('arc',P.x,P.y+.95,P.z,c,{r:2.1+r*.45,ry:a+(i%2?.35:-.35),l:.2+r*.03});if(r>=2)spark(x,P.y+1,z,5+r*4,[c,0xffffff],3.5+r,{s:.35+r*.06});if(r>=3){fx('ring',x,P.y+.15,z,c,{r:1.6+r*.7,l:.3});shk=Math.max(shk,.08)}if(r>=4){fx('pil',x+Math.sin(a)*1.6,P.y,z+Math.cos(a)*1.6,c,{r:.8,h:6,l:.35});shk=Math.max(shk,.18)}})}

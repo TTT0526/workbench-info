@@ -46,7 +46,9 @@ const MT_={
  chili:{n:'炸弹辣椒',g:'mchi',h:1.1,hp:50,at:34,sp:5.6,rg:1.8,w:.75,cd:9,xp:14,at_:'boom',r:3}};
 /* 营地：岛 x z 半径 等级 怪 */
 const CAMP=[
- ['vil',14,34,9,1,'crab crab crab'],['vil',-18,36,9,1,'crab crab gull'],['vil',37,2,8,2,'crab crab gull gull'],['vil',-26,-20,9,3,'crew crew crew lob','cat'],['vil',-41,2,8,2,'crab gull crab'],['vil',12,-30,7,3,'crab crab crew'],
+ ['vil',14,34,9,1,'crab crab crab crab crab'],['vil',-18,36,9,1,'crab crab gull'],['vil',37,2,8,2,'crab crab gull gull'],['vil',-26,-20,9,3,'crew crew crew lob','cat'],['vil',-41,2,8,2,'crab gull crab'],['vil',12,-30,7,3,'crab crab crew'],
  ['jun',-34,30,9,7,'monk monk gull'],['jun',18,20,10,8,'monk monk crew lob*'],['jun',-20,-16,10,9,'crew crew lob monk*','penguin'],['jun',-6,34,9,7,'monk monk monk'],['jun',40,22,8,8,'crew lob gull'],['jun',-2,0,8,8,'monk crab* monk'],
  ['vol',-14,34,10,14,'crew chili chili lob','st0'],['vol',-32,4,10,15,'golem flame crew*','granny'],['vol',28,12,11,15,'golem chili flame lob','st1'],['vol',18,34,8,14,'flame flame chili'],['vol',-30,24,8,14,'crew crew lob'],['vol',-22,-22,9,16,'golem* flame flame','st2']];
 const CHEST=[['vil',22,40,'spoon1',80],['vil',-40,22,'vest0',60],['vil',41,-12,'shoe0',60],['vil',-8,-24,'cha0',100],['jun',-46,-10,'pan1',160],['jun',44,30,'fork1',220],['jun',-10,-44,'vest2',200],['jun',30,-6,null,300],['vol',-46,20,'bone1',320],['vol',44,-14,'guit1',380],['vol',-24,42,null,420],['home',-20,-6,null,120],['race',0,18,null,200],['hoop',-24,2,null,200],['shot',-38,8,null,220],['dice',28,14,null,220]];
+
+for(const T_ of[CAMP,CHEST])for(const c of T_)if(c[0]==='vil'){const[a,b]=V7(c[1],c[2]);c[1]=a;c[2]=b}
