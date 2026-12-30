@@ -25,10 +25,10 @@ def pre(g):
         age=b-bt
         if 0<age<5:r=np.hypot(bx-x,by-y);c=age*2.3;z+=.085*a*math.exp(-age*.75)*np.cos((r-c)*4.2)*np.exp(-((r-c)/1.1)**2)
     co=BASE.copy();co[:,2]=z;setco(wt,co)
-k1=area((-4,-7,8),(0,4.2,1),0,7,(1.,.9,.78));k2=area((9,6,3),(0,4.2,.8),0,5,(.55,.7,1.));cam=camera(50)
+k1=spot((-10,-5,2.6),(-8,4.2,.5),0,24,(1.,.9,.78),.05,.5);k2=area((9,6,3),(0,4.2,.8),0,5,(.55,.7,1.));cam=camera(50)
 for g in range(G0-6,G1+24):
-    b=g/SPB;up=sm((b-36.0)/.5);lkey(k1,g,1500*up);lkey(k2,g,700*up)
-    for i,(o,p) in enumerate(LT):u=(b-(36.+.1*i))/.5;o.location=p+Vector((0,0,-1.7*(1-eo(u))));key(o,g,'location')
+    b=g/SPB;sw=sm((b-36.0)/1.6);look(k1,(-10,-5,2.6),(-8+8.3*sw,4.2,.5));key(k1,g);k1.data.spot_size=radians(24+26*sm((b-37.2)/1.3));k1.data.keyframe_insert('spot_size',frame=g);lkey(k1,g,22000*(1+.5*sm((b-37.2)/1.3)));lkey(k2,g,600*sm((b-38.0)/1.5))
+    for i,(o,p) in enumerate(LT):o.location=p;key(o,g,'location')
     for o,bt,x in DR:u=(b-bt+.5)/.5;o.location=(x,-.9,7*(1-cl(u))**1.0+.05) if 0<=u<1 else (x,-.9,-2);key(o,g,'location')
     i=max([k for k,(t,p) in enumerate(TL) if b>=t],default=-1);t0,p0=TL[i] if i>=0 else (36.,72+TR);t1,p1=TL[i+1] if i+1<len(TL) else (t0+1.5,p0);u=cl((b-t0)/max(t1-t0,1e-6));x=px(p0)+(px(p1)-px(p0))*u
     B.location=(x,.9,.3+.03+(1.3*(t1-t0)**.8)*hop(u)+(6*(1-eo((b-36)/.5)) if i<0 else 0));key(B,g,'location')

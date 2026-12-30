@@ -3,7 +3,7 @@ import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from score import TABLA
 G0,G1=338,394;S=reset();setup(S);world((.6,.5,1.),.010);random.seed(5)
-setm(plane(90),M('floor',(.035,.008,.022),.6,bump=(300,.2)));GD=M('gold',(.90,.62,.22),.3,metal=1);CL=M('clay',(.34,.11,.045),.8);MG=M('genda',(.75,.28,.012),.7);WH=M('chalk',(.80,.78,.72),.9)
+setm(plane(90),M('floor',(.035,.008,.022),.6,bump=(300,.2)));GD=M('gold',(.90,.62,.22),.5,metal=.6);CL=M('clay',(.34,.11,.045),.8);MG=M('genda',(.75,.28,.012),.7);WH=M('chalk',(.80,.78,.72),.9)
 W1=cglyph('\u0926\u0940\u092a','RozhaOne-Regular.ttf',2.1,.14,.012);W1.location=(0,-.05,.02);setm(W1,GD);RD=3.9;DY=[]
 for i in range(12):
     a=pi/2-2*pi*i/12;e=empty((RD*cos(a),RD*sin(a),0));o=lathe([(.0,.02),(.34,.04),(.5,.16),(.56,.3),(.5,.3),(.42,.2),(.0,.16)],40);setm(o,CL);o.parent=e
@@ -26,11 +26,11 @@ rgf=random.Random(9)
 for g in range(G0-6,G1+24):
     b=g/SPB
     for i,(e,f,fm,l) in enumerate(DY):
-        t=ST[i];on=sm((b-t)/.12) if b>=t else 0.;fl=1+.18*rgf.uniform(-1,1);f.scale=(on*(1+.1*rgf.uniform(-1,1)),on,max(on*fl,.001));key(f,g,'scale');ekey(fm,g,7*on);lkey(l,g,16*on*fl)
+        t=ST[i];on=sm((b-t)/.12) if b>=t else 0.;fl=1+.18*rgf.uniform(-1,1);f.scale=(on*(1+.1*rgf.uniform(-1,1)),on,max(on*fl,.001));key(f,g,'scale');ekey(fm,g,7*on);lkey(l,g,230*on*fl)
     u=(b-25)/.16;s=(1.6-.6*eo(u)) if u>0 else .001;W1.scale=(s,s,1);key(W1,g,'scale')
     for k,o in enumerate(DOTS):u=(b-(24.5+k))/.3;s=back(u,1.6) if u>0 else .001;o.scale=(s,s,1);o.rotation_euler=(0,0,.05*b*(1 if k%2 else -1));key(o,g,'scale','rotation_euler')
     T=[23.5]+ST+[28.6];i=max(k for k,t in enumerate(T) if b>=t) if b>=T[0] else 0;t0,t1=T[i],T[min(i+1,len(T)-1)];u=(b-t0)/max(t1-t0,1e-6);rp=lambda j:Vector((2.75*cos(pi/2-2*pi*(j-1)/12),2.75*sin(pi/2-2*pi*(j-1)/12),0));p=rp(max(i,1)).lerp(rp(i+1),sm(u))
     B.location=(p.x,p.y,.3+(4. if i==0 else .8+1.6*(t1-t0))*hop(u));key(B,g,'location')
     w=cl((b-24)/4);v=sm((b-24.1)/1.5);camblend(cam,E0,QDOWN,orbit((0,-.2,.2),19.5-1.5*w,-10+20*w,62-12*w),(0,-.2,.2),v);key(cam,g)
-area((0,-6,12),(0,0,0),200,12,(.7,.75,1.));area((0,2,7),(0,0,0),420,3.5,(1.,.8,.55))
+area((0,-6,12),(0,0,0),70,12,(.7,.75,1.))
 print('BUILT s05',round(time.time()-T0,1),flush=True);render(S,G0,G1,pre,tag='india',mpost=20)

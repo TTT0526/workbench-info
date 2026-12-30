@@ -11,7 +11,7 @@ def ribbon(p0,ang,L,w0,w1,col,z):
 WB=ribbon(SRC,-pi/2,8.0,.16,.16,(1.,1.,1.),.012);COL=[(1.,.03,.02),(1.,.42,.02),(.05,.85,.12),(.03,.18,1.),(.5,.04,1.)];ANG=[-38,-19,0,19,38];RY=[];LT=[];F=ff('Syne')
 for i,(c,a) in enumerate(zip(COL,ANG)):
     a_=radians(a);dv=Vector((sin(a_),-cos(a_),0));RY.append(ribbon(EX,math.atan2(dv.y,dv.x),4.7,.06,.5,c,.014+.001*i));m=M('lt%d'%i,(.22,.22,.22),.5,emit=(c,0.));o=text('PRISM'[i],F,1.0,.14,.01);place(o,(.5,.5,0),tuple(EX+dv*5.55+Vector((0,0,.0))));setm(o,m);LT.append((o,m,point(tuple(EX+dv*5.4+Vector((0,0,1.2))),0,c,.3)))
-lamp=cyl(.45,.9,(0,10.9,.45),24);lamp.rotation_euler=(pi/2,0,0);setm(lamp,M('lamp',(.02,.02,.02),.4,metal=1));area((0,-2,12),(0,-1,0),300,14,(.7,.8,1.));B=redball(.3)
+lamp=cyl(.45,.9,(0,10.9,.45),24);lamp.rotation_euler=(pi/2,0,0);setm(lamp,M('lamp',(.02,.02,.02),.4,metal=1));area((0,-2,12),(0,-1,0),90,14,(.7,.8,1.));B=redball(.3)
 ST=[x[0] for x in BR if 52<=x[0]<56];S2=[x[0] for x in BR if 56<=x[0]<60];HK=[t for t in KB if 52<=t<60]
 cam=camera(60);HC=13*60/36;E0=Vector((0,-1.6,HC));RG,W=rig(E0,QDOWN,60,HC-6.);Hh=W*.75;pm,ptx=pipmat(emit=.8,rough=.6,back=(.02,.02,.02));TL=[];NX_,NY_=4,3
 for j in range(NY_):
