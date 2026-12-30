@@ -14,7 +14,7 @@ const GEAR={
  shoe0:{n:'人字拖',t:'s',r:0,sp:.05,d:'啪嗒啪嗒',ic:'shoe'},shoe1:{n:'漂移跑鞋',t:'s',r:2,sp:.15,d:'漂移岛冠军才有',ic:'shoe'},shoe2:{n:'灌篮球鞋',t:'s',r:3,sp:.12,at:.1,d:'灌篮岛冠军才有',ic:'skate'},
  cha0:{n:'贝壳项链',t:'c',r:0,ki:.1,d:'海边捡的',ic:'shell'},cha1:{n:'幸运骰子',t:'c',r:2,cr:.12,d:'骰子岛首富才有',ic:'candy'},cha2:{n:'神射手徽章',t:'c',r:3,cr:.1,at:.12,d:'靶场冠军才有',ic:'star'},cha3:{n:'守夜灯笼',t:'c',r:3,hp:.18,ls:.03,d:'守住小岛才有',ic:'lant'},cha4:{n:'章鱼吸盘',t:'c',r:3,cd:.12,ki:.15,d:'打赢大章鱼才有',ic:'octo'},cha5:{n:'黄金大橘子',t:'c',r:4,at:.2,hp:.2,ki:.3,d:'三块拼起来，会发光',ic:'orange',gold:1}};
 const upN=k=>S.up[k]||0,upP=(k,n)=>Math.round((60+GEAR[k].r*55)*(1+n*.6)),upS=(k,n)=>2+GEAR[k].r+n;
-const eqv=s=>{let v=0;for(const t in S.eq){const g=GEAR[S.eq[t]];if(g&&g[s])v+=g[s]*(1+upN(S.eq[t])*.1)}return v};
+const eqv=s=>{let v=eqv0(s);for(const t in S.eq){const g=GEAR[S.eq[t]];if(g&&g[s])v+=g[s]*(1+upN(S.eq[t])*.1)}return v};
 const need=l=>Math.round(70*l**1.45),MAXL=80;
 const atk=()=>(20+S.lv*4.4)*(1+eqv('at')),mhp=k=>Math.round((280+S.lv*42)*HERO[k].hp*(1+eqv('hp')));
 /* 变身：打赢大王就能变成他 */
