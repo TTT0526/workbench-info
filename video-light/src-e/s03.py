@@ -24,6 +24,6 @@ for g in range(G0-6,G1+24):
     for (e,m,l),t,pw in ONT:on=sm((b-t)/.12) if b>=t else 0.;lkey(l,g,pw*on*(1+.5*pk));ekey(m,g,(1.1+.7*pk)*on);e.rotation_euler=(.05*sin(b*1.7+t),.06*sin(b*1.3+t*2),0);key(e,g,'rotation_euler')
     for i,o in enumerate(KN):u2=(b-(18.75+.33*i))/.15;s=back(u2,2.) if u2>0 else .001;o.scale=(s,s,s);key(o,g,'scale')
     T=[15.5]+DT+[20.5];i=max(k for k,t in enumerate(T) if b>=t) if b>=T[0] else 0;t0,t1=T[i],T[min(i+1,len(T)-1)];u=(b-t0)/max(t1-t0,1e-6);X=[3.2,3.2,-2.6,1.2,-3.4,2.8,-1.5,0,0,0];B.location=(X[i]+(X[i+1]-X[i])*u,-1.6,.3+(4. if i==0 else 1.+1.8*(t1-t0))*hop(u));key(B,g,'location')
-    w=wflow(b,16,20,1.);v=sm((b-16.05)/1.0);camblend(cam,E0,Q0,E0+Vector((1.6*w,1.2*w,-.7*w)),(0.1,0,3.6-.25*w),v);key(cam,g)
+    w=wflow(b,16,20,1.);v=sm((b-16.05)/1.0);camblend(cam,E0,Q0,orb(E0+Vector((1.6*w,1.2*w,-.7*w)),(0.1,0,3.6-.25*w),radians(13)*w),(0.1,0,3.6-.25*w),v);key(cam,g)
 area((0,-10,6),(0,0,3),40,10,(.6,.7,1.))
 print('BUILT s03',round(time.time()-T0,1),flush=True);render(S,G0,G1,pre,tag='japan',mpost=20)

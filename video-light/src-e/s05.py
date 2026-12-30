@@ -31,6 +31,6 @@ for g in range(G0-6,G1+24):
     for k,o in enumerate(DOTS):u=(b-(24.5+k))/.3;s=back(u,1.6) if u>0 else .001;o.scale=(s,s,1);o.rotation_euler=(0,0,.05*b*(1 if k%2 else -1));key(o,g,'scale','rotation_euler')
     T=[23.5]+ST+[28.6];i=max(k for k,t in enumerate(T) if b>=t) if b>=T[0] else 0;t0,t1=T[i],T[min(i+1,len(T)-1)];u=(b-t0)/max(t1-t0,1e-6);rp=lambda j:Vector((2.75*cos(pi/2-2*pi*(j-1)/12),2.75*sin(pi/2-2*pi*(j-1)/12),0));p=rp(max(i,1)).lerp(rp(i+1),sm(u))
     B.location=(p.x,p.y,.3+(4. if i==0 else .8+1.6*(t1-t0))*hop(u));key(B,g,'location')
-    w=wflow(b,24,28,1.);v=sm((b-24.1)/1.5);camblend(cam,E0,QDOWN,orbit((0,-.2,.2),19.5-1.5*w,-10+20*w,62-12*w),(0,-.2,.2),v);key(cam,g)
+    w=wflow(b,24,28,1.);v=sm((b-24.1)/1.5);camblend(cam,E0,QDOWN,orbit((0,-.2,.2),19.5-1.5*w,-16+34*w,62-14*w),(0,-.2,.2),v);key(cam,g)
 area((0,-6,12),(0,0,0),70,12,(.7,.75,1.))
 print('BUILT s05',round(time.time()-T0,1),flush=True);render(S,G0,G1,pre,tag='india',mpost=20)

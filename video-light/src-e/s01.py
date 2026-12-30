@@ -22,5 +22,5 @@ for g in range(G0-4,G1+24):
         T=[4]+[t for t in HK if t>4]+[8.6];i=max(k for k,t in enumerate(T) if b>=t);t0,t1=T[i],T[min(i+1,len(T)-1)];u=(b-t0)/max(t1-t0,1e-6);X=[.42,-3.4,3.6,-1.2,2.2,-4.2,0,0];xa,xb=X[i],X[i+1];ya=1.75 if i==0 else -1.3;za=PZ-CL if i==0 else .34
         p=Vector((xa+(xb-xa)*u,ya+(-1.3-ya)*u,za+(.34-za)*u+(1.2+1.6*(t1-t0))*hop(u)))
     B.location=p;key(B,g,'location')
-    w=wflow(b,2,8);look(cam,Vector((0,-15.5,3.9)).lerp(Vector((-1.6,-13.6,2.6)),w),Vector((0,0,3.6)).lerp(Vector((0,0,2.7)),w));key(cam,g)
+    w=wflow(b,2,8);t_=Vector((0,0,3.6)).lerp(Vector((0,0,2.7)),w);look(cam,orb(Vector((0,-15.5,3.9)).lerp(Vector((-1.6,-13.6,2.6)),w),t_,radians(-15)*w),t_);key(cam,g)
 print('BUILT s01',round(time.time()-T0,1),flush=True);render(S,G0,G1,None,tag='light',mpost=20)

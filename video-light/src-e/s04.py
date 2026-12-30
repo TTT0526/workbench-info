@@ -26,5 +26,5 @@ for g in range(G0-6,G1+24):
     for t,o in zip(CYM,Q):u=(b-t)/.16;s=(1.7-.7*eo(u)) if u>0 else .001;o.scale=(s,s,s);key(o,g,'scale')
     lkey(kl,g,70*sum(1 for t in CYM if b>=t)+90*pk)
     T=[19.6]+TT+[24.6];i=max(k for k,t in enumerate(T) if b>=t) if b>=T[0] else 0;t0,t1=T[i],T[min(i+1,len(T)-1)];u=(b-t0)/max(t1-t0,1e-6);X=[-3.,-3.,2.4,-1.2,3.4,-2.2,.6,2.8,-.6,1.8,0,0,0];B.location=(X[i]+(X[i+1]-X[i])*u,-1.4,.3+(4. if i==0 else 1.+1.8*(t1-t0))*hop(u));key(B,g,'location')
-    w=wflow(b,20,24,1.);v=sm((b-20.05)/1.0);camblend(cam,E0,Q0,E0+Vector((-1.4*w,1.5*w,-.9*w)),(0,0,3.8-.1*w),v);key(cam,g)
+    w=wflow(b,20,24,1.);v=sm((b-20.05)/1.0);camblend(cam,E0,Q0,orb(E0+Vector((-1.4*w,1.5*w,-.9*w)),(0,0,3.8-.1*w),radians(-13)*w),(0,0,3.8-.1*w),v);key(cam,g)
 print('BUILT s04',round(time.time()-T0,1),flush=True);render(S,G0,G1,lambda g:pipset(ptx,'japan',g),tag='china',mpost=20)

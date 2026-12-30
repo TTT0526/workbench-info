@@ -30,5 +30,5 @@ for g in range(G0-6,G1+24):
     for mx,grp in PN:t=HT[min(grp,len(HT)-1)];v=(sm((b-t)/.12) if b>=t else 0.)*(1-sm((b-32.0-.03*grp)/.25));mx.inputs[0].default_value=v;mx.inputs[0].keyframe_insert('default_value',frame=g)
     lkey(day,g,DAY);lkey(fill,g,170*(1-sm((b-32.0)/.4)))
     T=[27.5]+HT+[32.6];i=max(k for k,t in enumerate(T) if b>=t) if b>=T[0] else 0;t0,t1=T[i],T[min(i+1,len(T)-1)];u=(b-t0)/max(t1-t0,1e-6);X_=[-3.6+7.2*((j*5)%12)/11 for j in range(len(T)+1)];B.location=(X_[i]+(X_[i+1]-X_[i])*u,-2.6,.3+(4. if i==0 else .9+1.7*(t1-t0))*hop(u));key(B,g,'location')
-    w=wflow(b,28,32,1.);v=sm((b-28.05)/1.0);camblend(cam,E0,Q0,E0+Vector((1.6*w,1.0*w,1.2*w)),(0,0,3.0-.5*w),v);key(cam,g)
+    w=wflow(b,28,32,1.);v=sm((b-28.05)/1.0);camblend(cam,E0,Q0,orb(E0+Vector((1.6*w,1.0*w,1.2*w)),(0,0,3.0-.5*w),radians(12)*w),(0,0,3.0-.5*w),v);key(cam,g)
 print('BUILT s06',round(time.time()-T0,1),flush=True);render(S,G0,G1,pre,tag='france',mpost=20)

@@ -318,3 +318,5 @@ def motes(n,box,seed=0,r=(.008,.018),col=(.9,.87,.8)):  # dust in the air: only 
     me=bpy.data.meshes.new('motes');me.from_pydata(V,[],F);o=bpy.data.objects.new('motes',me);bpy.context.scene.collection.objects.link(o);setm(o,M('mote%d'%seed,col,.6));o.visible_shadow=False;return o
 def drift(L,g,t):
     for k,o in enumerate(L):o.location=((.10-.17*k)*t,(.05+.03*k)*t,(.035-.06*k)*t+.06*sin(t*.9+k));o.keyframe_insert('location',frame=g)
+def orb(eye,tgt,yaw,zoom=1.):                        # swing a camera position around its target (yaw about Z) and pull it in
+    e=Vector(eye);t=Vector(tgt);d=e-t;c,s_=cos(yaw),sin(yaw);return t+Vector((d.x*c-d.y*s_,d.x*s_+d.y*c,d.z))*zoom

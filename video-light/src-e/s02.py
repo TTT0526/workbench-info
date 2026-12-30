@@ -20,5 +20,5 @@ for g in range(G0-6,G1+24):
     J=[t for t in HK if t>=12];n=sum(sm((b-t)/.3) for t in J);lp=LP0+Vector((0,0,.03*n));look(sp,lp,WT);key(sp,g);pk=sum(math.exp(-(b-t)*6) for t in HK if b>=t);lkey(sp,g,(30000+12000*pk))
     T=[7.4]+HK+[16.6];i=max(k for k,t in enumerate(T) if b>=t) if b>=T[0] else 0;t0,t1=T[i],T[min(i+1,len(T)-1)];u=(b-t0)/max(t1-t0,1e-6);xa=-4.2+8.4*((i*5)%11)/10;xb=-4.2+8.4*(((i+1)*5)%11)/10
     B.location=(xa+(xb-xa)*u,2.6,.3+(1.+1.9*(t1-t0))*hop(u));key(B,g,'location')
-    w=wflow(b,8,16);v=sm((b-8.05)/1.0);camblend(cam,E0,Q0,E0+Vector((-1.2*w,1.0*w,-.4*w)),(.2+.5*w,4,3.3-.15*w),v);key(cam,g)
+    w=wflow(b,8,16);v=sm((b-8.05)/1.0);camblend(cam,E0,Q0,orb(E0+Vector((-.4*w,1.0*w,-.4*w)),(.2+.3*w,4,3.3-.15*w),radians(13)*w),(.2+.3*w,4,3.3-.15*w),v);key(cam,g)
 print('BUILT s02',round(time.time()-T0,1),flush=True);render(S,G0,G1,lambda g:pipset(ptx,'light',g),tag='shadow',mpost=20)

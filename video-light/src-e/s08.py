@@ -33,5 +33,5 @@ for g in range(G0-6,G1+24):
     for o,bt,x in DR:u=(b-bt+.5)/.5;o.location=(x,-.9,7*(1-cl(u)**2)+.05) if 0<=u<1 else (x,-.9,-2);key(o,g,'location')
     i=max([k for k,(t,p) in enumerate(TL) if b>=t],default=-1);t0,p0=TL[i] if i>=0 else (36.,72+TR);t1,p1=TL[i+1] if i+1<len(TL) else (t0+1.5,p0);u=cl((b-t0)/max(t1-t0,1e-6));x=px(p0)+(px(p1)-px(p0))*u
     B.location=(x,.9,.3+.03+(1.3*(t1-t0)**.8)*hop(u)+(6*(1-eo((b-36)/.5)) if i<0 else 0));key(B,g,'location')
-    w=wflow(b,36,44);look(cam,Vector((-2.0+4.0*w,-10.5+1.0*w,2.0-.4*w)),Vector((0,3.5,.35)));key(cam,g)
+    w=wflow(b,36,44);look(cam,Vector((-3.2+6.4*w,-10.5+1.0*w,2.0-.4*w)),Vector((0,3.5,.35)));key(cam,g)
 print('BUILT s08',round(time.time()-T0,1),flush=True);render(S,G0,G1,pre,tag='reflect',mpost=20)
