@@ -8,7 +8,7 @@
 export const CS=2,GW=21,GH=25;
 /* 基地的本事 pk：heal 站旁边会回血 coin 每波给硬币 zap 电靠近的僵尸 fast 站旁边打得快 goose 会派大鹅出去 */
 export const MAPS=[
-{k:'farm',hd:1.29,n:'南瓜农场',s:'稻草人好像动了一下',th:'farm',c:'#e07a1e',song:'zo_farm',Z:[
+{k:'farm',hd:1.38,n:'南瓜农场',s:'稻草人好像动了一下',th:'farm',c:'#e07a1e',song:'zo_farm',Z:[
  {n:'南瓜田',b:'juicer',bn:'巨型橘子榨汁机',pk:'heal',boss:'orch',g:[
 "######^###X###^######",
 "#C..#...,,,,,...#..z#",
@@ -113,7 +113,7 @@ export const MAPS=[
 "#.Z.S.#..,,,..=.#.N.#",
 "#..C#G#..,,,..#z#..x#",
 "########v#,#v########"]}]},
-{k:'school',hd:1.36,n:'放学后的学校',s:'忘了写作业的都变僵尸了',th:'school',c:'#3f7fd0',song:'zo_school',Z:[
+{k:'school',hd:1.42,n:'放学后的学校',s:'忘了写作业的都变僵尸了',th:'school',c:'#3f7fd0',song:'zo_school',Z:[
  {n:'操场',b:'bus',bn:'黄色校车',pk:'fast',boss:'coach',g:[
 "####^#####X#####^####",
 "#.........,.........#",
@@ -218,7 +218,7 @@ export const MAPS=[
 "####.oo...,...oo.####",
 "#GxS......,......=.C#",
 "#######v##,##v#######"]}]},
-{k:'market',hd:.87,n:'关门的超市',s:'今天僵尸买一送一',th:'market',c:'#e5483a',song:'zo_market',Z:[
+{k:'market',hd:.79,n:'关门的超市',s:'今天僵尸买一送一',th:'market',c:'#e5483a',song:'zo_market',Z:[
  {n:'停车场',b:'truck',bn:'深夜汉堡车',pk:'coin',boss:'taxi',g:[
 "###^######X######^###",
 "#.........,.........#",
@@ -323,7 +323,7 @@ export const MAPS=[
 "#x..pp.O.,,..Opp..#S#",
 "#xx......,,......x#G#",
 "####v####,,####v#####"]}]},
-{k:'beach',hd:1.05,n:'半夜的海边',s:'海水退了，僵尸上岸了',th:'beach',c:'#1f9ad0',song:'zo_beach',Z:[
+{k:'beach',hd:1.08,n:'半夜的海边',s:'海水退了，僵尸上岸了',th:'beach',c:'#1f9ad0',song:'zo_beach',Z:[
  {n:'沙滩',b:'coco',bn:'椰子饮料摊',pk:'heal',boss:'surf',g:[
 "#####^####X####^#####",
 "~~~......,,,....p...#",
