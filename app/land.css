@@ -127,6 +127,6 @@ body.play #qB,body.res #qB,body.run #qB{display:none}
  .inapp[data-g=run] #card:has(#cb[hidden]) #cp{display:block!important;text-align:center;font-size:14.5px}}
 #hwx{margin-top:env(safe-area-inset-top)}#hwx:not(.on){visibility:hidden}
 .inapp #nrh{left:calc(10px + var(--sl))}.inapp #nrb{left:calc(16px + var(--sl))}
-@media(orientation:landscape){.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.rows{grid-row:4/7}}
+@media(orientation:landscape){.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.rows{grid-row:3/7;align-self:start;margin-top:6px}.inapp:is([data-g=stall],[data-g=zombie]) #res>div{overflow-y:auto}.inapp[data-g=zombie] #res>div>.rows>div{padding-top:5px;padding-bottom:5px;margin-bottom:5px}}
 @media(max-height:520px){html body .sts button{min-height:46px!important;min-width:74px!important}}
 @media(max-height:520px){html body #skp .hd button{width:54px!important;height:46px!important}}

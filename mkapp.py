@@ -2,7 +2,7 @@
 import os,sys,shutil,re,json
 sys.path.insert(0,'app-tools');sys.dont_write_bytecode=True
 import coop,ballnet,runnet,chessnet,stallnet,pics,bigmap,cardsbuild,land,stallscene,zombiescene,zombieguns,zombieboss
-GS=['gary','gary-stall','gary-zombie','gary-ball','gary-chess','gary-gate'];OUT='app';VER=15
+GS=['gary','gary-stall','gary-zombie','gary-ball','gary-chess','gary-gate'];OUT='app';VER=16
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
     os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
@@ -46,7 +46,7 @@ for g in GS:
         s=rp(s,"const _x=0,cp=B.cp","const cp=B.cp")
         i=s.index('/* ---------- 规则');j=s.index('/* ---------- 图标');import gatelvl;s=s[:i]+gatelvl.rules(coop.rules(s[i:j],rp),rp)+s[j:];s=gatelvl.view(coop.view(s,rp),rp)
         s=rp(s,"const save=()=>LS.set(SK,JSON.stringify(S));","const save=()=>LS.set(SK,JSON.stringify(S));HOW.bind({S,sk:SK,save,pay(n){S.bank+=n}});")
-    if g=='gary-ball':s=ballnet.view(bigmap.view(s,rp),rp);s=rp(s,"if(st!=='play'||paused||J.on)return;const r=app","if(st!=='play'||paused)return;/* 换一根手指也接得上，切出去再回来不会卡住 */const r=app")
+    if g=='gary-ball':import ballyard;s=ballyard.view(ballnet.view(bigmap.view(s,rp),rp),rp);s=rp(s,"if(st!=='play'||paused||J.on)return;const r=app","if(st!=='play'||paused)return;/* 换一根手指也接得上，切出去再回来不会卡住 */const r=app")
     if g=='gary':s=runnet.view(s,rp);import wardrobe;s=wardrobe.view(s,rp);import runfeel;s=runfeel.view(s,rp);import runsum;s=runsum.view(s,rp)
     if g=='gary-chess':s=chessnet.view(s,rp);import chessles;s=chessles.view(s,rp)
     if g=='gary-stall':s=stallnet.view(s,rp)
@@ -68,7 +68,7 @@ for g in GS:
     if g in('gary-ball','gary-chess','gary-gate'):s=rp(s,'function geo(f){','{const g0=geo;geo=function(f){return T.ao7(g0(f))}}\nfunction geo(f){')
     if g=='gary-chess':s=rp(s,'async function bakeP(','{const b0=bakeP;bakeP=async function(...a){const r=await b0(...a);try{T.ao7(r.F[0],.8)}catch(e){}return r}}\nasync function bakeP(')
     if g=='gary-stall':s=stallscene.view(s,rp);import stallticket;s=stallticket.view(s,rp)
-    if g=='gary-zombie':s=zombieboss.view(zombieguns.view(zombiescene.view(s,rp),rp),rp)
+    if g=='gary-zombie':s=zombieboss.view(zombieguns.view(zombiescene.view(s,rp),rp),rp);import zombietrain;s=zombietrain.view(s,rp)
     W(p,s)
 TOPR="""top:{n:'陀螺大战',goal:'让对手的陀螺先停下来，或是把他撞出场。先拿 3 分就赢。',
  op:[['👆','按住再放手','白圈跟绿圈一样大时放手，发射最有力'],['👉','拖屏幕','往哪拖，陀螺就往哪跑'],['⚡','点「冲」','冲过去撞他，他的转速就掉'],['💨','往旁边拖再点「冲」','闪开他这一撞，闪成功怒气涨得快'],['⭐','点紫色的键','怒气满了放绝招，每颗陀螺都不一样']],
@@ -154,7 +154,7 @@ ECO={'gary-party/main.js':[("const PT=[5,3,2,1],PAY=[70,45,30,20];","const PT=[5
  'gary-cards/game.js':[("const o=Math.round((m==='wild'?27:30)*k+2.5*k*(k+1)+12);","const o=Math.round((m==='wild'?19:21)*k+1.8*k*(k+1)+9);")],
  'gary-chess/index.html':[("o=Math.round(w*(m==='wild'?22:14)+n*6);","o=Math.round(w*(m==='wild'?16:10)+n*4);")],
  'gary-gate/index.html':[("return Math.round(b*(o.hard?1.6:1))};","return Math.round(b*(o.hard?1.6:1)*.72)};")],
- 'gary/how.js':[("pay=l=>Math.min(400,40+l*10)*","pay=l=>Math.min(260,26+l*6)*"),
+ 'gary/how.js':[("ru:[['🧱','太大的东西粘不动，会弹开，先去粘小的'],","ru:[['🧱','太大的东西粘不动，会弹开，先去粘小的'],['🍦','院子门口有车挡着。先在外面滚大，回来把车吃掉，院子里全是你的'],['👋','车子一颠一颠，就是吃得下了'],"),("ru:[['❤️','被僵尸碰到会扣血，扣完就输'],","ru:[['❤️','被僵尸碰到会扣血，扣完就输'],['🚂','僵尸开火车：绕个大弯再回头，一颗橘子穿一串'],['✨','武器升到 5 级，再配对的道具，就能进化'],"),("pay=l=>Math.min(400,40+l*10)*","pay=l=>Math.min(260,26+l*6)*"),
   # 自走棋多一堂站位课（不算成绩、不影响段位）
   ("chess:{n:'Gary 自走棋',","chess:{les:'同一场架，只挪一个人，看结果怎么变',n:'Gary 自走棋',"),
   ("${m('inf','♾️ 无限',r.inf)}","${r.les?`<button class=\"md les\" data-a=\"les\"><b>🎓 站位课</b><span>${r.les}</span><small>两分钟。不算成绩，不影响段位</small></button>`:''}${m('inf','♾️ 无限',r.inf)}"),
