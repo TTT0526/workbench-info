@@ -7,7 +7,7 @@ export {link} from '../link.js';
 export {RK,rkOf,rkWin,rkLose} from '../match.js';
 const END={out:1,burst:1,stop:1,end:1},HB=130;
 export function session(B0,me,key,send,now=()=>performance.now()){let B=B0,K=[snap(B)],I=[],mine=[],seen=new Set(),rn=0,rt=now(),hold=[],shown=0,ls=0,hot=0,wq=0,fin=0;
- const add=(n,w,k)=>{const q=w*1e7+n*4+k;if(seen.has(q))return 0;seen.add(q);I.push([n,w,k]);return 1},at=n=>{let L=null;for(const i of I)if(i[0]===n)(L=L||[]).push([i[1],i[2]]);return L};
+ const add=(n,w,k)=>{const q=w*1e7+n*4+k;if(seen.has(q))return 0;seen.add(q);I.push([n,w,k]);return 1},at=n=>{let L=null;for(const i of I)if(i[0]===n)(L=L||[]).push([i[1],i[2]]);/* 两边刚好同一格按：次序要一样 */if(L&&L[1])L.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return L};
  const one=()=>{step(B,at(B.n+1));if(B.n%12===0){K.push(snap(B));if(K.length>60)K.shift()}};
  /* 退回第 n 格之前，照着所有人的按键重算到现在 */
  const back=n=>{const to=B.n;let i=K.length-1;while(i>0&&K[i].n>=n)i--;K.length=i+1;const o=B;B=snap(K[i]);const ev=[];while(B.n<to){one();for(const e of B.ev)if(e.e==='ult'&&e.n>=n||e.e==='cheer'&&e.n>=n||END[e.e])ev.push(e);B.ev.length=0}hold=hold.filter(e=>e.n<n);for(const e of ev)if(END[e.e])hold.push(e);return{o,ev:ev.filter(e=>!END[e.e]&&e.p!==me)}};
@@ -18,7 +18,7 @@ export function session(B0,me,key,send,now=()=>performance.now()){let B=B0,K=[sn
   /* 走到现在。自己跑太前面就慢一点等他，太后面就追一下 */
   tick(acc,ev){const g=now()-rt;if(fin)return 0;if(g>1500&&!B.end){wq=1;this.flush();return-1}wq=0;const est=rn+Math.min(g,900)*.09,ah=rn?B.n-est:0;let n=0;acc*=ah>26?.84:ah<-26?1.14:1;while(acc>=DT&&n++<16){acc-=DT;if(B.end&&B.n>shown+45)break;one();for(const e of B.ev)END[e.e]?hold.push(e):ev.push(e);B.ev.length=0;if(B.end&&!shown)shown=B.n}
    /* 谁停、谁飞出去这种大事，等对方也算到这里才放出来，不会先倒下又站起来 */if(hold.length){hold.sort((a,b)=>a.n-b.n);while(hold.length&&(rn>=hold[0].n||g>1300)){const e=hold.shift();ev.push(e);if(e.e==='end')fin=1}}if(!B.end)shown=0;this.flush();return acc>.12?0:acc},
-  flush(f){const t=now();if(!hot&&!f&&t-ls<HB)return;hot=0;ls=t;send(JSON.stringify([key,B.n+(B.end?200:0),mine]))},
+  flush(f){const t=now();if(!hot&&!f&&t-ls<HB)return;hot=0;ls=t;send(JSON.stringify([key,B.n,mine]))},
   get waiting(){return wq}}}
 /* ---------- 公开找人：排队、配对 ----------
    排队的人各放一张纸条：段位分、时间、版本。后来的人挑一个最接近的，把自己的编号写在对方的纸条上，同时撕掉自己的。

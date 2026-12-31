@@ -11,7 +11,7 @@ const RD=[['cat','毛线球','ddddd','喵，看我转！'],['ballball','皮球�
  ['ballball','小火球','njnbn','烫烫烫！'],['cat','烫脚猫','nfjnf','地板太热，停不下来'],['granny','老砂锅','kkokk','小火慢慢炖'],['xiaoliu','流火','nnini','借你一点火'],['dave','火山王','nnnnn','你看，整座山都听我的！'],
  ['penguin','云上冰','phphp','这么高，也有冰'],['cat','九条命','ooooo','掉一条，还有八条'],['ballball','小行星','ppppp','我绕着自己转'],['granny','传家龙','mmmmm','我年轻的时候，也是冠军'],['dave','天王','mnmnn','赢了我，橘子……分你一半！']];
 const rs=n=>{let s=(n*7919+13)%2147483647;return()=>(s=s*48271%2147483647)/2147483647};
-export function foeOf(n){const v=Math.floor((n-1)/5)%6,b=(n-1)%5===4;if(n<=30){const[w,nm,p,say]=RD[n-1];return{n,v,boss:b,w,nm,p:L_(p),say,lv:Math.min(5,1+Math.floor((n-1)/6)),ai:Math.min(.78,.04+(n-1)*.024+(b?.06:0)),bf:.84+Math.min(.16,(n-1)*.0066)+(b?.03:0)}}
+export function foeOf(n){const v=Math.floor((n-1)/5)%6,b=(n-1)%5===4;if(n<=30){const[w,nm,p,say]=RD[n-1];return{n,v,boss:b,w,nm,p:L_(p),say,lv:Math.min(5,1+Math.floor((n-1)/6)),ai:Math.min(.78,.04+(n-1)*.024+(b?.06:0)),bf:.8+Math.min(.2,(n-1)*.0066)+(b?.03:0)}}
  /* 三十关以后没有尽头：对手自己乱配，越来越强 */
  const r=rs(n),T=8+Math.floor(r()*8),p=[0,1,2,3,4].map(()=>r()<.45?T:4+Math.floor(r()*12)),W=['cat','granny','penguin','xiaoliu','ballball'];return{n,v,boss:b,w:b?'dave':W[Math.floor(r()*5)],nm:SET[p[1]].n+['旋风','铁骑','怪客','独角','闪客'][Math.floor(r()*5)],p,say:b?'我又回来了！':'听说你很厉害',lv:5,ai:.8,bf:Math.min(1.22,1+(n-30)*.006)}}
 /* ---------- 陀螺箱 ----------
