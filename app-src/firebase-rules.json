@@ -355,9 +355,6 @@
        "x": {
         ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
        },
-       "v": {
-        ".validate": "newData.isString() && newData.val().length <= 60000"
-       },
        "s": {
         ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 15"
        }
@@ -690,6 +687,18 @@
      },
      "$other": {
       ".validate": false
+     }
+    }
+   }
+  },
+  "vc": {
+   "$a": {
+    "$b": {
+     ".read": "auth != null && (auth.uid === $a || auth.uid === $b)",
+     ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && !newData.exists()",
+     "$m": {
+      ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && $a < $b && root.child('fs').child($a).child($b).exists() && root.child('fs').child($b).child($a).exists() && (!data.exists() || !newData.exists())",
+      ".validate": "newData.isString() && newData.val().length > 10 && newData.val().length <= 90000"
      }
     }
    }

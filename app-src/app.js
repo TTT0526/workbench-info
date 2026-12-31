@@ -26,7 +26,7 @@ const GS=[
  {k:'cards',d:'gary-cards',n:'大乱斗',s:'Dave 摆开牌桌，谁赢，橘子就全归谁',sv:'gidle1',c:'#c8508a',ms:[3,8,14,21,30],v:s=>s.bs||0,t:n=>'第 '+n+' 关'},
  {k:'chess',d:'gary-chess',n:'自走棋',s:'奖杯是纯金的，八个人里只有一个能抱回家',sv:'gchess1',c:'#7a5fd0',ms:[100,300,700,1200,2000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
  {k:'gate',d:'gary-gate',n:'死守城门',s:'亡灵大军来到城下，门后只剩 Gary 骑士',sv:'ggate1',c:'#9a2f22',ms:[2,4,6,8,10],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'},
- {k:'top',d:'gary-top',n:'陀螺大战',s:'全街的人都带着陀螺来了，最后站着的才是王',sv:'gtop1',c:'#7a3fd0',ms:[3,8,15,22,30],v:s=>s.best||0,t:n=>'打赢 '+n+' 关'}],PAY=[100,150,250,450,800];
+ {k:'top',d:'gary-top',n:'陀螺大战',s:'全街的人都带着陀螺来了，最后站着的才是王',sv:'gtop1',c:'#7a3fd0',ms:[3,8,15,22,30],v:s=>s.best||0,t:n=>'打赢 '+n+' 关'}],PAY=[40,80,150,250,400];
 const prog=g=>{const v=g.v(J(R.get(g.sv))||{}),n=g.ms.filter(x=>v>=x).length;return{v,n,go:g.ms[n]}};
 /* 每个游戏自己的进度到了目标，就送橘子（只送一次） */
 const claim=()=>{const out=[];edit(h=>{h.mg=h.mg||{};for(const g of GS){const n=prog(g).n;for(let i=h.mg[g.k]||0;i<n;i++){h.w=(h.w||0)+PAY[i];out.push({g:g.n,t:g.t(g.ms[i]),o:PAY[i]})}h.mg[g.k]=Math.max(n,h.mg[g.k]||0)}});return out};
@@ -48,12 +48,12 @@ const today=()=>{const d=new Date;return d.getFullYear()*1e4+(d.getMonth()+1)*10
 const fresh=h=>{const d=today();if(h.dt&&h.dt.d===d)return 0;let x=d*7919%2147483647||1;const rnd=()=>(x=x*48271%2147483647)/2147483647,mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},ks=GS.map(g=>g.k),gf=h.gf||{},a=mix(ks.filter(k=>k!=='party'&&gf[k])),b=mix(ks.filter(k=>k!=='party'&&!gf[k])),S=seaS(),pick=['party',...a.slice(0,2),...b.slice(0,2),...a.slice(2),...b.slice(2)].slice(0,5);
  h.dt={d,v:{},c:{},b:{kills:S.kills||0,fb:S.fb||0,q:S.q||0},l:pick.map(k=>{const l=TPOOL.filter(t=>t.k===k&&(!t.if||t.if(S))),t=l[Math.floor(rnd()*l.length)];return[t.id,t.n(Math.min(5,prog(GS.find(g=>g.k===k)).n))]})};return 1};
 const tkVal=(h,t)=>t.sv?Math.max(0,(seaS()[t.sv]||0)-(h.dt.b[t.sv]||0)):h.dt.v[t.k+'.'+(t.m||t.s)]||0;
-const tasks=()=>{const h=hub();if(fresh(h))put(h);return h.dt.l.map(([id,n])=>{const t=TPOOL.find(t=>t.id===id&&GS.some(g=>g.k===t.k));return t&&{id,k:t.k,n,t:t.t(n),o:t.o,v:tkVal(h,t),c:h.dt.c[id]}}).filter(Boolean)};
+const tasks=()=>{const h=hub();if(fresh(h))put(h);return h.dt.l.map(([id,n])=>{const t=TPOOL.find(t=>t.id===id&&GS.some(g=>g.k===t.k));return t&&{id,k:t.k,n,t:t.t(n),o:Math.round(t.o*.32/5)*5,v:tkVal(h,t),c:h.dt.c[id]}}).filter(Boolean)};
 /* 游戏每一局结束报一次：M 是这一局的成绩，A 是要加起来的 */
 const told={};const tell=()=>{for(const t of tasks())if(me&&t.k===me.k&&t.v>=t.n&&!t.c&&!hub().dt.t?.[t.id]&&!told[t.id]){told[t.id]=1;edit(h=>{(h.dt.t=h.dt.t||{})[t.id]=1});dot();setTimeout(()=>toast(`✅ 任务做好了：<b>${t.t}</b><br>回岛上的「任务」领 ${t.o} 🍊`,3600),1600)}};
 function did(M,A){try{if(!me)return;edit(h=>{fresh(h);const v=h.dt.v;for(const k in M||{})if(M[k]>(v[me.k+'.'+k]||0))v[me.k+'.'+k]=Math.floor(M[k]);for(const k in A||{})if(A[k]>0)v[me.k+'.'+k]=(v[me.k+'.'+k]||0)+Math.floor(A[k])});tell()}catch(e){}}
 /* 领奖：橘子由页面加，这里记下来，顺便给一点经验 */
-const take=id=>{const t=tasks().find(t=>t.id===id);if(!t||t.c||t.v<t.n)return 0;edit(h=>{h.dt.c[id]=1;h.tkn=(h.tkn||0)+1});const k=GS.find(g=>g.k===t.k).sv,o=J(R.get(k));if(o){o.glx=(+o.glx||0)+40;R.set(k,JSON.stringify(o))}return t.o};
+const take=id=>{const t=tasks().find(t=>t.id===id);if(!t||t.c||t.v<t.n)return 0;edit(h=>{h.dt.c[id]=1;h.tkn=(h.tkn||0)+1});const k=GS.find(g=>g.k===t.k).sv,o=J(R.get(k));if(o){o.glx=(+o.glx||0)+40;R.set(k,JSON.stringify(o))}return Math.round(t.o*.32/5)*5};
 const SHOP=3,me=[...GS,SEA0].find(g=>location.pathname.includes('/'+g.d+'/'));
 /* 打完一局：先看总结，主按钮是回首页；要不要再来，玩家自己按。中途的「下一段」和联机房间不动 */
 if(me&&!['top','party','run','sea'].includes(me.k))addEventListener('DOMContentLoaded',()=>{const r=document.getElementById('res');if(!r)return;const fix=()=>{const h=r.querySelector('#rh,#rhome,[data-a="home"],button.hm:not(.n1)'),p=r.querySelector('#rn,#rnext,[data-a="go"],button.n1');if(!h||!p)return;const skip=/下一段|继续|回房间|一起|等他/.test(p.textContent),on=h.classList.contains('aPri');if(skip){if(on){h.classList.remove('aPri');p.classList.remove('aSec');h.parentNode.append(h)}return}if(on&&h.nextElementSibling===p)return;p.before(h);h.classList.add('aPri');p.classList.add('aSec');/* 守城门有自己的按钮样子：按钮已经绑好了，这里只把样子对调 */if(document.documentElement.dataset.g==='gate'&&p.classList.contains('go')){h.classList.remove('hm');h.classList.add('go');p.classList.remove('go');p.classList.add('hm')}};new MutationObserver(fix).observe(r,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});fix()});
