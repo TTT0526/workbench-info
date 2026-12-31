@@ -39,7 +39,7 @@ MODES.needle={n:'毛线针转转转',s:'低的针扫过来就跳，高的针别�
 MODES.orange={n:'头顶橘子',s:'捡橘子顶在头上，送进篮子。被撞会掉一地！',e:'🍊',ty:'get',goal:12,cam:[15,12],busy:1,
  V:[{th:0,n:'奶奶的果园'},{th:5,n:'大鹅背篮子'}],
  init(W){const k=.5+.5*W.sc,X=17*k,Z=13*k;W.fl.push({x:0,z:0,y:0,w:80,d:80});W.bd={x0:-X,x1:X,z0:-Z,z1:Z};W.X=X;W.Z=Z;W.gl=W.M.goal*W.k;W.tn={};W.bk=W.vr===0?[{x:-X*.55,z:0,r:1.7},{x:X*.55,z:0,r:1.7}]:[{x:0,z:0,r:2.1,w:1}];for(const b of W.bk)if(!b.w)W.sol.push({x:b.x,z:b.z,y:0,h:1.1,r:b.r-.55});else{b.s={x:0,z:0,y:0,h:3,r:1.35};W.sol.push(b.s)}
-  if(W.vr===0)for(const[x,z]of[[-.2,-.62],[.25,.6],[-.75,.72],[.8,-.7]])W.sol.push({x:x*X,z:z*Z,y:0,h:4,r:.55,tree:1});W.ns=0;W.ni=0},
+  if(W.vr===0)for(const[x,z]of[[-.22,-.66],[.3,-.5],[-.8,-.72],[.84,-.78]])W.sol.push({x:x*X,z:z*Z,y:0,h:4,r:.55,tree:1});W.ns=0;W.ni=0},
  spawn(W,j,n){const c=Math.ceil(Math.sqrt(n*W.X/W.Z)),r=Math.ceil(n/c);return[(j%c+.5-c/2)*(W.X*1.8/c),(Math.floor(j/c)+.5-r/2)*(W.Z*1.8/r),PI]},
  bkAt(W,b,t){if(!b.w)return[b.x,b.z,0];const u=t*.16,x=Math.sin(u*1.7)*W.X*.68,z=Math.sin(u*2.3+1)*W.Z*.6,x1=Math.sin((u+.01)*1.7)*W.X*.68,z1=Math.sin((u+.01)*2.3+1)*W.Z*.6;return[x,z,Math.atan2(x1-x,z1-z)]},
  step(W,dt){for(const b of W.bk)if(b.w){const[x,z,a]=this.bkAt(W,b,W.t);b.x=x;b.z=z;b.a=a;b.s.x=x;b.s.z=z}for(const o of W.it)o.t+=dt;
@@ -196,3 +196,7 @@ MODES.push={n:'推大汉堡',s:'全组一起推！也可以跑去隔壁，把人
  score:(W,p)=>-W.ba[p.gp].z,
  brain(W,p,dt){const b=W.ba[p.gp];if(!b||b.ok)return;if(p.th<=0){p.th=1.2+W.B()*2.6;const r=W.B();p.md=r<(1-p.sk)*.2?1:r<(1-p.sk)*.34?2:0;p.ox=((p.i*7)%9/8-.5)*2.6+gauss(W)*.3}if(p.md===1){/* 站着喊加油 */seek(p,b.x+p.ox*1.3,b.z+W.r+2.6,.5,.7);return}if(p.md===2&&p.sk<.5&&W.t>6){/* 推错边了 */seek(p,b.x+p.ox*.6,b.z-W.r-.2,.8,.1);if(p.z>b.z-1&&Math.abs(p.x-b.x)<W.r+.6){p.ix=(p.ox>=0?1:-1)}else if(p.z<b.z)p.iz=1;return}
   const ang=p.ox/2.4,x=b.x+Math.sin(ang)*(W.r+.3),z=b.z+Math.cos(ang)*(W.r+.3);if(p.z<b.z+.8&&Math.abs(p.x-b.x)<W.r+.7){/* 跑到前面去了，绕回来 */const s=p.x>=b.x?1:-1;p.ix=s*(Math.abs(p.x-b.x)<W.r+.55?.8:0);p.iz=.8;return}seek(p,x,z,1,.12);if(H(p.x-x,p.z-z)<.55){p.ix=-Math.sin(ang)*.3;p.iz=-1}}};
+/* ==================== 等人的小岛：随便跑、随便推，不算输赢 ==================== */
+MODES.lobby={n:'等人',s:'',ty:'get',hid:1,max:1e9,cam:[11,9],V:[{th:0,n:'集合岛'}],
+ init(W){W.RR=14;W.fl.push({x:0,z:0,y:0,r:14});for(let i=0;i<6;i++)W.sol.push({x:Math.sin(i*PI/3)*8.4,z:Math.cos(i*PI/3)*8.4,y:0,h:1.6,r:.95,boing:1})},spawn(W,j,n){const s=ringAt(j,n,12,1.7);return[...s,face(...s)]},step(){},on(){},back(W,p){const a=W.B()*T2,r=2+W.B()*9;return[Math.sin(a)*r,Math.cos(a)*r]},
+ brain(W,p,dt){if(p.th<=0){p.th=1+W.B()*3;const a=W.B()*T2,r=Math.sqrt(W.B())*12;p.wx_=Math.sin(a)*r;p.wz_=Math.cos(a)*r;p.wg=W.B()<.4?0:.4+W.B()*.6}if(p.wg)seek(p,p.wx_,p.wz_,p.wg,.7);if(p.gr&&W.B()<dt*.22)p.jp=1;for(const o of W.sol){const d=H(o.x-p.x,o.z-p.z);if(d<1.9&&p.sk>.4){p.ix+=(p.x-o.x)/d*.6;p.iz+=(p.z-o.z)/d*.6}}guard(W,p,0)}};

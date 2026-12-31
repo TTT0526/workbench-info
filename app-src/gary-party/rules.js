@@ -5,7 +5,7 @@ export const G=23,RUN=6.8,JV=8.8,PI=Math.PI,H=Math.hypot,cl=(v,a,b)=>v<a?a:v>b?b
 export const rng=s=>{s=s>>>0||1;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 export const MODES={};
 /* 一轮：mode 玩法，vr 场地，ps 上场的人，need 几队晋级，k 一队几个人，lv 电脑多厉害 0~1 */
-export function mkW(o){const M=MODES[o.mode],W={mode:o.mode,M,vr:o.vr|0,V:M.V[o.vr|0],seed:o.seed>>>0,R:rng(o.seed),B:rng(o.seed^0x5bd1e995),t:0,P:[],by:{},ev:[],fl:[],sol:[],it:[],bd:null,wy:-3,need:o.need,k:o.k||1,lv:o.lv||0,rd:o.rd|0,demo:!!o.demo,auth:1,outs:[],oks:[],res:null,net:null,h_:0,max:M.max||170,id:0,lf:M.lf||1};
+export function mkW(o){const M=MODES[o.mode],W={mode:o.mode,M,me:o.me,vr:o.vr|0,V:M.V[o.vr|0],seed:o.seed>>>0,R:rng(o.seed),B:rng(o.seed^0x5bd1e995),t:0,P:[],by:{},ev:[],fl:[],sol:[],it:[],bd:null,wy:-3,need:o.need,k:o.k||1,lv:o.lv||0,rd:o.rd|0,demo:!!o.demo,auth:1,outs:[],oks:[],res:null,net:null,h_:0,max:M.max||170,id:0,lf:M.lf||1};
  const n=o.ps.length;W.n0=n;W.sc=cl(Math.sqrt(n/50),.5,1.02);
  for(const q of o.ps){const p={i:q.i,k:q.k,hu:q.hu?1:0,bot:q.hu?0:1,me:q.i===o.me,tm:q.tm,nm:q.nm,sk:q.sk??.5,x:0,y:0,z:0,vx:0,vy:0,vz:0,a:0,ix:0,iz:0,jp:0,act:0,st:0,inv:0,cd:0,lun:0,dv:0,gr:1,on:null,hold:null,held:null,hT:0,out:0,ok:0,n:0,kos:0,rm:0,last:null,lT:-9,sp:1,bb:0,rs:0,lf:W.lf,dead:0,air:0,th:0,bl:0,fun:0,lx:0,lz:0,spin:0};W.P.push(p);W.by[q.i]=p}
  M.init(W);const od=W.P.slice(),R=rng(o.seed+99);for(let i=od.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[od[i],od[j]]=[od[j],od[i]]}if(W.k>1)od.sort((a,b)=>a.tm-b.tm);
