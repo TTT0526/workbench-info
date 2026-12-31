@@ -13,7 +13,7 @@ function pack(k){const s=ls.get(k);if(!s)return null;return BEST[k]?JSON.stringi
 function unpack(k,d){const o=J(d);if(!o||typeof o.s!=='string'||!J(o.s))return;ls.set(k,o.s);if(BEST[k])ls.set(BEST[k],String(+o.b||0))}
 const keep=()=>ls.set('gacc',JSON.stringify(A)),dirty=k=>{const d=pack(k);return!!d&&(!A.base[k]||A.base[k].h!==hash(d))};
 /* 每日奖励会在打开时自动改存档，所以第一次比对看的是打开那一刻有没有没上传的改动 */
-let D0=A?Object.fromEntries(KEYS.map(k=>[k,dirty(k)])):null;const NM={ahub:'钱包',ggate1:'守城',gtop1:'陀螺',gsea1:'大冒险',gfruit1:'消消乐',gparty1:'互坑大闯关',gpsave:'跑酷',gstall1:'小摊',gzombie1:'大战僵尸',gball1:'滚大球',gidle1:'合成牌',gchess1:'自走棋'};
+let D0=A?Object.fromEntries(KEYS.map(k=>[k,dirty(k)])):null;const NM={ahub:'钱包',ggate1:'守城',gtop1:'陀螺',gsea1:'大冒险',gfruit1:'消消乐',gparty1:'互坑大闯关',gpsave:'跑酷',gstall1:'小摊',gzombie1:'大战僵尸',gball1:'滚大球',gidle1:'大乱斗',gchess1:'自走棋'};
 /* 每份存档用一句话说清楚；triv 表示几乎没玩过，不值得拿来问人 */
 function info(k,d){const r=info0(k,d);r.t=r.t.replace(/^0 橘子，?/,'')||'玩过';return r}
 function info0(k,d){const o=J(d),s=o&&J(o.s)||{},n=x=>Math.floor(+x||0).toLocaleString('en-US');if(k==='g3save'||k==='gpsave'){const b=+(o&&o.b)||0,m=(s.chOwn||[]).length>1||(s.own||[]).length>1||(s.outOwn||[]).length>1;return{t:`${n(s.bank)} 橘子`+(s.bs?`，最高 ${n(s.bs)} 分`:b?`，最远 ${n(b)} 米`:''),triv:!s.bs&&b<150&&!m&&(s.bank||0)<=200}}
