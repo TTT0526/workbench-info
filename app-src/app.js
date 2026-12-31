@@ -17,12 +17,12 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 /* 橘子海大冒险先收起来（剧情类以后再说）：首页看不到，存档照样留着。要放回来，把它加进 GS 就好 */
 const SEA0={k:'sea',d:'gary-sea',n:'橘子海大冒险',s:'黄金大橘子被抢走了！Gary 推出小船，出海去要回来',sv:'gsea1',c:'#1f86d8',ms:[4,13,22,37,53],v:s=>s.q||0,t:n=>'故事第 '+n+' 段'};
 const GS=[
- {k:'party',d:'gary-party',n:'互坑大闯关',s:'海上搭了一条超长赛道，全街的人都来比。一起闯关，偶尔坑一下',sv:'gparty1',c:'#f0641e',ms:[3,6,10,14,18],v:s=>Object.values(s.m||{}).reduce((a,b)=>a+b,0),t:n=>'拿到 '+n+' 颗地图星'},
- {k:'run',d:'gary',n:'街头快跑',s:'Gary 只想走路回家，满街的水果却活了过来',sv:'gpsave',c:'#f0842a',ms:[2000,8000,20000,50000,100000],v:s=>s.bs||0,t:n=>n.toLocaleString('en-US')+' 分'},
- {k:'fruit',d:'gary-fruit',n:'果园消消乐',s:'老奶奶的果园大丰收，三颗一样就能收下。不赶时间，慢慢玩',sv:'gfruit1',c:'#3f9a3a',ms:[5,20,50,100,180],v:s=>s.lv>1?s.lv-1:0,t:n=>'过了 '+n+' 关'},
- {k:'stall',d:'gary-stall',n:'汉堡小摊',s:'整条街的人都来排队，厨师却只有 Gary 一个',sv:'gstall1',c:'#d9443a',ms:[3,7,14,25,40],v:s=>s.day>1?s.day:0,t:n=>'第 '+n+' 天'},
+ {k:'party',d:'gary-party',n:'互坑大闯关',s:'五十个人一起比，每一轮玩的都不一样，最后只有一个冠军',sv:'gparty1',c:'#f0641e',ms:[1,3,10,30,80],v:s=>s.cr||0,t:n=>'拿 '+n+' 次冠军'},
+ {k:'run',d:'gary',n:'街头快跑',rk:[['run','经典跑酷','分'],['chase','高尔夫球追车','分']],s:'Gary 只想走路回家，满街的水果却活了过来',sv:'gpsave',c:'#f0842a',ms:[5000,17000,52000,155000,420000],v:s=>s.bs||0,t:n=>n.toLocaleString('en-US')+' 分'},
+ {k:'fruit',d:'gary-fruit',n:'果园消消乐',s:'全街的人挤在一起动不了，三个一样的排一排，就能送他们回家',sv:'gfruit1',c:'#3f9a3a',ms:[10,40,100,180,300],v:s=>s.lv>1?s.lv-1:0,t:n=>'过了 '+n+' 关'},
+ {k:'stall',d:'gary-stall',n:'汉堡小摊',s:'整条街的人都来排队，厨师却只有 Gary 一个',sv:'gstall1',c:'#d9443a',ms:[6,24,55,85,115],v:s=>Object.values(s.st||{}).reduce((a,b)=>a+(+b||0),0),t:n=>'开店拿到 '+n+' 颗星'},
  {k:'zombie',d:'gary-zombie',n:'大战僵尸',s:'天一黑，邻居全变成僵尸，Gary 手上只有橘子',sv:'gzombie1',c:'#4a6a8a',ms:[3,6,10,15,20],v:s=>s.n>1?s.n:0,t:n=>'第 '+n+' 夜'},
- {k:'ball',d:'gary-ball',n:'滚大球',s:'Gary 捡到一颗会粘东西的橘子，越滚越停不下来',sv:'gball1',c:'#3f8fd9',ms:[10,30,60,100,140],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
+ {k:'ball',d:'gary-ball',n:'滚大球',s:'Gary 捡到一颗会粘东西的橘子，越滚越停不下来',sv:'gball1',c:'#3f8fd9',ms:[12,30,50,75,110],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
  {k:'cards',d:'gary-cards',n:'大乱斗',s:'Dave 摆开牌桌，谁赢，橘子就全归谁',sv:'gidle1',c:'#c8508a',ms:[3,8,14,21,30],v:s=>s.bs||0,t:n=>'第 '+n+' 关'},
  {k:'chess',d:'gary-chess',n:'自走棋',s:'奖杯是纯金的，八个人里只有一个能抱回家',sv:'gchess1',c:'#7a5fd0',ms:[100,300,700,1200,2000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
  {k:'gate',d:'gary-gate',n:'死守城门',s:'亡灵大军来到城下，门后只剩 Gary 骑士',sv:'ggate1',c:'#9a2f22',ms:[2,4,6,8,10],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'},
@@ -34,13 +34,13 @@ const claim=()=>{const out=[];edit(h=>{h.mg=h.mg||{};for(const g of GS){const n=
    每天五个，五个不同的游戏：互坑大闯关一个、常玩的两个、别的两个。目标跟着星星变难。
    m=一局里最好的，s=今天加起来；大冒险直接看存档比早上多了多少 */
 const TPOOL=[
- {id:'par1',k:'party',s:'r',n:()=>3,t:n=>`跑完 ${n} 段路`,o:110},{id:'par2',k:'party',s:'t',n:()=>1,t:()=>'一段路拿到前两名',o:110},{id:'par3',k:'party',m:'o',n:q=>30+q*6,t:n=>`一段路捡 ${n} 颗橘子`,o:100},
+ {id:'par1',k:'party',s:'r',n:q=>3+q,t:n=>`闯过 ${n} 轮`,o:110},{id:'par2',k:'party',s:'f',n:()=>1,t:()=>'打进决赛一次',o:130},{id:'par3',k:'party',s:'k',n:()=>3,t:n=>`把 ${n} 个人坑下去`,o:110},
  {id:'sea1',k:'sea',sv:'kills',n:q=>12+q*4,t:n=>`打倒 ${n} 只怪`,o:100},{id:'sea2',k:'sea',sv:'fb',n:()=>3,t:n=>`钓到 ${n} 条鱼`,o:160,if:s=>s.lv>=6},{id:'sea3',k:'sea',sv:'q',n:()=>1,t:()=>'完成一段故事',o:200,if:s=>(s.q||0)<45},
- {id:'run1',k:'run',m:'d',n:q=>600+q*300,t:n=>`一局跑 ${n} 米`,o:90},{id:'run2',k:'run',m:'o',n:q=>50+q*25,t:n=>`一局捡 ${n} 颗橘子`,o:90},
- {id:'fru1',k:'fruit',s:'w',n:()=>2,t:n=>`过 ${n} 关`,o:80},{id:'fru2',k:'fruit',s:'c',n:()=>150,t:n=>`收 ${n} 颗水果`,o:80},
+ {id:'run1',k:'run',m:'d',n:q=>600+q*300,t:n=>`一局跑 ${n} 米`,o:90},{id:'run3',k:'run',m:'cs',n:q=>[1500,3000,6000,10000,16000,25000][q],t:n=>`高尔夫球追车拿 ${n.toLocaleString('en-US')} 分`,o:110},{id:'run2',k:'run',m:'o',n:q=>50+q*25,t:n=>`一局捡 ${n} 颗橘子`,o:90},
+ {id:'fru1',k:'fruit',s:'w',n:()=>2,t:n=>`过 ${n} 关`,o:80},{id:'fru2',k:'fruit',s:'c',n:()=>150,t:n=>`送 ${n} 个人回家`,o:80},
  {id:'sta1',k:'stall',s:'w',n:()=>2,t:n=>`开店 ${n} 天，都有星星`,o:100},{id:'sta2',k:'stall',m:'st',n:()=>2,t:n=>`一天拿到 ${n} 颗星`,o:90},
  {id:'zom1',k:'zombie',s:'k',n:q=>200+q*80,t:n=>`打倒 ${n} 只僵尸`,o:100},{id:'zom2',k:'zombie',s:'w',n:()=>1,t:()=>'撑到天亮一次',o:120},
- {id:'bal1',k:'ball',m:'z',n:q=>[6,12,25,45,70,90][q],t:n=>`滚到 ${n} 米大`,o:100},{id:'bal2',k:'ball',s:'f',n:()=>1,t:()=>'一局拿到前两名',o:100},
+ {id:'bal1',k:'ball',m:'z',n:q=>[6,12,25,40,55,70][q],t:n=>`滚到 ${n} 米大`,o:100},{id:'bal2',k:'ball',s:'f',n:()=>1,t:()=>'一局拿到前两名',o:100},
  {id:'car1',k:'cards',s:'w',n:()=>2,t:n=>`打赢 ${n} 场`,o:100},{id:'che1',k:'chess',s:'f',n:()=>1,t:()=>'一局进前四名',o:130},
  {id:'gat1',k:'gate',s:'w',n:()=>1,t:()=>'守住城门一次',o:110},{id:'gat2',k:'gate',s:'v',n:()=>10,t:n=>`挡下 ${n} 波敌人`,o:100},
  {id:'top1',k:'top',s:'w',n:()=>2,t:n=>`陀螺打赢 ${n} 场`,o:100}];
