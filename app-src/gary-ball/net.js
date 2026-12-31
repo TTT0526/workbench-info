@@ -18,7 +18,7 @@ export function makeNet(C){let cur=null;
  async function start(m,me){if(cur)cur.dead=1;const pub=!!(RM.N&&RM.N.pub),R=rng(m.sd^0x77),hu=m.l.length;const P=m.l.map((a,i)=>{const x=Array.isArray(a[3])?a[3]:[];return{hu:i,ch:ok(CHK,x[0],'gary'),hat:/^[a-z]{0,10}$/.test(x[1]||'')?x[1]||'':'',bk:/^[a-z]{0,10}$/.test(x[2]||'')?x[2]||'':'',sk:ok(bk,x[3],'orange'),nm:RM.nm(a[1])}});
   /* 电脑的名字和样子也照种子，每个人看到的一样 */const NM='包子 阿旺 豆豆 小胖 团子 汤圆 毛毛 大壮 可乐 布丁 土豆 皮皮 年糕 奶茶 阿福 花卷 丸子 栗子 雪糕 饭团'.split(' ');for(let i=P.length;i<N_;i++){const j=Math.floor(R()*NM.length);P.push({hu:-1,ch:CHK[Math.floor(R()*5)],sk:bk[Math.floor(R()*15)],nm:NM.splice(j,1)[0]})}
   const mi=map(m.o)>=0?map(m.o):Math.floor(rng(m.sd^0x3C)()*MAPS.length);
-  const n=cur=mk(m,me,hu,pub);C.NET=n;const q=await C.begin({sd:m.sd,map:MAPS[mi].k,P,me,seat:me,T:210});n.attach(C.W);C.next();
+  const n=cur=mk(m,me,hu,pub);C.NET=n;const q=await C.begin({sd:m.sd,map:MAPS[mi].k,P,me,seat:me,T:210,bk:.95});n.attach(C.W);C.next();
   const left=()=>m.at-SOC.now();const ms=Math.max(900,Math.min(2300,left()-2300));if(left()>1500){if(!await C.intro(q,{ms,n:Math.max(0,Math.min(3,Math.floor((left()-ms-400)/560)))}))return}if(cur!==n||n.dead)return;document.getElementById('hud').hidden=false;C.go_()}
  function mk(m,me,hu,pub){const n={m,me,pub,sq:0,sf:0,seq:[],ei:0,ev:[],es:[],tk:[],tn:0,tr:[],gone:{},W:null,dead:0,
   boss(){for(let s=0;s<hu;s++)if(!n.gone[s]&&(s===me||RM.live(s)&&RM.gap(s)<3500))return s;return me},

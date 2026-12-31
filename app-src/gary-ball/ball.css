@@ -54,7 +54,8 @@ body.play #title,body.res #title{display:none}
 #res h1 .nw{display:inline-block;font:900 13px/1 var(--f);background:#e5372f;color:#fff!important;text-shadow:none!important;border-radius:99px;padding:5px 10px;vertical-align:6px;margin-left:6px}
 /* ---------- 横着拿 ---------- */
 @media(orientation:landscape){
- .inapp[data-g=ball] #title #mpc,.inapp[data-g=ball] #title .go{width:var(--cw)!important;margin:0 0 11px!important}.inapp[data-g=ball] #title #rkb{position:absolute;left:calc(16px + var(--sl));top:calc(124px + var(--sT));margin:0}
+ .inapp[data-g=ball] #title #mpc,.inapp[data-g=ball] #title .go{width:var(--cw)!important;margin:0 0 11px!important}.inapp[data-g=ball] #title #rkb{position:absolute;left:calc(122px + var(--sl));top:auto;bottom:calc(12px + var(--sB));margin:0}
+ .inapp[data-g=ball] #pz>div{display:grid!important;grid-template-columns:1fr 1fr;gap:2px 14px;width:min(520px,80vw)!important}.inapp[data-g=ball] #pz :is(h1,p){grid-column:1/-1;margin:0 0 4px}
  .inapp[data-g=ball] #title #mpc{height:min(104px,27vh)}#mpc small{margin-top:min(15px,3.4vh)}
  .mpg{grid-template-columns:repeat(4,minmax(0,1fr))}.ov>.wd{width:min(760px,88vw)}.blg{grid-template-columns:repeat(6,minmax(0,1fr))}.ck{grid-template-columns:repeat(9,minmax(0,1fr))}
  #mm{width:96px;height:96px}#tip{bottom:calc(20px + var(--sB))}#big{top:15%}

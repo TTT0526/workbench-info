@@ -12,7 +12,7 @@ const LIT=`
 	vec3 hv=normalize(vd+normalize(uSun));reflectedLight.directDiffuse+=vec3(1.,.96,.86)*pow(saturate(dot(normal,hv)),34.)*SPEC*min(lv,1.);}`;
 const uSun={value:new T.Vector3(.4,.8,.5)};export const sunV=(d,cam)=>uSun.value.copy(d).transformDirection(cam.matrixWorldInverse);
 function lit(m,o={}){m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uSun},o.cut?CUT:{});s.fragmentShader='uniform vec3 uSun;\n#define SPEC '+(o.spec??.1).toFixed(2)+'\n'+(o.cut?'varying float vK;uniform vec2 uB;uniform float uR,uZ;\n':'')+s.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+LIT);
- if(o.cut){s.vertexShader='uniform vec4 uP;varying float vK;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvK=0.;\n#ifdef USE_INSTANCING\nvK=distance(instanceMatrix[3].xyz,uP.xyz)<uP.w?1.:0.;\n#endif');s.fragmentShader=s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vK<.5&&vViewPosition.z<uZ){float q=distance(gl_FragCoord.xy,uB)/uR;if(q<1.){vec2 g=mod(floor(gl_FragCoord.xy),4.);float th=mod(g.x*2.+g.y*3.+floor(g.y*.5)*2.,8.)/8.;if(th>q*q*1.1-.12)discard;}}')}};m.customProgramCacheKey=()=>'lit'+(o.cut?1:0)+(o.spec??.1);return m}
+ if(o.cut){s.vertexShader='uniform vec4 uP;varying float vK;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvK=0.;\n#ifdef USE_INSTANCING\nvK=distance(instanceMatrix[3].xyz,uP.xyz)<uP.w?1.:0.;\n#endif');s.fragmentShader=s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vK<.5&&vViewPosition.z<uZ){float q=distance(gl_FragCoord.xy,uB)/uR,k=min(q*q*1.1-.12,mix(.3,9.,smoothstep(.5,.86,vViewPosition.z/uZ)));if(k<1.){vec2 g=mod(floor(gl_FragCoord.xy),4.);float th=mod(g.x*2.+g.y*3.+floor(g.y*.5)*2.,8.)/8.;if(th>k)discard;}}')}};m.customProgramCacheKey=()=>'lit'+(o.cut?1:0)+(o.spec??.1);return m}
 export const itemMat=()=>lit(new T.MeshLambertMaterial({vertexColors:true}),{cut:1,spec:.12});
 export const charMat=()=>lit(new T.MeshLambertMaterial({vertexColors:true}),{spec:.07});
 export const mapMat=o=>lit(new T.MeshLambertMaterial(o),{spec:.32});
@@ -60,7 +60,13 @@ void main(){vec2 p=vW.xz;
 #endif
  if(up<.5){/* 桌子的侧面 */float s=fract(vW.y*.8);c=mix(cS*.92,cR,.55+.25*vn(vec2(vW.x+vW.z,vW.y*5.)*vec2(.35,1.)));c*=.72+.12*smoothstep(-2.,8.,vW.y);}
 #ifdef FLAT
- float e=length(p-uO)-uZn,bd=max(abs(p.x),abs(p.y))-320.;e=max(e,bd);if(e>-1.5){float m=smoothstep(-.35*max(1.,a*2.),.0,e+vn(p*.14+uT*.12)*1.3-.6);c=mix(c,liquid(p,e),m);}
+ float e=length(p-uO)-uZn,bd=max(abs(p.x),abs(p.y))-320.;
+ #ifdef TILE
+ e=vW.y>7.?e:-99.;
+ #else
+ e=max(e,bd);
+ #endif
+ if(e>-1.5){float m=smoothstep(-.35*max(1.,a*2.),.0,e+vn(p*.14+uT*.12)*1.3-.6);c=mix(c,liquid(p,e),m);}
  else c=mix(c,mix(z0,vec3(1.),.3),(1.-smoothstep(0.,min(16.,uD*.13),-e))*.5*uK);
 #endif
  c*=uL;gl_FragColor=vec4(c,1.);
@@ -72,7 +78,7 @@ const WF=GF.slice(0,GF.indexOf('#ifdef ROAD'))+`uniform float uA;void main(){vec
  #include <colorspace_fragment>
  gl_FragColor.rgb=mix(gl_FragColor.rgb,fC,smoothstep(fg.x,fg.y,vF));}`;
 export const GU={cA:{value:new T.Color()},cB:{value:new T.Color()},cR:{value:new T.Color()},cS:{value:new T.Color()},cX:{value:new T.Color()},z0:{value:new T.Color()},z1:{value:new T.Color()},fC:{value:new T.Color()},uL:{value:new T.Color(1,1,1)},uO:{value:new T.Vector2()},fg:{value:new T.Vector2(30,200)},uPl:{value:new T.Vector2()},uT:{value:0},uZn:{value:999},uD:{value:10},uW:{value:0},uK:{value:0},uA:{value:.86}};
-const DEFS={road:{ROAD:1,FLAT:1},lane:{ROAD:1,LANE:1,FLAT:1},snow:{SNOW:1,FLAT:1},sand:{SAND:1,FLAT:1},dune:{DUNE:1,FLAT:1},crater:{CRATER:1,FLAT:1},tile:{TILE:1}};
+const DEFS={road:{ROAD:1,FLAT:1},lane:{ROAD:1,LANE:1,FLAT:1},snow:{SNOW:1,FLAT:1},sand:{SAND:1,FLAT:1},dune:{DUNE:1,FLAT:1},crater:{CRATER:1,FLAT:1},tile:{TILE:1,FLAT:1}};
 /* hole：黑洞那一关，地上会挖洞，洞的地方不画地 */
 export function groundMat(M,hole){const m=new T.ShaderMaterial({uniforms:{...GU,...CUT},vertexShader:GV,fragmentShader:GF,defines:{...DEFS[M.gs]}});if(hole){m.stencilWrite=true;m.stencilFunc=T.NotEqualStencilFunc;m.stencilRef=1;m.stencilZPass=m.stencilFail=m.stencilZFail=T.KeepStencilOp}return m}
 export const waterMat=()=>new T.ShaderMaterial({uniforms:GU,vertexShader:GV,fragmentShader:WF,transparent:true,depthWrite:false});
@@ -112,3 +118,13 @@ const TX={};export function skinCv(k){if(TX[k])return TX[k];const c=document.cre
   else{const g=x.createLinearGradient(0,0,512,256);g.addColorStop(0,'#2a1a6a');g.addColorStop(.35,'#7a2fb0');g.addColorStop(.65,'#2a4ac0');g.addColorStop(1,'#2a1a6a');x.fillStyle=g;x.fillRect(0,0,512,256);for(let i=0;i<40;i++)D_(rr()*512,rr()*256,14+rr()*34,['rgba(255,120,210,.16)','rgba(110,200,255,.16)'][i%2]);for(let i=0;i<360;i++)D_(rr()*512,rr()*256,.7+rr()*1.9,rr()<.8?'#fff':'#ffe07a')}
  return TX[k]=c}
 const SM={};export function skinMat(k){if(SM[k])return SM[k];const t=new T.CanvasTexture(skinCv(k));t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.anisotropy=4;const g=/lava|gal|gold|hole|disco|neon|rain|sun/.test(k);const m=mapMat({map:t});if(g){m.emissive=new T.Color(0xffffff);m.emissiveMap=t;m.emissiveIntensity=k==='disco'||k==='gold'?.25:k==='hole'?.8:.5}return SM[k]=m}
+/* 段位的小图：弹珠 → 乒乓球 → 足球 → 大西瓜 → 雪球 → 小行星 → 木星 → 太阳 */
+export function rankPic(i){const c=document.createElement('canvas');c.width=c.height=112;const x=c.getContext('2d'),D=(a,b,r,s)=>{x.fillStyle=s;x.beginPath();x.arc(a,b,r,0,7);x.fill()};x.save();x.beginPath();x.arc(56,56,i===7?42:54,0,7);x.clip();const F=s=>{x.fillStyle=s;x.fillRect(0,0,112,112)};
+ if(i===0){F('#3a9ae8');x.lineWidth=13;for(const[s,o]of[['#ffd84a',0],['#ff6a5a',22]]){x.strokeStyle=s;x.beginPath();x.moveTo(8+o,100);x.bezierCurveTo(20+o,40,70+o,80,88+o*.6,6);x.stroke()}}
+ else if(i===1){F('#fff6e6');x.strokeStyle='#f0d8b0';x.lineWidth=3;x.beginPath();x.arc(20,60,60,-1,1);x.stroke();x.fillStyle='#f0801a';x.font='900 26px system-ui';x.textAlign='center';x.fillText('★',60,66)}
+ else if(i===2){F('#ffffff');const p=(a,b,r)=>{x.fillStyle='#26222e';x.beginPath();for(let k=0;k<5;k++)x.lineTo(a+Math.sin(k*1.2566)*r,b-Math.cos(k*1.2566)*r);x.fill()};p(56,56,17);x.strokeStyle='#26222e';x.lineWidth=3;for(let k=0;k<5;k++){const a=k*1.2566,u=Math.sin(a),v=-Math.cos(a);x.beginPath();x.moveTo(56+u*17,56+v*17);x.lineTo(56+u*36,56+v*36);x.stroke();p(56+u*50,56+v*50,15)}}
+ else if(i===3)x.drawImage(skinCv('melon'),0,0,230,256,0,0,112,112);else if(i===4){F('#eef7ff');for(const[a,b,r]of[[30,34,12],[74,30,9],[58,66,15],[26,80,9],[88,74,11]])D(a,b,r,'#cfe4f6')}
+ else if(i===5){F('#9a8f98');for(const[a,b,r]of[[34,36,13],[76,44,10],[52,78,15],[84,82,7],[22,68,7]]){D(a,b,r,'#6f6572');D(a+2,b+2,r*.75,'#857a86')}}
+ else if(i===6){for(let k=0;k<9;k++){x.fillStyle=['#e8b488','#c88458','#f2d0a8','#b8704a'][k%4];x.fillRect(0,k*13,112,13)}x.fillStyle='#d8482c';x.beginPath();x.ellipse(74,72,15,9,0,0,7);x.fill()}
+ else{x.restore();x.save();for(let k=0;k<12;k++){x.save();x.translate(56,56);x.rotate(k*.5236);x.fillStyle='#ff8a1e';x.beginPath();x.moveTo(-9,-38);x.lineTo(0,-55);x.lineTo(9,-38);x.fill();x.restore()}D(56,56,41,'#ffb81e');D(42,50,5,'#7a3206');D(70,50,5,'#7a3206');x.strokeStyle='#7a3206';x.lineWidth=5;x.beginPath();x.arc(56,58,16,.5,2.6);x.stroke()}
+ x.restore();if(i<7){x.beginPath();x.arc(56,56,54,0,7);x.save();x.clip();const g=x.createRadialGradient(38,32,6,56,56,60);g.addColorStop(0,'rgba(255,255,255,.7)');g.addColorStop(.4,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(20,10,40,.4)');x.fillStyle=g;x.fillRect(0,0,112,112);x.restore()}return c.toDataURL()}
