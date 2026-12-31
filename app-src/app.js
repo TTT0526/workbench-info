@@ -1,7 +1,7 @@
-/* 商业版共用底层：独立存档、八个游戏共用一个橘子钱包、升级解锁。
+/* 商业版共用底层：独立存档、十个游戏共用一个橘子钱包、升级解锁。
    每个页面最先载入它，游戏本身照旧用 localStorage，不用知道自己在 App 里。 */
 (()=>{
-const PX='app:',SV=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','gtop1','gsea1','gfruit1'],MT=['gm','gsm','gbm','gcm','gqm','ggm'];
+const PX='app:',SV=['gparty1','gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','gtop1','gsea1','gfruit1'],MT=['gm','gsm','gbm','gcm','gqm','ggm'];
 let raw;try{raw=window.localStorage;raw.getItem('x')}catch(e){const m={};raw={getItem:k=>k in m?m[k]:null,setItem(k,v){m[k]=''+v},removeItem(k){delete m[k]}}}
 const J=x=>{try{return JSON.parse(x)}catch(e){return null}},R={get:k=>raw.getItem(PX+k),set:(k,v)=>raw.setItem(PX+k,v),del:k=>raw.removeItem(PX+k)};
 const hub=()=>J(R.get('ahub'))||{w:0},put=h=>R.set('ahub',JSON.stringify(h)),edit=f=>{const h=hub();f(h);put(h);return h};
@@ -13,9 +13,11 @@ try{Object.defineProperty(window,'localStorage',{configurable:true,value:new Pro
 /* 从浏览器的「上一页」回来时，页面还是旧的，重新读一次钱包 */
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
-/* 八个游戏，一开始全部能玩。ms=进度的五个目标，v=现在到哪，t=怎么写 */
+/* 十个游戏，一开始全部能玩。ms=进度的五个目标，v=现在到哪，t=怎么写 */
+/* 橘子海大冒险先收起来（剧情类以后再说）：首页看不到，存档照样留着。要放回来，把它加进 GS 就好 */
+const SEA0={k:'sea',d:'gary-sea',n:'橘子海大冒险',s:'黄金大橘子被抢走了！Gary 推出小船，出海去要回来',sv:'gsea1',c:'#1f86d8',ms:[4,13,22,37,53],v:s=>s.q||0,t:n=>'故事第 '+n+' 段'};
 const GS=[
- {k:'sea',d:'gary-sea',n:'橘子海大冒险',s:'黄金大橘子被抢走了！Gary 推出小船，出海去要回来',sv:'gsea1',c:'#1f86d8',ms:[4,13,22,37,53],v:s=>s.q||0,t:n=>'故事第 '+n+' 段'},
+ {k:'party',d:'gary-party',n:'互坑大闯关',s:'海上搭了一条超长赛道，全街的人都来比。一起闯关，偶尔坑一下',sv:'gparty1',c:'#f0641e',ms:[3,6,10,14,18],v:s=>Object.values(s.m||{}).reduce((a,b)=>a+b,0),t:n=>'拿到 '+n+' 颗地图星'},
  {k:'run',d:'gary',n:'街头快跑',s:'Gary 只想走路回家，满街的水果却活了过来',sv:'gpsave',c:'#f0842a',ms:[2000,8000,20000,50000,100000],v:s=>s.bs||0,t:n=>n.toLocaleString('en-US')+' 分'},
  {k:'fruit',d:'gary-fruit',n:'果园消消乐',s:'老奶奶的果园大丰收，三颗一样就能收下。不赶时间，慢慢玩',sv:'gfruit1',c:'#3f9a3a',ms:[5,20,50,100,180],v:s=>s.lv>1?s.lv-1:0,t:n=>'过了 '+n+' 关'},
  {k:'stall',d:'gary-stall',n:'汉堡小摊',s:'整条街的人都来排队，厨师却只有 Gary 一个',sv:'gstall1',c:'#d9443a',ms:[3,7,14,25,40],v:s=>s.day>1?s.day:0,t:n=>'第 '+n+' 天'},
@@ -29,9 +31,10 @@ const prog=g=>{const v=g.v(J(R.get(g.sv))||{}),n=g.ms.filter(x=>v>=x).length;ret
 /* 每个游戏自己的进度到了目标，就送橘子（只送一次） */
 const claim=()=>{const out=[];edit(h=>{h.mg=h.mg||{};for(const g of GS){const n=prog(g).n;for(let i=h.mg[g.k]||0;i<n;i++){h.w=(h.w||0)+PAY[i];out.push({g:g.n,t:g.t(g.ms[i]),o:PAY[i]})}h.mg[g.k]=Math.max(n,h.mg[g.k]||0)}});return out};
 /* ---------- 今天的任务 ----------
-   每天五个，五个不同的游戏：主游戏一个、常玩的两个、别的两个。目标跟着星星变难。
+   每天五个，五个不同的游戏：互坑大闯关一个、常玩的两个、别的两个。目标跟着星星变难。
    m=一局里最好的，s=今天加起来；大冒险直接看存档比早上多了多少 */
 const TPOOL=[
+ {id:'par1',k:'party',s:'r',n:()=>3,t:n=>`跑完 ${n} 张图`,o:180},{id:'par2',k:'party',s:'t',n:()=>1,t:()=>'一局拿到前两名',o:180},{id:'par3',k:'party',m:'o',n:q=>30+q*6,t:n=>`一局捡 ${n} 颗橘子`,o:160},
  {id:'sea1',k:'sea',sv:'kills',n:q=>12+q*4,t:n=>`打倒 ${n} 只怪`,o:160},{id:'sea2',k:'sea',sv:'fb',n:()=>3,t:n=>`钓到 ${n} 条鱼`,o:160,if:s=>s.lv>=6},{id:'sea3',k:'sea',sv:'q',n:()=>1,t:()=>'完成一段故事',o:200,if:s=>(s.q||0)<45},
  {id:'run1',k:'run',m:'d',n:q=>600+q*300,t:n=>`一局跑 ${n} 米`,o:150},{id:'run2',k:'run',m:'o',n:q=>50+q*25,t:n=>`一局捡 ${n} 颗橘子`,o:150},
  {id:'fru1',k:'fruit',s:'w',n:()=>2,t:n=>`过 ${n} 关`,o:140},{id:'fru2',k:'fruit',s:'c',n:()=>150,t:n=>`收 ${n} 颗水果`,o:140},
@@ -42,16 +45,16 @@ const TPOOL=[
  {id:'gat1',k:'gate',s:'w',n:()=>1,t:()=>'守住城门一次',o:180},{id:'gat2',k:'gate',s:'v',n:()=>10,t:n=>`挡下 ${n} 波敌人`,o:160},
  {id:'top1',k:'top',s:'w',n:()=>2,t:n=>`陀螺打赢 ${n} 场`,o:160}];
 const today=()=>{const d=new Date;return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()},seaS=()=>J(R.get('gsea1'))||{};
-const fresh=h=>{const d=today();if(h.dt&&h.dt.d===d)return 0;let x=d*7919%2147483647||1;const rnd=()=>(x=x*48271%2147483647)/2147483647,mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},ks=GS.map(g=>g.k),gf=h.gf||{},a=mix(ks.filter(k=>k!=='sea'&&gf[k])),b=mix(ks.filter(k=>k!=='sea'&&!gf[k])),S=seaS(),pick=['sea',...a.slice(0,2),...b.slice(0,2),...a.slice(2),...b.slice(2)].slice(0,5);
+const fresh=h=>{const d=today();if(h.dt&&h.dt.d===d)return 0;let x=d*7919%2147483647||1;const rnd=()=>(x=x*48271%2147483647)/2147483647,mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},ks=GS.map(g=>g.k),gf=h.gf||{},a=mix(ks.filter(k=>k!=='party'&&gf[k])),b=mix(ks.filter(k=>k!=='party'&&!gf[k])),S=seaS(),pick=['party',...a.slice(0,2),...b.slice(0,2),...a.slice(2),...b.slice(2)].slice(0,5);
  h.dt={d,v:{},c:{},b:{kills:S.kills||0,fb:S.fb||0,q:S.q||0},l:pick.map(k=>{const l=TPOOL.filter(t=>t.k===k&&(!t.if||t.if(S))),t=l[Math.floor(rnd()*l.length)];return[t.id,t.n(Math.min(5,prog(GS.find(g=>g.k===k)).n))]})};return 1};
 const tkVal=(h,t)=>t.sv?Math.max(0,(seaS()[t.sv]||0)-(h.dt.b[t.sv]||0)):h.dt.v[t.k+'.'+(t.m||t.s)]||0;
-const tasks=()=>{const h=hub();if(fresh(h))put(h);return h.dt.l.map(([id,n])=>{const t=TPOOL.find(t=>t.id===id);return t&&{id,k:t.k,n,t:t.t(n),o:t.o,v:tkVal(h,t),c:h.dt.c[id]}}).filter(Boolean)};
+const tasks=()=>{const h=hub();if(fresh(h))put(h);return h.dt.l.map(([id,n])=>{const t=TPOOL.find(t=>t.id===id&&GS.some(g=>g.k===t.k));return t&&{id,k:t.k,n,t:t.t(n),o:t.o,v:tkVal(h,t),c:h.dt.c[id]}}).filter(Boolean)};
 /* 游戏每一局结束报一次：M 是这一局的成绩，A 是要加起来的 */
 const told={};const tell=()=>{for(const t of tasks())if(me&&t.k===me.k&&t.v>=t.n&&!t.c&&!hub().dt.t?.[t.id]&&!told[t.id]){told[t.id]=1;edit(h=>{(h.dt.t=h.dt.t||{})[t.id]=1});dot();setTimeout(()=>toast(`✅ 任务做好了：<b>${t.t}</b><br>回岛上的「任务」领 ${t.o} 🍊`,3600),1600)}};
 function did(M,A){try{if(!me)return;edit(h=>{fresh(h);const v=h.dt.v;for(const k in M||{})if(M[k]>(v[me.k+'.'+k]||0))v[me.k+'.'+k]=Math.floor(M[k]);for(const k in A||{})if(A[k]>0)v[me.k+'.'+k]=(v[me.k+'.'+k]||0)+Math.floor(A[k])});tell()}catch(e){}}
 /* 领奖：橘子由页面加，这里记下来，顺便给一点经验 */
 const take=id=>{const t=tasks().find(t=>t.id===id);if(!t||t.c||t.v<t.n)return 0;edit(h=>{h.dt.c[id]=1;h.tkn=(h.tkn||0)+1});const k=GS.find(g=>g.k===t.k).sv,o=J(R.get(k));if(o){o.glx=(+o.glx||0)+40;R.set(k,JSON.stringify(o))}return t.o};
-const SHOP=3,me=GS.find(g=>location.pathname.includes('/'+g.d+'/'));
+const SHOP=3,me=[...GS,SEA0].find(g=>location.pathname.includes('/'+g.d+'/'));
 /* 第一次玩完一个游戏，经验多给一点，鼓励大家每个都试 */
 function xp(n,rn){if(!rn||!me)return n;const h=hub();h.gf=h.gf||{};if(!h.gf[me.k]){h.gf[me.k]=1;put(h);return Math.max(n,130)}return n}
 const dot=()=>{const a=document.querySelector('.aHome');if(a)a.classList.add('dot')};
@@ -127,5 +130,5 @@ if(APP.first&&me.k==='run'){history.replaceState(null,'','./');let n=0;const t=s
 /* 商店有新版本：手机 App 会叫这里，跳出提示；按一下就更新 */
 window.UPD=()=>{if(document.getElementById('upd')||sessionStorage.updN)return;const e=document.createElement('div');e.id='upd';e.innerHTML='<div><h2>有新版本！</h2><p>修好了一些问题，也加了新东西。<br>更新很快，进度不会不见。</p><button class="y">现在更新</button><button class="n">等一下再说</button></div>';for(const v of['pointerdown','pointerup','touchstart','click','keydown'])e.addEventListener(v,x=>x.stopPropagation());e.querySelector('.y').onclick=()=>{e.remove();GApp.update()};e.querySelector('.n').onclick=()=>{sessionStorage.updN=1;e.remove()};document.body.appendChild(e)};
 /* 固定拿法：要两只手、要看得宽的用横屏，其他直屏。手机 App 会自动转；网页转不了，就提醒一次 */
-{const me=APP.me,L=me&&['sea','gate','ball'].includes(me.k);if(window.GApp){try{GApp.orient&&GApp.orient(L?'l':'p')}catch(e){}}else if(L&&matchMedia('(pointer:coarse)').matches){let k=0;const c=()=>{if(k||innerWidth>innerHeight||document.hidden||!document.getElementById('go')||document.getElementById('go').disabled)return;k=1;try{if(sessionStorage.rotN)return;sessionStorage.rotN=1}catch(e){}APP.toast('<b>📱 把手机转横</b><br>画面更宽，按钮也不挤',5200)};setInterval(c,1500)}}
+{const me=APP.me,L=me&&['party','sea','gate','ball'].includes(me.k);if(window.GApp){try{GApp.orient&&GApp.orient(L?'l':'p')}catch(e){}}else if(L&&matchMedia('(pointer:coarse)').matches){let k=0;const c=()=>{if(k||innerWidth>innerHeight||document.hidden||!document.getElementById('go')||document.getElementById('go').disabled)return;k=1;try{if(sessionStorage.rotN)return;sessionStorage.rotN=1}catch(e){}APP.toast('<b>📱 把手机转横</b><br>画面更宽，按钮也不挤',5200)};setInterval(c,1500)}}
 

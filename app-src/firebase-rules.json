@@ -219,7 +219,7 @@
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid",
         "$game": {
-          ".validate": "$game.matches(/^(a_)?(g3save|gpsave|gstall1|gzombie1|gball1|gidle1|gchess1|ggate1|gtop1|gsea1|gfruit1|ahub)$/) && newData.hasChildren(['d','t'])",
+          ".validate": "$game.matches(/^(a_)?(g3save|gpsave|gstall1|gzombie1|gball1|gidle1|gchess1|ggate1|gtop1|gsea1|gfruit1|gparty1|ahub)$/) && newData.hasChildren(['d','t'])",
           "d": {
             ".validate": "newData.isString() && newData.val().length < 60000"
           },

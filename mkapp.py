@@ -79,6 +79,10 @@ SEAR="""sea:{n:'橘子海大冒险',goal:'开船闯岛，打赢八个大王，�
  ru:[['🔴','地上亮红圈，就是要打你了，快离开'],['🐱','救出来的伙伴可以随时换，每个人的招式不一样'],['⛵','有船以后可以开去十三座岛，也会遇到海盗船和大章鱼'],['🏁','赛车、灌篮、喷果汁、丢骰子，第一次赢会送装备'],['🏠','敲树和石头，回自己的岛盖房子，晚上守住橘子树'],['👑','打赢大王，就能变成他'],['❤️','倒下了会在附近醒来，东西都不会掉']],
  inf:'一波比一波强，每 5 波来一个大王，看你能撑几波。',wild:'一直变身，技能几乎不用等，敌人多一倍，打个痛快。',u:'波'}"""
 SEAT="""sea:{hi:['嗨，我是 <b>Gary</b>！我的橘子船被抢了，人还被冲到一座小岛上。','跟我一起<b>出海</b>，把黄金大橘子抢回来！'],home:[['#go','按这里就<b>继续冒险</b>。'],['#bge','打到的<b>装备</b>在这里换，也可以强化。'],['#bac','各座岛的<b>比赛</b>在这里。'],LVT,MDT,GMT]}"""
+PARR="""party:{n:'互坑大闯关',goal:'跑到终点，或者把金橘子放进篮子。三局加起来分数最高的是冠军。',
+ op:[['🕹️','左边拖','走路，往哪拖往哪跑'],['🟢','按「跳」','跳过空隙。地上的白圈就是落点'],['🟠','按「推」','推开旁边的人。对方倒了会变成「举」，再按一下丢出去'],['🟡','黄色按钮','捡到问号箱才有：加速鞋、泡泡盾、变巨人、香蕉皮、大鹅']],
+ ru:[['🍳','大锅荡开了再过，转棍扫来就跳'],['🚪','几扇门只有两扇是真的，撞撞看，也可以看别人先撞'],['🛝','滑梯会自己往前冲，左右闪开柱子'],['🌊','掉下去没关系，很快就回到附近'],['🥇','第一名 5 分，第二名 3 分，第三名 2 分，最后也有 1 分'],['⭐','每张图第一名拿 3 颗星，跑完就有 1 颗']],u:'分'}"""
+PART="""party:{hi:['嗨，我是 <b>Gary</b>！海上搭了一条超长赛道，大家都来比。','先跑一张图试试，遇到什么我就教什么。'],home:[['#go','按这里就<b>开始大赛</b>，三局定冠军。'],['#wc','左右换角色，每个人<b>跑、跳、力气</b>都不一样。'],['#bmap','也可以自己<b>选一张图</b>练，拿满三颗星。'],LVT,GMT]}"""
 FRUR="""fruit:{n:'果园消消乐',goal:'把三颗一样的水果连成一条线，就能收下。收齐上面写的就过关。',
  op:[['👆','滑一下，或点两颗','把旁边两颗换个位置。也可以点一颗，再点它旁边那颗'],['💡','按「提示」','告诉你能换哪里。不用钱，想按几次都行'],['🔨','按「敲一颗」','再点一颗水果，直接敲掉'],['🔄','按「洗一洗」','所有水果重新排一次']],
  ru:[['🐢','没有时间限制，想多久都可以'],['4️⃣','四颗连起来，会变出有箭头的水果，收下它就清掉一整条'],['💥','连成 L 或 T，会变出星星水果，一炸一大片'],['🌈','五颗连起来，会变出彩虹球，跟谁换就收光谁'],['🧊','在冰上面收水果，冰就化了；箱子要在旁边收'],['🐝','剩下一两个收不到，小蜜蜂会来帮忙']],
@@ -93,14 +97,14 @@ i=s.index("function lvUI(){");j=s.index("\n",i)
 s=s[:i]+"""function lvUI(){const L=lvOf(all().x),T_=ttl(L.l),N=TT.find(t=>t[0]>L.l);show(`<button class="x" aria-label="关掉">✕</button><h2>我的等级</h2><div class="lvh"><b>${L.l}</b><div><strong>${T_[1]} ${T_[2]}</strong><u><i style="width:${L.x/L.n*100}%"></i></u><small>${L.x} / ${L.n}</small></div></div><ul style="margin-top:14px"><li><i>🎁</i><span>升到 ${L.l+1} 级，送 ${pay(L.l+1)} 🍊</span></li>${N?`<li><i>👑</i><span>到 ${N[0]} 级，拿新称号「${N[2]}」</span></li>`:''}</ul>`,()=>{})}"""+s[j:]
 s,_n=_r.subn(r"const TK=\[\['n'.*?\]\],tkV","const TK=[],tkV",s,1);assert _n==1
 s=s.replace('goal:\'撑到天亮','goal:\'一路闯三个地方，撑到天亮',1).replace('撑到天亮就赢。','一路闯到天亮就赢。',1)
-s=rp(s,"'gidle1','gchess1'],need=","'gidle1','gchess1','ggate1','gtop1','gsea1','gfruit1'],need=")
+s=rp(s,"'gidle1','gchess1'],need=","'gidle1','gchess1','ggate1','gtop1','gsea1','gfruit1','gparty1'],need=")
 s=rp(s,'function xp(n,md,rn=1){if(!CX||!(n>0))return;','function xp(n,md,rn=1){if(!CX||!(n>0))return;n=APP.xp(n,rn);')
 s=rp(s,"if(CX.snd)CX.snd()}CX.save();chip()}","if(CX.snd)CX.snd()}CX.save();chip();for(const h of APP.up(b.l,L.l))xSay(h,0,3600)}")
 s=rp(s,"window.HOW={R,open,modes,","window.HOW={TT,pay,R,open,modes,bind(c){CX=c},info(){const L=lvOf(all().x);return{l:L.l,x:L.x,n:L.n,t:ttl(L.l)[2]}},need(l){let n=0;for(let i=1;i<l;i++)n+=need(i);return Math.max(0,n-all().x)},")
 s=rp(s,"GMT=['nav.gms','这些是我其他的游戏，点了就能去。']","GMT=['.aHome','点这里回<b>街上</b>。每个游戏都有自己的故事！']")
 n0=len(s);s=re.sub(r"(\nrun:\{hi:\[.*?\],home:)\[.*?GMT\]\}",r"\1[['.aHome','跑得不错！点这里回<b>街上</b>，还有很多地方可以玩。']]}",s,count=1);assert len(s)<n0
-s=rp(s,"阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'}};","阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'},\n"+TOPR+",\n"+SEAR+",\n"+FRUR+"};")
-s=rp(s,"GMT]}};","GMT]},\n"+TOPT+",\n"+SEAT+",\n"+FRUT+"};")
+s=rp(s,"阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'}};","阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'},\n"+TOPR+",\n"+SEAR+",\n"+FRUR+",\n"+PARR+"};")
+s=rp(s,"GMT]}};","GMT]},\n"+TOPT+",\n"+SEAT+",\n"+PART+",\n"+FRUT+"};")
 s=s.replace('HWT,GMT]','GMT]').replace('LVT,MDT','MDT').replace("MDT=['.hwr .m'","MDT=['.sub2 .m'")
 s=s.replace('六个游戏','所有游戏')
 CDR="""cards:{n:'三选一大乱斗',goal:'三张牌选一张，角色自己打。先打倒对面的大王就赢。',
@@ -119,16 +123,16 @@ W(p,s)
 p=f'{OUT}/gary/acct.js';s=R(p)
 s=rp(s,'橘子，最高第 ${n(s.best)} 层`,triv:!(s.best>2)&&(s.bank||0)<=200&&(s.own||[]).length<4}','橘子，过了 ${n(s.bs||0)} 关`,triv:!(s.bs>0)&&!(s.best>2)&&(s.bank||0)<=200&&(s.own||[]).length<8}')
 s=rp(s,"const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};","const ls=APP.raw;")
-s=rp(s,"const KEYS=['g3save','gpsave','gstall1','gzombie1','gball1','gidle1','gchess1']","const KEYS=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','ahub','gtop1','gsea1','gfruit1']")
-s=rp(s,"async function up(k){","async function up(k){if(k!=='gtop1'&&k!=='gsea1'&&k!=='gfruit1')return up0(k);try{await up0(k);delete FL[k]}catch(e){if(e.net)throw e;FL[k]=1}}\n/* 云端拒绝收的存档：记下来，老实告诉玩家，也绝不清掉手机上的 */const FL={},flN=()=>Object.keys(FL).map(k=>'「'+NM[k]+'」').join('');\nasync function up0(k){")
+s=rp(s,"const KEYS=['g3save','gpsave','gstall1','gzombie1','gball1','gidle1','gchess1']","const KEYS=['gpsave','gstall1','gzombie1','gball1','gidle1','gchess1','ggate1','ahub','gtop1','gsea1','gfruit1','gparty1']")
+s=rp(s,"async function up(k){","async function up(k){if(k!=='gtop1'&&k!=='gsea1'&&k!=='gfruit1'&&k!=='gparty1')return up0(k);try{await up0(k);delete FL[k]}catch(e){if(e.net)throw e;FL[k]=1}}\n/* 云端拒绝收的存档：记下来，老实告诉玩家，也绝不清掉手机上的 */const FL={},flN=()=>Object.keys(FL).map(k=>'「'+NM[k]+'」').join('');\nasync function up0(k){")
 s=rp(s,"say(el?'存好了 ✓':'')","say(el?flN()?flN()+'云端还收不了，进度先留在这台手机。其他都存好了':'存好了 ✓':'')")
 s=rp(s,"const set={};if(!A.bad)for(const k of KEYS)set[k]=null;","if(flN()&&!outS){outS=1;lock(0);return say(flN()+'还没存上云端。再点一次会退出，这份进度会留在这台手机')}const set={};if(!A.bad)for(const k of KEYS)if(!FL[k])set[k]=null;")
 s=rp(s,"async function out(){","let outS=0;async function out(){")
 s=rp(s,"await path('/'+k)","await path('/a_'+k)");s=rp(s,"await path('/'+k+'/t')","await path('/a_'+k+'/t')");s=rp(s,"'/save/'+A.uid+'/'+k+'.json","'/save/'+A.uid+'/a_'+k+'.json")
 s=rp(s,"const l=pack(k),r=c[k];","const l=pack(k),r=c['a_'+k];")
-s=rp(s,"const NM={g3save:'跑酷',","const NM={ahub:'钱包',ggate1:'守城',gtop1:'陀螺',gsea1:'大冒险',gfruit1:'消消乐',")
+s=rp(s,"const NM={g3save:'跑酷',","const NM={ahub:'钱包',ggate1:'守城',gtop1:'陀螺',gsea1:'大冒险',gfruit1:'消消乐',gparty1:'互坑大闯关',")
 s=rp(s,"function info(k,d){const o=J(d)","function info(k,d){const r=info0(k,d);r.t=r.t.replace(/^0 橘子，?/,'')||'玩过';return r}\nfunction info0(k,d){const o=J(d)")
-s=rp(s,"if(k==='gball1')return","if(k==='ahub')return{t:`${n(s.w)} 橘子`,triv:(s.w||0)<=600&&Object.keys(s.gf||{}).length<2};if(k==='ggate1')return{t:`第 ${(+s.lv||0)+1} 关`,triv:!(s.lv>1)};if(k==='gfruit1')return{t:`过了 ${Math.max(0,(+s.lv||1)-1)} 关`,triv:!(s.lv>2)};if(k==='gtop1')return{t:`打赢 ${+s.best||0} 关`,triv:!(s.best>0)};if(k==='gsea1')return{t:`${+s.lv||1} 级，故事 ${+s.q||0}`,triv:!(s.q>0)};\n  if(k==='gball1')return")
+s=rp(s,"if(k==='gball1')return","if(k==='ahub')return{t:`${n(s.w)} 橘子`,triv:(s.w||0)<=600&&Object.keys(s.gf||{}).length<2};if(k==='ggate1')return{t:`第 ${(+s.lv||0)+1} 关`,triv:!(s.lv>1)};if(k==='gparty1')return{t:`比了 ${+s.n||0} 局`,triv:!(s.n>1)};if(k==='gfruit1')return{t:`过了 ${Math.max(0,(+s.lv||1)-1)} 关`,triv:!(s.lv>2)};if(k==='gtop1')return{t:`打赢 ${+s.best||0} 关`,triv:!(s.best>0)};if(k==='gsea1')return{t:`${+s.lv||1} 级，故事 ${+s.q||0}`,triv:!(s.q>0)};\n  if(k==='gball1')return")
 s=rp(s,"else if(!g&&navigator.onLine!==false)open();","")
 # 键盘弹出来以后画面会变矮：登录框改成从上面排，收起说明文字，横着拿时两格并排，正在打的那格一定看得到
 s=rp(s,"s.textContent=`#ga{","s.textContent=`#ga.kb{align-items:start;padding:8px 16px}#ga.kb>div{padding:12px 16px 8px}#ga.kb h1{font-size:19px;margin:0 0 6px}#ga.kb form~*,#ga.kb h1+p{display:none}#ga.kb .gaM:empty{display:none}#ga.kb .gaM{margin:0 0 6px;min-height:0}@media(orientation:landscape) and (max-height:430px){#ga{grid-template-columns:minmax(0,620px)}#ga.kb h1{display:none}#ga form{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#ga .gaM{min-height:0;margin:0 0 6px;grid-column:1/-1}#ga input,#ga .gaB{margin-bottom:6px;padding:11px 12px}}#ga{")
@@ -155,6 +159,6 @@ F=[]
 for d,_,fs in os.walk(OUT):
     for f in fs:F.append(os.path.relpath(os.path.join(d,f),OUT).replace(os.sep,'/'))
 F.sort();core=[f for f in F if '/' not in f or f.startswith('ui/') or f.startswith('av/') or f.startswith('gary/') and f not in('gary/xiaoliu.glb','gary/ballball.glb')]
-s=R('app-src/sw.js').replace('__V__',str(VER)).replace('__CORE__',json.dumps(['./']+[f for f in core if f!='sw.js'])).replace('__REST__',json.dumps([f for f in F if f not in core]+[g+'/' for g in GS+['gary-top','gary-cards','gary-sea','gary-fruit']]))
+s=R('app-src/sw.js').replace('__V__',str(VER)).replace('__CORE__',json.dumps(['./']+[f for f in core if f!='sw.js'])).replace('__REST__',json.dumps([f for f in F if f not in core]+[g+'/' for g in GS+['gary-top','gary-cards','gary-sea','gary-fruit','gary-party']]))
 W(f'{OUT}/sw.js',s)
 print('ok',len(F),'个文件')
