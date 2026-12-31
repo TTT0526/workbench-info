@@ -220,7 +220,7 @@ $('o1').onclick=()=>optUI('玩多久？','',[{k:'map',i:'🗺️',n:'整张地�
 $('o2').onclick=()=>optUI('选难度','越难，带回家的橘子越多，分数也越高。',DIF.map(d=>({k:d.k,i:['😊','😎','🔥','💀'][d.k],n:d.n,d:d.s})),S.op.df,k=>{S.op.df=+k;save();ui()});
 $('o3').onclick=()=>optUI('电脑队友','会帮你守基地，不会抢宝箱。人越多，僵尸也会多一点。',[0,1,2,3].map(n=>({k:n,i:['🚶','👫','👨‍👩‍👦','👨‍👩‍👧‍👦'][n],n:n?n+' 个':'不要',d:n?['','Dave','Dave 和老奶奶','Dave、老奶奶、小猫'][n]+'一起守':'自己一个人守到天亮'})),S.op.bots,k=>{S.op.bots=+k;save();ui()});
 $('bst').onclick=()=>optUI('怎么开火？','都会自动帮你瞄准。',[{k:0,i:'👆',n:'按住才打',d:'按住右下角开火，拖一下可以自己瞄'},{k:1,i:'🤖',n:'自动开火',d:'看到僵尸就打，你只要专心走'}],S.op.af,k=>{S.op.af=+k;save();ui()});
-$('go').onclick=()=>{if(!S.tu2&&!(S.runs>0)&&!S.tut){begin({map:'home',mode:'tut',dif:0});return}APP.sfx('go');begin({map:S.op.mp,mode:S.op.md,dif:S.op.df})};
+$('go').onclick=()=>{if(!S.tu2){/* 玩法换新了：以前玩过的人也先走一次，随时可以跳过 */begin({map:'home',mode:'tut',dif:0});return}APP.sfx('go');begin({map:S.op.mp,mode:S.op.md,dif:S.op.df})};
 /* 永久属性：以前加的都还在 */
 const cost=a=>Math.round(a.c*(1+(S.at[a.k]||0)*.8)/5)*5;
 function upUI(){const e=$('up').firstElementChild;e.querySelector('p').textContent=`你有 ${fm(S.bank)} 橘子。加了就一直有。`;e.querySelector('.rows').innerHTML=ATT.map(a=>{const l=S.at[a.k]||0;return`<div><span>${a.e} <b>${a.n}</b>　${l}/${a.m}<i>${a.d}</i></span>${l>=a.m?'<small>满了</small>':`<button data-k="${a.k}" ${S.bank<cost(a)?'disabled':''}>${cost(a)} 🍊</button>`}</div>`}).join('')}
