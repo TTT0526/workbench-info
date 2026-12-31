@@ -54,3 +54,7 @@ body.fxon #title h1,body.fxon #who,body.fxon #bt,body.fxon .gms{visibility:hidde
 body.fxon #aToast,body.fxon .aToast{display:none!important}
 /* 横着拿：外观页靠左，正在试戴的角色留在右边看得到 */
 @media(max-height:520px){#fxo{place-items:stretch start!important}#fxo>div{width:46%!important;max-height:100%!important;height:100%;border-radius:0 26px 26px 0!important;padding-left:calc(12px + env(safe-area-inset-left))!important}#fxg{grid-template-columns:repeat(3,1fr)!important}#fxo h1{font-size:18px!important;margin:0 0 4px!important}body.fxon #aHome,body.fxon .aHome,body.fxon .aBar{visibility:hidden}}
+
+/* 真人比赛：表情 */
+#emo{position:absolute;right:calc(var(--r) + 2px);top:calc(var(--t) + 62px);pointer-events:auto;display:flex;flex-direction:row-reverse;align-items:center;gap:6px}#emo[hidden]{display:none}#emo>div{display:flex;gap:4px;background:rgba(30,20,60,.72);border-radius:26px;padding:4px 6px}#emo>div[hidden]{display:none}#emo button{width:44px;height:44px;border-radius:50%;border:0;background:none;font-size:27px;line-height:44px;padding:0;pointer-events:auto}#emo .t{background:rgba(255,255,255,.85);border:3px solid #5a2206;line-height:38px;font-size:24px}
+#rn:disabled{filter:grayscale(.5) brightness(.95);opacity:.85}
