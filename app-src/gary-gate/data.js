@@ -58,7 +58,7 @@ export const GETU={orange:0,rabbit:0,panda:0,spear:1,ninja:2,medic:3,penguin:4,d
 export const ULC=[8,12,18,26];
 const b=(n,d,m)=>({n,d,m});
 export const BR={
-orange:[b('人海','一次来 2 个，军粮多 12',{n:2,c:12}),b('老兵','血多六成，攻击多三成',{hp:1.6,at:1.3})],
+orange:[b('人海','一次来 2 个，军粮多 12',{nn:2,c:12}),b('老兵','血多六成，攻击多三成',{hp:1.6,at:1.3})],
 rabbit:[b('连珠箭','射得快四成',{as:.7}),b('鹰眼','射程多 2 格，打飞的更痛',{rg:2,vs:{f:2.6}})],
 panda:[b('刺盾','打他的人自己也痛',{thorn:14}),b('铁墙','血多五成，走得慢一点',{hp:1.5,sp:.85})],
 spear:[b('投矛','矛会丢出去，打 4 格远',{rg:2.2,sh:'spear'}),b('破甲矛','打大个子和盔甲更痛',{vs:{c:2.3,B:2.2,a:1.9},prc:1})],
@@ -177,6 +177,7 @@ LV.forEach((l,i)=>{l.i=i;l.k=LV.slice(0,i).filter(x=>x.r===l.r).length+1});
 /* 每关敌人有多强：让电脑照普通升级程度打，调到大约六成能过 */
 export const PW=LV.map((l,i)=>Math.round(1.45*(1+i*.062)*100)/100);
 export const AT=[];
+/* 血再乘一次（只有太简单的关才用） */export const HM=[];
 export const CM=LV.map((l,i)=>Math.round(Math.min(2.9,[1.6,1.8,1.9,1.9][i]||1.75+i*.04)*({two:.95,boss:.9,esc:1.25,atk:.95}[l.ty]||1)*100)/100);
 export const TYN={def:'守门',two:'两条路',esc:'护送',ref:'接村民',atk:'反攻',boss:'大王'};
 /* 打赢一关第一次送多少橘子 */

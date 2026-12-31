@@ -101,7 +101,7 @@ export function evs(){const B=X.B,L=B.ev;B.ev=[];for(const e of L){const t=e.t,z
  else if(t==='dive'){puff(e.x,.2,z0,26,[0x6a5a3a,0x8a7a4a],4,4,.16);FX.av();toast('他钻进地里了！快走开')}
  else if(t==='dash'){puff(e.x+3,.6,z0,26,[0xe8dcc0,0xffffff],3,2);FX.swing(1);S_.shk=.5}
  else if(t==='storm'){FX.wind();toast('🌪️ 沙尘暴！射手看不远，靠近一点打')}
- else if(t==='gust'){FX.wind();toast(e.d>0?'💨 大风往右吹！把他们吹回去':'💨 大风往左吹！站稳一点');}
+ else if(t==='hurry'){FX.wave();toast('⏳ 打太久了，两边都急了：伤害变大！')}else if(t==='gust'){FX.wind();toast(e.d>0?'💨 大风往右吹！把他们吹回去':'💨 大风往左吹！站稳一点');}
  else if(t==='stomp'){ring(e.x,z0,e.r,0xff5a3a,.45);puff(e.x,.2,z0,40,[0xcbb89a,0xff8a4a],7,4);FX.boom();S_.shk=.7;buz(60)}
  else if(t==='warn'){warnR.push({x:e.x,z:z0,r:e.r,t:0,d:e.T,c:e.c||0,s:e.s,bs:e.bs});if(e.c===1&&e.s===2)toast('❄️ 雪崩！离开红圈')}
  else if(t==='torch'){FX.ok2();puff(e.x,2.2,LZ(NS>1?1:0)-3,20,[0xffb030,0xffe07a],2,4);talk('torch')}
