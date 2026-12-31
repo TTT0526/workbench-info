@@ -2,7 +2,7 @@
 import os,sys,shutil,re,json
 sys.path.insert(0,'app-tools');sys.dont_write_bytecode=True
 import coop,ballnet,runnet,chessnet,stallnet,pics,bigmap,cardsbuild,land,stallscene,zombiescene,zombieguns,zombieboss
-GS=['gary','gary-stall','gary-zombie','gary-ball','gary-chess','gary-gate'];OUT='app';VER=13
+GS=['gary','gary-stall','gary-zombie','gary-ball','gary-chess','gary-gate'];OUT='app';VER=14
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
     os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
@@ -44,9 +44,9 @@ for g in GS:
         s=rp(s,'<script src="../gary/music.js"></script>','<script src="../gary/music.js"></script>\n<script src="../gary/how.js"></script>')
         s=rp(s,'function finish(){const w=B.over>0,o=pay(B)','function finish(){const w=B.over>0,o=pay(B);setTimeout(()=>APP.gate(Math.min(150,(w?45:25)+(B.wv||0)*6)),900);const _x=0')
         s=rp(s,"const _x=0,cp=B.cp","const cp=B.cp")
-        i=s.index('/* ---------- 规则');j=s.index('/* ---------- 图标');s=s[:i]+coop.rules(s[i:j],rp)+s[j:];s=coop.view(s,rp)
+        i=s.index('/* ---------- 规则');j=s.index('/* ---------- 图标');import gatelvl;s=s[:i]+gatelvl.rules(coop.rules(s[i:j],rp),rp)+s[j:];s=gatelvl.view(coop.view(s,rp),rp)
         s=rp(s,"const save=()=>LS.set(SK,JSON.stringify(S));","const save=()=>LS.set(SK,JSON.stringify(S));HOW.bind({S,sk:SK,save,pay(n){S.bank+=n}});")
-    if g=='gary-ball':s=ballnet.view(bigmap.view(s,rp),rp)
+    if g=='gary-ball':s=ballnet.view(bigmap.view(s,rp),rp);s=rp(s,"if(st!=='play'||paused||J.on)return;const r=app","if(st!=='play'||paused)return;/* 换一根手指也接得上，切出去再回来不会卡住 */const r=app")
     if g=='gary':s=runnet.view(s,rp);import wardrobe;s=wardrobe.view(s,rp);import runfeel;s=runfeel.view(s,rp);import runsum;s=runsum.view(s,rp)
     if g=='gary-chess':s=chessnet.view(s,rp);import chessles;s=chessles.view(s,rp)
     if g=='gary-stall':s=stallnet.view(s,rp)
