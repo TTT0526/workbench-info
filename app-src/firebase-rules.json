@@ -702,6 +702,39 @@
      }
     }
    }
+  },
+  "lbx": {
+   "$b": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$uid": {
+     ".write": "auth != null && auth.uid === $uid && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "$b.matches(/^[a-z]{2,10}(_w[0-9]{4})?$/) && newData.hasChildren(['n','s','c','t'])",
+     "n": {
+      ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 10"
+     },
+     "s": {
+      ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000"
+     },
+     "c": {
+      ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,12}(\\.[a-z]{0,10}){0,2}$/)"
+     },
+     "x": {
+      ".validate": "newData.isString() && newData.val().length <= 24"
+     },
+     "l": {
+      ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100"
+     },
+     "t": {
+      ".validate": "newData.val() === now"
+     },
+     "$other": {
+      ".validate": false
+     }
+    }
+   }
   }
  }
 }

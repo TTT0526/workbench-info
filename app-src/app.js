@@ -87,7 +87,7 @@ function reveal(o){const r=Math.max(0,Math.min(4,Math.round(o.r??1))),c=o.c||RVC
  try{rvA=rvA||new(window.AudioContext||webkitAudioContext)();if(rvA.state==='suspended')rvA.resume();if(localStorage.getItem('mute')!=='1'){const t=rvA.currentTime;[523,659,784,1047,1319,1568].slice(0,3+r).forEach((f,i)=>{const q=rvA.createOscillator(),g=rvA.createGain();q.type='triangle';q.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.13,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.5);q.connect(g).connect(rvA.destination);q.start(t+i*.09);q.stop(t+i*.09+.55)})}}catch(_){}
  try{navigator.vibrate&&navigator.vibrate(r>=3?[30,40,60]:30)}catch(_){}}
 window.APP={reveal,did,tasks,take,snd,ldH,NAT,PAY,raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearchParams(location.search).has('new'),
- prog,claim,up(a,b){if(b>=SHOP&&a<SHOP){dot();return['<b>🛍️ 商店开门了！</b>回岛上看看，有见面礼']}return[]},
+ prog,claim,up(){return[]},
  gate(w){if(!window.HOW)return;HOW.xp(w)}};
 
 /* ---------- 图标：把文字里的表情符号换成自己做的 3D 图标 ---------- */
