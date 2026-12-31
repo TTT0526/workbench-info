@@ -9,15 +9,15 @@ export const mul32=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Ma
    L 是这一段的「笔」：go 往前铺路，put 在现在的位置放东西，at 往前几米放。n 名字，t 一句提示，lv 第几级开始出现，w 出现的机会 */
 export const SEC={
  go:{n:'直直冲',t:'手指左右拖，车就跟着走',lv:0,w:.7,f(L,k){L.go(20*k);L.put('or',0,0,5);L.go(26*k);L.put('berry',-2.9);L.put('or',2.6,-3,4);L.go(26*k);L.put('berry',2.9);L.put('or',-2.6,-3,4);L.go(24*k);L.put('berry',0);L.go(20*k);L.put('flag',3);L.go(10)}},
- hookL:{n:'左勾拳',t:'贴着里面的光带转弯，甩开大球',lv:0,w:1.5,f(L,k){L.go(14*k);L.curve(74*k,1.75,1);L.go(12*k);L.put('or',0,-6,5)}},
- hookR:{n:'右勾拳',t:'贴着里面的光带转弯，甩开大球',lv:0,w:1.5,f(L,k){L.go(14*k);L.curve(74*k,-1.75,1);L.go(12*k);L.put('or',0,-6,5)}},
+ hookL:{n:'左勾拳',t:'贴着里面的光带转弯，甩开大球',lv:0,w:1.5,f(L,k){L.go(14*k);L.curve(80*k,1.75,1);L.go(12*k);L.put('or',0,-6,5)}},
+ hookR:{n:'右勾拳',t:'贴着里面的光带转弯，甩开大球',lv:0,w:1.5,f(L,k){L.go(14*k);L.curve(80*k,-1.75,1);L.go(12*k);L.put('or',0,-6,5)}},
  ess:{n:'扭扭蛇',t:'左、右、左，贴着里面走',lv:1,w:1.2,f(L,k){L.go(8);L.curve(46*k,.95,1);L.curve(54*k,-1.2,1);L.curve(50*k,1.0,1);L.go(8)}},
  fly:{n:'断崖飞跃',t:'冲上去，飞过去！',lv:0,w:1.3,f(L,k){L.go(14*k);L.put('boost',0,2);L.go(12*k);L.jump(34*k,4.2,-7);L.put('or',0,-12*k,6,'air');L.go(14);L.put('star',0,-2);L.go(34*k);L.put('wall',-2.6,0,2.1);L.go(26*k)}},
  twin:{n:'连环三跳',t:'一跳、两跳、三跳',lv:2,w:.9,f(L,k){L.go(16*k);for(let i=0;i<3;i++){L.jump(17*k,2.2,i<2?1.5:-6);L.put('or',[0,-2.4,2.4][i],-6*k,4,'air');L.go(20*k)}L.go(10)}},
  zig:{n:'闪电墙',t:'左边、右边、左边、右边',lv:0,w:1.2,f(L,k){L.go(20*k);for(let i=0;i<4;i++){const d=i%2?1:-1;L.put('wall',d*2.05,0,2.6);L.put('or',-d*2.9,-2,3);L.go(31*k)}L.go(4)}},
  beam:{n:'独木桥',t:'路变窄了，稳住',lv:1,w:1,f(L,k){L.go(8);L.wide(16,1.75);const s0=L.s;L.go(26*k,{turn:.35});L.put('or',0,-20,6);L.go(26*k,{turn:-.35});L.put('flag',0,-6);L.go(14*k);L.mark('beam',s0,L.s);L.wide(16,4.6);L.put('boost',0,-2);L.go(8)}},
  cave:{n:'山洞三选一',t:'看灯：绿色的洞才走得通',lv:1,w:1,f(L,k){L.go(26*k);L.put('door',[-3.05,0,3.05][1],0,1);L.tun(42*k);L.put('or',0,-34*k,5);L.go(10*k);L.put('door',-3.05,0,1);L.tun(42*k);L.put('or',-3,-34*k,5);L.go(10*k);L.put('door',3.05,0,1);L.tun(30*k);L.put('or',3,-24*k,4);L.go(12)}},
- spin:{n:'螺旋滑梯',t:'一直往里面贴，越转越快',lv:1,w:.9,f(L,k){L.go(10);L.curve(236,3*PI,1,-26);L.put('or',-2.8,-200,8,'in');L.put('or',-2.8,-120,8,'in');L.put('or',-2.8,-50,6,'in');L.go(16)}},
+ spin:{n:'螺旋滑梯',t:'一直往里面贴，越转越快',lv:1,w:.9,f(L,k){L.go(10);L.curve(270,2.5*PI,1,-26);L.put('or',-2.8,-225,8,'in');L.put('or',-2.8,-140,8,'in');L.put('or',-2.8,-60,6,'in');L.go(16)}},
  mill:{n:'风车门',t:'从门洞钻过去',lv:1,w:1.1,f(L,k){L.go(26*k);for(const x of[-2.8,2.8,0]){L.put('mill',x);L.put('or',x,-5,4);L.go(36*k)}L.go(2)}},
  roll:{n:'过山车',t:'翻过坡顶，马上往左',lv:1,w:1.1,f(L,k){L.go(8);L.hill(34*k,6);L.put('or',0,-20*k,5);L.put('berry',2.4,-3);L.put('berry',0,-3);L.go(5*k);L.hill(34*k,6);L.put('berry',-2.4,-3);L.put('berry',0,-3);L.put('or',2.8,-9,4);L.go(5*k);L.hill(34*k,6);L.put('berry',2.4,-3);L.put('berry',0,-3);L.go(14*k)}},
  cars:{n:'逆向车流',t:'红车冲过来了，闪开',lv:1,w:1.1,f(L,k){L.go(34*k);for(const x of[-3,3,0,-3,3]){L.put('car',x);L.put('or',x>0?-2.6:x<0?2.6:-3,0,3);L.go(27*k)}L.go(6)}},
@@ -25,7 +25,7 @@ export const SEC={
  half:{n:'半边桥',t:'一半的路塌了，跟着箭头走',lv:2,w:1,f(L,k){L.go(24*k);L.pit(1,34*k);L.go(20*k);L.pit(-1,34*k);L.put('flag',3,-10);L.go(14*k)}},
  hole:{n:'一杆进洞',t:'别掉进洞里！让球掉进去',lv:0,w:1.1,f(L,k){L.go(24*k);L.put('hole',0);L.put('or',-3,-2,3);L.go(28*k);L.put('hole',-2.6);L.put('hole',2.6);L.go(28*k);L.put('hole',0);L.put('or',3,-2,3);L.go(12*k)}},
  nitro:{n:'风火轮大道',t:'踩满光带，一路狂飙',lv:2,w:.9,f(L,k){L.go(10);for(const x of[-3,0,3,0]){L.put('boost',x);L.put('or',x,4,3);L.go(20*k);}L.go(20*k);L.put('berry',-2.9);L.put('berry',2.9);L.go(22*k)}},
- snail:{n:'大回转',t:'转个大圈回来，贴紧里面',lv:3,w:.8,f(L,k){L.go(10);L.curve(96*k,2.6,1);L.go(16*k);L.put('wall',2.4,0,2.3);L.go(14*k);L.curve(96*k,-2.6,1);L.go(10)}}
+ snail:{n:'大回转',t:'转个大圈回来，贴紧里面',lv:3,w:.8,f(L,k){L.go(10);L.curve(110*k,2.5,1);L.go(16*k);L.put('wall',2.4,0,2.3);L.go(14*k);L.curve(110*k,-2.5,1);L.go(10)}}
 };
 /* 开场固定顺序：先认识拖动、转弯、飞跃、沙坑，之后才随机 */
 const OPEN=['go','hookL','zig','fly','sand','hookR','hole'];
@@ -34,13 +34,13 @@ export const TH=['green','canyon','snow','neon'];const THL=1300;
 
 export class Track{
  constructor(seed=1){this.rn=mul32(seed);this.P=[];this.O=[];this.S=[];this.s=0;this.h=0;this.y=0;this.X=0;this.Z=0;this.w=4.6;this.ref=0;this.i=0;this.bag=[];this.last='';this.k=1;this.oid=0;this.vg=7;this.th=0;this.thAt=THL;this.push(0,0,0);this.go(46)}
- push(kp,sl,gp){const f=this;f.P.push({x:f.X,y:f.y,z:f.Z,h:f.h,sl,k:kp,b:cl(kp*7.5,-.34,.34),w:f.w,vg:f.vg,g:gp?1:0,tn:f.tn?1:0,pit:f.pi||0,th:f.th})}
+ push(kp,sl,gp){const f=this;f.P.push({x:f.X,y:f.y,z:f.Z,h:f.h,sl,k:kp,b:cl(kp*9.5,-.34,.34),w:f.w,vg:f.vg,g:gp?1:0,tn:f.tn?1:0,pit:f.pi||0,th:f.th})}
  /* 往前铺 len 米：turn 一共转多少（左为正），dy 一共升多少。头尾都是平顺的 */
- go(len,{turn=0,dy=0,gap=0,end=null}={}){const n=Math.max(1,Math.round(len/DS)),s0=this.s;for(let i=0;i<n;i++){const u=(i+.5)/n,b=2*Math.sin(PI*u)**2,kp=turn/(n*DS)*b,sl=end!=null?end*sm(u):dy/(n*DS)*b;this.h+=kp*DS;const c=Math.cos(Math.atan(sl));this.X+=-Math.sin(this.h)*DS*c;this.Z+=-Math.cos(this.h)*DS*c;this.y+=sl*DS;this.s+=DS;this.push(kp,Math.atan(sl),gap)}return s0}
+ go(len,{turn=0,dy=0,gap=0,end=null,flat=0}={}){const n=Math.max(1,Math.round(len/DS)),s0=this.s;for(let i=0;i<n;i++){const u=(i+.5)/n,b=2*Math.sin(PI*u)**2,E=.2,kp=turn/(n*DS)*(flat?sm(Math.min(1,Math.min(u,1-u)/E))/(1-E):b),sl=end!=null?end*sm(u):dy/(n*DS)*b;this.h+=kp*DS;const c=Math.cos(Math.atan(sl));this.X+=-Math.sin(this.h)*DS*c;this.Z+=-Math.cos(this.h)*DS*c;this.y+=sl*DS;this.s+=DS;this.push(kp,Math.atan(sl),gap)}return s0}
  wide(len,w){const n=Math.max(2,Math.round(len/DS)),w0=this.w,v0=this.vg,v1=w<3?0:7;for(let i=0;i<n;i++){this.w=w0+(w-w0)*sm((i+1)/n);this.vg=v0+(v1-v0)*sm((i+1)/n);this.go(DS)}}
  vgTo(v,len=10){const n=Math.round(len/DS),v0=this.vg;for(let i=0;i<n;i++){this.vg=v0+(v-v0)*(i+1)/n;this.go(DS)}}
  /* 弯道：里面有一条光带，贴着走就是完美转弯 */
- curve(len,a,line,dy=0){if(dy)this.vgTo(0,8);const s0=this.go(len,{turn:a,dy});if(line)this.O.push({id:++this.oid,t:'line',s:s0+len*.16,e:s0+len*.86,d:a>0?-1:1,x:(a>0?-1:1)*2.9});if(dy)this.vgTo(7,10)}
+ curve(len,a,line,dy=0){if(dy)this.vgTo(0,8);const s0=this.go(len,{turn:a,dy,flat:1});if(line)this.O.push({id:++this.oid,t:'line',s:s0+len*.16,e:s0+len*.86,d:a>0?-1:1,x:(a>0?-1:1)*2.9});if(dy)this.vgTo(7,10)}
  hill(len,h){const n=Math.round(len/DS/2);const s0=this.s;for(let i=0;i<n*2;i++){const u=(i+.5)/(n*2),sl=h*PI/(n*2*DS)*Math.sin(PI*2*u);const c=Math.cos(Math.atan(sl));this.X+=-Math.sin(this.h)*DS*c;this.Z+=-Math.cos(this.h)*DS*c;this.y+=sl*DS;this.s+=DS;this.push(0,Math.atan(sl),0)}return s0}
  /* 断崖：上坡起跳，飞 g 米，落在比起跳点低（或高）的地方 */
  jump(g,up,dy){const s0=this.go(14,{end:up/9});this.vg=0;const a=this.s;this.go(g,{gap:1});const n=Math.round(g/DS),i1=this.P.length-1,y0=this.P[i1-n].y;for(let i=1;i<=n;i++){this.P[i1-n+i].y=y0+dy*sm(i/n);this.P[i1-n+i].sl=0}this.y=y0+dy;this.O.push({id:++this.oid,t:'jump',s:a,e:this.s,h:g*.11+1.2});this.vg=4;this.go(6);this.vg=7;return s0}
