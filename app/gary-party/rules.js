@@ -1,8 +1,8 @@
 /* ---------- 互坑大闯关：规则和物理。不碰画面，电脑自己就能跑很多局来调 ----------
    往前是 s（画面里的 -z），x 是左右，y 是高，单位是米。赛道由一段段机关拼成，见 maps.js */
-import {buildMap,MAPS} from './maps.js';
-export {MAPS};
-export const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),H=Math.hypot,G=23,RUN=6.8,JV=8.8,BR=1.15,PIV=8.4,PL=7.1;
+import {buildMap,MAPS,STG} from './maps.js';
+export {MAPS,STG};
+export const DEAD=1.6,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),H=Math.hypot,G=23,RUN=6.8,JV=8.8,BR=1.15,PIV=8.4,PL=7.1,WALL=1.15;
 const PI=Math.PI,wr=a=>Math.atan2(Math.sin(a),Math.cos(a));
 /* 每个角色：速度 sp、力气 pw、跳 jp，和一个小特长 */
 export const WHO={gary:{n:'Gary',sp:1,pw:1,jp:1,d:'样样都行，推大橘子最有力'},dave:{n:'Dave',sp:.985,pw:1.18,jp:.99,d:'力气最大，把人推得最远'},granny:{n:'老奶奶',sp:.97,pw:1.05,jp:1,d:'站得最稳，跌倒很快爬起来'},cat:{n:'小猫',sp:1.035,pw:.85,jp:1.03,d:'跑得最快，但是一推就飞'},penguin:{n:'企鹅',sp:.99,pw:.95,jp:1,d:'冰上不打滑，滑梯最快'},ballball:{n:'球球',sp:1,pw:.88,jp:1.09,d:'跳得最高，容易跳上捷径'},xiaoliu:{n:'小六',sp:1.01,pw:.95,jp:1.02,d:'捡道具的运气最好'}};
@@ -16,11 +16,11 @@ export const barA=(W,b)=>W.t*b.v+(b.p||0);
 export const punK=(W,q)=>{const u=((W.t+q.p)%q.T)/q.T,k=u<.62?0:u<.7?(u-.62)/.08:u<.8?1:1-(u-.8)/.2;return[k,u>.42&&u<.62]};
 export const geyK=(W,q)=>{const u=((W.t+q.p)%q.T)/q.T;return[u>.86?1:0,u>.6&&u<=.86]};
 export const windK=(W,q)=>{const u=Math.sin(W.t*.9+q.p);return u>.15?q.d*Math.min(1,(u-.15)*2.2):0};
-export function mkW(map,ks,me=0,o={}){const M=buildMap(map);return{M,t:0,ev:[],drop:0,bcd:0,balls:[],bt:M.rolls.map(r=>r.T*.4),gold:M.gold?{x:M.fin.x,s:M.fin.s,y:M.fin.y0+.9,vx:0,vs:0,vy:0,by:null,cd:0}:null,win:null,end:0,rank:[],lvl:o.lvl||0,bn:[],gs:[],or:M.or.map(()=>1),bx:M.box.map(()=>0),P:ks.map((k,i)=>({k,i,me:i===me,x:[-3.3,-1.1,1.1,3.3][i],s:1+(i%2)*.4,y:0,vx:0,vs:0,vy:0,a:0,ix:0,is:0,jp:0,act:0,use:0,st:0,inv:0,cd:0,lun:0,hold:null,held:null,hT:0,dead:0,cp:0,tum:0,spin:0,best:0,hits:0,kos:0,falls:0,last:null,lT:0,or:0,it:'',big:0,fast:0,bub:0,gr:1,on:null,done:0,th:0,sk:.55+Math.random()*.4,db:{},co:0}))}}
+export function mkW(map,ks,me=0,o={}){const M=buildMap(map,o.stg||0);return{M,dr:[],rt:M.rain.map(()=>1.5),t:0,ev:[],drop:0,bcd:0,balls:[],bt:M.rolls.map(r=>r.T*.4),gold:M.gold?{x:M.fin.x,s:M.fin.s,y:M.fin.y0+.9,vx:0,vs:0,vy:0,by:null,cd:0}:null,win:null,end:0,rank:[],lvl:o.lvl||0,bn:[],gs:[],or:M.or.map(()=>1),bx:M.box.map(()=>0),P:ks.map((k,i)=>({k,i,me:i===me,x:[-3.3,-1.1,1.1,3.3][i],s:1+(i%2)*.4,y:0,vx:0,vs:0,vy:0,a:0,ix:0,is:0,jp:0,act:0,use:0,st:0,inv:0,cd:0,lun:0,hold:null,held:null,hT:0,dead:0,cp:0,tum:0,spin:0,best:0,hits:0,kos:0,falls:0,last:null,lT:0,or:0,it:'',big:0,fast:0,bub:0,gr:1,on:null,done:0,th:0,sk:.55+Math.random()*.4,db:{},co:0}))}}
 const E=(W,k,o)=>W.ev.push({k,...o});
 const drop=p=>{if(p.held){p.held.hold=null;p.held=null}if(p.hold){const h=p.hold;p.hold=null;h.held=null;h.st=.4;h.vy=3}};
 /* 被打飞。泡泡会挡一次；变巨人时谁都推不动 */
-export function launch(W,q,vx,vs,vy,by,st=.9){if(q.dead>0||q.inv>0||q.done||q.fly>0)return 0;if(q.big>0){return 0}if(q.bub>0){q.bub=0;q.inv=.8;E(W,'pop',{q});return 0}drop(q);const w=WHO[q.k];q.vx=vx/Math.sqrt(w.pw);q.vs=vs/Math.sqrt(w.pw);q.vy=vy;q.st=st*(q.k==='granny'?.6:1);q.tum=q.st;q.gr=0;q.on=null;q.spin=(Math.random()<.5?-1:1)*(6+H(vx,vs)*.7);if(by&&by!==q){q.last=by;q.lT=W.t;by.hits++}const g=W.gold;if(g&&g.by===q){g.by=null;g.cd=.55;g.vx=vx*.4+(Math.random()-.5)*4;g.vs=vs*.4;g.vy=7;E(W,'dropG',{q,by})}return 1}
+export function launch(W,q,vx,vs,vy,by,st=.9){if(q.dead>0||q.inv>0||q.done||q.fly>0)return 0;if(q.big>0){return 0}if(q.bub>0){q.bub=0;q.inv=.8;E(W,'pop',{q});return 0}drop(q);q.dv=0;q.lun=0;const w=WHO[q.k];q.vx=vx/Math.sqrt(w.pw);q.vs=vs/Math.sqrt(w.pw);q.vy=vy;q.st=st*(q.k==='granny'?.6:1);q.tum=q.st;q.gr=0;q.on=null;q.spin=(Math.random()<.5?-1:1)*(6+H(vx,vs)*.7);if(by&&by!==q){q.last=by;q.lT=W.t;by.hits++}const g=W.gold;if(g&&g.by===q){g.by=null;g.cd=.55;g.vx=vx*.4+(Math.random()-.5)*4;g.vs=vs*.4;g.vy=7;E(W,'dropG',{q,by})}return 1}
 const near=(W,p)=>{let b=null,d0=1.95;for(const q of W.P){if(q===p||q.dead>0||q.held||q.done)continue;const d=H(q.x-p.x,q.s-p.s);if(d<d0&&Math.abs(q.y-p.y)<1.2){d0=d;b=q}}return b};
 export function can(W,p){if(p.hold)return'throw';const q=near(W,p);return q&&q.st>.12&&q.gr&&H(q.x-p.x,q.s-p.s)<1.75?'lift':'push'}
 function act(W,p){if(p.held){p.held.hT-=.5;E(W,'wig',{p});return}if(p.st>0||p.dead>0)return;
@@ -31,28 +31,31 @@ function act(W,p){if(p.held){p.held.hT-=.5;E(W,'wig',{p});return}if(p.st>0||p.de
 /* ---------- 道具：两样帮自己，三样坑别人 ---------- */
 export const ITEM={fast:['加速鞋','zw_shoe'],bub:['泡泡盾','shield'],big:['变巨人','up'],peel:['香蕉皮','fr_banana'],goose:['大鹅','zw_gse']};
 function useIt(W,p){const k=p.it;if(!k||p.dead>0||p.st>0||p.held)return;p.it='';E(W,'use',{p,i:k});if(k==='fast')p.fast=3.2;else if(k==='bub')p.bub=14;else if(k==='big'){p.big=5.5;drop(p)}else if(k==='peel')W.bn.push({x:p.x-Math.sin(p.a)*1.3,s:p.s-Math.cos(p.a)*1.3,y:hAt(W,p.x,p.s,p.y+1),by:p,t:0});else{let t=null;for(const q of W.P)if(q!==p&&!q.done&&q.s>p.s-2&&(!t||q.s<t.s))t=q;t=t||W.P.find(q=>q!==p&&!q.done);if(t)W.gs.push({x:p.x,s:p.s,y:p.y+1.2,by:p,q:t,t:0,a:p.a})}}
-function die(W,p){p.dead=1.15;p.falls++;p.best=Math.max(p.best,p.s);const by=p.last&&W.t-p.lT<4.5?p.last:null;if(by)by.kos++;if(W.gold&&W.gold.by===p)gReset(W);drop(p);p.last=null;p.big=p.fast=0;p.fly=0;E(W,'splash',{p,by})}
+function die(W,p){p.dv=0;p.dead=DEAD;p.falls++;p.best=Math.max(p.best,p.s);const by=p.last&&W.t-p.lT<4.5?p.last:null;if(by)by.kos++;if(W.gold&&W.gold.by===p)gReset(W);drop(p);p.last=null;p.big=p.fast=0;p.fly=0;E(W,'splash',{p,by})}
 function stepP(W,p,dt){const w=WHO[p.k],M=W.M;p.cd-=dt;p.inv-=dt;p.big-=dt;p.fast-=dt;p.bub-=dt;p.co-=dt;
  if(p.done){p.vx*=.86;p.vs*=.86;p.vy-=G*dt;p.y=Math.max(hAt(W,p.x,p.s,p.y+1),p.y+p.vy*dt);if(p.y<=W.h_)p.vy=0;return}
  if(p.dead>0){p.dead-=dt;if(p.dead<=0){const c=M.cps[p.cp];p.x=c.x+(p.i-1.5)*1.1*(c.w||1);p.s=c.s;p.y=hAt(W,p.x,c.s)+6;if(W.h_<-50){p.x=c.x;p.y=c.y+6}p.vx=p.vs=0;p.vy=-2;p.st=0;p.tum=0;p.inv=2;p.gr=0;p.a=0;E(W,'back',{p})}return}
  if(p.held){const o=p.held;p.x=o.x;p.s=o.s;p.y=o.y+1.62;p.a=o.a+1.57;p.vx=p.vs=p.vy=0;o.hT-=dt;if(p.jp||p.act){p.jp=p.act=0;o.hT-=.45;E(W,'wig',{p})}if(o.hT<=0){o.hold=null;p.held=null;launch(W,o,-Math.sin(o.a)*4,-Math.cos(o.a)*4,3,null,.4);p.vy=5;p.s+=.6;p.inv=1;E(W,'free',{p,o})}return}
  if(p.act){p.act=0;act(W,p)}if(p.use){p.use=0;useIt(W,p)}
  /* 大炮：钻进去，飞到下一座岛 */if(p.fly>0){p.fly-=dt;p.vy-=G*dt;p.x+=p.vx*dt;p.s+=p.vs*dt;p.y+=p.vy*dt;p.gr=0;if(p.fly<=0)p.inv=.5;return}
- const on=p.gr?p.on:null,ice=on&&on.ice&&p.k!=='penguin',sl=on&&on.sl;let m=Math.min(1,H(p.ix,p.is));
+ const on=p.gr?p.on:null,ice=on&&on.ice&&p.k!=='penguin',sl=on&&on.sl;let m=Math.min(1,H(p.ix,p.is));p.md=0;if(p.gr&&p.big<=0)for(const q of M.mud)if(Math.abs(p.x-q.x)<q.w/2&&Math.abs(p.s-q.s)<q.d/2&&Math.abs(p.y-q.y)<.6){p.md=1;break}p.air=p.gr?0:(p.air||0)+dt;
  const gs=on&&!on.r&&on.y0!==on.y1?(on.y1-on.y0)/(on.s1-on.s0):0;
  if(p.st>0){p.st-=dt;p.tum=p.st;if(p.gr){const f=Math.exp(-dt*(sl?.4:Math.abs(gs)>.1?.7:ice?1:3));p.vx*=f;p.vs*=f;p.vs-=gs*G*.62*dt}if(p.st<=0){if(!p.gr)p.st=.05;else p.inv=Math.max(p.inv,p.me?1.7:1)}}
  else if(p.lun>0)p.lun-=dt;
  else if(sl){/* 滑梯：一直往前冲，只管左右闪 */const top=(p.k==='penguin'?14.2:12.8)*(p.fast>0?1.15:1)*(p.rb||1);p.vs+=(top-p.vs)*(1-Math.exp(-dt*1.7));p.vx+=(p.ix*7.6-p.vx)*(1-Math.exp(-dt*5));p.a+=wr(Math.atan2(p.vx,p.vs)-p.a)*Math.min(1,dt*10);if(p.jp){p.vy=JV*.82*w.jp;p.gr=0;p.on=null;E(W,'jump',{p})}p.jp=0}
- else{const sp=RUN*w.sp*(p.rb||1)*(p.big>0?1.05:1)*(p.fast>0?1.42:1)*(W.gold&&W.gold.by===p?.76:p.hold?.66:1)*(gs>.1?.9:1),k=1-Math.exp(-dt*(p.gr?ice?2.1:m>.1?11:15:3.4)),l=m>.05?m/H(p.ix,p.is):0;p.vx+=(p.ix*l*sp-p.vx)*k;p.vs+=(p.is*l*sp-p.vs)*k;/* 弹床会把人好好送过去，除非自己往回拉 */p.pb=(p.pb||0)-dt;if(p.pb>0&&!p.gr&&p.is>-.3)p.vs=Math.max(p.vs,p.pv);if(m>.12)p.a+=wr(Math.atan2(p.ix,p.is)-p.a)*Math.min(1,dt*13);
-  if(p.gr)p.coy=.1;else p.coy-=dt;p.jb=p.jp?.13:(p.jb||0)-dt;/* 晚一点点按、早一点点按，都算跳到 */if(p.jb>0&&(p.gr||p.coy>0)){p.vy=JV*w.jp;p.gr=0;p.on=null;p.coy=p.jb=0;E(W,'jump',{p})}p.jp=0}
+ else{const sp=RUN*w.sp*(p.rb||1)*(p.big>0?1.05:1)*(p.fast>0?1.42:1)*(W.gold&&W.gold.by===p?.76:p.hold?.66:1)*(gs>.1?.9:1)*(p.md?.5:1),k=p.dv?0:1-Math.exp(-dt*(p.gr?ice?2.1:m>.1?11:15:3.4)),l=m>.05?m/H(p.ix,p.is):0;p.vx+=(p.ix*l*sp-p.vx)*k;p.vs+=(p.is*l*sp-p.vs)*k;/* 弹床会把人好好送过去，除非自己往回拉 */p.pb=(p.pb||0)-dt;if(p.pb>0&&!p.gr&&p.is>-.3)p.vs=Math.max(p.vs,p.pv);if(m>.12)p.a+=wr(Math.atan2(p.ix,p.is)-p.a)*Math.min(1,dt*13);
+  if(p.gr)p.coy=.1;else p.coy-=dt;p.jb=p.jp?.13:(p.jb||0)-dt;/* 晚一点点按、早一点点按，都算跳到 */if(p.jb>0&&(p.gr||p.coy>0)){p.vy=JV*w.jp*(p.md?.78:1);p.gr=0;p.on=null;p.coy=p.jb=0;E(W,'jump',{p})}
+  /* 飞扑：空中再按一次跳，往前扑出去一截，扑到人等于推一下 */else if(p.jp&&!p.gr&&!p.dv&&p.air>.15&&!(p.pb>0)&&!p.hold&&!(W.gold&&W.gold.by===p)&&p.y-hAt(W,p.x,p.s,p.y)>.75){const v=Math.max(H(p.vx,p.vs)+1.3,8.5);p.dv=1;p.lun=.3;p.hitS=0;p.vx=Math.sin(p.a)*v;p.vs=Math.cos(p.a)*v;p.vy=Math.max(p.vy,1.6);p.jb=0;E(W,'dive',{p})}p.jp=0}
  for(const q of M.wind)if(p.s>q.s0&&p.s<q.s1&&p.big<=0){const k=windK(W,q);p.vx+=k*(p.gr?17:9)*dt}
- let cx=0,cs=0;if(on){if(on.belt){cx+=on.belt[0];cs+=on.belt[1]}if(on.mv&&on.mv.ax!=='y'){const v=on.mv.a*on.mv.w*Math.cos(W.t*on.mv.w+on.mv.p);on.mv.ax==='x'?cx+=v:cs+=v}}
- p.vy-=G*dt;let nx=p.x+(p.vx+cx)*dt,ns=p.s+(p.vs+cs)*dt;const n=hAt(W,nx,ns);/* 前面是比自己高的墙 */if(n>p.y+.65){let a=hAt(W,nx,ns,p.y);if(!(a>-99&&n>p.y+1.9)){const a=hAt(W,nx,p.s),b=hAt(W,p.x,ns);if(!(a>p.y+.65))ns=p.s;else if(!(b>p.y+.65))nx=p.x;else{nx=p.x;ns=p.s}p.vs*=.5}}
+ let cx=0,cs=0;if(on){if(on.belt){cx+=on.belt[0];cs+=on.belt[1]}if(on.spin){cx-=on.spin*(p.s-on.s);cs+=on.spin*(p.x-on.x)}if(on.mv&&on.mv.ax!=='y'){const v=on.mv.a*on.mv.w*Math.cos(W.t*on.mv.w+on.mv.p);on.mv.ax==='x'?cx+=v:cs+=v}}
+ p.vy-=G*dt;let nx=p.x+(p.vx+cx)*dt,ns=p.s+(p.vs+cs)*dt;/* 两边的护墙：比人矮一点，走路、滚过去都会被挡住；只有飞得够高才出得去 */for(const w of M.walls){if(ns<w.s0||ns>w.s1)continue;const wy=w.y0+(w.y1-w.y0)*(ns-w.s0)/(w.s1-w.s0),e=w.x+w.d*.34;if(p.y<wy+WALL&&p.y>wy-1.2&&(p.x-e)*w.d>=-.06&&(nx-e)*w.d<0){nx=e;if(p.st>0){p.vx*=-.45;E(W,'wall',{p})}else p.vx*=.2}}const n=hAt(W,nx,ns);/* 前面是比自己高的墙 */if(n>p.y+.65){let a=hAt(W,nx,ns,p.y);if(!(a>-99&&n>p.y+1.9)){const a=hAt(W,nx,p.s),b=hAt(W,p.x,ns);if(!(a>p.y+.65))ns=p.s;else if(!(b>p.y+.65))nx=p.x;else{nx=p.x;ns=p.s}p.vs*=.5}}
  /* 猜门 */for(const D of M.doors)if(p.s<D.s-.3&&ns>=D.s-.3&&p.y<D.y+3){const i=cl(Math.floor((nx-D.x+D.w/2)/D.w*D.n),0,D.n-1);if(!D.open[i]){if(D.real[i]){D.open[i]=1;p.vs*=.55;E(W,'door',{p,D,i})}else{ns=p.s-.1;if(!D.bad[i]){D.bad[i]=1}E(W,'bonk',{p,D,i});p.vs=-6.5;p.vy=4.5;p.gr=0;p.on=null;if(p.big<=0){p.st=.35;p.spin=-7}p.db[D.s+'.'+i]=1}}}
  /* 柱子 */for(const o of M.posts){const dx=nx-o.x,ds=ns-o.s,d=H(dx,ds)||.01,R=o.r+.38;if(d<R&&p.y<o.y+o.h&&p.y>o.y-1){nx=o.x+dx/d*R;ns=o.s+ds/d*R;if(p.vs>9&&p.st<=0&&p.big<=0&&p.inv<=0&&-ds/d>.5){p.vs*=-.25;p.vx+=dx/d*4;p.vy=4;p.st=.45;p.spin=9;p.gr=0;p.on=null;E(W,'post',{p,o})}}}
+ /* 弹弹蘑菇 */for(const o of M.bmp){const dx=nx-o.x,ds=ns-o.s,d=H(dx,ds)||.01,R=o.r+.4;if(d<R&&p.y<o.y+1.5&&p.y>o.y-1){nx=o.x+dx/d*R;ns=o.s+ds/d*R;if(p.big<=0){p.vx=dx/d*8.2;p.vs=ds/d*8.2;p.vy=4;p.gr=0;p.on=null;p.lun=0;p.dv=0}E(W,'bmp',{p,o})}}
  p.x=nx;p.s=ns;const y0=p.y;p.y+=p.vy*dt;const f=fAt(W,p.x,p.s,y0+.05+(p.gr?.25:0)),h=W.h_,climb=Math.max(0,gs*p.vs);
- if(f&&(p.y<=h&&p.vy<=climb+.6||p.gr&&p.y-h<(f.sl||gs<0?.6:.38)&&p.vy<=0)){if(!p.gr){const v=-p.vy;E(W,'land',{p,v});if(p.st>0&&v>5){p.vy=v*.34;p.y=h;p.gr=0}else{p.y=h;p.vy=0;p.gr=1}}else{p.y=h;p.vy=0}p.on=f;if(f.cr&&!f.ct){f.ct=f.cr;E(W,'crk',{f})}}else{p.gr=0;p.on=null}
+ if(f&&(p.y<=h&&p.vy<=climb+.6||p.gr&&p.y-h<(f.sl||gs<0?.6:.38)&&p.vy<=0)){if(!p.gr){const v=-p.vy;E(W,'land',{p,v});if(p.dv){p.dv=0;p.vx*=.62;p.vs*=.62}if(p.st>0&&v>5){p.vy=v*.34;p.y=h;p.gr=0}else{p.y=h;p.vy=0;p.gr=1}}else{p.y=h;p.vy=0}p.on=f;if(f.cr&&!f.ct){f.ct=f.cr;E(W,'crk',{f})}}else{p.gr=0;p.on=null}
  if(p.gr){for(const q of M.pads)if(H(p.x-q.x,p.s-q.s)<q.r||q.w&&Math.abs(p.x-q.x)<q.w/2&&Math.abs(p.s-q.s)<q.d/2){p.vy=q.vy;if(q.ls){/* 算好多久会落到对面，刚好送到 */const T=(q.vy+Math.sqrt(Math.max(1,q.vy**2-2*G*(q.ly-p.y))))/G;p.pv=(q.ls-p.s)/T;p.vs=p.pv;p.pb=T}p.gr=0;p.on=null;E(W,'boing',{p,q});break}
+  for(const q of M.bst)if(Math.abs(p.x-q.x)<q.w/2&&Math.abs(p.s-q.s)<q.d/2&&Math.abs(p.y-q.y)<.6){if(p.fast<.8)E(W,'bst',{p});p.fast=Math.max(p.fast,1.3)}
   for(const q of M.geys)if(H(p.x-q.x,p.s-q.s)<q.r+.2&&geyK(W,q)[0]){p.vy=q.vy;p.gr=0;p.on=null;p.vs=Math.max(p.vs,3);p.co=.3;E(W,'gey',{p,q})}
   for(const q of M.cans)if(H(p.x-q.x,p.s-q.s)<1.15&&p.st<=0){const T=q.T;drop(p);p.fly=T;p.x=q.x;p.s=q.s;p.vx=(q.tx+(p.i-1.5)*.9-q.x)/T;p.vs=(q.ts-q.s)/T;p.vy=(q.ty+.4-p.y)/T+G*T/2;p.gr=0;p.on=null;p.a=0;E(W,'cannon',{p,q});break}}
  if(p.y<M.water){die(W,p);return}
@@ -83,11 +86,11 @@ function brain(W,p,dt){const M=W.M,me=W.P.find(q=>q.me),g=W.gold,hard=W.lvl;p.ix
  const lead=p.best-(me&&!me.done?me.best:p.best),z=.03*hard;p.rb=(lead>26?.84:lead>12?.92:lead>4?.965:lead<-26?1.06:lead<-10?1.02:.99)+z*.5;
  const on0=p.gr&&p.on;p.th-=dt;if(p.th<=0){p.th=.5+Math.random()*.7;p.wob=(Math.random()-.5)*2.6;p.slow=on0&&on0.w>7&&Math.random()<.16-.04*hard?.6:0}p.slow-=dt;
  let tx=p.x,ts=p.s+6,go=1,j=0;const on=p.on;
- if(!on&&!(p.pb>0)&&p.vy<5){let f=null,d0=9;for(const q of M.fl){if(q.gone>0||q.w>5||q.r)continue;const o=off(W,q),a=q.s0+o[1],b=q.s1+o[1];if(b<p.s||a>p.s+6||Math.abs(q.x+o[0]-p.x)>q.w/2+1.6)continue;const y=q.y0+o[2];if(y>p.y+.4)continue;const d=Math.max(0,a-p.s);if(d<d0){d0=d;f=[a,b,y,q.x+o[0]]}}if(f){const T=(p.vy+Math.sqrt(Math.max(0,p.vy**2+2*G*(p.y-f[2]))))/G,l=p.s+p.vs*T;tx=f[3];if(l>f[1]-.7)go=-.5;p.ix=cl(tx-p.x,-1,1);p.is=go;return}}
+ if(!on&&!(p.pb>0)&&p.vy<5){let f=null,d0=9;for(const q of M.fl){if(q.gone>0||q.w>7.6||q.r)continue;const o=off(W,q),a=q.s0+o[1],b=q.s1+o[1];if(b<p.s||a>p.s+6||Math.abs(q.x+o[0]-p.x)>q.w/2+1.6)continue;const y=q.y0+o[2];if(y>p.y+.4)continue;const d=Math.max(0,a-p.s);if(d<d0){d0=d;f=[a,b,y,q.x+o[0]]}}if(f){const T=(p.vy+Math.sqrt(Math.max(0,p.vy**2+2*G*(p.y-f[2]))))/G,l=p.s+p.vs*T;tx=f[3];if(l>f[1]-.7)go=-.5;else if(l<f[0]+.2&&p.vy<-1&&!p.dv&&p.sk>.5)p.jp=1;p.ix=cl(tx-p.x,-1,1);p.is=go;return}}
  if(on){const o=off(W,on),cx=on.x+o[0],hw=(on.r?Math.sqrt(Math.max(1,on.r**2-(p.s-on.s)**2)):on.w/2)-.75;tx=cl(cx+(p.wob||0)*(hw>2?1:.2)+(hw>2?(p.i-1.5)*.7:0),cx-hw,cx+hw);
   /* 传送带：换到顺着走的那条 */if(on.belt&&on.belt[1]<0){const f=M.fl.find(f=>f.belt&&f.belt[1]>0&&f.s0===on.s0);if(f)tx=f.x}
   const N=nextF(W,p),end=on.r?on.s+Math.sqrt(Math.max(0,on.r**2-(p.x-on.x)**2)):on.s1+o[1];if(N){const f=N.f,q=off(W,f),fx=f.x+q[0],fw=(f.r||f.w/2)-.55,gap=N.a-end;const need=end-p.s;
-   /* 有好几座桥、几块石头时，早一点选好 */if(need<7.5||on.w<3){const lx=fx+(f.mv&&f.mv.ax==='x'?f.mv.a*f.mv.w*Math.cos(W.t*f.mv.w+f.mv.p)*.35:0);if(Math.abs(p.x-lx)>fw*.6)tx=lx;else tx=p.x+(lx-p.x)*.3}
+   /* 有好几座桥、几块石头时，早一点选好 */if(need<7.5||on.w<4){const lx=fx+(f.mv&&f.mv.ax==='x'?f.mv.a*f.mv.w*Math.cos(W.t*f.mv.w+f.mv.p)*.35:0);if(Math.abs(p.x-lx)>fw*.6)tx=lx;else tx=p.x+(lx-p.x)*.3}
    if(gap>.25&&need<1.05){const y1=(f.y0||0)+q[2],ok=Math.abs(p.x-fx)<fw+.5&&gap<5.4&&y1-p.y<1.45;const pad=M.pads.some(q=>Math.abs(q.s-p.s)<3);if(ok||pad){if(!pad&&Math.random()<dt*22)j=1}else if(need<.7){go=0;tx=fx}}else if(gap<=.25&&f.y0!==undefined&&!f.r&&need<1.1&&Math.abs(p.x-fx)>f.w/2-.3){go=Math.abs(p.x-fx)<f.w/2-.25?1:0;tx=fx}}
   if(on.sl){for(const o of M.posts){const f=o.s-p.s;if(f>0&&f<9&&Math.abs(o.x-p.x)<o.r+.8){tx=p.x+(p.x>=o.x?1:-1)*3;if(Math.abs(tx-on.x)>on.w/2-.6)tx=p.x-(p.x>=o.x?1:-1)*4}}}}
  for(const b of W.balls){const f=b.s-p.s,c=b.vs-p.vs;if(f>-.5&&f<9&&c<-1&&Math.abs(b.x-p.x)<1.9){const d=p.x-b.x>=0?1:-1;tx=p.x+d*3;if(on&&Math.abs(tx-on.x)>on.w/2-.7)tx=p.x-d*4;if(f<2.5&&p.gr&&Math.random()<dt*2.5)j=1}}
@@ -96,12 +99,14 @@ function brain(W,p,dt){const M=W.M,me=W.P.find(q=>q.me),g=W.gold,hard=W.lvl;p.ix
  for(const b of M.bars){const dx=p.x-b.x,ds=p.s-b.s;if(H(dx,ds)<b.L+1.6&&p.gr){for(let k=1;k<=3;k++){const T=.1+k*.07,x=dx+p.vx*T,z=ds+p.vs*T,a=barA({t:W.t+T},b),al=x*Math.sin(a)+z*Math.cos(a),pe=x*Math.cos(a)-z*Math.sin(a);if(Math.abs(al)<b.L+.4&&Math.abs(pe)<.55){if(p.bj===undefined||W.t-p.bj>.5){p.bj=W.t;p.bo=Math.random()<.62+p.sk*.28+hard*.03}if(p.bo)j=1;break}}}}
  for(const q of M.puns){const f=q.s-p.s;if(f>.6&&f<2.6){const k=punK({t:W.t+f/RUN},q)[0];if(k>0&&p.sk>.35)go=0}}
  for(const q of M.geys)if(!q.hop){const f=q.s-p.s;if(f>0&&f<3&&Math.abs(q.x-p.x)<q.r+.5&&(geyK(W,q)[1]||geyK(W,q)[0]))tx=p.x+(p.x>=q.x?1:-1)*3}
+ for(const o of W.dr)if(H(o.x-p.x,o.s-p.s)<o.r+.9&&o.t<o.T){const e=p.x>=o.x?1:-1;tx=p.x+e*3;if(on&&!on.r&&Math.abs(tx-on.x)>on.w/2-.8)tx=p.x-e*3;ts=p.s+(p.s>=o.s?4:-1);go=1}
+ for(const o of M.bmp){const f=o.s-p.s;if(f>0&&f<2.6&&Math.abs(o.x-p.x)<o.r+.7)tx=p.x+(p.x>=o.x?1:-1)*2.4}
  for(const q of M.cans){const f=q.s-p.s;if(f>-.5&&f<5){tx=M.cans.filter(c=>Math.abs(c.s-q.s)<1).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0].x;if(f<1.4)ts=q.s;break}}
  /* 最后抢金橘子 */if(g&&(W.fin||p.s>M.fin.s-M.fin.r)){if(g.by===p){const B=M.bsk,f=M.fin,e=f.s+f.r-1.2;tx=p.s<e+2&&Math.abs(p.x-B.x)>1.2?B.x:B.x;ts=p.s<e&&Math.abs(p.x-B.x)>1.3?Math.min(e,p.s+4):B.s}else{const o=g.by||g;tx=o.x+(o.vx||0)*.3;ts=o.s+(o.vs||0)*.3;if(g.by&&p.s>o.s+3.5&&p.cd>0)ts=o.s+3;const e=M.fin.s+M.fin.r-1;if(ts>e&&p.s<e&&Math.abs(p.x-M.bsk.x)>1.4)tx=M.bsk.x}}
  /* 道具：想一下再用 */if(p.it){p.itT-=dt;if(p.itT<=0&&p.gr)p.use=1}
  /* 偶尔坑一下：越靠边、越快赢的人越容易被推；刚被坑过的先放过 */if(p.cd<=0&&!p.hold&&!(g&&g.by===p)){const q=near(W,p);if(q&&W.t>6){const d=H(q.x-p.x,q.s-p.s),c=g&&g.by===q,w=c?3.2:(q.me?.24:.3)+hard*.08;if(d<1.75&&q.inv<=0&&q.big<=0&&(c||W.t-(q.lT||-99)>7)&&Math.random()<dt*w){p.a=Math.atan2(q.x-p.x,q.s-p.s);p.act=1}}}
  if(p.hold){const e=p.x>=(on?on.x:0)?1:-1;tx=p.x+e*4;ts=p.s+1;if(p.hT<1.3)p.act=1}
- if(p.slow>0&&p.gr&&p.on&&p.on.w>7&&p.on.s1-p.s>3)go*=.45;if(go){let dx=tx-p.x,ds=ts-p.s;const l=H(dx,ds)||1;p.ix=dx/l*go;p.is=ds/l*go;if(Math.abs(dx)>1.6&&on&&on.w<4)p.is*=.4}else{const dx=tx-p.x;p.ix=cl(dx,-1,1)*.9;p.is=0}
+ if(p.slow>0&&p.gr&&p.on&&p.on.w>7&&p.on.s1-p.s>3)go*=.45;if(go){let dx=tx-p.x,ds=ts-p.s;const l=H(dx,ds)||1;p.ix=dx/l*go;p.is=ds/l*go;if(Math.abs(dx)>1.6&&on&&on.w<5)p.is*=.4}else{const dx=tx-p.x;p.ix=cl(dx,-1,1)*.9;p.is=0}
  /* 走空了会缩回来 */if(p.gr&&!j&&!p.hold&&hAt(W,p.x+p.ix*.8,p.s+p.is*.3)<-50&&Math.abs(p.ix)>.2)p.ix=0;if(j)p.jp=1}
 export function step(W,dt){W.t+=dt;const M=W.M;if(W.win&&W.gold)return;if(W.end>0&&!W.gold){W.end-=dt;if(W.end<=0||W.rank.length>=W.P.length){W.end=-1;for(const p of W.P.filter(p=>!p.done).sort((a,b)=>b.best-a.best)){W.rank.push(p)}return}}else if(W.end<0)return;
  W.drop-=dt;W.bcd-=dt;for(const f of M.crs){if(f.ct>0){f.ct-=dt;if(f.ct<=0){f.ct=0;f.gone=2.8;E(W,'fallF',{f})}}else if(f.gone>0)f.gone-=dt}for(let i=0;i<W.bx.length;i++)W.bx[i]-=dt;
@@ -111,5 +116,7 @@ export function step(W,dt){W.t+=dt;const M=W.M;if(W.win&&W.gold)return;if(W.end>
   for(const q of M.pans)if(Math.abs(p.s-q.s)<.85&&p.st<.6){const[x,y,v]=panX(W,q);if(H(p.x-x,p.y+.8-y)<1.5&&launch(W,p,Math.sign(v)*9.5,2,5.5,null,1))E(W,'pan',{p,x,y,s:q.s})}
   if(p.st<=0){for(const b of M.bars){if(p.y>b.y+b.h+.1||p.y<b.y-1)continue;const a=barA(W,b),c=Math.cos(a),n=Math.sin(a),dx=p.x-b.x,ds=p.s-b.s,al=dx*n+ds*c,pe=dx*c-ds*n;if(Math.abs(al)<b.L&&Math.abs(pe)<.42){const e=(al>0?1:-1)*Math.sign(b.v);if(launch(W,p,c*e*6.2,-n*e*6.2,4.4,null,.75))E(W,'bar',{p})}}
    for(const q of M.puns)if(Math.abs(p.s-q.s)<.9&&p.y<q.y+2&&p.y>q.y-.5){const k=punK(W,q)[0];if(k>.05){const x=q.x+q.d*(-q.w/2+k*q.w*.86);if(q.d*(x-p.x)>-.7&&q.d*(p.x-(q.x-q.d*q.w/2))>-.3&&launch(W,p,q.d*10,1.5,5,null,.95))E(W,'pun',{p,q})}}}}
+ /* 天上掉东西：地上先出圈，一秒多以后砸下来 */M.rain.forEach((z,i)=>{W.rt[i]-=dt;if(W.rt[i]>0)return;W.rt[i]=z.T*(.7+Math.random()*.6);const L=W.P.filter(p=>p.dead<=0&&!p.done&&p.s>z.s0-5&&p.s<z.s1);if(!L.length||W.dr.length>7)return;const t=L[Math.floor(Math.random()*L.length)],aim=Math.random()<.55;W.dr.push({x:cl(aim?t.x+t.vx*.6+(Math.random()-.5)*2:(Math.random()-.5)*z.w,-z.w/2+1,z.w/2-1),s:cl(aim?t.s+t.vs*.9+(Math.random()-.5)*2:z.s0+Math.random()*(z.s1-z.s0),z.s0,z.s1),y:z.y,t:0,T:1.25,r:1.75})});
+ for(const o of W.dr){o.t+=dt;if(o.t>=o.T&&!o.hit){o.hit=1;E(W,'boom',{o});for(const p of W.P){if(p.dead>0||p.done||p.inv>0||p.held||p.fly>0)continue;const dx=p.x-o.x,ds=p.s-o.s,d=H(dx,ds)||.01;if(d<o.r&&Math.abs(p.y-o.y)<2.6&&launch(W,p,dx/d*6.5,ds/d*6.5,6.2,null,.9))E(W,'rock',{p})}}}W.dr=W.dr.filter(o=>o.t<o.T+.5);
  stepB(W,dt);stepG(W,dt)}
 export const ranking=W=>W.gold?W.P.slice().sort((a,b)=>(b===W.win)-(a===W.win)||b.kos*0+b.best-a.best||a.falls-b.falls):W.rank.slice();
