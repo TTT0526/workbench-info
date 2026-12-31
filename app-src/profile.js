@@ -1,0 +1,51 @@
+/* 个人主页：名片、头像、头像框、称号、签名、背景、奖章、成绩、账号与安全 */
+export const FRM=[['木框',()=>1,'一开始就有'],['铜框',c=>c.lv>=5,'5 级'],['银框',c=>c.lv>=12,'12 级'],['金框',c=>c.lv>=20,'20 级'],['彩虹框',c=>c.st>=20,'20 颗星'],['火焰框',c=>c.lv>=30,'30 级'],['星空框',c=>c.st>=35,'35 颗星'],['冠军框',c=>c.sm>=4,'陀螺赛季打到金陀']];
+export const SGN=['Gary 只是想出门走走。','今天也要多捡几颗橘子！','慢慢来，比较快。','谁来跟我打陀螺？','我是来吃汉堡的。','橘子都是我的！','别看我，我也不知道怎么赢的。','睡前再玩一局。','输了不算，再来！','认真起来连我自己都怕。','下雨天最适合玩游戏。','我奶奶都比我会玩。','今天手气特别好。','正在练习，请多指教。','有事请丢橘子。','专门来破纪录的。','不赶时间，慢慢玩。','一起玩的都是好朋友。','保持快乐，保持饥饿。','我的猫也在看我玩。'];
+const AVN={gary:'Gary',dave:'Dave',granny:'老奶奶',cat:'小猫',penguin:'企鹅',ballball:'球球',xiaoliu:'小六',orange:'阿橘',frog:'蛙哥',panda:'胖达',shark:'鲨鱼仔',alien:'咕噜星人',robot:'铁蛋'};
+export function makeProfile({APP,GS,fmt,win,dlg,goGame}){
+const $=i=>document.getElementById(i),E=$('prof'),R=APP.raw,J=x=>{try{return JSON.parse(x)}catch(e){return null}},esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])),ic=k=>`<x-i class="em" style="background-image:url(ui/${k}.webp)"></x-i>`;
+const av=(c,f,big)=>`<i class="av fr${+f||0}${big?' bg':''}" style="background-image:url(av/${AVN[c]?c:'gary'}.webp)">${+f===7?ic('crown'):''}</i>`,back='<button class="rb" data-a="x" aria-label="回去"><svg viewBox="0 0 24 24"><path d="M14.500 5 8 12l6.500 7"/></svg></button>',TT=()=>HOW.TT||[];
+const S=k=>J(R.get(k))||{},pf=()=>APP.hub().pf||{};
+/* 现在有的东西：用来判断哪些解锁了 */
+const ctx=()=>{const h=APP.hub(),r=S('gpsave'),t=S('gtop1'),P=GS.map(g=>({g,...APP.prog(g)}));return{h,lv:HOW.info().l,st:P.reduce((a,p)=>a+p.n,0),P,played:P.filter(p=>p.v>0).length,dn:h.dn||1,sb:t.sb||[],sm:Math.max(-1,...(t.sb||[]).map(b=>b.i)),run:r.bs||0,out:(r.outOwn||[]).length+(r.own||[]).length,cups:S('gchess1').cups||0,sea:S('gsea1').q||0,fruit:Math.max(0,(S('gfruit1').lv||1)-1),ch:['gary',...(r.chOwn||[]).filter(k=>AVN[k]&&k!=='gary')]}};
+const MED=[['第一步','玩过 1 个游戏','play',c=>c.played,1],['什么都玩','10 个游戏都玩过','globe',c=>c.played,10],['摘星星','拿到 10 颗星','star',c=>c.st,10],['星星收藏家','拿到 30 颗星','gem',c=>c.st,30],['满天星','50 颗星全部拿到','crown',c=>c.st,50],['常客','玩了 7 天','day',c=>c.dn,7],['老朋友','玩了 30 天','heart',c=>c.dn,30],['飞毛腿','跑酷拿到 50,000 分','bolt',c=>c.run,50000],['衣橱大户','有 20 件衣服和帽子','shirt',c=>c.out,20],['出海去','大冒险故事走到第 13 段','globe',c=>c.sea,13],['果园好帮手','消消乐过 50 关','fr_basket',c=>c.fruit,50],['棋盘老手','自走棋 700 段位分','swords',c=>c.cups,700]];
+let pg='',tab='a';
+const card=(p,edit)=>{const t=TT()[p.h>=0?p.h:-1]||[0,'',p.t||''],g=GS[p.q-1];return`<div class="pC" style="${g?`background-image:linear-gradient(90deg,rgba(40,14,60,.35),rgba(40,14,60,.72)),url(k-${g.k}.jpg)`:''}"><div class="pH">${edit?'<button class="pA" data-a="dress" aria-label="换头像">':'<span class="pA">'}${av(p.c,p.f,1)}${edit?'<u>✎</u></button>':'</span>'}<div><div class="pN"><b>${esc(p.n)}</b>${edit&&Acct.user?'<button data-a="name" aria-label="改名字">✎</button>':''}</div>${t[2]?`<em class="bt">${t[1]} ${t[2]}</em>`:''}<p>「${SGN[p.s]||SGN[0]}」</p></div></div>`};
+const me=c=>{const p=pf(),r=S('gpsave'),i=HOW.info();return{n:Acct.user?Acct.user.n:'还没登录',c:c.ch.includes(p.a)?p.a:r.ch||'gary',f:FRM[p.f]&&FRM[p.f][1](c)?p.f:0,h:p.h!=null&&TT()[p.h]&&TT()[p.h][0]<=c.lv?p.h:TT().filter(t=>t[0]<=c.lv).length-1,s:+p.s||0,q:+p.b||0,l:i.l,x:c.st}};
+const ago=t=>{if(!t)return'还没存过';const s=(Date.now()-t)/1000;return s<90?'刚刚存好':s<3600?Math.round(s/60)+' 分钟前存好':s<86400?Math.round(s/3600)+' 小时前存好':Math.round(s/86400)+' 天前存好'};
+function draw(keep){const y=E.scrollTop,c=ctx(),m=me(c),i=HOW.info(),u=Acct.user,s=u?Acct.state():null,k=u&&window.SOC&&SOC.me&&SOC.me.k,md=APP.hub().md||{};
+ const M=MED.map((q,j)=>{const v=q[3](c),o=md[j]||v>=q[4];return{q,v,o,j}});if(M.some(x=>x.o&&!md[x.j]))APP.edit(h=>{h.md=h.md||{};for(const x of M)if(x.o)h.md[x.j]=1});
+ E.innerHTML=`<div class="hd">${back}<h2>我的主页</h2></div>${card(m,1)}<button class="pL" data-a="lv"><b>${i.l} 级</b><span class="pg_"><i style="width:${Math.max(4,i.x/i.n*100)}%"></i><u>${fmt(i.x)} / ${fmt(i.n)}</u></span></button><div class="pB"><button class="by" data-a="dress">装扮主页</button>${k?`<button class="by bl" data-a="code">好友码 ${k}</button>`:''}</div></div>
+ ${u?'':`<div class="pG">${ic('who')}<div><b>登录，进度不会丢</b><span>换手机接得回来，还能上榜、加好友</span></div><button class="by" data-a="login">登录 / 注册</button></div>`}
+ <div class="pT"><div>${ic('star')}<b>${c.st}<small>/${GS.length*5}</small></b><span>星星</span></div><div>${ic('orange')}<b>${fmt(c.h.w||0)}</b><span>橘子</span></div><div>${ic('play')}<b>${c.played}<small>/${GS.length}</small></b><span>玩过</span></div><div>${ic('day')}<b>${c.dn}</b><span>天</span></div></div>
+ <h3>奖章 ${M.filter(x=>x.o).length+c.sb.length}<small>点一下看怎么拿</small></h3><div class="pM">${c.sb.slice(-6).reverse().map(b=>`<button data-md="s${b.m}_${b.i}" class="ok">${ic('trophy')}<span>${b.m%100} 月赛季</span></button>`).join('')}${M.sort((a,b)=>b.o-a.o||a.j-b.j).map(x=>`<button data-md="${x.j}" class="${x.o?'ok':''}">${ic(x.q[2])}<span>${x.q[0]}</span></button>`).join('')}</div>
+ <h3>每个游戏的成绩</h3><div class="pS">${c.P.map(p=>`<button data-g="${p.g.k}"><i style="background-image:url(k-${p.g.k}.jpg)"></i><div><b>${p.g.n}</b><span>${p.v>0?p.g.t(p.v):'还没玩过'}</span></div><em>${[1,2,3,4,5].map(n=>`<s class="${n<=p.n?'on':''}"></s>`).join('')}</em></button>`).join('')}</div>
+ <h3>账号</h3><div class="ls">${u?`<button data-a="save">云端存档<i id="pSv">${s.d?'有新进度，点一下存':ago(s.t)}</i></button><button data-a="name">改名字<i>${esc(u.n)}</i></button><button data-a="ln">登录用的名字<i id="pLn">点一下看</i></button><button data-a="pass">改密码<i>›</i></button>`:'<button data-a="login">登录 / 注册<i>›</i></button>'}<button data-a="bug">回报问题<i>›</i></button><a href="https://ttt0526.github.io/workbench-info/gary-privacy.html" target="_blank" rel="noopener">隐私说明<i>›</i></a>${u?'<button data-a="out">退出账号<i>›</i></button><button data-a="del" class="dz">删除账号<i>›</i></button>':''}</div>`;
+ E.scrollTop=keep?y:0}
+/* 装扮：上面看效果，下面换 */
+const TB=[['a','头像'],['f','头像框'],['h','称号'],['s','签名'],['b','背景']];
+function dress(){const y=E.scrollTop,c=ctx(),m=me(c),lk=t=>`<u>🔒 ${t}</u>`;let h='';
+ if(tab==='a')h=`<div class="pg4">${Object.keys(AVN).sort((a,b)=>c.ch.includes(b)-c.ch.includes(a)).map(k=>{const o=c.ch.includes(k);return`<button data-v="${k}" class="${m.c===k?'on':''}${o?'':' no'}">${av(k,0)}<b>${AVN[k]}</b>${o?'':lk('跑酷里买')}</button>`}).join('')}</div>`;
+ else if(tab==='f')h=`<div class="pg4">${FRM.map((f,i)=>{const o=f[1](c);return`<button data-v="${i}" class="${m.f===i?'on':''}${o?'':' no'}">${av(m.c,i)}<b>${f[0]}</b>${o?'':lk(f[2])}</button>`}).join('')}</div>`;
+ else if(tab==='h')h=`<div class="pg1">${TT().map((t,i)=>{const o=t[0]<=c.lv;return`<button data-v="${i}" class="${m.h===i?'on':''}${o?'':' no'}"><b>${t[1]} ${t[2]}</b>${o?'':lk(t[0]+' 级')}</button>`}).join('')}</div>`;
+ else if(tab==='s')h=`<div class="pg1">${SGN.map((t,i)=>`<button data-v="${i}" class="${m.s===i?'on':''}"><b>${t}</b></button>`).join('')}</div>`;
+ else h=`<div class="pg2"><button data-v="0" class="${m.q?'':'on'}"><i class="bg0"></i><b>橘子橙</b></button>${GS.map((g,i)=>{const o=APP.prog(g).n>0;return`<button data-v="${i+1}" class="${m.q===i+1?'on':''}${o?'':' no'}"><i style="background-image:url(k-${g.k}.jpg)"></i><b>${g.n}</b>${o?'':lk('这个游戏拿 1 颗星')}</button>`}).join('')}</div>`;
+ E.innerHTML=`<div class="hd">${back.replace('"x"','"bk"')}<h2>装扮主页</h2></div>${card(m)}</div><div class="pTb">${TB.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}</button>`).join('')}</div>${h}`;E.scrollTop=y}
+const redraw=k=>{if(!E.hidden)pg==='dress'?dress():draw(k)};
+const push=()=>{if(Acct.user&&window.SOC)SOC.card('hub').catch(()=>{})};
+function open(){pg='';E.hidden=false;draw();if(Acct.user&&window.SOC&&!SOC.me)SOC.card('hub').then(()=>redraw(1)).catch(()=>{})}
+const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);APP.toast(ok)}catch(e){APP.toast(t,6000)}};
+/* 回报问题：把手机型号和版本写好，玩家自己选要发给谁 */
+function bug(){const c=ctx(),d=`【Gary 的世界 回报问题】\n哪个游戏：\n发生什么事：\n（最好附一张截图）\n\n版本：${window.VER||'-'}　画面：${innerWidth}x${innerHeight} @${Math.round((window.devicePixelRatio||1)*10)/10}\n手机：${(/\(([^)]*)\)/.exec(navigator.userAgent)||[])[1]||'-'}\n等级：${c.lv}　名字：${Acct.user?Acct.user.n:'没登录'}`;if(navigator.share)navigator.share({text:d}).catch(()=>{});else copy(d,'写好了，贴到聊天里发给我们')}
+E.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if(b.dataset.t){tab=b.dataset.t;E.scrollTop=0;dress();return}
+ if(b.dataset.v!=null){if(b.classList.contains('no')){APP.toast('还没解锁：'+b.querySelector('u').textContent.replace('🔒 ',''));return}const v=b.dataset.v;APP.edit(h=>{h.pf=h.pf||{};h.pf[tab]=tab==='a'?v:+v});win&&win(1);dress();push();return}
+ if(b.dataset.g){E.hidden=true;goGame(b.dataset.g);return}
+ if(b.dataset.md){const s=/^s(\d+)_(\d)$/.exec(b.dataset.md);if(s){APP.toast(`🏆 ${s[1].slice(0,4)} 年 ${+s[1].slice(4)} 月陀螺赛季，打到${['木陀','铁陀','铜陀','银陀','金陀','钻陀','橘王'][s[2]]}`);return}const q=MED[b.dataset.md],v=q[3](ctx());APP.toast(`<b>${q[0]}</b>：${q[1]}<br>${b.classList.contains('ok')?'已经拿到了 ✓':`现在 ${fmt(Math.min(v,q[4]))} / ${fmt(q[4])}`}`);return}
+ if(a==='x'){E.hidden=true;api.onclose&&api.onclose()}else if(a==='bk'){pg='';draw()}else if(a==='dress'){pg='dress';E.scrollTop=0;dress()}else if(a==='lv')HOW.lvUI();else if(a==='login')Acct.open();else if(a==='name')Acct.renameUI();else if(a==='pass')Acct.passUI();else if(a==='out')Acct.outUI();else if(a==='del')Acct.delUI();else if(a==='bug')bug();else if(a==='code')copy(SOC.me.k,'好友码复制好了，发给朋友吧');
+ else if(a==='ln'){$('pLn').textContent='…';Acct.logn().then(n=>{$('pLn').textContent=n},()=>{$('pLn').textContent='连上网再看'})}
+ else if(a==='save'){$('pSv').textContent='正在存…';b.disabled=true;Acct.save().then(t=>{b.disabled=false;if(t)$('pSv').textContent=t})}});
+addEventListener('gary-acct',()=>{redraw(1);push()});
+/* 看别人的名片 */
+const view=p=>{const h=card({n:Acct.nm?Acct.nm(p.n):p.n,c:p.c,f:p.f,h:p.h==null?-1:p.h,s:p.s||0,q:p.q||0})+`<div class="pL"><b>${+p.l||1} 级</b>${p.x!=null?`<span>⭐ ${p.x} 颗星</span>`:''}</div></div>`,d=document.createElement('div');d.className='dlg pV';d.innerHTML=`<div>${h}<button class="no">关掉</button></div>`;d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.no'))d.remove()});document.body.appendChild(d)};
+const api={open,view,redraw,get on(){return!E.hidden}};window.PROF_OPEN=open;return api}

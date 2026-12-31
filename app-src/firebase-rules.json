@@ -258,6 +258,21 @@
         "t": {
           ".validate": "newData.val() === now"
         },
+        "f": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 30"
+        },
+        "s": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99"
+        },
+        "q": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 40"
+        },
+        "h": {
+          ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 60"
+        },
+        "x": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200"
+        },
         "$other": {
           ".validate": false
         }

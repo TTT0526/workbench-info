@@ -20,7 +20,7 @@
 <script src="gary/how.js"></script>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="ui.css">
-<link rel="stylesheet" href="friends.css">
+<link rel="stylesheet" href="friends.css"><link rel="stylesheet" href="profile.css">
 <style>
 :root{--ink:#2f2620;--dim:#80715f;--pa:#fffaf0;--ln:#eee0c8;--o1:#ffb03a;--o2:#f0641e;--o3:#b4480c;--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -89,7 +89,7 @@ button{font-family:inherit;border:0;color:inherit;cursor:pointer;padding:0;backg
  <div id="pan"><div id="jmp"></div><div id="main"></div>
   <div id="nav"><button id="n2"><x-i class="em" style="background-image:url(ui/list.webp)"></x-i>任务</button><button id="n5"><x-i class="em" style="background-image:url(ui/pals.webp)"></x-i>好友</button><button id="n3"><x-i class="em" style="background-image:url(ui/cart.webp)"></x-i>商店</button><button id="n4"><x-i class="em" style="background-image:url(ui/who.webp)"></x-i>账号</button></div></div>
 </div>
-<div class="pg" id="shop" hidden></div><div class="pg" id="sett" hidden></div><div class="pg" id="pals" hidden></div><div class="dlg" id="dlg" hidden><div></div></div>
+<div class="pg" id="shop" hidden></div><div class="pg" id="sett" hidden></div><div class="pg" id="pals" hidden></div><div class="pg" id="prof" hidden></div><div class="dlg" id="dlg" hidden><div></div></div>
 <link rel="preload" href="gary/gary.glb" as="fetch" crossorigin><link rel="modulepreload" href="gary/three.module.min.js">
 <script type="importmap">{"imports":{"three":"./fx.js"}}</script>
 <script type="module">
@@ -99,6 +99,7 @@ import {stories} from './story.js';
 import {makeScore} from './score.js';
 import {makeTown} from './town.js';
 import {makeFriends} from './friends.js';
+import {makeProfile} from './profile.js';
 const $=i=>document.getElementById(i),{GS,SHOP,PAY,hub,edit,raw}=APP,fmt=n=>Math.round(n).toLocaleString('en-US'),J=x=>{try{return JSON.parse(x)}catch(e){return null}};
 const TIPS_=['Gary 只是想出门走走。','老奶奶织的护盾，挡得住一辆车。','Dave 说橘子都是他的。没有人信。','小猫很急，但是小费很大方。','僵尸也喜欢吃橘子，只是接不住。'];$('tip').textContent=TIPS_[Math.floor(Math.random()*TIPS_.length)];
 const prog=v=>$('bar').firstElementChild.style.width=v+'%';prog(12);
@@ -196,7 +197,7 @@ function home(){const h=hub(),l=HOW.lv(),i=HOW.info(),gf=h.gf||{};if(!sel){sel=p
  const M_=pickMain(),P=APP.prog(M_),nw=GS.filter(g=>!gf[g.k]);$('bub').innerHTML=!gf[M_.k]?`先去「${M_.n}」看看？`:P.go!=null&&P.v?`「${M_.n}」再加油，<br><b>${M_.t(P.go)}</b>就有星星`:nw.length?`「${nw[0].n}」你还没去过，去看看？`:'今天想玩什么？我都奉陪。';clearTimeout(home.t);home.t=setTimeout(()=>{$('bub').classList.add('on');home.t=setTimeout(()=>$('bub').classList.remove('on'),6500)},900);
  $('n3').classList.toggle('lk',l<SHOP);$('n3').classList.toggle('dt',l>=SHOP&&!h.gift)}
 $('tags').addEventListener('click',e=>{const b=e.target.closest('.tg');if(b)pickB(b.dataset.k)});
-$('pv').addEventListener('click',()=>goTo(Math.round(ct)-1));$('nx').addEventListener('click',()=>goTo(Math.round(ct)+1));$('jmp').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==sel)pickB(b.dataset.k)});$('lvb').addEventListener('click',()=>HOW.lvUI());$('n2').addEventListener('click',()=>HOW.lvUI());$('n4').addEventListener('click',()=>Acct.open());$('n3').addEventListener('click',()=>{if(HOW.lv()<SHOP){APP.toast('先玩几局，到 '+SHOP+' 级商店就开门');return}shop()});$('wal').addEventListener('click',()=>$('n3').click());
+$('pv').addEventListener('click',()=>goTo(Math.round(ct)-1));$('nx').addEventListener('click',()=>goTo(Math.round(ct)+1));$('jmp').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==sel)pickB(b.dataset.k)});$('lvb').addEventListener('click',()=>HOW.lvUI());$('n2').addEventListener('click',()=>HOW.lvUI());$('n4').addEventListener('click',()=>PROF.open());$('n3').addEventListener('click',()=>{if(HOW.lv()<SHOP){APP.toast('先玩几局，到 '+SHOP+' 级商店就开门');return}shop()});$('wal').addEventListener('click',()=>$('n3').click());
 /* 回到街上：发进度奖励、商店开门、提醒存进度 */
 function dlg(im,h,p,y,n,f){$('dlg').firstElementChild.innerHTML=`<div class="im" style="${im}"></div><h2>${h}</h2><p>${p}</p><button class="cta">${y}</button><button class="no">${n}</button>`;$('dlg').hidden=false;$('dlg').querySelector('.cta').onclick=()=>{$('dlg').hidden=true;f(1)};$('dlg').querySelector('.no').onclick=()=>{$('dlg').hidden=true;f(0)}}
 function news(){const h=hub(),l=HOW.lv(),mg=APP.claim();if(mg.length){home();win();APP.toast('🎯 '+Object.values(mg.reduce((a,m)=>(a[m.g]=m.g+'到了'+m.t,a),{})).slice(-2).join('、')+'！送你 '+fmt(mg.reduce((a,m)=>a+m.o,0))+' 🍊',4200);return}
@@ -209,16 +210,18 @@ function shop(){const h=hub(),B=h.buy||{},E=$('shop');E.innerHTML=`<div class="h
 function give(p){edit(h=>{h.w=(h.w||0)+p.o;h.buy=h.buy||{};if(p.out!=null)h.buy[p.id]=1});if(p.out!=null){const s=J(raw.get('gpsave'))||{bank:0,own:[0],hat:0,ms:[],lv:{}};s.own=s.own||[0];s.outOwn=s.outOwn||[0];if(!s.own.includes(p.hat))s.own.push(p.hat);if(!s.outOwn.includes(p.out))s.outOwn.push(p.out);s.hat=p.hat;s.out=p.out;raw.set('gpsave',JSON.stringify(s))}win();home();shop();APP.toast('🎉 收到了：'+(p.l?p.l.map(x=>x[1]).join('、'):fmt(p.o)+' 颗橘子'))}
 $('shop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='x'){$('shop').hidden=true;news();return}if(b.dataset.a==='gift'){edit(h=>{h.gift=1;h.w=(h.w||0)+500});win();home();shop();APP.toast('🎁 500 颗橘子收下了');return}const p=[...PK,...BG].find(x=>x.id===b.dataset.p);if(!p||APP.NAT||(hub().buy||{})[p.id])return;const i=PK.indexOf(p);dlg(`background-image:url(${i<0?'k-run.jpg':'pk-'+(i+1)+'.jpg'});background-position:center 20%`,p.n||fmt(p.o)+' 颗橘子',TEST?'正式版卖 '+p.p+'。现在是测试版，不会扣钱。':'价钱 '+p.p,TEST?'试买（不扣钱）':'付款','取消',y=>{if(y&&TEST)give(p)})});
 /* ---------- 设定 ---------- */
-function sett(){const E=$('sett'),u=window.Acct&&Acct.user;E.innerHTML=`<div class="hd"><button class="rb" data-a="x" aria-label="回去"><svg viewBox="0 0 24 24"><path d="M14.500 5 8 12l6.500 7"/></svg></button><h2>设定</h2></div><div class="ls"><button data-a="snd">声音<i>${MUTE?'关':'开'}</i></button><button data-a="lp">省电模式（手机发热就开）<i>${hub().lp?'开':'关'}</i></button><button data-a="acc">Gary 账号<i>${u?u.n.replace(/[<>&"]/g,''):'登录 / 注册'}</i></button><button data-a="story">重看故事<i>›</i></button><a href="https://ttt0526.github.io/workbench-info/gary-privacy.html" target="_blank" rel="noopener">隐私说明</a></div><p class="nt" style="margin-top:16px">进度会存在这台手机。登录账号后，换手机也接得回来。</p>`;E.hidden=false}
-$('set').addEventListener('click',sett);$('sett').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='x')$('sett').hidden=true;else if(a==='snd'){MUTE=!MUTE;localStorage.setItem('gm',MUTE?'1':'0');if(mg)mg.gain.value=MUTE?0:1.1;sett()}else if(a==='lp'){edit(h=>{h.lp=h.lp?0:1});location.reload()}else if(a==='acc')Acct.open();else if(a==='story'){$('sett').innerHTML=`<div class="hd"><button class="rb" data-a="bk" aria-label="回去"><svg viewBox="0 0 24 24"><path d="M14.500 5 8 12l6.500 7"/></svg></button><h2>重看故事</h2></div><div class="ls"><button data-w="intro">Gary 的世界</button>${GS.map(g=>`<button data-w="${g.k}">${g.n}</button>`).join('')}</div>`}else if(a==='bk')sett();else if(b.dataset.w){$('sett').hidden=true;watch(b.dataset.w)}});
+function sett(){const E=$('sett'),u=window.Acct&&Acct.user;E.innerHTML=`<div class="hd"><button class="rb" data-a="x" aria-label="回去"><svg viewBox="0 0 24 24"><path d="M14.500 5 8 12l6.500 7"/></svg></button><h2>设定</h2></div><div class="ls"><button data-a="snd">声音<i>${MUTE?'关':'开'}</i></button><button data-a="lp">省电模式（手机发热就开）<i>${hub().lp?'开':'关'}</i></button><button data-a="acc">我的主页<i>${u?u.n.replace(/[<>&"]/g,''):'登录 / 注册'}</i></button><button data-a="story">重看故事<i>›</i></button><a href="https://ttt0526.github.io/workbench-info/gary-privacy.html" target="_blank" rel="noopener">隐私说明</a></div><p class="nt" style="margin-top:16px">进度会存在这台手机。登录账号后，换手机也接得回来。</p>`;E.hidden=false}
+$('set').addEventListener('click',sett);$('sett').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='x')$('sett').hidden=true;else if(a==='snd'){MUTE=!MUTE;localStorage.setItem('gm',MUTE?'1':'0');if(mg)mg.gain.value=MUTE?0:1.1;sett()}else if(a==='lp'){edit(h=>{h.lp=h.lp?0:1});location.reload()}else if(a==='acc'){$('sett').hidden=true;PROF.open()}else if(a==='story'){$('sett').innerHTML=`<div class="hd"><button class="rb" data-a="bk" aria-label="回去"><svg viewBox="0 0 24 24"><path d="M14.500 5 8 12l6.500 7"/></svg></button><h2>重看故事</h2></div><div class="ls"><button data-w="intro">Gary 的世界</button>${GS.map(g=>`<button data-w="${g.k}">${g.n}</button>`).join('')}</div>`}else if(a==='bk')sett();else if(b.dataset.w){$('sett').hidden=true;watch(b.dataset.w)}});
 addEventListener('gary-acct',()=>{home();if(!$('sett').hidden)sett();PALS.reset();$('n5').classList.remove('dt');addQ()});
+/* ---------- 个人主页 ---------- */
+const PROF=window.PROF=makeProfile({APP,GS,fmt,win:()=>{beep(660,.09,'triangle',.07);beep(990,.12,'triangle',.06,.07)},dlg,goGame:k=>{home();pickB(k)}});PROF.onclose=()=>home();
 /* ---------- 好友 ---------- */
 const PALS=makeFriends({APP,GS,fmt,win,beep,dlg,enter:k=>{$('pals').hidden=true;enter(k)},img});PALS.onclose=()=>home();$('n5').addEventListener('click',()=>PALS.open());let nS=0;addEventListener('gary-soc',e=>{const n=e.detail;$('n5').classList.toggle('dt',n>0);if(n>nS&&!PALS.open_&&mode==='home')APP.toast('👋 有朋友找你，去「好友」看看');nS=n});
 /* 朋友发来的加好友链接：先记着，登录了再问 */
 {const c=new URLSearchParams(location.search).get('add');if(c&&/^[A-Za-z2-9]{6}$/.test(c)){edit(h=>{h.addc=c.toUpperCase()});history.replaceState(0,'',location.pathname)}}
 function addQ(){const c=hub().addc;if(!c||mode!=='home'||$('ui').hidden||!$('dlg').hidden)return;const u=Acct.user;dlg('background-image:url(k-run.jpg)','朋友想加你！',u?`好友码 ${c}，要加他吗？`:'登录或注册一个账号，就能加他好友。',u?'加好友':'登录 / 注册','先不用',y=>{if(y&&!u){Acct.open();return}edit(h=>{delete h.addc});if(y)SOC.card().then(()=>PALS.add(c)).then(()=>PALS.open()).catch(()=>APP.toast('没成功，再试一次'))})}
 /* ---------- 载入 ---------- */
-const open=()=>{$('ui').hidden=false;home();mode='home';snap=true;news();setTimeout(addQ,900)};
+const open=()=>{{const d=new Date,k=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();if(hub().ld!==k)edit(h=>{h.ld=k;h.dn=(h.dn||0)+1})}$('ui').hidden=false;home();mode='home';snap=true;news();setTimeout(addQ,900)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();return navigator.serviceWorker.ready}).then(r=>setTimeout(()=>r.active&&r.active.postMessage('rest'),6000)).catch(()=>{});
 requestAnimationFrame(frame);
 /* 打开 App：先看加载画面，音乐同时响起；准备好了点一下进去。玩完游戏回来就不用再点 */
@@ -229,7 +232,7 @@ APP.snd(()=>{if(!AC)ac()});
  const go=()=>{if(GA&&!hub().st)story('intro',title);else{$('boot').classList.add('off');open();GA&&GA.play('wave',.2)}};
  if(back&&hub().st)go();else{$('bar').hidden=true;$('tip').innerHTML='<b>点一下开始</b>';$('boot').classList.add('rdy');$('boot').addEventListener('click',()=>{try{ac()}catch(e){}$('boot').classList.remove('rdy');go()},{once:true})}
  window.HB=1;setTimeout(()=>need(['dave','cat','penguin']).then(()=>need(['granny'])).then(()=>need(['zdave','zgranny'])).catch(()=>{}),2500)})();
-window.G={PALS,TW,pickB,goTo,get cu(){return cu},get gu(){return gu},get sel(){return sel},get mode(){return mode},R,get snd(){return AC},get mg(){return mg},A,home,news,shop,give,PK,next,story,watch,enter,title,open,ST,cam,scene,get shot(){return shot},jump(i){shot=i-1;next()},set snap(v){snap=v},big};
+window.G={PROF,PALS,TW,pickB,goTo,get cu(){return cu},get gu(){return gu},get sel(){return sel},get mode(){return mode},R,get snd(){return AC},get mg(){return mg},A,home,news,shop,give,PK,next,story,watch,enter,title,open,ST,cam,scene,get shot(){return shot},jump(i){shot=i-1;next()},set snap(v){snap=v},big};
 </script>
 </body>
 </html>

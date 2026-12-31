@@ -9,11 +9,12 @@ const now=()=>Date.now()+off,pid=(a,b)=>a<b?a+'/'+b:b+'/'+a,id=()=>Date.now().to
 /* 等级不靠游戏页面也算得出来 */
 const lvl=()=>{try{return Math.max(1,Math.min(999,window.HOW&&HOW.lv?HOW.lv():(J(R.get('gsoc'))||{}).l||1))}catch(e){return 1}};
 const mem=f=>{const s=J(R.get('gsoc'))||{};if(f){f(s);R.set('gsoc',JSON.stringify(s))}return s};
-const chr=()=>{const c=(J(R.get('gpsave'))||{}).ch||'';return/^[a-z]{2,12}$/.test(c)?c:'gary'};
+const PF=()=>(J(R.get('ahub'))||{}).pf||{},ST_=()=>APP.GS.reduce((a,g)=>a+APP.prog(g).n,0);let ex=1;
+const chr=()=>{const a=PF().a;if(a&&/^[a-z]{2,12}$/.test(a))return a;const c=(J(R.get('gpsave'))||{}).ch||'';return/^[a-z]{2,12}$/.test(c)?c:'gary'};
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(x=>AB[x%AB.length]).join('');
 /* 自己的名片。第一次先拿一个好友码；t 用服务器时间，顺便对时 */
 async function card(g,f){const u=ME();if(!u||shut)return null;const s=mem();if(s.inv&&!f&&s.uid===u.uid&&s.k)return me={uid:u.uid,k:s.k,n:u.n,l:lvl(),c:chr(),t:1};if(!me||me.uid!==u.uid){let k=s.uid===u.uid?s.k:'';if(!k){const o=await q('GET','u/'+u.uid);k=o&&o.k}for(let i=0;!k&&i<5;i++){const c=code();try{await q('PUT','fc/'+c,u.uid);k=c}catch(e){if(e.net)throw e;if(i>1){shut=1;throw e}}}me={uid:u.uid,k};mem(s=>{s.uid=u.uid;s.k=k})}
- const l=lvl();mem(s=>{s.l=l});const v={n:u.n,l,c:chr(),k:me.k,g:s.inv?'':g,t:T};if(s.b)v.b=s.b;let o;try{o=await q('PUT','u/'+u.uid,v)}catch(e){if(e.no){if(s.b){mem(s=>{delete s.b});return card(g)}shut=1}throw e}off=o.t-Date.now();mem(s=>{s.off=off});me={...me,...o,uid:u.uid};return me}
+ const l=lvl();mem(s=>{s.l=l});const v={n:u.n,l,c:chr(),k:me.k,g:s.inv?'':g,t:T};if(s.b)v.b=s.b;if(ex){const p=PF();v.f=+p.f||0;v.s=+p.s||0;v.q=+p.b||0;v.h=p.h==null?-1:+p.h;v.x=ST_()}let o;try{o=await q('PUT','u/'+u.uid,v)}catch(e){if(e.no){if(ex){/* 云端规则还没更新：先不带头像框、签名这些 */ex=0;return card(g)}if(s.b){mem(s=>{delete s.b});return card(g)}shut=1}throw e}off=o.t-Date.now();mem(s=>{s.off=off});me={...me,...o,uid:u.uid};return me}
 const where=()=>APP.me?APP.me.k:'hub',beat=()=>{if(!document.hidden&&ME())card(where()).then(look).catch(()=>{})};
 const bye=()=>{const u=ME();if(!u||!me||!me.t||shut||mem().inv)return;q('PATCH','u/'+u.uid,{g:'',t:T},1).catch(()=>{})};
 /* 有没有人找我：申请和未读，一次看完 */
