@@ -60,4 +60,11 @@ function huge(kind,cx,cz,P){const M_=kind==='mega',ks=M_?P.L.concat(P.G):P.G.con
     s=rp(s,"let mdD=0;","/* 过了整数大关，全屏庆祝 */const MST=[10,25,50,75,100,150];let mst=0;function mstT(){if(mst<MST.length&&ME.r*2>=MST[mst]){const m=MST[mst++];big(m+' 米！！',['大楼都要让路','一个街区不够你滚','摩天大楼算什么','整座城都在抖','100 米！你就是天灾！','月亮小心一点'][mst-1]);SFX.win1();flash=.4;flashC='255,215,90';shake=Math.max(shake,ME.r*.1);for(let i=1;i<4;i++)waves.push({x:ME.x,z:ME.z,r:ME.r,R:ME.r*(2+i*1.6),t:0,c:i%2?0xffd23a:0xff7a3a});for(const c of[0xffd23a,0xff6ad0,0x6ad8ff])puff(ME.x,ME.r,ME.z,16,c,ME.r*4,ME.r*3)}}let mdD=0;")
     s=rp(s,"  while(ME.tier<TIER.length","  if(!tut)mstT();\n  while(ME.tier<TIER.length")
     s=rp(s,"newC=[];comboMx=0;lastBig='';","newC=[];mst=0;comboMx=0;lastBig='';")
+    # 透视的洞：连站在球旁边的人也要看得见
+    s=rp(s,"uR.value=pl&&b.out<=0?b.r*1.75/","uR.value=pl&&b.out<=0?(b.r*1.75+.9*b.r**.62)/")
+    # 横屏时，对手的方向标签贴着屏幕边，不挤在人旁边
+    s=rp(s,"const top=150,ic=","const LSC=W>H&&H<520,top=LSC?62:150,ic=")
+    s=rp(s,"(H/2-(dy<0?top:110))","(H/2-(dy<0?top:LSC?44:110))")
+    s=rp(s,"px=W/2+dx*s,py=H/2+dy*s;ox.fillStyle=col;","px=LSC?cl(W/2+dx*s,H/2+dy*s<74?180:py_(H/2+dy*s)?122:40,W-(H/2+dy*s<150?122:H/2+dy*s>H-120?112:40)):W/2+dx*s,py=H/2+dy*s;ox.fillStyle=col;")
+    s=rp(s,"function over2(dt){","const py_=y=>y>H-124||y<74;function over2(dt){")
     return s
