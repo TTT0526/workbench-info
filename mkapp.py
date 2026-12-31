@@ -67,7 +67,7 @@ for g in GS:
     if g=='gary-zombie':s=rp(s,'grp=(...a)=>{const g=new T.Group();g.add(...a);return g}','grp=(...a)=>{const g=new T.Group();if(a.length)g.add(...a);return g}')
     if g in('gary-ball','gary-chess','gary-gate'):s=rp(s,'function geo(f){','{const g0=geo;geo=function(f){return T.ao7(g0(f))}}\nfunction geo(f){')
     if g=='gary-chess':s=rp(s,'async function bakeP(','{const b0=bakeP;bakeP=async function(...a){const r=await b0(...a);try{T.ao7(r.F[0],.8)}catch(e){}return r}}\nasync function bakeP(')
-    if g=='gary-stall':s=stallscene.view(s,rp)
+    if g=='gary-stall':s=stallscene.view(s,rp);import stallticket;s=stallticket.view(s,rp)
     if g=='gary-zombie':s=zombieboss.view(zombieguns.view(zombiescene.view(s,rp),rp),rp)
     W(p,s)
 TOPR="""top:{n:'陀螺大战',goal:'让对手的陀螺先停下来，或是把他撞出场。先拿 3 分就赢。',
