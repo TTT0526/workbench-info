@@ -1,7 +1,7 @@
 /* 自走棋的曲子：首页、备战（前期、后期）、开打三首、野怪大王、只剩两人、赢、输、站位课。旋律都是自己写的 */
 (()=>{const G=window.GM;if(!G)return;const{SG,sec}=G;
 /* 首页：金杯在台上等人来拿，慢慢的宫廷舞曲 */
-SG.ch_home={g:-5.6,key:5,o:-12,b:[92,96,100],sw:.06,ld:['harp','flute','box','str'],cp:['harp','1.3.2.3.1.3.2.4.','1.2.3.4.3.2.3.2.'],bs:['up','R.....5.R...5...','R...5...8...5...'],ar:'bell',pd:'str',dr:{t:['x...o...x...o...'],S:['..o...o...o...oo'],k:['x.......o.......'],T:['............o.o.']},
+SG.ch_home={g:-4.4,key:5,o:-12,b:[92,96,100],sw:.06,ld:['harp','flute','box','str'],cp:['harp','1.3.2.3.1.3.2.4.','1.2.3.4.3.2.3.2.'],bs:['up','R.....5.R...5...','R...5...8...5...'],ar:'bell',pd:'str',dr:{t:['x...o...x...o...'],S:['..o...o...o...oo'],k:['x.......o.......'],T:['............o.o.']},
  A:sec('C|F|C|G|Am|F|Dm G|C',"g3 e c'2 g2|a2 c'2 f'3 e'|e' d' c' g e'4|d'6 .2|c'3 b a2 e'2|f'2 e' c' a4|f a d' c' b g a b|c'6 .2"),
  B:sec('Am|Em|F|C|F|Em|Dm|G',"e'2 e' d' c'2 a2|b3 a g4|a c' f'2 e'2 c'2|g6 .2|a2 a b c'2 f'2|g'2 e' d' b4|a2 d'2 f'2 a'2|g'4 d'4")};
 /* 备战（前期）：摸着下巴想，拨弦和木琴 */
@@ -30,7 +30,7 @@ SG.ch_boss={g:-6,key:-4,b:[112,126,136],ld:['brass','organ','brass','str'],cp:['
  A:sec('Am|Am|Bb|Am|Dm|Am|Bb|E7',"a,2 c2 e2 a2|g#2 a2 e4|a#2 a f d2 f2|e6 .2|d2 f2 a2 d'2|c'3 b a4|d' c' a# a f2 a#2|b2 g#2 e4"),
  B:sec('F|G|Am|Am|Bb|Bb|E7|E7',"f a c' f' c'2 a2|g b d' g' d'2 b2|a c' e' a' e'2 c'2|a'4 e'4|a#2 d' f' d'2 a#2|f'2 d' a# f4|e g# b d' b2 g#2|e'4 b4")};
 /* 只剩两人：心跳、弦乐、全场屏住呼吸 */
-SG.ch_final={g:-6.2,key:1,o:-12,b:[116,142,154],ld:['str','voc','brass','str','lead'],cp:['piano','x.x.x.x.x.x.x.x.','x.xxx.xxx.xxx.xx'],bs:['syn','R.......R.......','R.RRR.RRR.RRR.a.'],b2:'syn',ar:'harp',pd:'voc',dr:{K:['x.x.....x.x.....','x...x...x...x.x.'],T:['..............xx','x..x..x.x..x..xx'],s:['............o...','....x.......x..x'],h:['..x...x...x...x.']},
+SG.ch_final={g:-6.8,key:1,o:-12,b:[116,142,154],ld:['str','voc','brass','str','lead'],cp:['piano','x.x.x.x.x.x.x.x.','x.xxx.xxx.xxx.xx'],bs:['syn','R.......R.......','R.RRR.RRR.RRR.a.'],b2:'syn',ar:'harp',pd:'voc',dr:{K:['x.x.....x.x.....','x...x...x...x.x.'],T:['..............xx','x..x..x.x..x..xx'],s:['............o...','....x.......x..x'],h:['..x...x...x...x.']},
  A:sec('Am|F|C|G|Dm|Am|F|E7',"e'4 a'4|g'2 f'2 c'4|e'3 d' c'2 g2|d'6 .2|f'4 d'2 a'2|e'3 c' a4|f' e' c' a f'2 a'2|g#'4 e'4"),
  B:sec('Am|G|F|E7|Am|G|F|E7',"a c' e' a' e' c' a e'|g b d' g' d' b g d'|f a c' f' c' a f c'|e g# b e' g#' e' b g#|a'2 e'2 c'2 e'2|g'2 d'2 b2 d'2|f'2 c'2 a2 c'2|e'2 g#'2 b'4"),
  C:sec('F|G|Am|Am|F|G|A|A',"c'4 f'2 a'2|b4 d'2 g'2|c'4 e'2 a'2|e'6 .2|a'4 g'2 f'2|b'4 a'2 g'2|a'4 e'4|c#'4 e'4")};
@@ -39,7 +39,7 @@ SG.ch_win={g:-6.2,key:2,b:[118,124,128],ld:['brass','whis','brass','steel'],cp:[
  A:sec('C|F|G|C|F|C|G|C',"g c' c' e' g'4|f' a' f' c' a4|g b d' g' f' d' b2|e'4 c'4|a c' f' a' f'2 c'2|g c' e' g' e'2 c'2|b d' g' f' e' d' b d'|c'4 .4"),
  B:sec('Am|Em|F|C|Am|Em|F|G',"e'2 e' c' a2 c'2|b2 b g e4|a c' f' e' c'2 a2|g2 c'2 e'4|a'2 g' e' c'2 e'2|g'2 e' b g4|f' f' e' c' a c' f' a'|g'4 d'4")};
 /* 没拿到第一：拍拍肩膀，下一局再来 */
-SG.ch_lose={g:-5,key:-3,b:[80,84,88],ld:['piano','flute','harp'],cp:['harp','1.2.3.2.4.2.3.2.','1.3.2.3.4.3.2.3.'],bs:['up','R.......5.......','R.....5.R.......'],ar:'vib',pd:'str',dr:{S:['x...o...x...o...'],k:['x.......o.......']},
+SG.ch_lose={g:-3.6,key:-3,b:[80,84,88],ld:['piano','flute','harp'],cp:['harp','1.2.3.2.4.2.3.2.','1.3.2.3.4.3.2.3.'],bs:['up','R.......5.......','R.....5.R.......'],ar:'vib',pd:'str',dr:{S:['x...o...x...o...'],k:['x.......o.......']},
  A:sec('C|G|Am|Em|F|C|Dm|G',"e'3 d' c'2 g2|b2 d'2 g4|c'3 b a2 e2|g6 .2|a2 c'2 f'3 e'|e'2 c'2 g4|f2 a2 d'2 c'2|b4 d'4"),
  B:sec('F|G|C|Am|F|G|C|C',"a c' f'2 e'2 c'2|b d' g'2 f'2 d'2|e'3 d' c'4|a4 e'4|f'2 e' d' c'2 a2|d'2 c' b a2 b2|c'6 .2|.8")};
 /* 站位课：老师在黑板前面 */
