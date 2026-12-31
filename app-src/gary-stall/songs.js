@@ -1,6 +1,6 @@
 /* 汉堡小摊的曲子：首页、五个地方、高峰、大胃王、Dave、试吃、打烊。旋律、和弦都是自己写的 */
 (()=>{if(!window.GM)return;const S=GM.SG,sec=GM.sec;
-S.st_home={g:-6.3,key:-2,sw:.14,b:[96,108,118],ld:['whis','gtr','vib'],cp:['uke','x..x..x...x.x...'],bs:['up','R.....5.R...5...'],ar:'mar',pd:'organ',dr:{k:['x.......x.......'],c:['....x.......x...'],S:['x.o.x.o.x.o.x.o.']},
+S.st_home={g:-6.3,key:-2,sw:.14,b:[96,108,118],ld:['whis','gtr','vib'],cp:['uke','x..x..x...x.x...'],bs:['up','R.....5.R...5...','R.....5.R...5...'],ar:'mar',pd:'organ',dr:{k:['x.......x.......'],c:['....x.......x...'],S:['x.o.x.o.x.o.x.o.']},
  A:sec('C|E7|Am|C7|F|C|D7 G7|C',"e'2 d' c' g2 c'2|b3 a b4|a2 g f e2 a2|g3 f g4|f2 e d c2 f2|e3 d e4|c b, c2 d2 b,2|c6 .2"),B:sec('F|Fm6|C|A7|Dm|G7|C|C',"f g f2 c' b c'2|g#2 f2 d4|e f e2 g f g2|a2 g2 e4|f g f2 a g a2|d'2 b2 g4|e2 g f e2 c2|c4 .4")};
 S.st_town={g:-6.6,key:0,sw:.16,b:[104,114,128],ld:['mar','whis','brass'],cp:['ep','..x...x...x...x.','x..x..x...x.x...'],bs:['up','R...5...R...8.5.','R..R..5...8.5.a.'],ar:'pizz',pd:'organ',dr:{k:['x.......x.x.....'],c:['....x.......x...'],h:['x.xxx.x.x.xxx.x.'],w:['.......x......x.']},
  A:sec('C|Am|Dm|G|Em|A7|Dm G|C',"g d e2 c b, g,2|c2 e f a2 .2|a e f2 d c a,2|b,2 d e g2 .2|b f g2 e d b,2|c#2 e f g2 .2|a g f a g2 d2|c4 .4"),B:sec('F|G|Em|Am|F|D7|G7|G7',"a2 f2 f g f2|d3 c d2 g2|b2 g2 e f e2|c3 b, c2 e2|a2 f2 f g f2|f#3 e f#2 a2|g f g2 b2 d'2|b4 .4")};
@@ -20,6 +20,6 @@ S.st_dave={g:-6.4,key:3,b:[106,118,132],ld:['organ','lead','brass'],cp:['gtr','.
  A:sec('Dm|C|Dm|A7|Dm|C|G A7|Dm',"d e f2 .2 d2|c2 e f e2 c2|d e f2 .2 d2|c#2 e f e2 c#2|d e f2 .2 d2|e2 g a g2 e2|g a b c' e'2 e'2|d'4 .4"),B:sec('F|C|G|Dm|F|C|A7|A7',"a2 f2 a3 g|g f e2 g4|b2 g2 b3 a|f e d2 f4|c'2 a2 c'3 b|c' b g2 c'4|c#'2 c' b c#'2 e'2|c#'4 .4")};
 S.st_lab={g:-6.6,key:1,sw:.1,b:[88,98,108],ld:['vib','pizz','flute'],cp:['harp','1.3.2.4.3.2.1.2.','1..2..3.2..3..4.'],bs:['up','R.......5.......','R.....5.R.......'],ar:'bell',pd:'pad',dr:{w:['x..x..x..x..x...'],r:['....x.......x..o'],S:['x.o.x.o.x.o.x.o.']},
  A:sec('CM7|D7|Dm7|G7|CM7|A7|Dm7 G7|CM7',"b,2 . a, g,2 b,2|d c d2 c4|f2 . e d2 f2|g f g2 f4|e2 . d c2 e2|g f g2 e4|a3 g f2 g2|e4 .4"),B:sec('FM7|Em7|D7|G7|FM7|Em7|D7|G7',"a2 f2 a2 f2|d3 e e4|d2 c2 d2 c2|d3 e f4|a2 f2 a2 f2|e3 f g4|f# g c'2 d'2 c'2|b4 .4")};
-S.st_close={g:-6.2,key:-3,sw:.1,b:[78,86,94],ld:['ep','gtr','flute'],cp:['gtr','1.2.3.4.3.2.3.2.'],bs:['up','R.......5.......'],ar:'vib',pd:'str',dr:{b:['....x.......x...'],S:['o.-.o.-.o.-.o.-.']},
+S.st_close={g:-6.2,key:-3,sw:.1,b:[78,86,94],ld:['ep','gtr','flute'],cp:['gtr','1.2.3.4.3.2.3.2.'],bs:['up','R.......5.......','R.......5.......'],ar:'vib',pd:'str',dr:{b:['....x.......x...'],S:['o.-.o.-.o.-.o.-.']},
  A:sec('FM7|C|Dm7|Am|FM7|C|G|C',"c3 d e4|e2 c2 e2 g2|d3 e f4|e2 c2 e2 a2|f3 g a4|c'2 g2 g2 c'2|d'4 g2 b2|c'6 .2"),B:sec('Am|Em|F|C|Dm|Am|G|C',"e2 e2 c3 d|b,4 e4|f2 f2 c3 d|e4 g4|a2 a2 f3 g|a4 c'4|b2 c' d' b4|c'6 .2")};
 })();
