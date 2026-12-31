@@ -55,6 +55,9 @@ function did(M,A){try{if(!me)return;edit(h=>{fresh(h);const v=h.dt.v;for(const k
 /* 领奖：橘子由页面加，这里记下来，顺便给一点经验 */
 const take=id=>{const t=tasks().find(t=>t.id===id);if(!t||t.c||t.v<t.n)return 0;edit(h=>{h.dt.c[id]=1;h.tkn=(h.tkn||0)+1});const k=GS.find(g=>g.k===t.k).sv,o=J(R.get(k));if(o){o.glx=(+o.glx||0)+40;R.set(k,JSON.stringify(o))}return t.o};
 const SHOP=3,me=[...GS,SEA0].find(g=>location.pathname.includes('/'+g.d+'/'));
+/* 打完一局：先看总结，主按钮是回首页；要不要再来，玩家自己按。中途的「下一段」和联机房间不动 */
+if(me&&!['top','party','run','sea'].includes(me.k))addEventListener('DOMContentLoaded',()=>{const r=document.getElementById('res');if(!r)return;const fix=()=>{const h=r.querySelector('#rh,#rhome,[data-a="home"],button.hm:not(.n1)'),p=r.querySelector('#rn,#rnext,[data-a="go"],button.n1');if(!h||!p)return;const skip=/下一段|继续|回房间|一起|等他/.test(p.textContent),on=h.classList.contains('aPri');if(skip){if(on){h.classList.remove('aPri');p.classList.remove('aSec');h.parentNode.append(h)}return}if(on&&h.nextElementSibling===p)return;p.before(h);h.classList.add('aPri');p.classList.add('aSec')};new MutationObserver(fix).observe(r,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});fix()});
+
 /* 第一次玩完一个游戏，经验多给一点，鼓励大家每个都试 */
 function xp(n,rn){if(!rn||!me)return n;const h=hub();h.gf=h.gf||{};if(!h.gf[me.k]){h.gf[me.k]=1;put(h);return Math.max(n,130)}return n}
 const dot=()=>{const a=document.querySelector('.aHome');if(a)a.classList.add('dot')};
