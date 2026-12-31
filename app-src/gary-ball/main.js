@@ -173,9 +173,9 @@ async function match(ag){if(st!=='title')return;const m=pick||MAP.k;if(S.pl<1||!
 $('go').addEventListener('click',()=>{APP.sfx('go');match()});$('bnt').addEventListener('click',async()=>{APP.sfx('open');try{(await room()).open()}catch(e){APP.toast('联机没能打开，连上网络再试')}});
 /* ---------- 每一格 ---------- */
 let last=0,fT=0,fN=0,AUTO=0,accT=0,noR=0;
-function frame(now){const raw=Math.min(.1,(now-last)/1000||0);last=now;let dt=Math.min(.04,raw);if(slow>0){slow-=raw;dt*=.25}const run=(st==='play'||st==='dead')&&!paused;
+function frame(now){const raw=Math.min(.1,(now-last)/1000||0);last=now;let dt=raw;if(slow>0){slow-=raw;dt*=.25}const run=(st==='play'||st==='dead')&&!paused;
  if(run&&W){if(NET&&!NET.tick(raw)){}else{if(!me.out&&!me.rm){if(AUTO){me.bot=1}else{const[x,y]=inp();me.ix=x;me.iz=y;me.bot=0;if((x||y)&&!$('hand').hidden){$('hand').hidden=true;hT=performance.now()+1500}}}
-   /* 太久没画（切出去过）就分几小步 */step(W,dt);if(W.fi===undefined||W.fi<256)fill(W,1);else if(!VW.warm(1.2)&&W.t>20)VW.pre(MAPS[S.mi%MAPS.length])}
+   /* 手机慢的时候分几小步走，速度才不会变慢 */const k=Math.min(3,Math.ceil(dt/.036));for(let i=0;i<k&&!W.end;i++)step(W,Math.min(.036,dt/k));if(W.fi===undefined||W.fi<256)fill(W,1);else if(!VW.warm(1.2)&&W.t>20)VW.pre(MAPS[S.mi%MAPS.length])}
   for(const[k,d]of W.ev)if(EV[k])try{EV[k](d)}catch(e){console.error(e)}W.ev.length=0;if(W.end&&st!=='fin'&&st!=='res')timeUp()}
  else if(st==='wait'&&W){zoom+=(1-zoom)*Math.min(1,raw*1.1);fill(W,2);VW.warm(5);if(W.ev)W.ev.length=0}else if(st==='title'){VW.warm(2.5);VW.spin(0,raw*.45);if((pose[1]-=raw)<0)pose=pose[0]==='idle'?['wave',1.6]:['idle',4+Math.random()*3]}
  if(W&&!noR){CH.begin();VW.frame(paused?0:st==='fin'||st==='res'?raw:run||st==='wait'?dt:raw,raw,now,{zoom:st==='wait'?zoom:1,kill:st==='play'&&me.out&&SEE<0?killer:null,pose:pose[0],noShake:APP.opt('shk')===0,fast:me.out,panel:!$('res').hidden});CH.end();
