@@ -59,3 +59,4 @@ html.inapp body #play #panel{left:auto;top:0;width:min(400px,47vw);padding:8px c
 @media(prefers-reduced-motion:reduce){#hpb,#feed.rdy{animation:none}}
 
 .rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin:6px 0}.rc button{border:2.5px dashed #c050a0;border-radius:14px;background:#fff0fa;padding:8px 6px;color:#4a2a12}.rc b{display:block;font:900 16.5px/1.2 var(--f);color:#b0309a}.rc small{font:800 13px/1.35 var(--f)}
+@media(orientation:landscape) and (max-height:620px){html.inapp body #app #res#res>div,html.inapp body #app #pz#pz>div{padding-right:78px!important}}
