@@ -20,7 +20,7 @@ export function auto(pool,lv={},must=[],R=Math.random,n=140){pool=pool.filter(k=
 export function tips(dk){const r=role(dk),o=[];if(dk.length<8)return['还差 '+(8-dk.length)+' 张牌'];if(!r.air)o.push('没有打得到天上的牌，蜜蜂来了会很惨');else if(r.air<2)o.push('打得到天上的牌只有一张，再多放一张比较稳');if(!r.bld)o.push('没有专门拆塔的牌，很难赢');if(!r.sp)o.push('没有法术，小鸡一大群时会很头痛');if(r.sp>3)o.push('法术太多，场上会没有人');if(!r.tank)o.push('没有大块头扛在前面');if(r.avg>4.2)o.push('牌都太贵了，橘子汁会不够喝');if(r.b>2)o.push('建筑太多，没有人去进攻');if(!r.ar)o.push('没有一次打一片的牌');return o.slice(0,2)}
 export const foe=(i,ar,R=Math.random)=>{const F=FOES[i%FOES.length],pool=CARDS.filter(c=>c.a<=ar).map(c=>c.k);const s=F.s.filter(k=>pool.includes(k));return{...F,dk:auto(pool,{},s,R,60)}};
 /* ---------- 难度：th 多久想一次 er 几成会随便乱出 re 看到有人来多久才反应 co 懂多少克制 sp 懂多少法术 fu 汁存到几杯才进攻 wa 汁满了还在发呆几秒 mob 看台满了多久才想到要冲 ---------- */
-export const LV=[{n:'简单',c:'#5fb84a',th:[4.5,7.5],er:.75,re:3.5,co:0,sp:0,fu:7,wa:3,mob:12},{n:'普通',c:'#2f8cf0',th:[2.2,4],er:.4,re:2.2,co:.4,sp:.4,fu:8,wa:1.2,mob:7},{n:'困难',c:'#f0901a',th:[1,2],er:.1,re:1.1,co:.85,sp:.85,fu:9,wa:0,mob:3},{n:'疯狂',c:'#e8303a',th:[.45,.9],er:0,re:.5,co:1,sp:1,fu:9.4,wa:0,mob:1.4}];
+export const LV=[{n:'简单',c:'#5fb84a',th:[4,6.6],er:.62,re:3.2,co:.1,sp:.1,fu:7,wa:2,mob:10},{n:'普通',c:'#2f8cf0',th:[2,3.7],er:.35,re:2,co:.45,sp:.45,fu:8,wa:1,mob:6},{n:'困难',c:'#f0901a',th:[1.2,2.4],er:.19,re:1.3,co:.74,sp:.7,fu:8.8,wa:.2,mob:3.5},{n:'疯狂',c:'#e8303a',th:[.5,1],er:.02,re:.6,co:1,sp:1,fu:9.3,wa:0,mob:1.5}];
 export const PLY={th:[1.6,3],er:.3,re:1.7,co:.55,sp:.5,fu:8.2,wa:.6,mob:5};/* 一般玩家大概的样子，用来量难度 */
 export const brain=(s,q,R=Math.random)=>({s,q,R,n:1.2+R()*1.5,see:{},pick:null,ft:0});
 const W=u=>{const d=UD[u.k];return(d.c||1)/(d.cnt||1)*(.35+.65*u.h/u.m)*(u.mb?.4:1)};

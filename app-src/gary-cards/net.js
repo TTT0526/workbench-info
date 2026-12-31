@@ -21,9 +21,9 @@ export function link(o){const me=o.me,pe=1-me,N={ep:0,B:o.B,H:[14,14],D:12,cn:0,
  N.tick=()=>{const now=o.now();if(N.mm.length>12){N.mg=Math.min(...N.mm);N.mm=[]}
   if(N.hold&&!N.left&&now-N.hold>7){/* 等不到，继续让电脑玩 */N.hold=0;N.snap=null;N.bot=1;N.H[pe]=0;say('bot')}
   if(!N.bot&&!N.fin&&(N.left||now-N.last>GONE)){N.bot=1;N.hold=0;N.snap=null;bump();N.in=N.in.filter(c=>c.t>N.B.t);say('bot')}
-  if(!N.hold)N.H[me]=Math.max(N.H[me],N.B.over?1e7:N.B.t+N.D);N.out=N.out.filter(c=>c.n>N.ack);if(N.left)return;
+  if(!N.hold)N.H[me]=Math.max(N.H[me],N.B.over?1e7:N.B.t+N.D);N.out=N.out.filter(c=>c.n>N.ack);if(N.left&&(N.lc=(N.lc||0)+1)%8)return;/* 房间说他走了：慢慢寄就好，说不定会回来 */
   const p=[++N.sq,N.ep,N.H[me],N.cn,N.got,N.rq,N.hq&&!N.hold?N.hq:0,N.mg,N.out.slice(0,24).map(c=>[c.n,c.t,c.s,ci(c.k),c.x,c.y]),N.em||0];if(N.snap){const S=N.snap,i=S.i++%S.P.length;p.push([S.t,i,S.P.length,S.P[i],N.cn])}o.send(p)};
- N.recv=p=>{const now=o.now();if(!Array.isArray(p)||p[0]<=N.rq&&p[0]>N.rq-1e5&&p[1]<=N.ep)return;N.rq=p[0];N.last=now;const ep=p[1];if(N.left)return;
+ N.recv=p=>{const now=o.now();if(!Array.isArray(p)||p[0]<=N.rq&&p[0]>N.rq-1e5&&p[1]<=N.ep)return;N.rq=p[0];N.last=now;const ep=p[1];N.left=0;
   if(p[9]&&p[9][0]!==N.eg){N.eg=p[9][0];o.emo&&o.emo(p[9][1])}
   if(ep<N.ep){/* 对方还停在旧的：他断线过，现在回来了，整份给他 */if(N.bot&&!N.hold){freeze();say('back')}return}
   if(ep>N.ep){/* 当家的那边换了新版：收齐了就换过去 */const s=p[10];if(!s)return;const R=N.rx.ep===ep&&N.rx.t===s[0]?N.rx:(N.rx={ep,t:s[0],P:[]});R.P[s[1]]=s[3];for(let i=0;i<s[2];i++)if(R.P[i]==null){say('sync');return}

@@ -1,6 +1,6 @@
 # 开发用：把 art.mjs 拍的图裁好、加白边、存成 webp。python3 tools/art.py 原图文件夹 输出文件夹
 import sys,os
-from PIL import Image,ImageFilter,ImageChops,ImageDraw
+from PIL import Image,ImageFilter,ImageDraw
 I,O=sys.argv[1:3]
 HUM='gary garyh dave pig frog orange shark granny panda ninja astro idol pumpkin straw robot dino alien octo goldie knight'.split()
 def sticker(p,o,size=(240,250),out=5,hum=0):
@@ -10,7 +10,7 @@ def sticker(p,o,size=(240,250),out=5,hum=0):
     c=Image.new('RGBA',size,(0,0,0,0));c.paste(im,((w-im.width)//2,h-im.height-(0 if hum else out*2)),im)
     A=c.split()[3];m=A.point(lambda v:255 if v>60 else 0)
     for _ in range(out):m=m.filter(ImageFilter.MaxFilter(3))
-    m=m.filter(ImageFilter.GaussianBlur(.9));sh=Image.new('RGBA',size,(60,20,30,0));sh.putalpha(ImageChops.offset(m,0,3).filter(ImageFilter.GaussianBlur(2.2)).point(lambda v:int(v*.5)))
+    m=m.filter(ImageFilter.GaussianBlur(.9));sh=Image.new('RGBA',size,(60,20,30,0));sh.putalpha(m.transform(size,Image.AFFINE,(1,0,0,0,1,-3)).filter(ImageFilter.GaussianBlur(2.2)).point(lambda v:int(v*.5)))
     wt=Image.new('RGBA',size,(255,255,255,0));wt.putalpha(m);r=Image.alpha_composite(Image.alpha_composite(sh,wt),c);r.save(o,'WEBP',quality=86,method=6)
 for f in sorted(os.listdir(I)):
     k=f[:-4]
