@@ -48,7 +48,7 @@ for g in GS:
         s=rp(s,"const save=()=>LS.set(SK,JSON.stringify(S));","const save=()=>LS.set(SK,JSON.stringify(S));HOW.bind({S,sk:SK,save,pay(n){S.bank+=n}});")
     if g=='gary-ball':s=ballnet.view(bigmap.view(s,rp),rp)
     if g=='gary':s=runnet.view(s,rp);import wardrobe;s=wardrobe.view(s,rp);import runfeel;s=runfeel.view(s,rp);import runsum;s=runsum.view(s,rp)
-    if g=='gary-chess':s=chessnet.view(s,rp)
+    if g=='gary-chess':s=chessnet.view(s,rp);import chessles;s=chessles.view(s,rp)
     if g=='gary-stall':s=stallnet.view(s,rp)
     import didhook;s=didhook.view(g,s,rp)
     # 上架版不放「背带裤小子」：跑酷、滚大球拿掉，合成牌和自走棋换成原创的街舞小子
@@ -154,7 +154,11 @@ ECO={'gary-party/main.js':[("const PT=[5,3,2,1],PAY=[70,45,30,20];","const PT=[5
  'gary-cards/game.js':[("const o=Math.round((m==='wild'?27:30)*k+2.5*k*(k+1)+12);","const o=Math.round((m==='wild'?19:21)*k+1.8*k*(k+1)+9);")],
  'gary-chess/index.html':[("o=Math.round(w*(m==='wild'?22:14)+n*6);","o=Math.round(w*(m==='wild'?16:10)+n*4);")],
  'gary-gate/index.html':[("return Math.round(b*(o.hard?1.6:1))};","return Math.round(b*(o.hard?1.6:1)*.72)};")],
- 'gary/how.js':[("pay=l=>Math.min(400,40+l*10)*","pay=l=>Math.min(260,26+l*6)*")],
+ 'gary/how.js':[("pay=l=>Math.min(400,40+l*10)*","pay=l=>Math.min(260,26+l*6)*"),
+  # 自走棋多一堂站位课（不算成绩、不影响段位）
+  ("chess:{n:'Gary 自走棋',","chess:{les:'同一场架，只挪一个人，看结果怎么变',n:'Gary 自走棋',"),
+  ("${m('inf','♾️ 无限',r.inf)}","${r.les?`<button class=\"md les\" data-a=\"les\"><b>🎓 站位课</b><span>${r.les}</span><small>两分钟。不算成绩，不影响段位</small></button>`:''}${m('inf','♾️ 无限',r.inf)}"),
+  (".md{display:block;",".md.les{background:linear-gradient(#5a8cf0,#3a5ad0)}.md{display:block;")],
  'gary/index.html':[("S.fes=TODAY;S.bank+=800","S.fes=TODAY;S.bank+=400"),("const r_=DVD()==='dc'?300:150;","const r_=DVD()==='dc'?200:100;"),("' · 奖 '+(DVD()==='dc'?300:150)+","' · 奖 '+(DVD()==='dc'?200:100)+"),("礼物：800 🍊 + 3 张抽奖券","礼物：400 🍊 + 3 张抽奖券")],
  'gary-fruit/main.js':[("o=(first?80:20)+Math.max(0,star-old)*30+Math.min(60,left*4)*(first?1:0);","o=(first?55:14)+Math.max(0,star-old)*20+Math.min(40,left*3)*(first?1:0);"),("S.dd=DAY();S.bank+=300","S.dd=DAY();S.bank+=150"),("<b>300 颗橘子<br>","<b>150 颗橘子<br>")]}
 # 买到新角色、新外观：隆重亮相
