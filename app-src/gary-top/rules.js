@@ -95,7 +95,7 @@ export const inGap=(x,y)=>{const r=hyp(x,y)||1;for(const g of GC)if((x*g[0]+y*g[
 /* 每颗陀螺在场上的样子（全部是数字，倒回去重算才方便）。o：tm 队伍，ai 会不会自己按绝招（0~1），bf 强一点或弱一点 */
 const T0={x:0,y:0,vx:0,vy:0,w:0,tl:0,en:0,lk:3,on:0,out:0,pt:0,md:0,mt:0,dx:0,dy:0,ph:0,ch:1,
  pw:0,sh:0,sp:0,fi:0,gh:0,fa:0,sl:0,to:0,mg:0,up:0,rf:0,hw:0,ht:-9,wu:-1,wl:0,
- fm:1,ff:1,dd:0,mx:0,hn:0,ud:0,un:0,uk:0,dt:0,ab:0,fl:0,wh:0,ll:0,ds:0,ct:0,kb:0,rn:0,cn:0};
+ pk:0,fm:1,ff:1,dd:0,mx:0,hn:0,ud:0,un:0,uk:0,dt:0,ab:0,fl:0,wh:0,ll:0,ds:0,ct:0,kb:0,rn:0,cn:0};
 export function mkB(L,o={}){const B={n:0,t:0,rs:(o.sd||1)>>>0||1,end:0,win:-1,how:0,ice:o.ice||0,lava:o.lava||0,wild:o.wild||0,hot:o.hot||0,lt:3,lx:0,ly:0,pc:{},ev:[],P:L.map((q,i)=>({...T0,id:i,tm:q.tm??i,ai:q.ai??-1,bf:q.bf||1,en:q.en||0,god:q.god||0,c:q.c}))};return B}
 export const snap=B=>({...B,pc:{...B.pc},ev:[],P:B.P.map(p=>({...p}))});
 const rnd=B=>{let x=B.rs;x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;B.rs=x;return x/4294967296};

@@ -29,8 +29,8 @@ export const SK='gtop1';const D0={bank:0,own:{orange:1},use:'orange',st:1,best:0
 export let S;try{S=Object.assign(JSON.parse(JSON.stringify(D0)),JSON.parse(LS.getItem(SK)||'{}'))}catch(e){S={...D0}}
 export const save=()=>{try{LS.setItem(SK,JSON.stringify(S))}catch(e){}};
 S.pt=S.pt||{};S.tp=(S.tp||[]).filter(b=>b&&Array.isArray(b.p)&&b.p.length===5&&b.p.every((i,s)=>S.pt[s*16+i]));S.sh=S.sh||0;S.bx=S.bx||0;S.sn=S.sn||{};
-/* 第一次打开新版：旧陀螺换成零件。真的玩过旧版才算 */
-export let GIFT=null;if(!S.v2){S.v2=1;if(S.n>0||S.best>0||S.tut||Object.keys(S.own||{}).length>1){GIFT=convert(S);S.tut=0;S.tp=[]}save()}
+/* 第一次打开新版：旧陀螺换成零件。真的玩过旧版才算。gq 是还没按「收下」的那一份，中途关掉下次再给看一次 */
+export let GIFT=null;if(S.v2&&Array.isArray(S.gq)&&S.gq.length)GIFT=S.gq;if(!S.v2){S.v2=1;if(S.n>0||S.best>0||S.tut||Object.keys(S.own||{}).length>1){GIFT=convert(S);S.tut=0;S.tp=[];S.gq=GIFT}save()}
 export const starter=()=>{for(let i=0;i<5;i++)S.pt[i*16]=S.pt[i*16]||1};
 export const CUR=()=>{S.cur=cl(S.cur|0,0,Math.max(0,S.tp.length-1));return S.tp[S.cur]},lvs=p=>p.map((i,s)=>S.pt[s*16+i]||1),nameOf=b=>b.n||autoName(b.p),autoName=p=>{const f=setOf(p);return f?SET[f.i].n+(f.f===2?'':'改'):SET[p[1]].n+SET[p[4]].n.slice(-1)},codeOf=b=>enc(b.p,b.s||0);
 export const DAY=()=>{const d=new Date;return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
