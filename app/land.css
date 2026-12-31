@@ -82,7 +82,7 @@ body.play #qB,body.res #qB,body.run #qB{display:none}
  .inapp[data-g=gate] #ac{display:flex!important;flex-wrap:nowrap;gap:12px;align-items:center;justify-content:center;width:min(720px,94vw)!important;margin:0 auto}.inapp[data-g=gate] #ac .go{width:240px!important;margin:0!important}.inapp[data-g=gate] #ac .sub2{width:300px;margin:0}.inapp[data-g=gate] #ac #bct{width:180px!important;margin:0!important}
 }
 @media(orientation:landscape) and (max-height:400px){
- .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #title .go{height:52px}.inapp[data-g=ball] #title .pk .ar{height:44px}.inapp[data-g=ball] #title .pk{margin-bottom:7px!important}.inapp[data-g=ball] #title .df button{height:28px!important}
+ .inapp:is([data-g=stall],[data-g=zombie],[data-g=ball],[data-g=cards]) #title .go{height:52px}.inapp[data-g=ball] #title .pk .ar{height:44px}.inapp[data-g=ball] #title .pk{margin-bottom:7px!important}.inapp[data-g=ball] #title .df button{height:36px!important}
  .inapp .sub2>button{height:44px!important;font-size:15.5px!important}
 }
 /* 合成牌、自走棋：横着时字大一点，角落的键跟其他游戏一样大 */
@@ -128,3 +128,5 @@ body.play #qB,body.res #qB,body.run #qB{display:none}
 #hwx{margin-top:env(safe-area-inset-top)}#hwx:not(.on){visibility:hidden}
 .inapp #nrh{left:calc(10px + var(--sl))}.inapp #nrb{left:calc(16px + var(--sl))}
 @media(orientation:landscape){.inapp:is([data-g=stall],[data-g=zombie]) #res>div>.rows{grid-row:4/7}}
+@media(max-height:520px){html body .sts button{min-height:46px!important;min-width:74px!important}}
+@media(max-height:520px){html body #skp .hd button{width:54px!important;height:46px!important}}

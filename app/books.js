@@ -31,7 +31,7 @@ E.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
  if(d.t){tab=d.t;draw();return}
  if(d.g){E.hidden=true;enter(d.g);return}
  if(d.c){const o=APP.take(d.c);if(o)paid(o,at);return}
- if(d.a==='box'){if(APP.tasks().every(t=>t.c)&&!APP.hub().dt.bx){APP.edit(h=>{h.dt.bx=1});paid(400,at)}return}
+ if(d.a==='box'){if(APP.tasks().every(t=>t.c)&&!APP.hub().dt.bx){APP.edit(h=>{h.dt.bx=1});paid(240,at)}return}
  if(d.m!=null){const h=APP.hub();if((h.md||{})[d.m]&&!(h.mc||{})[d.m]){APP.edit(h=>{h.mc=h.mc||{};h.mc[d.m]=1});paid(MED[d.m][5]||200,at)}return}
  if(d.s){const[m,i]=d.s.split('_');APP.toast(`🏆 ${m.slice(0,4)} 年 ${+m.slice(4)} 月，打到${['木陀','铁陀','铜陀','银陀','金陀','钻陀','橘王'][i]}`);return}
  if(d.h!=null){if(b.classList.contains('no')){APP.toast(`到 ${TT()[d.h][0]} 级就能拿到`);return}APP.edit(h=>{h.pf=h.pf||{};h.pf.h=+d.h});win(1);draw(1);if(window.Acct&&Acct.user&&window.SOC)SOC.card('hub').catch(()=>{})}});

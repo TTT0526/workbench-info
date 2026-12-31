@@ -26,7 +26,7 @@ const GS=[
  {k:'cards',d:'gary-cards',n:'大乱斗',s:'Dave 摆开牌桌，谁赢，橘子就全归谁',sv:'gidle1',c:'#c8508a',ms:[3,8,14,21,30],v:s=>s.bs||0,t:n=>'第 '+n+' 关'},
  {k:'chess',d:'gary-chess',n:'自走棋',s:'奖杯是纯金的，八个人里只有一个能抱回家',sv:'gchess1',c:'#7a5fd0',ms:[100,300,700,1200,2000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
  {k:'gate',d:'gary-gate',n:'死守城门',s:'亡灵大军来到城下，门后只剩 Gary 骑士',sv:'ggate1',c:'#9a2f22',ms:[2,4,6,8,10],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'},
- {k:'top',d:'gary-top',n:'陀螺大战',s:'全街的人都带着陀螺来了，最后站着的才是王',sv:'gtop1',c:'#7a3fd0',ms:[3,8,15,22,30],v:s=>s.best||0,t:n=>'打赢 '+n+' 关'}],PAY=[200,300,500,900,1500];
+ {k:'top',d:'gary-top',n:'陀螺大战',s:'全街的人都带着陀螺来了，最后站着的才是王',sv:'gtop1',c:'#7a3fd0',ms:[3,8,15,22,30],v:s=>s.best||0,t:n=>'打赢 '+n+' 关'}],PAY=[100,150,250,450,800];
 const prog=g=>{const v=g.v(J(R.get(g.sv))||{}),n=g.ms.filter(x=>v>=x).length;return{v,n,go:g.ms[n]}};
 /* 每个游戏自己的进度到了目标，就送橘子（只送一次） */
 const claim=()=>{const out=[];edit(h=>{h.mg=h.mg||{};for(const g of GS){const n=prog(g).n;for(let i=h.mg[g.k]||0;i<n;i++){h.w=(h.w||0)+PAY[i];out.push({g:g.n,t:g.t(g.ms[i]),o:PAY[i]})}h.mg[g.k]=Math.max(n,h.mg[g.k]||0)}});return out};
@@ -34,16 +34,16 @@ const claim=()=>{const out=[];edit(h=>{h.mg=h.mg||{};for(const g of GS){const n=
    每天五个，五个不同的游戏：互坑大闯关一个、常玩的两个、别的两个。目标跟着星星变难。
    m=一局里最好的，s=今天加起来；大冒险直接看存档比早上多了多少 */
 const TPOOL=[
- {id:'par1',k:'party',s:'r',n:()=>3,t:n=>`跑完 ${n} 张图`,o:180},{id:'par2',k:'party',s:'t',n:()=>1,t:()=>'一局拿到前两名',o:180},{id:'par3',k:'party',m:'o',n:q=>30+q*6,t:n=>`一局捡 ${n} 颗橘子`,o:160},
- {id:'sea1',k:'sea',sv:'kills',n:q=>12+q*4,t:n=>`打倒 ${n} 只怪`,o:160},{id:'sea2',k:'sea',sv:'fb',n:()=>3,t:n=>`钓到 ${n} 条鱼`,o:160,if:s=>s.lv>=6},{id:'sea3',k:'sea',sv:'q',n:()=>1,t:()=>'完成一段故事',o:200,if:s=>(s.q||0)<45},
- {id:'run1',k:'run',m:'d',n:q=>600+q*300,t:n=>`一局跑 ${n} 米`,o:150},{id:'run2',k:'run',m:'o',n:q=>50+q*25,t:n=>`一局捡 ${n} 颗橘子`,o:150},
- {id:'fru1',k:'fruit',s:'w',n:()=>2,t:n=>`过 ${n} 关`,o:140},{id:'fru2',k:'fruit',s:'c',n:()=>150,t:n=>`收 ${n} 颗水果`,o:140},
- {id:'sta1',k:'stall',s:'w',n:()=>2,t:n=>`开店 ${n} 天，都有星星`,o:170},{id:'sta2',k:'stall',m:'st',n:()=>2,t:n=>`一天拿到 ${n} 颗星`,o:150},
- {id:'zom1',k:'zombie',s:'k',n:q=>200+q*80,t:n=>`打倒 ${n} 只僵尸`,o:160},{id:'zom2',k:'zombie',s:'w',n:()=>1,t:()=>'撑到天亮一次',o:200},
- {id:'bal1',k:'ball',m:'z',n:q=>[6,12,25,45,70,90][q],t:n=>`滚到 ${n} 米大`,o:160},{id:'bal2',k:'ball',s:'f',n:()=>1,t:()=>'一局拿到前两名',o:170},
- {id:'car1',k:'cards',s:'w',n:()=>2,t:n=>`打赢 ${n} 场`,o:170},{id:'che1',k:'chess',s:'f',n:()=>1,t:()=>'一局进前四名',o:220},
- {id:'gat1',k:'gate',s:'w',n:()=>1,t:()=>'守住城门一次',o:180},{id:'gat2',k:'gate',s:'v',n:()=>10,t:n=>`挡下 ${n} 波敌人`,o:160},
- {id:'top1',k:'top',s:'w',n:()=>2,t:n=>`陀螺打赢 ${n} 场`,o:160}];
+ {id:'par1',k:'party',s:'r',n:()=>3,t:n=>`跑完 ${n} 段路`,o:110},{id:'par2',k:'party',s:'t',n:()=>1,t:()=>'一段路拿到前两名',o:110},{id:'par3',k:'party',m:'o',n:q=>30+q*6,t:n=>`一段路捡 ${n} 颗橘子`,o:100},
+ {id:'sea1',k:'sea',sv:'kills',n:q=>12+q*4,t:n=>`打倒 ${n} 只怪`,o:100},{id:'sea2',k:'sea',sv:'fb',n:()=>3,t:n=>`钓到 ${n} 条鱼`,o:160,if:s=>s.lv>=6},{id:'sea3',k:'sea',sv:'q',n:()=>1,t:()=>'完成一段故事',o:200,if:s=>(s.q||0)<45},
+ {id:'run1',k:'run',m:'d',n:q=>600+q*300,t:n=>`一局跑 ${n} 米`,o:90},{id:'run2',k:'run',m:'o',n:q=>50+q*25,t:n=>`一局捡 ${n} 颗橘子`,o:90},
+ {id:'fru1',k:'fruit',s:'w',n:()=>2,t:n=>`过 ${n} 关`,o:80},{id:'fru2',k:'fruit',s:'c',n:()=>150,t:n=>`收 ${n} 颗水果`,o:80},
+ {id:'sta1',k:'stall',s:'w',n:()=>2,t:n=>`开店 ${n} 天，都有星星`,o:100},{id:'sta2',k:'stall',m:'st',n:()=>2,t:n=>`一天拿到 ${n} 颗星`,o:90},
+ {id:'zom1',k:'zombie',s:'k',n:q=>200+q*80,t:n=>`打倒 ${n} 只僵尸`,o:100},{id:'zom2',k:'zombie',s:'w',n:()=>1,t:()=>'撑到天亮一次',o:120},
+ {id:'bal1',k:'ball',m:'z',n:q=>[6,12,25,45,70,90][q],t:n=>`滚到 ${n} 米大`,o:100},{id:'bal2',k:'ball',s:'f',n:()=>1,t:()=>'一局拿到前两名',o:100},
+ {id:'car1',k:'cards',s:'w',n:()=>2,t:n=>`打赢 ${n} 场`,o:100},{id:'che1',k:'chess',s:'f',n:()=>1,t:()=>'一局进前四名',o:130},
+ {id:'gat1',k:'gate',s:'w',n:()=>1,t:()=>'守住城门一次',o:110},{id:'gat2',k:'gate',s:'v',n:()=>10,t:n=>`挡下 ${n} 波敌人`,o:100},
+ {id:'top1',k:'top',s:'w',n:()=>2,t:n=>`陀螺打赢 ${n} 场`,o:100}];
 const today=()=>{const d=new Date;return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()},seaS=()=>J(R.get('gsea1'))||{};
 const fresh=h=>{const d=today();if(h.dt&&h.dt.d===d)return 0;let x=d*7919%2147483647||1;const rnd=()=>(x=x*48271%2147483647)/2147483647,mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},ks=GS.map(g=>g.k),gf=h.gf||{},a=mix(ks.filter(k=>k!=='party'&&gf[k])),b=mix(ks.filter(k=>k!=='party'&&!gf[k])),S=seaS(),pick=['party',...a.slice(0,2),...b.slice(0,2),...a.slice(2),...b.slice(2)].slice(0,5);
  h.dt={d,v:{},c:{},b:{kills:S.kills||0,fb:S.fb||0,q:S.q||0},l:pick.map(k=>{const l=TPOOL.filter(t=>t.k===k&&(!t.if||t.if(S))),t=l[Math.floor(rnd()*l.length)];return[t.id,t.n(Math.min(5,prog(GS.find(g=>g.k===k)).n))]})};return 1};
