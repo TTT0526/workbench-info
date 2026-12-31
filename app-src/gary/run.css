@@ -256,3 +256,4 @@ html.inapp[data-g=run] body #card#card#card .sub2{margin-bottom:0!important}@med
 #hrw strong{text-align:right;font-size:15px!important;line-height:1.05!important}#hrw strong small{display:block;font:800 10.5px/1.1 var(--f);opacity:.85;color:#fff}#hrw span b{max-width:92px!important}#hrw{max-width:230px!important}#hrx{top:80px!important;right:-12px!important}#hr.off #hrx{top:52px!important}
 @media(max-width:370px){#hrw{max-width:204px!important}#hrw span b{max-width:74px!important}}
 #hrs{position:relative}#hrs.gold:before{left:-14px!important;top:-5px!important;margin:0!important;transform:rotate(-24deg)}
+#msp:not([hidden])+#acs,#msp:not([hidden])~#acs{padding-top:16px}
