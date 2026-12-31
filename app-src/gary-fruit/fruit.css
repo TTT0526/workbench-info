@@ -43,3 +43,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#4a9a3a;font-family:va
  #res>div,#low>div{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;width:min(720px,96vw);align-items:center}#res h1,#low h1,#res .st3,#res .rw,#low .rw,#res p,#low p{grid-column:1;margin:3px 0}#res .btn,#low .btn{grid-column:2;margin:5px 0;height:52px}#res>div,#low>div{grid-auto-rows:auto;align-content:center}#res .btn,#low .btn{align-self:center}#res #rn,#low #lk{grid-row:1/span 2}#res #ra,#low #lr{grid-row:3}#res #rh,#low #lh{grid-row:4}.st3 i{width:48px;height:48px}#mg button{height:64px}}
 @media(prefers-reduced-motion:reduce){#mv.lo,#its .on{animation:none}}
 #title #row button{font-size:14px!important}.hwr button{font-size:18px!important}
+
+/* 停久了：上面还差的目标轻轻亮一下，不直接给答案 */
+#goals.glw>div:not(.ok){animation:glw 1.5s ease-in-out 2}@keyframes glw{50%{transform:scale(1.16);filter:drop-shadow(0 0 8px #ffd23a) brightness(1.15)}}

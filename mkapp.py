@@ -2,7 +2,7 @@
 import os,sys,shutil,re,json
 sys.path.insert(0,'app-tools');sys.dont_write_bytecode=True
 import coop,ballnet,runnet,chessnet,stallnet,pics,bigmap,cardsbuild,land,stallscene,zombiescene,zombieguns,zombieboss
-GS=['gary','gary-stall','gary-zombie','gary-ball','gary-chess','gary-gate'];OUT='app';VER=12
+GS=['gary','gary-stall','gary-zombie','gary-ball','gary-chess','gary-gate'];OUT='app';VER=13
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
     os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)

@@ -42,3 +42,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#4ab4ee;font-family:va
 #fxg em{display:inline-block;font:900 11px/1 var(--f);font-style:normal;color:#fff;background:var(--c);padding:3px 8px;border-radius:99px}
 #fxg b{display:block;font:900 16px/1.3 var(--f);margin-top:3px}#fxg span{display:block;font:800 12.5px/1.2 var(--f);color:#8a6540}
 @media(max-height:520px){#fxg{grid-template-columns:repeat(4,1fr)}#bfx{height:42px;font-size:14px}}
+/* 外观页：从下面升上来的一半，上面还看得到角色，可以试戴 */
+#fxo{place-items:end center!important;padding:0!important;background:none!important;pointer-events:none}
+#fxo>div{pointer-events:auto;width:100%!important;max-width:560px;max-height:54%!important;border-radius:26px 26px 0 0!important;padding-bottom:calc(10px + env(safe-area-inset-bottom))!important;animation:fxu .25s cubic-bezier(.2,1.2,.4,1)}@keyframes fxu{from{transform:translateY(60%)}}
+#fxo h1{font-size:22px!important;margin:0 0 6px!important}
+#fxt{display:flex;gap:6px;justify-content:center;margin-bottom:8px}#fxt button{flex:1;max-width:120px;height:38px;border-radius:13px;border:3px solid #7a4a22;background:#fff3dc;color:#7a4a22;font:900 15px/1 var(--f)}#fxt button.on{background:linear-gradient(#ffb03a,#f0741e);color:#fff;border-color:#7a3206}
+#fxo p{display:flex;gap:8px;align-items:center;justify-content:center;min-height:42px}#fxo p span{flex:1;text-align:left}#fxb{flex:none;height:42px;padding:0 14px;border-radius:14px;border:3px solid #1a6a2a;background:linear-gradient(#5ad06a,#2fa84a);color:#fff;font:900 15px/1 var(--f);box-shadow:0 3px 0 #1a6a2a}#fxb.no{background:#c8c0b4;border-color:#8a8278;box-shadow:none}
+#fxg q.e{font-size:30px;color:inherit}#fxg button.try{box-shadow:0 0 0 3px #fff,0 0 0 6px #2fa84a}
+body.fxon #title h1,body.fxon #who,body.fxon #bt,body.fxon .gms{visibility:hidden}
+#fxo>div{display:flex!important;flex-direction:column;overflow:hidden!important}#fxg{overflow-y:auto;flex:1;min-height:0;padding:6px 6px 10px;margin:0 -6px;-webkit-overflow-scrolling:touch}#fxo h1,#fxt,#fxo p{flex:none}
+body.fxon #aToast,body.fxon .aToast{display:none!important}
+/* 横着拿：外观页靠左，正在试戴的角色留在右边看得到 */
+@media(max-height:520px){#fxo{place-items:stretch start!important}#fxo>div{width:46%!important;max-height:100%!important;height:100%;border-radius:0 26px 26px 0!important;padding-left:calc(12px + env(safe-area-inset-left))!important}#fxg{grid-template-columns:repeat(3,1fr)!important}#fxo h1{font-size:18px!important;margin:0 0 4px!important}body.fxon #aHome,body.fxon .aHome,body.fxon .aBar{visibility:hidden}}
