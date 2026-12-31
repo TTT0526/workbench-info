@@ -19,6 +19,10 @@ def view(s,rp):
     s=rp(s,"if(o.sz>b.r*.07)stick(b,o);b.cnt[o.d.n]=","if(o.yd)yOpen(b,o);if(o.sz>b.r*.07)stick(b,o);b.cnt[o.d.n]=")
     # 刚开院子的那一下，字留给它
     s=rp(s,"b.fev=[0,5,7,9][lv];const Q=","b.fev=[0,5,7,9][lv];const big=YLOG&&t-YLOG.t1<1.7?()=>{}:window.bigB_;const Q=");s=rp(s,"let bumpT=0,nmT=0;","let bumpT=0,nmT=0;window.bigB_=(a,b)=>big(a,b);")
+    # 吃掉车的那一下，别的小字让开
+    s=rp(s,"const num=(v,x,y,z,c='#fff',l=1)=>{","const yQ=()=>YLOG&&t-YLOG.t1<1.5&&t>=YLOG.t1,num=(v,x,y,z,c='#fff',l=1)=>{if(yQ())return;")
+    s=rp(s,"bam=(s,x,y,z,k=0)=>{","bam=(s,x,y,z,k=0)=>{if(yQ())return;")
+    s=rp(s,"if(ME.cb>4&&ME.out<=0){const[x,y]=scr(","if(ME.cb>4&&ME.out<=0&&!yQ()){const[x,y]=scr(")
     # 吃掉的车和树篱不再长回来
     s=rp(s,"if(!o||!o.off||o.fly||o.sz<.5||","if(!o||!o.off||o.yd||o.wl||o.fly||o.sz<.5||")
     s=rp(s,"if(!o||!o.off||o.fly||Math.hypot(o.x-ME.x,o.z-ME.z)<ME.r*3+6","if(!o||!o.off||o.yd||o.wl||o.fly||Math.hypot(o.x-ME.x,o.z-ME.z)<ME.r*3+6")
