@@ -12,29 +12,34 @@
 <script src="../tips.js"></script>
 <link rel="stylesheet" href="../app.css"><link rel="stylesheet" href="../ui.css">
 <link rel="stylesheet" href="../land.css"><link rel="stylesheet" href="fruit.css">
-<script src="../gary/acct.js"></script><script src="../social.js"></script><script src="../gary/music.js"></script><script src="../gary/how.js"></script>
+<script src="../gary/acct.js"></script><script src="../social.js"></script><script src="../gary/music.js"></script><script src="songs.js"></script><script src="../gary/how.js"></script>
 </head>
 <body>
 <div id="app"><div id="bg"></div>
 <div id="title" hidden><div id="bank"><span>0</span></div><button class="sq" id="mute">🔊</button><nav class="gms"></nav>
  <h1><em>果园</em>消消乐</h1>
+ <div id="hero"></div>
  <div id="tc"></div>
  <button class="go" id="go" disabled>载入中…</button>
- <div id="row"><button id="bmap">📖 关卡</button><button id="bit">🔨 道具</button><button id="bday">📅 活动</button><button id="blb">🏆 排行</button></div></div>
-<div id="play" hidden><div id="hud"><button class="sq" id="pause" aria-label="暂停">⏸</button><div id="goals"></div><div id="mv"><small>还有</small><b></b><span>步</span></div></div>
- <canvas id="c"></canvas>
- <div id="its"><button data-i="hint"><x-i class="em" style="background-image:url(../ui/bulb.webp)"></x-i><b>提示</b></button><button data-i="ham"><x-i class="em" style="background-image:url(../ui/hammer.webp)"></x-i><b>敲一颗</b><u></u></button><button data-i="shf"><x-i class="em" style="background-image:url(../ui/fr_shuf.webp)"></x-i><b>洗一洗</b><u></u></button></div></div>
+ <div id="row"><button id="bmap"><x-i class="em" style="background-image:url(../ui/list.webp)"></x-i><span>地图</span></button><button id="bal"><x-i class="em" id="alI"></x-i><span>表情</span></button><button id="bit"><x-i class="em" style="background-image:url(../ui/hammer.webp)"></x-i><span>道具</span></button><button id="bday"><x-i class="em" style="background-image:url(../ui/gift.webp)"></x-i><span>礼物</span></button><button id="blb"><x-i class="em" style="background-image:url(../ui/trophy.webp)"></x-i><span>排行</span></button></div></div>
+<div id="play" hidden><canvas id="c"></canvas><div id="hud"><button class="sq" id="pause" aria-label="暂停">⏸</button><div id="goals"></div><div id="mv"><small>还有</small><b></b><span>步</span></div></div>
+ <div id="area"></div>
+ <div id="its"></div></div>
 <div id="big"><b></b></div>
-<div id="tip" hidden><img src="../icon-192.png" alt=""><p></p></div>
-<div class="ov" id="res" hidden><div><h1></h1><div class="st3"></div><div class="rw"></div><p></p><button class="btn" id="rn"></button><button class="btn b2" id="ra">再玩一次这关</button><button class="btn b2" id="rh">回首页</button></div></div>
+<div id="tip" hidden><img alt=""><p></p></div>
+<div class="ov" id="res" hidden><div><h1></h1><div class="st3"></div><div class="rw"></div><div class="sbx"></div><p></p><button class="btn" id="rn"></button><button class="btn b2" id="ra">再玩一次这关</button><button class="btn b2" id="rh">回首页</button></div></div>
 <div class="ov" id="low" hidden><div><h1>差一点点！</h1><div class="rw" id="lwg"></div><p></p><button class="btn" id="lk"></button><button class="btn b2" id="lr">这关重来</button><button class="btn b2" id="lh">回首页</button></div></div>
-<div class="ov" id="pz" hidden><div><h1>休息一下</h1><p>不急，慢慢来，没有时间限制。</p><button class="btn" id="pg">继续</button><button class="btn b2" id="pr">这关重来</button><button class="btn b2" id="pm">🔊 声音开关</button><button class="btn b2" id="pa">停下来自动提示：开</button><button class="btn b2" id="ph">回首页</button></div></div>
-<div class="ov" id="map" hidden><div class="wd"><button class="x" data-x>✕</button><h1>选关卡</h1><div id="mg"></div><div class="mp"><button id="mb" aria-label="前面">◀</button><b id="mt"></b><button id="mn" aria-label="后面">▶</button></div></div></div>
-<div class="ov" id="itv" hidden><div><button class="x" data-x>✕</button><h1>道具</h1><div id="itb"></div></div></div>
-<div class="ov" id="day" hidden><div><button class="x" data-x>✕</button><h1>每天来领水果篮</h1><p>不用连续，哪天来都有</p><div id="dg"></div><button class="btn" id="dgo"></button></div></div>
-<div class="ov" id="lb" hidden><div><button class="x" data-x>✕</button><h1>🏆 过最多关</h1><div id="lbb"></div></div></div>
+<div class="ov" id="pz" hidden><div><h1>休息一下</h1><p>不急，慢慢来，没有时间限制。</p><button class="btn" id="pg">继续</button><button class="btn b2" id="pr">这关重来</button><div class="two"><button class="btn b2" id="pw">怎么玩</button><button class="btn b2" id="pm">声音</button></div><button class="btn b2" id="pa">停下来自动提示：开</button><button class="btn b2" id="ph">回首页</button></div></div>
+<div class="pgv" id="map" hidden><button class="x" data-x aria-label="关掉">✕</button><div id="mg"></div></div>
+<div class="ov" id="pre" hidden><div><button class="x" data-x aria-label="关掉">✕</button><h1></h1><canvas id="pc" width="260" height="220"></canvas><div class="gl4"></div><p></p><button class="btn" id="pgo">开始</button></div></div>
+<div class="ov" id="itv" hidden><div><button class="x" data-x aria-label="关掉">✕</button><h1>道具</h1><div id="itb"></div></div></div>
+<div class="ov" id="alv" hidden><div class="wd"><button class="x" data-x aria-label="关掉">✕</button><h1>表情册</h1><p>收到的新表情，棋盘上的他就会做！</p><div id="alb"></div></div></div>
+<div class="ov" id="day" hidden><div class="wd"><button class="x" data-x aria-label="关掉">✕</button><h1>每天来拿礼物</h1><p>不用连续，哪天来都接着拿</p><div id="dg"></div><button class="btn" id="dgo"></button></div></div>
+<div class="ov" id="lb" hidden><div><button class="x" data-x aria-label="关掉">✕</button><h1>🏆 过最多关</h1><div id="lbb"></div></div></div>
+<div id="sty" hidden><div><div class="im"></div><p></p><u>点一下继续</u></div></div>
+<div id="nw" hidden><div><i></i><small>新东西</small><b></b><p></p><button class="btn">知道了</button></div></div>
 <div id="toast"></div>
-<div id="splash"><b>果园<br>消消乐</b><i></i><small>正在摘水果…</small></div><div id="err" hidden></div></div>
+<div id="splash"><b>果园<br>消消乐</b><i></i><small>大家正在排队…</small></div><div id="err" hidden></div></div>
 <script type="module" src="main.js"></script>
 </body>
 </html>

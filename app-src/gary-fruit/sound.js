@@ -1,0 +1,32 @@
+/* ---------- 声音：音乐照地方换；消除的音跟着现在这一小节的和弦走，怎么按都好听 ---------- */
+let AC=null,out=null,mg=null,MUS=null,NB=null,song='fr_home',lev=0;const LS=localStorage;let MUTE=LS.getItem('mute')==='1';
+export const isMute=()=>MUTE;
+export const ac=()=>{if(!AC){AC=new(window.AudioContext||webkitAudioContext)();out=AC.createGain();out.gain.value=MUTE?0:.9;out.connect(AC.destination);mg=AC.createGain();mg.gain.value=.8;mg.connect(out);NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;setInterval(()=>{if(AC.state!=='running'||MUTE||document.hidden||!window.GM)return;MUS=MUS||GM.make(AC,mg);MUS.tick(song,lev)},90)}if(AC.state==='suspended')AC.resume()};
+export const play=(s,l)=>{song=s;lev=l};
+export const mute=()=>{MUTE=!MUTE;LS.setItem('mute',MUTE?'1':'0');try{ac()}catch(e){}if(out)out.gain.value=MUTE?0:.9;return MUTE};
+export const sting=k=>{try{MUS&&MUS.sting(k)}catch(e){}};
+/* 现在的和弦：回传由低到高的音（MIDI） */
+const MOD=[0,2,0,-3,0,5];const chord=()=>{try{const f=MUS&&MUS.info,g=f&&GM.SG[f.cur];if(g){const c=(g[f.L==='X'?'A':f.L]||g.A).c[f.bar%8][0],k=g.key+MOD[f.cyc%6]+(g.o||0)*0,r=[];for(let o=0;o<4;o++)for(const q of c.q)if(q<12){let n=60+(c.r+k+120)%12+q+o*12;r.push(n)}return r.sort((a,b)=>a-b)}}catch(e){}return[60,64,67,72,76,79,84,88,91,96]};
+const hz=m=>440*2**((m-69)/12);
+const nt=(f,l=.18,v=.13,ty='sine',d=0,to,at=.006)=>{if(!AC||MUTE)return;const t=AC.currentTime+d,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+l);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g).connect(out);o.start(t);o.stop(t+l+.02)};
+const ns=(l,f,v,d=0,q=1,to)=>{if(!AC||MUTE)return;const t=AC.currentTime+d,s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;s.loop=true;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f,t);if(to)b.frequency.exponentialRampToValueAtTime(to,t+l);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.02,l*.3));g.gain.exponentialRampToValueAtTime(.0001,t+l);s.connect(b).connect(g).connect(out);s.start(t,Math.random()*.5);s.stop(t+l+.03)};
+/* 会说话的嗓子：锯齿波过两个共振峰 */
+const vox=(fs,l,v,F=[800,1200],d=0,ty='sawtooth')=>{if(!AC||MUTE)return;const t=AC.currentTime+d,o=AC.createOscillator(),g=AC.createGain();o.type=ty;fs.forEach((f,i)=>i?o.frequency.linearRampToValueAtTime(f,t+l*i/(fs.length-1)):o.frequency.setValueAtTime(f,t));g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+l*.6);g.gain.exponentialRampToValueAtTime(.0001,t+l);for(const f of F){const b=AC.createBiquadFilter();b.type='bandpass';b.frequency.value=f;b.Q.value=5;o.connect(b).connect(g)}g.connect(out);o.start(t);o.stop(t+l+.02)};
+let lastV=0;
+export const SX={
+ tap(){const c=chord();nt(hz(c[3]||72),.07,.06,'triangle')},no(){nt(250,.1,.08,'sine',0,200);nt(220,.12,.08,'sine',.1,170)},
+ /* 一次收走：和弦一路往上爬 */
+ pop(n=1,m=3){const c=chord(),b=Math.min(c.length-3,2+n);nt(hz(c[b]),.28,.14,'sine');nt(hz(c[b]+12),.16,.04,'triangle');nt(hz(c[b+1]),.24,.06,'sine',.035);if(m>3)nt(hz(c[Math.min(c.length-1,b+2)]),.3,.07,'sine',.07);if(n>2)nt(hz(c[Math.min(c.length-1,b+3)]),.34,.05,'triangle',.1);ns(.06,2400+n*200,.05)},
+ one(k=0){const c=chord();nt(hz(c[Math.min(c.length-1,3+k%6)]),.16,.06,'sine')},
+ born(){const c=chord();[2,4,5,7].forEach((k,i)=>nt(hz(c[Math.min(k,c.length-1)]),.22,.075,'triangle',i*.045));ns(.2,5000,.03)},
+ slide(){ns(.42,900,.12,0,.8,3800);nt(500,.38,.07,'sine',0,1500);vox([520,900,1300],.3,.1,[1100,2400],.04)},
+ boom(){nt(150,.42,.32,'sine',0,42);ns(.38,700,.26,0,.5,160);ns(.12,3200,.12);nt(90,.3,.18,'square',.02,40)},
+ fuse(){vox([180,260,420],.2,.16,[600,1000])},cane(){ns(.18,1600,.14,0,1,4200);nt(700,.12,.08,'triangle',0,1200);nt(180,.14,.12,'square',.14,120);vox([420,560,480],.24,.1,[700,1500],.05)},
+ dong(k=0){const c=chord(),f=hz(c[Math.min(c.length-1,4+k)]);nt(f,.5,.11,'sine');nt(f*2.76,.3,.05,'sine');nt(f*5.4,.12,.03,'sine');ns(.04,3800,.09)},
+ suck(){const c=chord();for(let i=0;i<9;i++)nt(hz(c[Math.min(c.length-1,i)]),.26,.05,'sine',i*.055);ns(.5,400,.08,0,.7,3000)},
+ all(){const c=chord();c.slice(0,9).forEach((m,i)=>nt(hz(m),.9,.05,'triangle',i*.03));nt(110,.8,.3,'sine',0,36);ns(.9,900,.22,.05,.4,200)},
+ ice(){nt(2300,.12,.05,'triangle');nt(3100,.1,.035,'sine',.03);ns(.09,6000,.07)},box(){ns(.1,500,.2,0,.8,240);nt(190,.12,.14,'square',0,95)},yarn(){ns(.16,1500,.08,0,2,600);nt(420,.12,.05,'sine',0,300)},egg(){ns(.05,3400,.12);nt(1300,.09,.07,'square',.06,1900);nt(1500,.09,.07,'square',.17,2200)},ket(){nt(300,.16,.12,'sine',0,120);ns(.12,500,.1,0,2,250)},grow(){nt(120,.22,.1,'sine',0,260);ns(.18,300,.07,0,2,600)},bub(){nt(700,.07,.1,'sine',0,1500);ns(.03,5000,.08)},rope(){ns(.1,2200,.12,0,1.5,900)},wake(){vox([300,520,380],.24,.09,[700,1300])},land(){ns(.04,900,.05);nt(170,.05,.05,'sine',0,120)},
+ goose(){vox([330,300,340],.16,.16,[900,1500]);vox([330,280],.16,.14,[900,1500],.18)},steal(){vox([360,300,280],.3,.18,[900,1500]);nt(700,.4,.07,'sine',.2,240)},boss(){nt(140,.3,.2,'sawtooth',0,90);vox([150,110],.36,.24,[500,900])},hurt(){vox([260,160],.2,.18,[600,1100]);ns(.08,1400,.14)},belt(){ns(.16,420,.05,0,2,520)},rot(){ns(.4,500,.08,0,.8,1600);nt(300,.36,.05,'triangle',0,560)},morph(){const c=chord();[5,3,4,6].forEach((k,i)=>nt(hz(c[k]||72),.24,.06,'sine',i*.06))},haha(){for(let i=0;i<4;i++)vox([230-i*8,190-i*8],.1,.15,[700,1100],i*.12)},shot(){ns(.05,5000,.22);ns(.1,2500,.12,.05)},scare(){vox([600,1000,700],.3,.16,[1100,2100])},
+ win(){const c=chord();[2,3,4,5,6,7,8].forEach((k,i)=>nt(hz(c[Math.min(k,c.length-1)]),.5,.09,'triangle',i*.09));ns(.8,6500,.05,.4,.5)},low(){[67,64,60].forEach((k,i)=>nt(hz(k),.4,.09,'sine',i*.16))},bee(){nt(330,.4,.05,'sawtooth',0,370)},
+ /* 每个人被收走的叫声，太密就不叫 */
+ cry(t,n=1){const now=performance.now();if(now-lastV<130)return;lastV=now;const v=.09+Math.min(.07,n*.014);[()=>{vox([420,560,440,520,380],.42,v*1.2,[760,1180])},()=>{vox([170,210,150,190],.32,v*1.5,[520,980]);ns(.3,3000,v*.5,.1,.6)},()=>{vox([520,760,620],.3,v,[620,1700]);for(let i=0;i<5;i++)ns(.02,2600,v*.9,.2+i*.05,4)},()=>{vox([600,1050,820,560],.36,v*1.2,[1000,2300])},()=>{nt(700,.34,v*.8,'sine',0,1900);ns(.3,1800,v*.6,0,.8,5000)},()=>{vox([430,260],.09,v*1.8,[700,1400]);vox([450,260],.1,v*1.8,[700,1400],.14)}][t]()}};
