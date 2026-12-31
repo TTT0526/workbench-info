@@ -257,3 +257,4 @@ html.inapp[data-g=run] body #card#card#card .sub2{margin-bottom:0!important}@med
 @media(max-width:370px){#hrw{max-width:204px!important}#hrw span b{max-width:74px!important}}
 #hrs{position:relative}#hrs.gold:before{left:-14px!important;top:-5px!important;margin:0!important;transform:rotate(-24deg)}
 #msp:not([hidden])+#acs,#msp:not([hidden])~#acs{padding-top:16px}
+@media(orientation:landscape){#chips{top:calc(82px + env(safe-area-inset-top))!important}#hrx{top:auto!important;bottom:-46px;right:6px!important}#hr.off #hrx{bottom:-46px}}
