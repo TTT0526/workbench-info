@@ -33,7 +33,7 @@ const eo=u=>1-(1-u)**3,back=u=>1+2.4*(u-1)**3+1.4*(u-1)**2;
 export const wake=()=>{if(!run&&V.on){run=1;clearTimeout(idT);last=performance.now();requestAnimationFrame(frame)}};
 export const tw=(ms,f=()=>{})=>new Promise(r=>{TW.push({t:0,ms:Math.max(1,ms),f,r});wake()});
 export const clearFx=()=>{TW.length=FX.length=PT.length=AC.length=SAY.length=0;V.shake=0;C.style.transform=''};
-function frame(now){if(!V.on||!V.B){run=0;return}const ms=Math.min(50,now-last),dt=ms/1000;last=now;V.T+=dt;for(let i=TW.length-1;i>=0;i--){const w=TW[i];w.t+=ms;const u=Math.min(1,w.t/w.ms);w.f(u,w.t);if(u>=1){TW.splice(i,1);w.r()}}
+function frame(now){if(!V.on||!V.B){run=0;return}const ms=Math.max(0,Math.min(50,now-last)),dt=ms/1000;last=now;V.T+=dt;for(let i=TW.length-1;i>=0;i--){const w=TW[i];w.t+=ms;const u=Math.min(1,w.t/w.ms);w.f(u,w.t);if(u>=1){TW.splice(i,1);w.r()}}
  for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.a+=dt;if(p.a>=p.l){PT.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt}for(let i=FX.length-1;i>=0;i--){FX[i].a+=dt;if(FX[i].a>=FX[i].l)FX.splice(i,1)}for(let i=AC.length-1;i>=0;i--){const a=AC[i];a.a+=dt;if(a.a>=a.l)AC.splice(i,1)}for(let i=SAY.length-1;i>=0;i--){SAY[i].a+=dt;if(SAY[i].a>.95)SAY.splice(i,1)}
  V.hurt=Math.max(0,V.hurt-dt);for(const p of V.P.values())if(p.ft>0){p.ft-=dt;if(p.ft<=0){p.f=0;p.ft=0}}
  if(V.shake>.3){V.shake*=.86;C.style.transform=`translate(${(Math.random()-.5)*V.shake}px,${(Math.random()-.5)*V.shake}px)`}else if(V.shake){V.shake=0;C.style.transform=''}
