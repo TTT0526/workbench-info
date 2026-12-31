@@ -64,7 +64,7 @@ export class Track{
    gap：球离车尾几米（0 就被压到，最多 30）。ph：run 平常逃 / swing 挥杆 / hunt 反过来追球 / back 球跳回来 / dead */
 export const vAt=t=>21+24*(1-Math.exp(-t/100))+Math.max(0,t-160)*.03;
 export class Game{
- constructor(seed,o={}){this.T=new Track(seed);this.T.only=o.only;this.o=o;this.s=16;this.x=0;this.tx=0;this.vx=0;this.v=0;this.t=0;this.gap=o.gap||24;this.ph='run';this.pt=0;this.sc=0;this.mul=1;this.mt=0;this.or=0;this.fl=0;this.ang=0;this.bo=0;this.air=0;this.y=0;this.ev=[];this.hits=0;this.near=0;this.perf=0;this.jm=0;this.sh=o.sh||0;this.lv=0;this.oi=0;this.iv=0;this.rv=0;this.bx=0;this.bd=0;this.whk=0;this.sl=0;this.seen={};this.fill()}
+ constructor(seed,o={}){this.T=new Track(seed);this.T.only=o.only;if(o.th){this.T.th=o.th;for(const q of this.T.P)q.th=o.th}this.o=o;this.s=16;this.x=0;this.tx=0;this.vx=0;this.v=0;this.t=0;this.gap=o.gap||24;this.ph='run';this.pt=0;this.sc=0;this.mul=1;this.mt=0;this.or=0;this.fl=0;this.ang=0;this.bo=0;this.air=0;this.y=0;this.ev=[];this.hits=0;this.near=0;this.perf=0;this.jm=0;this.sh=o.sh||0;this.lv=0;this.oi=0;this.iv=0;this.rv=0;this.bx=0;this.bd=0;this.whk=0;this.sl=0;this.seen={};this.fill()}
  fill(){while(this.T.s<this.s+330)this.T.add(vAt(this.t+6),this.lv)}
  e(k,a){this.ev.push([k,a])}
  add(n){this.sc+=n*this.mul*(this.o.x2>0?2:1)}

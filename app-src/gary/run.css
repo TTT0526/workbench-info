@@ -229,3 +229,19 @@ body:has(#rs2:not([hidden])) #hud,body:has(#rs2:not([hidden])) .aHome,body:has(#
  #hrt{left:calc(12px + env(safe-area-inset-left));top:calc(168px + env(safe-area-inset-top));transform:none;text-align:left}#hrt b{margin:0}@keyframes hrt{from{transform:scale(.3);opacity:0}}
  body.run #toast,body.ch #toast{left:calc(12px + env(safe-area-inset-left))!important;top:calc(238px + env(safe-area-inset-top));transform:none;max-width:34vw}body.ch #pop,body.run #pop{left:22%;top:calc(282px + env(safe-area-inset-top));font-size:17px}body.run #big{left:22%;top:calc(214px + env(safe-area-inset-top))}
  #chb{left:27%}#hrf{display:flex}}
+
+body.chs :is(#hrp,#toast,#pop,#big){visibility:hidden}#chb{top:calc(118px + env(safe-area-inset-top))}
+#mlo,#lb{grid-template-rows:minmax(0,1fr)!important}
+#mlo,#lb{grid-template-columns:minmax(0,1fr)!important}#pz #pzq,#rv #rvno{text-shadow:none!important;border-color:#a88a5a!important;-webkit-text-stroke:0!important}
+@media(orientation:landscape) and (max-height:430px){#msw{margin-top:54px}#card #msw button{height:46px}#msw .ic{width:32px;height:32px}#card button#mls{height:40px;margin-top:7px}#tkr{margin-top:8px}#card #tkr button{height:40px}#tkr>b{display:none}html.inapp[data-g=run] body #card button#go{height:48px!important;margin-top:8px!important;font-size:22px!important}html.inapp[data-g=run] body #card .sub2{margin-top:8px!important}html.inapp[data-g=run] body #card .sub2>button{height:40px!important}html.inapp[data-g=run] body #card>div{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
+ #lb>div{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:0 8px;padding-top:12px!important}#lb h1{display:none}#lb .tb{margin-right:0}#lb #lbt{margin-top:0;margin-right:40px;height:42px;box-sizing:border-box}#lb #lbt button{height:34px;line-height:34px}#lb #lbl,#lb #lbn{grid-column:1/3}#lb #lbo{height:44px}#mlb h2{display:none}#mlb .tb{margin-right:44px}#mlb p{margin-top:6px}#mlb .all{height:44px;margin-top:7px}}
+@media(orientation:landscape) and (max-height:430px){#mls.ok b{display:inline!important}#mls.ok small{margin-left:6px!important}#mls.ok em{padding:5px 12px!important}#mls>i{font-size:22px}}
+
+/* 追车直着拿：远处的路在画面上三分之一，提示字都让开 */
+@media(orientation:portrait){body.ch #hrp{top:calc(47px + env(safe-area-inset-top))}body.ch #hrt{top:calc(108px + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;background:rgba(34,20,10,.62);border-radius:99px;padding:3px 14px 3px 3px;max-width:96vw}body.ch #hrt[hidden]{display:none}body.ch #hrt b{font-size:16px;border-width:2.5px;padding:5px 12px;border-radius:99px;box-shadow:none;margin:0;flex:none}body.ch #hrt small{margin:0;font-size:13.5px;text-shadow:none;overflow:hidden;text-overflow:ellipsis}body.ch #toast{top:calc(150px + env(safe-area-inset-top))}body.ch #pop{top:58%;font-size:21px}body.ch #big{top:44%}}
+body.ch #hrt:not(:has(small)){padding:3px}
+
+/* 倍数：贴在「前面那一位」的右上角，一圈就是还剩多久 */
+#hrx{position:absolute;right:-17px;top:41px;z-index:2;margin:0;width:42px;height:42px;border-radius:50%;background:conic-gradient(#ffd83a var(--p,100%),rgba(40,20,8,.75) 0);border:2.5px solid #fff;box-sizing:border-box;display:grid!important;place-items:center;box-shadow:0 3px 0 rgba(60,20,0,.45)}#hrx[hidden]{display:none!important}#hrx:before{content:'';position:absolute;inset:5px;border-radius:50%;background:#c8400c}#hrx b{position:relative;font-size:16px;color:#fff;text-shadow:none}#hrx u{display:none}#hr.off #hrx{top:52px;right:-6px}
+#pz,#rv{z-index:30!important}
+@media(orientation:portrait){body:has(#rs2:not([hidden])) #hwx{top:auto;bottom:calc(402px + env(safe-area-inset-bottom))}body:has(#rs2:not([hidden])) #hwx:not(.on){transform:translate(-50%,40px);opacity:0}}@media(orientation:landscape){body:has(#rs2:not([hidden])) #hwx{top:auto;bottom:14px;left:25%}body:has(#rs2:not([hidden])) #hwx:not(.on){transform:translate(-50%,80px);opacity:0}}
