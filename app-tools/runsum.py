@@ -14,7 +14,14 @@ CSS="""#rsum{position:fixed;inset:0;z-index:6;display:grid;place-items:center;pa
 #rsum button{display:block;width:100%;border:0;border-radius:17px;font-weight:900;font-family:inherit}#rsum .h{height:56px;font-size:20px;color:#fff;background:linear-gradient(#ffb03a,#f0741e);border:3px solid #7a3206;box-shadow:0 4px 0 #7a3206}#rsum .a{height:46px;margin-top:10px;font-size:16px;color:#6b2a06;background:linear-gradient(#fffaf0,#ffe2ae);border:3px solid #c89a5a}
 @media(max-height:520px){#rsum>div{width:min(620px,100%);display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:center}#rsum h1,#rsum .big,#rsum .bar,#rsum small{grid-column:1}#rsum .rw{grid-column:2;grid-row:1/4;margin:0}#rsum .h{grid-column:2}#rsum .a{grid-column:2}}
 """
+GOAL=r"""/* ---------- 每一趟都有目标：出门先说这趟要跑到哪，到了就喊出来，再给下一个 ---------- */
+let GOAL=0,goalN=0;const GMS=[300,600,1000,1500,2200,3000,4000,5500,7500,10000,14000,20000];
+function goalSet(){if(MDE||NR){GOAL=0;return}goalN=0;GOAL=best>120?best:300;const g=n=>{if(st!=='run'||!GOAL||dist>200)return;if($('toast').style.opacity==='1'&&n<3){setTimeout(()=>g(n+1),2200);return}toast(best>120?`这趟的目标：超过 ${best} 米`:'这趟的目标：跑到 300 米')};setTimeout(()=>g(0),1400)}
+setInterval(()=>{if(st!=='run'||!GOAL||dist<GOAL)return;goalN++;const nx=GMS.find(v=>v>dist+80);toast((goalN===1&&GOAL===best?'🎉 破纪录了！':'🎉 目标达成！')+(nx?`　下一个：${nx} 米`:''));beep(880,.12,'triangle',.08);beep(1320,.18,'triangle',.08);puff(px,1.6,-.3,16,0xffd23a,3,3);GOAL=nx||0},250);
+"""
 def view(s,rp):
+    s=rp(s,"function home(){if(st!=='over')return;",GOAL+"function home(){if(st!=='over')return;")
+    s=rp(s,"deadT=0;st='run';heat=0;","deadT=0;st='run';goalSet();heat=0;")
     s=rp(s,"function home(){if(st!=='over')return;",JS+"function home(){if(st!=='over')return;const b0_=best;")
     s=rp(s,"if(window.HOW)HOW.badge('');card();$('card').className='';","if(window.HOW)HOW.badge('');card();$('card').className='';runSum(d,sc,rec,b0_);")
     s=rp(s,"</style>",CSS+"</style>") if s.count("</style>")==1 else s.replace("</style>",CSS+"</style>",1)
