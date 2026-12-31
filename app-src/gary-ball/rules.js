@@ -78,7 +78,7 @@ export function mkW(o){const M=mapOf(o.map),W={M,sd:o.sd>>>0,t:0,T:o.T||T_,md:o.
  /* 碰不得的东西 */const nh=W.md==='wild'?46:32;for(let i=0;i<nh;i++)W.hz.push({i,k:q3(.86+R()*.3),x:0,z:0,y:0,r:1,vx:0,vz:0,mt:0,by:-1,gone:0,n:0,on:0});for(const h of W.hz)hzPut(W,h);
  /* 道具和橘子箱：什么时候、掉在哪里，都照种子 */
  W.puN=0;W.puT=6;W.bxN=0;W.bxT=[.16,.33,.5,.66,.82].map(k=>q3((k+R()*.05)*Math.min(W.T,600)));
- setup(W,R);return W}
+ setup(W,R);W.hAt=(x,z)=>hAt(W,x,z);return W}
 /* 大家差不多应该多大：长得慢的会快一点，长太快的会慢下来 */
 export const par=W=>{const t=W.md==='inf'?Math.min(1.35,W.t/T_):W.t/W.T;return START*Math.exp(4.36*Math.pow(cl(t,0,1.4),.86))};
 const hzR=(W,h)=>Math.max(.62,W.ref*(1.08-.42*cl(W.t/W.T,0,1)))*h.k;
@@ -230,7 +230,7 @@ export function step(W,dt){if(W.end)return;W.t+=dt;
  items(W,dt);
  if(W.t>=W.T){W.t=W.T;W.end=1}}
 export function drip(W,b,id,x,z,v){if(!b.rm)b.v-=v;const a=b.a+Math.PI+(id%7-3)*.16,s=b.r*1.1+1.5;crumb(W,id,x+Math.sin(a)*b.r,b.y+b.r*1.4,z+Math.cos(a)*b.r,Math.sin(a)*s,b.r*1.6+2,Math.cos(a)*s,v,b.i,11);say(W,'drip',{b})}
-function items(W,dt){const p=par(W);if((W.puT-=dt)<=0){W.puT=W.md==='wild'?1.6:3.6;if(W.pu.filter(q=>!q.off).length<(W.md==='wild'?26:14)){const i=W.puN++,[x,z]=spot(W,0x90B,i,2);W.pu.push({i,k:PUK[Math.floor(rng(hash(W.sd,5000+i))()*PUK.length)],x,z,y:hAt(W,x,z),t:0,off:0})}else W.puN++}
+function items(W,dt){const p=par(W),pn=Math.floor((W.t-5)/(W.md==='wild'?1.5:3.2));/* 照时钟出现，每台手机一样 */if(pn-W.puN>14)W.puN=pn-14;while(W.puN<pn){const i=W.puN++,[x,z]=spot(W,0x90B,i,2);W.pu.push({i,k:PUK[Math.floor(rng(hash(W.sd,5000+i))()*PUK.length)],x,z,y:hAt(W,x,z),t:0,off:0})}
  for(const q of W.pu){q.t+=dt;if(q.off)continue;if(q.t>40||!inZone(W,q.x,q.z)){q.off=1;continue}for(const b of W.B)if(!b.out&&!b.rm&&b.in<0&&H(q.x-b.x,q.z-b.z)<b.r+Math.max(.6,p*.3)&&b.y-b.gy<b.r*1.5){act(W,'u',b.i,q.i);getPu(W,b,q.i);break}}
  if(W.pu.length>40)W.pu=W.pu.filter(q=>!q.off);
  if(W.md==='inf'){if(W.t>(W.bxN+1)*30)addBx(W)}else if(W.bxN<W.bxT.length&&W.t>W.bxT[W.bxN])addBx(W);
