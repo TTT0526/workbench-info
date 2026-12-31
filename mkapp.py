@@ -14,7 +14,7 @@ for g in ['gary','gary-stall','gary-zombie','gary-ball','gary-chess','gary-gate'
 SKIP={'firebase-rules.json','glb'}
 for f in sorted(os.listdir('app-src')):
     if f in SKIP:continue
-    if os.path.isdir('app-src/'+f):shutil.copytree('app-src/'+f,OUT+'/'+f,dirs_exist_ok=True)
+    if os.path.isdir('app-src/'+f):shutil.copytree('app-src/'+f,OUT+'/'+f,dirs_exist_ok=True,ignore=shutil.ignore_patterns('tools','cover.jpg'))
     else:shutil.copy2('app-src/'+f,OUT+'/'+f)
 # 减过面的角色模型：轮廓一样，手机少算六成
 for f in os.listdir('app-src/glb'):shutil.copy2('app-src/glb/'+f,f'{OUT}/gary/{f}')

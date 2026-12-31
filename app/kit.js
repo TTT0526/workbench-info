@@ -29,7 +29,7 @@ function done(o={}){const me=APP.me;if(!me)return{o:0};const q=Math.max(0,Math.m
   const g=((h.gs=h.gs||{})[me.k]=h.gs[me.k]||{n:0,w:0,m:0,o:0,b:0});g.n++;if(o.win)g.w++;g.m=Math.round((g.m+mn)*10)/10;g.o+=n;if(+o.score>g.b)g.b=+o.score;
   (h.hs=h.hs||[]).unshift({g:me.k,m:String(o.mode||'').slice(0,12),x:String(o.text||'').slice(0,24),w:o.win==null?-1:o.win?1:0,o:n,t:Date.now()});h.hs.length=Math.min(h.hs.length,80);
   if(!h.dp||!h.dp.includes(day()))(h.dp=h.dp||[]).push(day());if(h.dp.length>400)h.dp.shift()});
- APP.did(o.M||{},{...(o.A||{}),n:1,...(o.win?{w:1}:{})});if(window.HOW)try{HOW.xp(Math.round(10+mn*6+q*10+(o.win?14:0)),o.md?1:0)}catch(e){}rankIn(o.board||me.k,o.score,o.text);return{o:n,k}}
+ APP.did(o.M||{},{...(o.A||{}),n:1,...(o.win?{w:1}:{})});if(window.HOW)try{HOW.xp(Math.round(10+mn*6+q*10+(o.win?14:0)),o.md?1:0)}catch(e){}rankIn(o.board||me.k,o.score,o.rx);return{o:n,k}}
 /* ---------- 排行榜：每个游戏一张（追车、黑洞这种另外算的，done 里写 board:'chase'），总榜和本周榜。
    只记最好的一次；没登录或没网先记着，下次有网一起送 ---------- */
 const wk=(t=Date.now())=>{const d=new Date(t+288e5);const n=Math.floor((d/864e5+3)/7);return String(n%10000).padStart(4,'0')};
