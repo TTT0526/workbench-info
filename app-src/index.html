@@ -20,7 +20,7 @@
 <script src="gary/how.js"></script>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="ui.css">
-<link rel="stylesheet" href="friends.css"><link rel="stylesheet" href="profile.css">
+<link rel="stylesheet" href="friends.css"><link rel="stylesheet" href="profile.css"><link rel="stylesheet" href="books.css">
 <style>
 :root{--ink:#2f2620;--dim:#80715f;--pa:#fffaf0;--ln:#eee0c8;--o1:#ffb03a;--o2:#f0641e;--o3:#b4480c;--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -89,7 +89,7 @@ button{font-family:inherit;border:0;color:inherit;cursor:pointer;padding:0;backg
  <div id="pan"><div id="jmp"></div><div id="main"></div>
   <div id="nav"><button id="n2"><x-i class="em" style="background-image:url(ui/list.webp)"></x-i>任务</button><button id="n5"><x-i class="em" style="background-image:url(ui/pals.webp)"></x-i>好友</button><button id="n3"><x-i class="em" style="background-image:url(ui/cart.webp)"></x-i>商店</button><button id="n4"><x-i class="em" style="background-image:url(ui/who.webp)"></x-i>账号</button></div></div>
 </div>
-<div class="pg" id="shop" hidden></div><div class="pg" id="sett" hidden></div><div class="pg" id="pals" hidden></div><div class="pg" id="prof" hidden></div><div class="dlg" id="dlg" hidden><div></div></div>
+<div class="pg" id="shop" hidden></div><div class="pg" id="sett" hidden></div><div class="pg" id="pals" hidden></div><div class="pg" id="prof" hidden></div><div class="pg" id="book" hidden></div><div class="dlg" id="dlg" hidden><div></div></div>
 <link rel="preload" href="gary/gary.glb" as="fetch" crossorigin><link rel="modulepreload" href="gary/three.module.min.js">
 <script type="importmap">{"imports":{"three":"./fx.js"}}</script>
 <script type="module">
@@ -100,6 +100,7 @@ import {makeScore} from './score.js';
 import {makeTown} from './town.js';
 import {makeFriends} from './friends.js';
 import {makeProfile} from './profile.js';
+import {makeBooks} from './books.js';
 const $=i=>document.getElementById(i),{GS,SHOP,PAY,hub,edit,raw}=APP,fmt=n=>Math.round(n).toLocaleString('en-US'),J=x=>{try{return JSON.parse(x)}catch(e){return null}};
 const TIPS_=['Gary 只是想出门走走。','老奶奶织的护盾，挡得住一辆车。','Dave 说橘子都是他的。没有人信。','小猫很急，但是小费很大方。','僵尸也喜欢吃橘子，只是接不住。'];$('tip').textContent=TIPS_[Math.floor(Math.random()*TIPS_.length)];
 const prog=v=>$('bar').firstElementChild.style.width=v+'%';prog(12);
@@ -195,9 +196,10 @@ function card(){const h=hub(),g=GS.find(x=>x.k===sel),P=APP.prog(g),pl=(h.gf||{}
 function home(){const h=hub(),l=HOW.lv(),i=HOW.info(),gf=h.gf||{};if(!sel){sel=pickMain().k;goTo(TW.IS.findIndex(p=>p.k===sel),1)}$('lvb').innerHTML=`<b>${l}</b><span>${i.t}<u><i style="width:${i.x/i.n*100}%"></i></u></span>`;$('wal').children[1].textContent=fmt(h.w||0);for(const g of GS)TW.build(g.k,APP.prog(g).n);
  $('tags').innerHTML=GS.map(g=>`<button class="tg${gf[g.k]?'':' nw'}" data-k="${g.k}"><b>${g.n}${gf[g.k]?pips(g,APP.prog(g).n):''}</b></button>`).join('');$('jmp').innerHTML=GS.map(g=>`<button data-k="${g.k}" class="${gf[g.k]?'':'nw'}" aria-label="${g.n}" style="${img(g.k)}"></button>`).join('');card();
  const M_=pickMain(),P=APP.prog(M_),nw=GS.filter(g=>!gf[g.k]);$('bub').innerHTML=!gf[M_.k]?`先去「${M_.n}」看看？`:P.go!=null&&P.v?`「${M_.n}」再加油，<br><b>${M_.t(P.go)}</b>就有星星`:nw.length?`「${nw[0].n}」你还没去过，去看看？`:'今天想玩什么？我都奉陪。';clearTimeout(home.t);home.t=setTimeout(()=>{$('bub').classList.add('on');home.t=setTimeout(()=>$('bub').classList.remove('on'),6500)},900);
+ if(window.BOOK){const q=BOOK.ready();$('n2').classList.toggle('dt',q.task);$('n4').classList.toggle('dt',q.medal)}
  $('n3').classList.toggle('lk',l<SHOP);$('n3').classList.toggle('dt',l>=SHOP&&!h.gift)}
 $('tags').addEventListener('click',e=>{const b=e.target.closest('.tg');if(b)pickB(b.dataset.k)});
-$('pv').addEventListener('click',()=>goTo(Math.round(ct)-1));$('nx').addEventListener('click',()=>goTo(Math.round(ct)+1));$('jmp').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==sel)pickB(b.dataset.k)});$('lvb').addEventListener('click',()=>HOW.lvUI());$('n2').addEventListener('click',()=>HOW.lvUI());$('n4').addEventListener('click',()=>PROF.open());$('n3').addEventListener('click',()=>{if(HOW.lv()<SHOP){APP.toast('先玩几局，到 '+SHOP+' 级商店就开门');return}shop()});$('wal').addEventListener('click',()=>$('n3').click());
+$('pv').addEventListener('click',()=>goTo(Math.round(ct)-1));$('nx').addEventListener('click',()=>goTo(Math.round(ct)+1));$('jmp').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==sel)pickB(b.dataset.k)});$('lvb').addEventListener('click',()=>BOOK.open('level'));$('n2').addEventListener('click',()=>BOOK.open('task'));$('n4').addEventListener('click',()=>PROF.open());$('n3').addEventListener('click',()=>{if(HOW.lv()<SHOP){APP.toast('先玩几局，到 '+SHOP+' 级商店就开门');return}shop()});$('wal').addEventListener('click',()=>$('n3').click());
 /* 回到街上：发进度奖励、商店开门、提醒存进度 */
 function dlg(im,h,p,y,n,f){$('dlg').firstElementChild.innerHTML=`<div class="im" style="${im}"></div><h2>${h}</h2><p>${p}</p><button class="cta">${y}</button><button class="no">${n}</button>`;$('dlg').hidden=false;$('dlg').querySelector('.cta').onclick=()=>{$('dlg').hidden=true;f(1)};$('dlg').querySelector('.no').onclick=()=>{$('dlg').hidden=true;f(0)}}
 function news(){const h=hub(),l=HOW.lv(),mg=APP.claim();if(mg.length){home();win();APP.toast('🎯 '+Object.values(mg.reduce((a,m)=>(a[m.g]=m.g+'到了'+m.t,a),{})).slice(-2).join('、')+'！送你 '+fmt(mg.reduce((a,m)=>a+m.o,0))+' 🍊',4200);return}
@@ -214,7 +216,8 @@ function sett(){const E=$('sett'),u=window.Acct&&Acct.user;E.innerHTML=`<div cla
 $('set').addEventListener('click',sett);$('sett').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='x')$('sett').hidden=true;else if(a==='snd'){MUTE=!MUTE;localStorage.setItem('gm',MUTE?'1':'0');if(mg)mg.gain.value=MUTE?0:1.1;sett()}else if(a==='lp'){edit(h=>{h.lp=h.lp?0:1});location.reload()}else if(a==='acc'){$('sett').hidden=true;PROF.open()}else if(a==='story'){$('sett').innerHTML=`<div class="hd"><button class="rb" data-a="bk" aria-label="回去"><svg viewBox="0 0 24 24"><path d="M14.500 5 8 12l6.500 7"/></svg></button><h2>重看故事</h2></div><div class="ls"><button data-w="intro">Gary 的世界</button>${GS.map(g=>`<button data-w="${g.k}">${g.n}</button>`).join('')}</div>`}else if(a==='bk')sett();else if(b.dataset.w){$('sett').hidden=true;watch(b.dataset.w)}});
 addEventListener('gary-acct',()=>{home();if(!$('sett').hidden)sett();PALS.reset();$('n5').classList.remove('dt');addQ()});
 /* ---------- 个人主页 ---------- */
-const PROF=window.PROF=makeProfile({APP,GS,fmt,win:()=>{beep(660,.09,'triangle',.07);beep(990,.12,'triangle',.06,.07)},dlg,goGame:k=>{home();pickB(k)}});PROF.onclose=()=>home();
+const BOOK=window.BOOK=makeBooks({APP,GS,fmt,win:q=>q?beep(660,.09,'triangle',.07):win(),enter:k=>{const i=TW.IS.findIndex(p=>p.k===k);goTo(i,1);sel=k;enter(k)},onchange:()=>home()});
+const PROF=window.PROF=makeProfile({APP,GS,book:BOOK,fmt,win:()=>{beep(660,.09,'triangle',.07);beep(990,.12,'triangle',.06,.07)},dlg,goGame:k=>{home();pickB(k)}});PROF.onclose=()=>home();
 /* ---------- 好友 ---------- */
 const PALS=makeFriends({APP,GS,fmt,win,beep,dlg,enter:k=>{$('pals').hidden=true;enter(k)},img});PALS.onclose=()=>home();$('n5').addEventListener('click',()=>PALS.open());let nS=0;addEventListener('gary-soc',e=>{const n=e.detail;$('n5').classList.toggle('dt',n>0);if(n>nS&&!PALS.open_&&mode==='home')APP.toast('👋 有朋友找你，去「好友」看看');nS=n});
 /* 朋友发来的加好友链接：先记着，登录了再问 */

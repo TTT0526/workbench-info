@@ -50,6 +50,7 @@ for g in GS:
     if g=='gary':s=runnet.view(s,rp);import wardrobe;s=wardrobe.view(s,rp);import runfeel;s=runfeel.view(s,rp)
     if g=='gary-chess':s=chessnet.view(s,rp)
     if g=='gary-stall':s=stallnet.view(s,rp)
+    import didhook;s=didhook.view(g,s,rp)
     # 上架版不放「背带裤小子」：跑酷、滚大球拿掉，合成牌和自走棋换成原创的街舞小子
     if g=='gary':s,n=re.subn(r"\{k:'idol',n:[^}]*\},",'',s);assert n==1
     if g=='gary-ball':s,n=re.subn(r"\{k:'idol',n:.*?b:\{[^}]*\}\},",'',s);assert n==1
@@ -85,11 +86,17 @@ FRUR="""fruit:{n:'果园消消乐',goal:'把三颗一样的水果连成一条线
 FRUT="""fruit:{hi:['嗨，我是 <b>Gary</b>！老奶奶的果园大丰收，水果多到收不完。','把<b>三颗一样的</b>排在一起就能收下。<b>不赶时间</b>，我教你！'],home:[['#go','按这里就继续玩。'],['#bit','这里有<b>道具</b>，过关会送，也可以用橘子买。'],['#bday','每天来领一篮水果。'],MDT,GMT]}"""
 TOPT="""top:{hi:['嗨，我是 <b>Gary</b>！我捡到一颗旧陀螺，结果整条街的人都来找我比。','你来<b>发射</b>、<b>推陀螺</b>，我在旁边喊加油。先跟 Dave 练一场！'],home:[['#go','按这里就开打。先拿 3 分的赢。'],['#tc','这是你的<b>陀螺</b>。按左右换一颗看看，橘子可以升级。'],['#bday','<b>每天来领橘子</b>，连续七天越领越多。'],LVT,MDT,GMT]}"""
 # 共用文件
-p=f'{OUT}/gary/how.js';s=R(p);s=s.replace('goal:\'撑到天亮','goal:\'一路闯三个地方，撑到天亮',1).replace('撑到天亮就赢。','一路闯到天亮就赢。',1)
+p=f'{OUT}/gary/how.js';s=R(p);
+# 等级页只讲等级；任务、成就、称号都有自己的页面了
+import re as _r
+i=s.index("function lvUI(){");j=s.index("\n",i)
+s=s[:i]+"""function lvUI(){const L=lvOf(all().x),T_=ttl(L.l),N=TT.find(t=>t[0]>L.l);show(`<button class="x" aria-label="关掉">✕</button><h2>我的等级</h2><div class="lvh"><b>${L.l}</b><div><strong>${T_[1]} ${T_[2]}</strong><u><i style="width:${L.x/L.n*100}%"></i></u><small>${L.x} / ${L.n}</small></div></div><ul style="margin-top:14px"><li><i>🎁</i><span>升到 ${L.l+1} 级，送 ${pay(L.l+1)} 🍊</span></li>${N?`<li><i>👑</i><span>到 ${N[0]} 级，拿新称号「${N[2]}」</span></li>`:''}</ul>`,()=>{})}"""+s[j:]
+s,_n=_r.subn(r"const TK=\[\['n'.*?\]\],tkV","const TK=[],tkV",s,1);assert _n==1
+s=s.replace('goal:\'撑到天亮','goal:\'一路闯三个地方，撑到天亮',1).replace('撑到天亮就赢。','一路闯到天亮就赢。',1)
 s=rp(s,"'gidle1','gchess1'],need=","'gidle1','gchess1','ggate1','gtop1','gsea1','gfruit1'],need=")
 s=rp(s,'function xp(n,md,rn=1){if(!CX||!(n>0))return;','function xp(n,md,rn=1){if(!CX||!(n>0))return;n=APP.xp(n,rn);')
 s=rp(s,"if(CX.snd)CX.snd()}CX.save();chip()}","if(CX.snd)CX.snd()}CX.save();chip();for(const h of APP.up(b.l,L.l))xSay(h,0,3600)}")
-s=rp(s,"window.HOW={R,open,modes,","window.HOW={TT,R,open,modes,bind(c){CX=c},info(){const L=lvOf(all().x);return{l:L.l,x:L.x,n:L.n,t:ttl(L.l)[2]}},need(l){let n=0;for(let i=1;i<l;i++)n+=need(i);return Math.max(0,n-all().x)},")
+s=rp(s,"window.HOW={R,open,modes,","window.HOW={TT,pay,R,open,modes,bind(c){CX=c},info(){const L=lvOf(all().x);return{l:L.l,x:L.x,n:L.n,t:ttl(L.l)[2]}},need(l){let n=0;for(let i=1;i<l;i++)n+=need(i);return Math.max(0,n-all().x)},")
 s=rp(s,"GMT=['nav.gms','这些是我其他的游戏，点了就能去。']","GMT=['.aHome','点这里回<b>街上</b>。每个游戏都有自己的故事！']")
 n0=len(s);s=re.sub(r"(\nrun:\{hi:\[.*?\],home:)\[.*?GMT\]\}",r"\1[['.aHome','跑得不错！点这里回<b>街上</b>，还有很多地方可以玩。']]}",s,count=1);assert len(s)<n0
 s=rp(s,"阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'}};","阵容都可以。',wild:'每个角色一买就是 ★★，大招狂放，一开始就能上 9 个。',u:'场'},\n"+TOPR+",\n"+SEAR+",\n"+FRUR+"};")

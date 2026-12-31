@@ -28,6 +28,29 @@ const GS=[
 const prog=g=>{const v=g.v(J(R.get(g.sv))||{}),n=g.ms.filter(x=>v>=x).length;return{v,n,go:g.ms[n]}};
 /* 每个游戏自己的进度到了目标，就送橘子（只送一次） */
 const claim=()=>{const out=[];edit(h=>{h.mg=h.mg||{};for(const g of GS){const n=prog(g).n;for(let i=h.mg[g.k]||0;i<n;i++){h.w=(h.w||0)+PAY[i];out.push({g:g.n,t:g.t(g.ms[i]),o:PAY[i]})}h.mg[g.k]=Math.max(n,h.mg[g.k]||0)}});return out};
+/* ---------- 今天的任务 ----------
+   每天五个，五个不同的游戏：主游戏一个、常玩的两个、别的两个。目标跟着星星变难。
+   m=一局里最好的，s=今天加起来；大冒险直接看存档比早上多了多少 */
+const TPOOL=[
+ {id:'sea1',k:'sea',sv:'kills',n:q=>12+q*4,t:n=>`打倒 ${n} 只怪`,o:160},{id:'sea2',k:'sea',sv:'fb',n:()=>3,t:n=>`钓到 ${n} 条鱼`,o:160,if:s=>s.lv>=6},{id:'sea3',k:'sea',sv:'q',n:()=>1,t:()=>'完成一段故事',o:200,if:s=>(s.q||0)<45},
+ {id:'run1',k:'run',m:'d',n:q=>600+q*300,t:n=>`一局跑 ${n} 米`,o:150},{id:'run2',k:'run',m:'o',n:q=>50+q*25,t:n=>`一局捡 ${n} 颗橘子`,o:150},
+ {id:'fru1',k:'fruit',s:'w',n:()=>2,t:n=>`过 ${n} 关`,o:140},{id:'fru2',k:'fruit',s:'c',n:()=>150,t:n=>`收 ${n} 颗水果`,o:140},
+ {id:'sta1',k:'stall',s:'w',n:()=>2,t:n=>`开店 ${n} 天，都有星星`,o:170},{id:'sta2',k:'stall',m:'st',n:()=>2,t:n=>`一天拿到 ${n} 颗星`,o:150},
+ {id:'zom1',k:'zombie',s:'k',n:q=>200+q*80,t:n=>`打倒 ${n} 只僵尸`,o:160},{id:'zom2',k:'zombie',s:'w',n:()=>1,t:()=>'撑到天亮一次',o:200},
+ {id:'bal1',k:'ball',m:'z',n:q=>[6,12,25,45,70,90][q],t:n=>`滚到 ${n} 米大`,o:160},{id:'bal2',k:'ball',s:'f',n:()=>1,t:()=>'一局拿到前两名',o:170},
+ {id:'car1',k:'cards',s:'w',n:()=>2,t:n=>`打赢 ${n} 场`,o:170},{id:'che1',k:'chess',s:'f',n:()=>1,t:()=>'一局进前四名',o:220},
+ {id:'gat1',k:'gate',s:'w',n:()=>1,t:()=>'守住城门一次',o:180},{id:'gat2',k:'gate',s:'v',n:()=>10,t:n=>`挡下 ${n} 波敌人`,o:160},
+ {id:'top1',k:'top',s:'w',n:()=>2,t:n=>`陀螺打赢 ${n} 场`,o:160}];
+const today=()=>{const d=new Date;return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()},seaS=()=>J(R.get('gsea1'))||{};
+const fresh=h=>{const d=today();if(h.dt&&h.dt.d===d)return 0;let x=d*7919%2147483647||1;const rnd=()=>(x=x*48271%2147483647)/2147483647,mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},ks=GS.map(g=>g.k),gf=h.gf||{},a=mix(ks.filter(k=>k!=='sea'&&gf[k])),b=mix(ks.filter(k=>k!=='sea'&&!gf[k])),S=seaS(),pick=['sea',...a.slice(0,2),...b.slice(0,2),...a.slice(2),...b.slice(2)].slice(0,5);
+ h.dt={d,v:{},c:{},b:{kills:S.kills||0,fb:S.fb||0,q:S.q||0},l:pick.map(k=>{const l=TPOOL.filter(t=>t.k===k&&(!t.if||t.if(S))),t=l[Math.floor(rnd()*l.length)];return[t.id,t.n(Math.min(5,prog(GS.find(g=>g.k===k)).n))]})};return 1};
+const tkVal=(h,t)=>t.sv?Math.max(0,(seaS()[t.sv]||0)-(h.dt.b[t.sv]||0)):h.dt.v[t.k+'.'+(t.m||t.s)]||0;
+const tasks=()=>{const h=hub();if(fresh(h))put(h);return h.dt.l.map(([id,n])=>{const t=TPOOL.find(t=>t.id===id);return t&&{id,k:t.k,n,t:t.t(n),o:t.o,v:tkVal(h,t),c:h.dt.c[id]}}).filter(Boolean)};
+/* 游戏每一局结束报一次：M 是这一局的成绩，A 是要加起来的 */
+const told={};const tell=()=>{for(const t of tasks())if(me&&t.k===me.k&&t.v>=t.n&&!t.c&&!hub().dt.t?.[t.id]&&!told[t.id]){told[t.id]=1;edit(h=>{(h.dt.t=h.dt.t||{})[t.id]=1});dot();setTimeout(()=>toast(`✅ 任务做好了：<b>${t.t}</b><br>回岛上的「任务」领 ${t.o} 🍊`,3600),1600)}};
+function did(M,A){try{if(!me)return;edit(h=>{fresh(h);const v=h.dt.v;for(const k in M||{})if(M[k]>(v[me.k+'.'+k]||0))v[me.k+'.'+k]=Math.floor(M[k]);for(const k in A||{})if(A[k]>0)v[me.k+'.'+k]=(v[me.k+'.'+k]||0)+Math.floor(A[k])});tell()}catch(e){}}
+/* 领奖：橘子由页面加，这里记下来，顺便给一点经验 */
+const take=id=>{const t=tasks().find(t=>t.id===id);if(!t||t.c||t.v<t.n)return 0;edit(h=>{h.dt.c[id]=1;h.tkn=(h.tkn||0)+1});const k=GS.find(g=>g.k===t.k).sv,o=J(R.get(k));if(o){o.glx=(+o.glx||0)+40;R.set(k,JSON.stringify(o))}return t.o};
 const SHOP=3,me=GS.find(g=>location.pathname.includes('/'+g.d+'/'));
 /* 第一次玩完一个游戏，经验多给一点，鼓励大家每个都试 */
 function xp(n,rn){if(!rn||!me)return n;const h=hub();h.gf=h.gf||{};if(!h.gf[me.k]){h.gf[me.k]=1;put(h);return Math.max(n,130)}return n}
@@ -49,7 +72,8 @@ const snd=f=>{const go=()=>{try{f()}catch(e){}};if(NAT)return setTimeout(go,60);
 const TIP=['Gary 只是想出门走走。','老奶奶织的护盾，挡得住一辆车。','Dave 说橘子都是他的。没有人信。','小猫很急，但是小费很大方。','僵尸也喜欢吃橘子，只是接不住。','按住任何东西一会儿，可以看详细说明。','手机发热的话，设定里有省电模式。'],tipR=()=>TIP[Math.floor(Math.random()*TIP.length)];
 const ldH=(pic,t,s)=>`<div class="lb" style="background-image:url(${pic})"></div><div class="lp" style="background-image:url(${pic})"></div><div class="lt"><h2>${t}</h2><p>${s}</p><u><i></i></u><small>${tipR()}</small></div>`;
 if(me&&!/[?&]nold/.test(location.search)){const e=document.createElement('div');e.id='ldr';e.style.setProperty('--c',me.c);e.innerHTML=ldH('../k-'+me.k+'.jpg',me.n,me.s);document.documentElement.appendChild(e);const b=e.querySelector('i');let v=6,n=0;const iv=setInterval(()=>{n++;const q=i=>document.getElementById(i),sp=q('splash'),go=q('go'),er=q('err'),w=sp&&sp.querySelector('u i'),bad=er&&!er.hidden,rd=bad||document.readyState!=='loading'&&(sp?sp.classList.contains('off')||sp.hidden:go&&!go.disabled)||document.readyState==='complete'&&!sp&&!go;v=Math.max(v+(94-v)*.02,w?Math.min(94,parseFloat(w.style.width)||0):0);b.style.width=v+'%';if(bad||rd&&n>12||n>300){clearInterval(iv);b.style.width='100%';setTimeout(()=>{e.classList.add('off');setTimeout(()=>e.remove(),500)},bad?0:180)}},80)}
-window.APP={snd,ldH,NAT,PAY,raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearchParams(location.search).has('new'),
+if(me&&me.k==='sea')setInterval(()=>{if(!document.hidden)try{tell()}catch(e){}},9000);
+window.APP={did,tasks,take,snd,ldH,NAT,PAY,raw:R,hub,put,edit,GS,SHOP,me,xp,toast,go,first:new URLSearchParams(location.search).has('new'),
  prog,claim,up(a,b){if(b>=SHOP&&a<SHOP){dot();return['<b>🛍️ 商店开门了！</b>回岛上看看，有见面礼']}return[]},
  gate(w){if(!window.HOW)return;HOW.xp(w)}};
 
