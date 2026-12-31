@@ -29,7 +29,7 @@ function act(W,p){if(p.held){p.held.hT-=.5;E(W,'wig',{p});return}if(p.st>0||p.de
  if(can(W,p)==='lift'){const q=near(W,p);p.hold=q;q.held=p;q.st=0;q.tum=0;p.hT=2.2;if(W.gold&&W.gold.by===q){W.gold.by=null;W.gold.cd=.4;W.gold.vy=6}E(W,'lift',{p,q});return}
  p.lun=.2;p.cd=.75;p.hitS=0;p.vx=Math.sin(p.a)*10.5;p.vs=Math.cos(p.a)*10.5;E(W,'swing',{p})}
 /* ---------- 道具：两样帮自己，三样坑别人 ---------- */
-export const ITEM={fast:['加速鞋','shoe'],bub:['泡泡盾','shield'],big:['变巨人','up'],peel:['香蕉皮','fr_banana'],goose:['大鹅','zw_gse']};
+export const ITEM={fast:['加速鞋','zw_shoe'],bub:['泡泡盾','shield'],big:['变巨人','up'],peel:['香蕉皮','fr_banana'],goose:['大鹅','zw_gse']};
 function useIt(W,p){const k=p.it;if(!k||p.dead>0||p.st>0||p.held)return;p.it='';E(W,'use',{p,i:k});if(k==='fast')p.fast=3.2;else if(k==='bub')p.bub=14;else if(k==='big'){p.big=5.5;drop(p)}else if(k==='peel')W.bn.push({x:p.x-Math.sin(p.a)*1.3,s:p.s-Math.cos(p.a)*1.3,y:hAt(W,p.x,p.s,p.y+1),by:p,t:0});else{let t=null;for(const q of W.P)if(q!==p&&!q.done&&q.s>p.s-2&&(!t||q.s<t.s))t=q;t=t||W.P.find(q=>q!==p&&!q.done);if(t)W.gs.push({x:p.x,s:p.s,y:p.y+1.2,by:p,q:t,t:0,a:p.a})}}
 function die(W,p){p.dead=1.15;p.falls++;p.best=Math.max(p.best,p.s);const by=p.last&&W.t-p.lT<4.5?p.last:null;if(by)by.kos++;if(W.gold&&W.gold.by===p)gReset(W);drop(p);p.last=null;p.big=p.fast=0;p.fly=0;E(W,'splash',{p,by})}
 function stepP(W,p,dt){const w=WHO[p.k],M=W.M;p.cd-=dt;p.inv-=dt;p.big-=dt;p.fast-=dt;p.bub-=dt;p.co-=dt;
