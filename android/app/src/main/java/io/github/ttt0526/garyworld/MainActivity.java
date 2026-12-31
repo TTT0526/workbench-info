@@ -6,6 +6,8 @@ import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
+import android.graphics.Insets;
+import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -25,7 +27,15 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
+
+import com.google.android.play.core.appupdate.AppUpdateInfo;
+import com.google.android.play.core.appupdate.AppUpdateManager;
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
+import com.google.android.play.core.appupdate.AppUpdateOptions;
+import com.google.android.play.core.install.model.AppUpdateType;
+import com.google.android.play.core.install.model.UpdateAvailability;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -39,7 +49,9 @@ import java.util.Map;
 public class MainActivity extends Activity {
     static final String HOST = "ttt0526.github.io", ROOT = "/workbench-info/", HOME = "https://" + HOST + ROOT + "app/";
     private WebView web;
-    private long backAt, goneAt;
+    private long backAt, goneAt, askedAt;
+    private AppUpdateManager store;
+    private AppUpdateInfo news;
     private int gone;
 
     @Override
@@ -92,8 +104,10 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.bg));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        web.setLongClickable(false);
-        web.setOnLongClickListener(v -> true);
+        // 只有输入框可以长按（贴上文字），其他地方长按是游戏自己的说明
+        web.setOnLongClickListener(v -> web.getHitTestResult().getType() != WebView.HitTestResult.EDIT_TEXT_TYPE);
+        web.setFocusable(true);
+        web.setFocusableInTouchMode(true);
         web.setHapticFeedbackEnabled(false);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -105,9 +119,30 @@ public class MainActivity extends Activity {
         s.setSupportZoom(false);
         web.addJavascriptInterface(new Bridge(), "GApp");
         web.setWebViewClient(new Client());
-        setContentView(web, new ViewGroup.LayoutParams(-1, -1));
+        FrameLayout box = new FrameLayout(this);
+        box.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        keyboard(box);
+        setContentView(box, new ViewGroup.LayoutParams(-1, -1));
+        web.requestFocus();
         web.loadUrl(url);
         full();
+    }
+
+    /** 全屏的时候系统不会帮忙让位，键盘会盖住输入框：键盘多高，画面就让出多高 */
+    private static void keyboard(View box) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            box.setOnApplyWindowInsetsListener((v, in) -> {
+                v.setPadding(0, 0, 0, in.getInsets(WindowInsets.Type.ime()).bottom);
+                return new WindowInsets.Builder(in).setInsets(WindowInsets.Type.ime(), Insets.NONE).build();
+            });
+        } else {
+            box.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+                Rect r = new Rect();
+                box.getWindowVisibleDisplayFrame(r);
+                int h = box.getRootView().getHeight(), k = h - r.bottom, p = k > h * .15 ? k : 0;
+                if (box.getPaddingBottom() != p) box.setPadding(0, 0, 0, p);
+            });
+        }
     }
 
     /** 全屏，状态栏和导航条收起来 */
@@ -142,6 +177,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        checkUpdate();
     }
 
     @Override
@@ -165,6 +201,39 @@ public class MainActivity extends Activity {
         });
     }
 
+    /** 问 Play 商店有没有新版本。有就叫游戏画面跳出提示；更新到一半离开过，回来接着装 */
+    private void checkUpdate() {
+        long now = System.currentTimeMillis();
+        if (now - askedAt < 60000) return;
+        askedAt = now;
+        try {
+            store = AppUpdateManagerFactory.create(this);
+            store.getAppUpdateInfo().addOnSuccessListener(i -> {
+                news = i;
+                if (i.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS) update();
+                else if (i.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE)
+                    web.postDelayed(() -> web.evaluateJavascript("window.UPD&&UPD()", null), 4000);
+            });
+        } catch (RuntimeException e) {
+            // 不是从 Play 商店装的，或手机没有商店：不提示
+        }
+    }
+
+    private void update() {
+        AppUpdateInfo i = news;
+        news = null;
+        try {
+            if (i != null && i.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)) {
+                store.startUpdateFlow(i, this, AppUpdateOptions.defaultOptions(AppUpdateType.IMMEDIATE));
+                askedAt = 0;
+                return;
+            }
+        } catch (RuntimeException e) {
+            // 不行就直接开商店页面
+        }
+        outside(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + getPackageName())));
+    }
+
     private void outside(Intent i) {
         try {
             startActivity(i);
@@ -174,6 +243,12 @@ public class MainActivity extends Activity {
     }
 
     final class Bridge {
+        /** 玩家按了「现在更新」 */
+        @JavascriptInterface
+        public void update() {
+            runOnUiThread(MainActivity.this::update);
+        }
+
         /** 只有自己的页面能叫到这里：别的网址都在浏览器打开。 */
         @JavascriptInterface
         public void share(String text, String jpg) {

@@ -44,7 +44,7 @@ for g in GS:
         i=s.index('/* ---------- 规则');j=s.index('/* ---------- 图标');s=s[:i]+coop.rules(s[i:j],rp)+s[j:];s=coop.view(s,rp)
         s=rp(s,"const save=()=>LS.set(SK,JSON.stringify(S));","const save=()=>LS.set(SK,JSON.stringify(S));HOW.bind({S,sk:SK,save,pay(n){S.bank+=n}});")
     if g=='gary-ball':s=ballnet.view(bigmap.view(s,rp),rp)
-    if g=='gary':s=runnet.view(s,rp);import wardrobe;s=wardrobe.view(s,rp)
+    if g=='gary':s=runnet.view(s,rp);import wardrobe;s=wardrobe.view(s,rp);import runfeel;s=runfeel.view(s,rp)
     if g=='gary-chess':s=chessnet.view(s,rp)
     if g=='gary-stall':s=stallnet.view(s,rp)
     # 上架版不放「背带裤小子」：跑酷、滚大球拿掉，合成牌和自走棋换成原创的街舞小子
@@ -120,6 +120,9 @@ s=rp(s,"const NM={g3save:'跑酷',","const NM={ahub:'钱包',ggate1:'守城',gto
 s=rp(s,"function info(k,d){const o=J(d)","function info(k,d){const r=info0(k,d);r.t=r.t.replace(/^0 橘子，?/,'')||'玩过';return r}\nfunction info0(k,d){const o=J(d)")
 s=rp(s,"if(k==='gball1')return","if(k==='ahub')return{t:`${n(s.w)} 橘子`,triv:(s.w||0)<=600&&Object.keys(s.gf||{}).length<2};if(k==='ggate1')return{t:`第 ${(+s.lv||0)+1} 关`,triv:!(s.lv>1)};if(k==='gfruit1')return{t:`过了 ${Math.max(0,(+s.lv||1)-1)} 关`,triv:!(s.lv>2)};if(k==='gtop1')return{t:`打赢 ${+s.best||0} 关`,triv:!(s.best>0)};if(k==='gsea1')return{t:`${+s.lv||1} 级，故事 ${+s.q||0}`,triv:!(s.q>0)};\n  if(k==='gball1')return")
 s=rp(s,"else if(!g&&navigator.onLine!==false)open();","")
+# 键盘弹出来以后画面会变矮：登录框改成从上面排，收起说明文字，横着拿时两格并排，正在打的那格一定看得到
+s=rp(s,"s.textContent=`#ga{","s.textContent=`#ga.kb{align-items:start;padding:8px 16px}#ga.kb>div{padding:12px 16px 8px}#ga.kb h1{font-size:19px;margin:0 0 6px}#ga.kb form~*,#ga.kb h1+p{display:none}#ga.kb .gaM:empty{display:none}#ga.kb .gaM{margin:0 0 6px;min-height:0}@media(orientation:landscape) and (max-height:430px){#ga{grid-template-columns:minmax(0,620px)}#ga.kb h1{display:none}#ga form{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#ga .gaM{min-height:0;margin:0 0 6px;grid-column:1/-1}#ga input,#ga .gaB{margin-bottom:6px;padding:11px 12px}}#ga{")
+s=rp(s,"q('form').addEventListener('submit',","{const e0=el;for(const i of e0.querySelectorAll('input'))i.addEventListener('focus',()=>{if(e0.classList.contains('kb'))return;e0.classList.add('kb');requestAnimationFrame(()=>i.scrollIntoView({block:'nearest'}))});q('.gaN').addEventListener('input',e=>{const n=[...e.target.value].length;say(n>=10?'名字最多 10 个字':'')})}q('form').addEventListener('submit',")
 s=rp(s,"if(nav){btn=","if(0){btn=")
 s=rp(s,'<button class="gaL gaO">退出账号</button>','<button class="gaL gaO">退出账号</button><button class="gaL gaD">删除账号</button>')
 s=rp(s,"q('.gaO').addEventListener('click',out);","q('.gaO').addEventListener('click',out);q('.gaD').addEventListener('click',wipe);")

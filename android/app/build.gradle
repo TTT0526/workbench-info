@@ -7,8 +7,8 @@ android {
         applicationId 'io.github.ttt0526.garyworld'
         minSdk 26
         targetSdk 36
-        versionCode 19
-        versionName '1.1.8'
+        versionCode 20
+        versionName '1.1.9'
     }
     // 游戏文件直接用仓库里的 app/，不另外存一份
     sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir('web')]
@@ -22,6 +22,8 @@ android {
     buildTypes { release { minifyEnabled false; if (System.getenv('GARY_KEYSTORE')) signingConfig signingConfigs.upload } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
+// 问 Play 商店有没有新版本
+dependencies { implementation 'com.google.android.play:app-update:2.1.0' }
 def web = tasks.register('copyWeb', Sync) {
     from(rootProject.file('../app')) { into 'app'; exclude 'sw.js' }
     into layout.buildDirectory.dir('web')
