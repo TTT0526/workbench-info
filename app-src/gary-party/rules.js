@@ -8,7 +8,7 @@ export const MODES={};
 export function mkW(o){const M=MODES[o.mode],W={mode:o.mode,M,me:o.me,vr:o.vr|0,V:M.V[o.vr|0],seed:o.seed>>>0,R:rng(o.seed),B:rng(o.seed^0x5bd1e995),t:0,P:[],by:{},ev:[],fl:[],sol:[],it:[],bd:null,wy:-3,need:o.need,k:o.k||1,lv:o.lv||0,rd:o.rd|0,demo:!!o.demo,auth:1,outs:[],oks:[],res:null,net:null,h_:0,max:M.max||170,id:0,lf:M.lf||1};
  const n=o.ps.length;W.n0=n;W.sc=cl(Math.sqrt(n/50),.5,1.02);
  for(const q of o.ps){const p={i:q.i,k:q.k,hu:q.hu?1:0,bot:q.hu?0:1,me:q.i===o.me,tm:q.tm,nm:q.nm,sk:q.sk??.5,x:0,y:0,z:0,vx:0,vy:0,vz:0,a:0,ix:0,iz:0,jp:0,act:0,st:0,inv:0,cd:0,lun:0,dv:0,gr:1,on:null,hold:null,held:null,hT:0,out:0,ok:0,n:0,kos:0,rm:0,last:null,lT:-9,sp:1,bb:0,rs:0,lf:W.lf,dead:0,air:0,th:0,bl:0,fun:0,lx:0,lz:0,spin:0};W.P.push(p);W.by[q.i]=p}
- M.init(W);const od=W.P.slice(),R=rng(o.seed+99);for(let i=od.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[od[i],od[j]]=[od[j],od[i]]}if(W.k>1)od.sort((a,b)=>a.tm-b.tm);
+ M.init(W);for(const p of W.P)p.lf=W.lf;const od=W.P.slice(),R=rng(o.seed+99);for(let i=od.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[od[i],od[j]]=[od[j],od[i]]}if(W.k>1)od.sort((a,b)=>a.tm-b.tm);
  od.forEach((p,j)=>{const s=M.spawn(W,j,n,p);p.x=p.lx=s[0];p.z=p.lz=s[1];p.a=s[2]??PI;p.y=Math.max(-20,hAt(W,p.x,p.z));p.b0=.8+W.B()*.4});if(M.ready)M.ready(W);return W}
 export const same=(W,p,q)=>W.k>1&&p.tm===q.tm;
 /* ---------- 地板 ----------
@@ -77,11 +77,12 @@ const ground=(W,p,x,z)=>{const h=hAt(W,x,z,p.y+.3);return h>p.y-2.4};
 export function guard(W,p,want){const m=H(p.ix,p.iz);if(!p.gr||m<.1||p.bl>0)return;const u=p.ix/m,v=p.iz/m,L=.55+H(p.vx,p.vz)*.13;if(ground(W,p,p.x+u*L,p.z+v*L))return;if(want){let far=0;for(const q of[1.8,2.6,3.4,4.2])if(ground(W,p,p.x+u*q,p.z+v*q)){far=q;break}if(far){if(!ground(W,p,p.x+u*.5,p.z+v*.5))p.jp=1;return}}
  for(const a of[.7,-.7,1.3,-1.3,2,-2]){const c=Math.cos(a),s=Math.sin(a),x=u*c-v*s,z=u*s+v*c;if(ground(W,p,p.x+x*L*1.2,p.z+z*L*1.2)){p.ix=x*m;p.iz=z*m;return}}p.ix=p.iz=0}
 function brains(W,p,dt){p.ix=p.iz=0;if(!live(p))return;if(p.held){if(W.B()<dt*3)p.act=1;return}if(p.st>0)return;p.th-=dt;p.bl-=dt;p.fun-=dt;
- if(p.bk===undefined){p.bk=W.t+3+W.B()*7}if(W.t>p.bk){p.bk=W.t+4+W.B()*7;const r=W.B();if(r<(1-p.sk)*.3)p.bl=.35+W.B()*.3;else if(r>.86&&!W.M.busy)p.fun=.5+W.B()*.9}
+ if(p.bk===undefined){p.bk=W.t+3+W.B()*7}if(W.t>p.bk){p.bk=W.t+4+W.B()*7;const r=W.B();if(r<(1-p.sk)*.17)p.bl=.35+W.B()*.3;else if(r>.86&&!W.M.busy)p.fun=.5+W.B()*.9}
  W.M.brain(W,p,dt);
+ /* 卡在柱子旁边了：换个方向绕一下 */if(p.gr&&H(p.ix,p.iz)>.4&&H(p.wx||0,p.wz||0)<.7&&!W.M.nostk){p.stk=(p.stk||0)+dt;if(p.stk>.9){p.stk=0;p.dto=.7;p.dtu=W.B()<.5?1.4:-1.4}}else p.stk=0;if(p.dto>0){p.dto-=dt;const c=Math.cos(p.dtu),s=Math.sin(p.dtu),x=p.ix*c-p.iz*s;p.iz=p.ix*s+p.iz*c;p.ix=x}
  /* 队友变成泡泡了：过去救 */if(W.k>1&&W.M.ty==='live'&&p.sk>.3)for(const q of W.P)if(q!==p&&q.tm===p.tm&&q.bb>0&&H(q.x-p.x,q.z-p.z)<9)seek(p,q.x,q.z);
  if(p.fun>0&&p.gr){p.ix*=.15;p.iz*=.15}p.sp=(p.sp0||1)*(.9+.1*p.sk);
- /* 电脑之间偶尔推一下，永远不推真人 */if(p.cd<=0&&!p.hold&&W.t>5&&W.B()<dt*.016){const q=near(W,p,1.6);if(q&&!q.hu&&!same(W,p,q)&&q.inv<=0){p.a=Math.atan2(q.x-p.x,q.z-p.z);p.act=1}}
+ /* 电脑之间偶尔推一下，永远不推真人 */if(p.cd<=0&&!p.hold&&W.t>5&&W.B()<dt*.009){const q=near(W,p,1.6);if(q&&!q.hu&&!same(W,p,q)&&q.inv<=0){p.a=Math.atan2(q.x-p.x,q.z-p.z);p.act=1}}
  if(p.hold&&p.hT<1.4)p.act=1}
 /* ---------- 每一步 ---------- */
 export const alive=W=>{const s=new Set();for(const p of W.P)if(!p.out&&!(p.bb>0))s.add(p.tm);return s};
