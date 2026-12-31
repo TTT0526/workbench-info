@@ -24,8 +24,8 @@ const GS=[
  {k:'zombie',d:'gary-zombie',n:'大战僵尸',s:'天一黑，邻居全变成僵尸，Gary 手上只有橘子',sv:'gzombie1',c:'#4a6a8a',ms:[3,6,10,15,20],v:s=>s.n>1?s.n:0,t:n=>'第 '+n+' 夜'},
  {k:'ball',d:'gary-ball',n:'滚大球',s:'Gary 捡到一颗会粘东西的橘子，越滚越停不下来',sv:'gball1',c:'#3f8fd9',ms:[12,30,50,75,110],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
  {k:'cards',d:'gary-cards',n:'大乱斗',s:'Dave 摆开牌桌，谁赢，橘子就全归谁',sv:'gidle1',c:'#c8508a',ms:[3,8,14,21,30],v:s=>s.bs||0,t:n=>'第 '+n+' 关'},
- {k:'chess',d:'gary-chess',n:'自走棋',s:'奖杯是纯金的，八个人里只有一个能抱回家',sv:'gchess1',c:'#7a5fd0',ms:[100,300,700,1200,2000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
- {k:'gate',d:'gary-gate',n:'死守城门',s:'亡灵大军来到城下，门后只剩 Gary 骑士',sv:'ggate1',c:'#9a2f22',ms:[2,4,6,8,10],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'},
+ {k:'chess',d:'gary-chess',n:'自走棋',s:'买角色、凑队伍、摆阵。八个人里，只有一个能抱走金杯',sv:'gchess1',c:'#7a5fd0',ms:[150,450,1000,1800,3000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
+ {k:'gate',d:'gary-gate',n:'死守城门',s:'城门会讲话，也会痛。亡灵大军来了，帮它撑住',sv:'ggate1',c:'#9a2f22',ms:[5,14,25,38,50],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'},
  {k:'top',d:'gary-top',rk:[['top','总分','分'],['topinf','守擂台','个']],n:'陀螺大战',s:'亲手拼一颗陀螺，丢进场子里，看谁转到最后',sv:'gtop1',c:'#7a3fd0',ms:[3,8,15,22,30],v:s=>s.best||0,t:n=>'打赢 '+n+' 关'}],PAY=[40,80,150,250,400];
 const prog=g=>{const v=g.v(J(R.get(g.sv))||{}),n=g.ms.filter(x=>v>=x).length;return{v,n,go:g.ms[n]}};
 /* 每个游戏自己的进度到了目标，就送橘子（只送一次） */
