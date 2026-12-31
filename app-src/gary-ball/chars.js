@@ -1,0 +1,42 @@
+/* ---------- 角色：把动作一格一格存进贴图，二十个人一起跑也只画五次 ----------
+   每种样子（角色+帽子+背饰）烘焙一次。每个人给一个「第几格」就会自己动，格和格之间会补间，很顺。 */
+import * as T from 'three';
+import * as T0 from '../gary/three.module.min.js';
+import {GLTFLoader} from '../gary/GLTFLoader.js';
+import {makeWear} from '../wear.js';
+const CLIP={run:[0,24],idle:[29,89],jump:[94,115],slide:[120,130],fall:[135,157],wave:[302,362],look:[162,232],stretch:[367,442]};
+/* 动作表：名字 → [从哪段动作, 几格, 手往前推吗, 一秒走几格] */
+const ACT={run:['run',12,1,20],push:['idle',6,1,5],idle:['idle',8,0,6],wave:['wave',12,0,12],air:['fall',6,0,9],lie:['slide',2,0,2],pull:['run',12,2,16]};
+export const ANIM={};let ROWS=0;for(const k in ACT){ANIM[k]={a:ROWS,n:ACT[k][1],fps:ACT[k][3]};ROWS+=ACT[k][1]}
+const V=new T.Vector3(),N_=new T.Vector3(),vA=new T.Vector3(),vB=new T.Vector3(),qA=new T.Quaternion(),qB=new T.Quaternion(),TW=1024;
+const FL={},ldr=new GLTFLoader(),file=k=>FL[k]||(FL[k]=fetch('../gary/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(k+' '+r.status);return r.arrayBuffer()}).catch(e=>{delete FL[k];throw e}));
+const mc={},WR=makeWear(T,(c,r,o)=>{const k=c+'|'+r+JSON.stringify(o||0);return mc[k]||(mc[k]=new T.MeshStandardMaterial({color:c,roughness:r,...(o||{})}))},()=>{});
+const HT={gary:1,dave:1,granny:.98,cat:.8,penguin:.78};
+async function bake(k,hat,bk){const buf=await file(k),g=await new Promise((ok,no)=>ldr.parse(buf.slice(0),'',ok,no)),root=g.scene,c={k,g:new T.Group(),b:{},m:null};c.g.add(root);const hum=/gary|dave|granny/.test(k);
+ root.traverse(o=>{if(o.isBone)c.b[o.name]=o;if(k==='cat'&&o.isMesh){/* 小猫的尾巴和腿接紧 */if(/^tail\d$/.test(o.name))o.scale.multiplyScalar(1.5-.07*+o.name[4]);else if(/^leg\d*$/.test(o.name)){o.scale.x*=1.25;o.scale.z*=1.3;o.scale.y*=1.12;o.position.y+=.05}}});
+ const mix=c.m=new T0.AnimationMixer(root),all=new T0.AnimationClip('a',Math.max(...g.animations.map(x=>x.duration)),g.animations.flatMap(x=>x.tracks)),A={};for(const n in CLIP)A[n]=mix.clipAction(T0.AnimationUtils.subclip(all,n,CLIP[n][0],CLIP[n][1]+1,30));
+ const sk=()=>{c.g.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()})};A.idle.play();mix.update(.05);sk();try{WR.prep(c,root);WR.put(c,hat,bk)}catch(e){}
+ const bx=new T.Box3(),b0=new T.Box3();sk();root.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh&&!/hat|wear/.test(o.name)){o.geometry.computeBoundingBox();b0.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);bx.union(b0)}});
+ /* 手臂整条（肩、手腕、手掌）绕着肩膀转到想要的方向 */const nd={};root.traverse(o=>nd[o.name]=o);const m1=new T.Matrix4(),m2=new T.Matrix4(),Rm=new T.Matrix4();
+ const arms=f=>{for(const n of['1','-1']){const a=nd['Arm'+n],w=nd['Wrist'+n],h=nd['Hand_'+n];if(!a||!h)continue;c.g.updateMatrixWorld(true);a.getWorldPosition(vA);h.getWorldPosition(vB);const sx=Math.sign(vA.x)||1;qA.setFromUnitVectors(V.copy(vB).sub(vA).normalize(),N_.set(sx*(f===2?.3:.02),f===2?-.45:.02,f===2?-.7:1).normalize());Rm.makeTranslation(vA.x,vA.y,vA.z).multiply(m1.makeRotationFromQuaternion(qA)).multiply(m2.makeTranslation(-vA.x,-vA.y,-vA.z));for(const o of[a,w,h]){if(!o)continue;m1.copy(o.parent.matrixWorld).invert().multiply(m2.copy(Rm).multiply(o.matrixWorld)).decompose(o.position,o.quaternion,o.scale);o.updateMatrixWorld(true)}}};
+ /* 挑点：靠得很近的点合成一个，脸上的细节留着 */const parts=[];root.traverse(o=>{if(!o.isMesh)return;let p=o;while(p){if(!p.visible)return;p=p.parent}parts.push(o)});
+ const reps=[],idx=[],col=[],cc=new T.Color(),H=Math.max(.5,bx.max.y-Math.min(0,bx.min.y)),S=(HT[k]||1)/H,u=H/2.2;for(const o of parts){const P=o.geometry.attributes.position,I=o.geometry.index,CA=o.geometry.attributes.color,m=Array.isArray(o.material)?o.material[0]:o.material,nm=m.name||'',own=!m.name,fine=(own?.02:/eyeW|dark|mouth|eye|glint|iris|must|smile|nose|tongue|blush|stripe|ear/i.test(nm)?.02:/Trouser_leg/.test(o.name)?.045:/Palm|Thumb|finger|sole/i.test(o.name)?.035:.058)*u,key=new Map(),map=new Int32Array(P.count),e=m.emissive&&m.emissive.getHex()&&m.emissiveIntensity>0?1+m.emissiveIntensity*.8:1;
+  for(let i=0;i<P.count;i++){o.getVertexPosition(i,V).applyMatrix4(o.matrixWorld);const kk=Math.round(V.x/fine)+','+Math.round(V.y/fine)+','+Math.round(V.z/fine);let r=key.get(kk);if(r===undefined){r=reps.length;key.set(kk,r);reps.push([o,i]);cc.copy(m.color);if(CA)cc.setRGB(cc.r*CA.getX(i),cc.g*CA.getY(i),cc.b*CA.getZ(i));const ao=.82+.18*Math.min(1,V.y*S/.6);col.push(cc.r*e*ao,cc.g*e*ao,cc.b*e*ao)}map[i]=r}
+  const n=I?I.count:P.count;for(let i=0;i<n;i+=3){const a=map[I?I.getX(i):i],b=map[I?I.getX(i+1):i+1],d=map[I?I.getX(i+2):i+2];if(a!==b&&b!==d&&a!==d)idx.push(a,b,d)}}
+ const nv=reps.length,TH=Math.ceil(nv*ROWS/TW),pt=new Uint16Array(TW*TH*4),nt=new Uint8Array(TW*TH*4),hf=T.DataUtils.toHalfFloat;
+ const snap=row=>{const NM=new Map();for(let j=0;j<nv;j++){const[o,i]=reps[j],q=(row*nv+j)*4,NA=o.geometry.attributes.normal;o.getVertexPosition(i,V).applyMatrix4(o.matrixWorld);if(NA){if(o.isSkinnedMesh){const P=o.geometry.attributes.position;N_.set(P.getX(i)+NA.getX(i)*.01,P.getY(i)+NA.getY(i)*.01,P.getZ(i)+NA.getZ(i)*.01);o.applyBoneTransform(i,N_);N_.applyMatrix4(o.matrixWorld).sub(V)}else{let M=NM.get(o);if(!M)NM.set(o,M=new T.Matrix3().getNormalMatrix(o.matrixWorld));N_.fromBufferAttribute(NA,i).applyMatrix3(M)}N_.normalize()}pt[q]=hf(V.x*S);pt[q+1]=hf(V.y*S);pt[q+2]=hf(V.z*S);nt[q]=N_.x*127+128;nt[q+1]=N_.y*127+128;nt[q+2]=N_.z*127+128}};
+ for(const n in ACT){const[cl_,fr,ps]=ACT[n],an=ANIM[n],a=A[cl_];mix.stopAllAction();a.reset().setEffectiveWeight(1).play();const D=a.getClip().duration;for(let f=0;f<fr;f++){a.time=D*(n==='lie'?.45+f*.2:n==='air'?.25+f/fr*.6:f/fr);mix.update(0);sk();if(ps&&hum){arms(ps);sk()}snap(an.a+f)}await new Promise(r=>setTimeout(r,0))}
+ const tex=(d,ty)=>{const t=new T.DataTexture(d,TW,TH,T.RGBAFormat,ty);t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true;return t};
+ const G=new T.BufferGeometry();G.setAttribute('position',new T.BufferAttribute(new Float32Array(nv*3),3));G.setAttribute('normal',new T.BufferAttribute(new Float32Array(nv*3),3));G.setAttribute('color',new T.Float32BufferAttribute(col,3));G.setIndex(idx);
+ mix.stopAllAction();mix.uncacheRoot(root);root.traverse(o=>{if(o.isMesh)o.geometry.dispose()});return{G,nv,pt:tex(pt,T.HalfFloatType),nt:tex(nt,T.UnsignedByteType),tri:idx.length/3}}
+/* 着色：接在共用材质后面，把点的位置换成贴图里的 */
+export function makeChars(scene,baseMat){const C={},LD={};const key=(k,h,b)=>k+'.'+(h||'')+'.'+(b||'');
+ function inst(d){const U={pT:{value:d.pt},nT:{value:d.nt},nV:{value:d.nv}},m=baseMat();const old=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{old&&old(s,r);Object.assign(s.uniforms,U);s.vertexShader='attribute vec3 iA;uniform highp sampler2D pT,nT;uniform int nV;\nvec4 vt(highp sampler2D t,float r){int i=int(r+.5)*nV+gl_VertexID;return texelFetch(t,ivec2(i%1024,i/1024),0);}\n'+s.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(mix(vt(nT,iA.x).xyz,vt(nT,iA.y).xyz,iA.z)-.502);').replace('#include <begin_vertex>','vec3 transformed=mix(vt(pT,iA.x).xyz,vt(pT,iA.y).xyz,iA.z);')};m.customProgramCacheKey=()=>'vat';const M=new T.InstancedMesh(d.G,m,24);M.frustumCulled=false;M.count=0;M.instanceMatrix.setUsage(T.DynamicDrawUsage);const a=new T.InstancedBufferAttribute(new Float32Array(72),3);a.setUsage(T.DynamicDrawUsage);d.G.setAttribute('iA',a);M.userData.iA=a;M.visible=false;scene.add(M);return M}
+ return{list:C,need(k,h='',b=''){const q=key(k,h,b);if(C[q])return Promise.resolve(C[q]);return LD[q]||(LD[q]=bake(k,h,b).then(d=>{d.M=inst(d);return C[q]=d}).catch(e=>{delete LD[q];throw e}))},
+  has:(k,h,b)=>!!C[key(k,h,b)],
+  begin(){for(const q in C)C[q].M.count=0},
+  /* 放一个人：动作名、时间、位置、朝向、多高 */
+  put(k,h,b,an,t,x,y,z,ry,s,rx=0,o){const d=C[key(k,h,b)]||C[key(k,'','')];if(!d)return;const M=d.M,i=M.count;if(i>=24)return;M.count++;const a=ANIM[an],f=(t*a.fps)%a.n,r0=Math.floor(f);let A_=a.a+r0,B_=a.a+(r0+1)%a.n,mx=f-r0;
+   /* 换动作时补一下，不会突然跳 */if(o){if(o.an!==an){o.pr=o.lr===undefined?A_:o.lr;o.an=an;o.bl=1}if(o.bl>0){o.bl-=.12;if(o.bl>0){B_=A_;A_=o.pr;mx=1-o.bl}}else o.lr=mx>.5?B_:A_}
+   d.iA_=M.userData.iA.array;d.iA_[i*3]=A_;d.iA_[i*3+1]=B_;d.iA_[i*3+2]=mx;const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx),e=M.instanceMatrix.array,j=i*16;e[j]=cy*s;e[j+1]=0;e[j+2]=-sy*s;e[j+3]=0;e[j+4]=sy*sx*s;e[j+5]=cx*s;e[j+6]=cy*sx*s;e[j+7]=0;e[j+8]=sy*cx*s;e[j+9]=-sx*s;e[j+10]=cy*cx*s;e[j+11]=0;e[j+12]=x;e[j+13]=y;e[j+14]=z;e[j+15]=1},
+  end(){for(const q in C){const M=C[q].M;M.visible=M.count>0;if(M.count){M.instanceMatrix.needsUpdate=true;M.userData.iA.needsUpdate=true}}}}}
