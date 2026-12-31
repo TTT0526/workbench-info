@@ -13,6 +13,9 @@ for g in GS:shutil.copytree(g,f'{OUT}/{g}',ignore=shutil.ignore_patterns('sw.js'
 for f in os.listdir('app-src'):
     if os.path.isdir('app-src/'+f):shutil.copytree('app-src/'+f,OUT+'/'+f)
     elif f!='firebase-rules.json':shutil.copy2('app-src/'+f,OUT+'/'+f)
+# 减过面的角色模型：轮廓一样，手机少算六成
+for f in os.listdir('app-src/glb'):shutil.copy2('app-src/glb/'+f,f'{OUT}/gary/{f}')
+shutil.rmtree(OUT+'/glb')
 cardsbuild.build(OUT+'/gary-cards')
 _p=OUT+'/gary-cards/game.js';_s=open(_p,encoding='utf-8').read();_s=_s.replace('function geo(f){','{const g0=geo;geo=function(f){return T.ao7(g0(f))}}\nfunction geo(f){',1).replace('async function bakeP(','{const b0=bakeP;bakeP=async function(...a){const r=await b0(...a);try{T.ao7(r.F[0],.8)}catch(e){}return r}}\nasync function bakeP(',1);open(_p,'w',encoding='utf-8').write(_s)
 import seabuild

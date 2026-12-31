@@ -17,10 +17,10 @@ const SX={tap(){beep(620,.05,'triangle',.06)},no(){beep(140,.12,'triangle',.09)}
  dice(){for(let i=0;i<5;i++)noise(.03,2200+Math.random()*900,.09,2)},whis(){sweep(2100,2300,.35,'square',.03)},net(){noise(.25,3400,.12,1.2)},ball:()=>once('bl',90,()=>{sweep(170,70,.1,'sine',.2)}),honk:()=>once('g',90,()=>{sweep(420,250,.16,'sawtooth',.09)}),roar(){sweep(150,45,1,'sawtooth',.16);noise(1,260,.24,.6)},say:()=>once('sy',70,()=>beep(320+Math.random()*180,.05,'triangle',.035)),skid:()=>once('sk',110,()=>noise(.12,2400,.035,2.5)),sea:()=>once('se',2600,()=>noise(1.9,420,.035,.4))};
 /* ---------- 一次画很多个 ---------- */
 const mI=new T.Matrix4(),eI=new T.Euler(),sI=new T.Vector3(),cI=new T.Color();
-const uPl={value:new T.Vector3(0,0,-9)},uT={value:0};
+const uPl={value:new T.Vector3(0,0,-9)},uPy={value:0},uT={value:0};
 /* 挡在镜头和主角中间的东西，会自己变成网点，不挡视线 */
-const see=m=>{m.onBeforeCompile=h=>{h.uniforms.uPl=uPl;h.fragmentShader=h.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uPl;').replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
- {vec3 q_=-vViewPosition;if(q_.z>uPl.z+.8){vec2 e_=q_.xy/-q_.z-uPl.xy/-uPl.z;float a_=smoothstep(.10,.26,length(e_*vec2(1.,.85)))*smoothstep(1.2,3.2,-q_.z);vec2 g_=mod(floor(gl_FragCoord.xy),4.);float d_=mod(g_.x*2.+g_.y*3.+mod(g_.x*g_.y,2.)*5.,8.)/8.+.06;if(a_<d_)discard;}}`)};return m};
+const see=m=>{m.onBeforeCompile=h=>{h.uniforms.uPl=uPl;h.uniforms.uPy=uPy;h.fragmentShader=h.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uPl;uniform float uPy;').replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
+ {vec3 q_=-vViewPosition;/* 只有真的挡在人前面、又比脚高的东西才变透明；脚下的木桥、矮台不用 */float wy_=dot(viewMatrix[1].xyz,q_-viewMatrix[3].xyz);if(q_.z>uPl.z+.8&&wy_>uPy+.35){vec2 e_=q_.xy/-q_.z-uPl.xy/-uPl.z;float a_=smoothstep(.10,.2,length(e_*vec2(1.,.85)))*smoothstep(1.2,3.2,-q_.z);float d_=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))*.94+.05;if(a_<d_)discard;}}`)};return m};
 const EVM=see(new T.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:0})),GRM=new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,side:2});
 GRM.onBeforeCompile=h=>{h.uniforms.uT=uT;h.vertexShader=h.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;').replace('#include <begin_vertex>','#include <begin_vertex>\n{vec4 w_=instanceMatrix*vec4(position,1.);transformed.x+=sin(uT*2.1+w_.x*.35+w_.z*.22)*.16*position.y;transformed.z+=cos(uT*1.7+w_.x*.2)*.08*position.y;}')};
 const GC_={},mdl=k=>GC_[k]||(GC_[k]=(()=>{const g=geo(typeof k==='string'?IT[k][2]:k),b=g.boundingBox;return{g,h:b.max.y-Math.min(0,b.min.y)}})());

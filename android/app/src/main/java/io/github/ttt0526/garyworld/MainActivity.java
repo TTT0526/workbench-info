@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.graphics.Insets;
 import android.graphics.Rect;
@@ -243,6 +244,13 @@ public class MainActivity extends Activity {
     }
 
     final class Bridge {
+        /** 每个游戏固定一种拿法：l 是横的（左右两边都可以），其他是直的 */
+        @JavascriptInterface
+        public void orient(String m) {
+            int o = "l".equals(m) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
+            runOnUiThread(() -> setRequestedOrientation(o));
+        }
+
         /** 玩家按了「现在更新」 */
         @JavascriptInterface
         public void update() {

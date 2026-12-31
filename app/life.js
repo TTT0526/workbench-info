@@ -18,7 +18,8 @@ function round1(g){const P=g.attributes.position,N=g.attributes.normal;if(!N||g.
 /* 花纹钉在衣服和皮肤上：动作怎么拉伸都不会滑 */
 const kM=new T.Matrix4(),kI=new T.Matrix4();
 function pin(o,n){const g=n.geometry;if(!g||g.attributes.kP||!g.attributes.position)return;n.updateWorldMatrix(true,false);const p=g.attributes.position,k=new Float32Array(p.count*3),e=n.matrixWorld.elements,s=[0,4,8].map(i=>Math.hypot(e[i],e[i+1],e[i+2])),R=o.r.parent||o.r,q=1.9/(Math.hypot(...R.matrixWorld.elements.slice(0,3))*1||1)*.5;for(let i=0;i<p.count;i++){k[i*3]=p.getX(i)*s[0]*q;k[i*3+1]=p.getY(i)*s[1]*q;k[i*3+2]=p.getZ(i)*s[2]*q}g.setAttribute('kP',new T.BufferAttribute(k,3))}
-const findCloth=o=>{o.cloth=[];o.r.traverse(n=>{if(n.isMesh){const g=n.geometry,m=n.material;if(g&&!g.userData.rd&&!n.userData.cloth&&!Array.isArray(m)&&!m.map&&!m.vertexColors&&g.attributes.position){g.userData.rd=1;if(g.attributes.position.count<420&&KD.some(k=>k[0].test(m.name)))round1(g)}pin(o,n)}if(n.isMesh)Array.isArray(n.material)?n.material.forEach(dressM):dressM(n.material);if(n.isMesh&&n.userData.cloth)o.cloth.push(n)})};
+/* 手指、眉毛这些小东西本来就看不出棱角，不用再细分；头、身体才需要 */const bigE=(o,n)=>sizE(o,n)>.16,sizE=(o,n)=>{const g=n.geometry;if(!g.boundingSphere)g.computeBoundingSphere();n.updateWorldMatrix(true,false);const R=o.r.parent||o.r;return g.boundingSphere.radius*n.matrixWorld.getMaxScaleOnAxis()/(R.matrixWorld.getMaxScaleOnAxis()||1)};
+const findCloth=o=>{o.cloth=[];o.r.traverse(n=>{if(n.isMesh){const g=n.geometry,m=n.material;/* 瞳孔、眉毛、珍珠的影子看不见，不画 */if(!n.userData.sz7&&g&&g.attributes.position){n.userData.sz7=1;if(n.castShadow&&!n.isSkinnedMesh&&sizE(o,n)<.1)n.castShadow=false}if(g&&!g.userData.rd&&!n.userData.cloth&&!Array.isArray(m)&&!m.map&&!m.vertexColors&&g.attributes.position){g.userData.rd=1;if(g.attributes.position.count<420&&KD.some(k=>k[0].test(m.name))&&(g.attributes.position.count<60||bigE(o,n)))round1(g)}pin(o,n)}if(n.isMesh)Array.isArray(n.material)?n.material.forEach(dressM):dressM(n.material);if(n.isMesh&&n.userData.cloth)o.cloth.push(n)})};
 export function before(o){for(const[n,k,was,set]of o.sv_)if(n[k].equals(set))n[k].copy(was);o.sv_.length=0}
 const mod=(o,n,k,f)=>{const was=n[k].clone();f(n[k]);o.sv_.push([n,k,was,n[k].clone()])};
 export function after(o,dt){if(!(dt>0))return;dt=Math.min(dt,.05);const r=o.r;o.t+=dt;if(!r.parent)return;
@@ -67,3 +68,9 @@ function cape(o,m,dt){const u=own(m),B=u.base,A=m.geometry.attributes.position.a
  m.geometry.attributes.position.needsUpdate=true;m.geometry.computeVertexNormals()}
 export class AnimationMixer extends T.AnimationMixer{update(dt){const o=this.life||(this.life=setup(this.getRoot()));before(o);super.update(dt);after(o,dt);return this}
  late(g,gy){const o=this.life;if(o){o.manual=1;late(o,g,gy)}}}
+/* 站着的动作原本是从长片里剪出来的一小段，头尾接不起来，每两秒手会顿一下。
+   这里把它换成同样姿势、同样幅度的圆滑起伏：头尾完全相接，速度也相接，再慢一点像呼吸。所有游戏的角色都用。 */
+export function calm7(c){if(c.calm7)return c;c.calm7=1;const N=40,D=c.duration||1,P=D*1.35;for(const t of c.tracks){const n=t.getValueSize(),I=t.createInterpolant(),S=[];for(let i=0;i<N;i++){const v=Array.from(I.evaluate(D*i/N)).slice(0,n);if(n===4&&S.length){const p=S[S.length-1];if(v[0]*p[0]+v[1]*p[1]+v[2]*p[2]+v[3]*p[3]<0)for(let k=0;k<4;k++)v[k]=-v[k]}S.push(v)}
+  const A=[];for(let k=0;k<n;k++){let m=0,a1=0,b1=0,a2=0,b2=0;for(let i=0;i<N;i++){const x=S[i][k],w=i/N*6.283185;m+=x;a1+=x*Math.cos(w);b1+=x*Math.sin(w);a2+=x*Math.cos(2*w);b2+=x*Math.sin(2*w)}A.push([m/N,a1*2/N*.8,b1*2/N*.8,a2*2/N*.35,b2*2/N*.35])}
+  const T_=new Float32Array(N+1),V_=new Float32Array((N+1)*n);for(let i=0;i<=N;i++){T_[i]=P*i/N;const w=(i%N)/N*6.283185;let l=0;for(let k=0;k<n;k++){const[m,a,b,d,e]=A[k],x=m+a*Math.cos(w)+b*Math.sin(w)+d*Math.cos(2*w)+e*Math.sin(2*w);V_[i*n+k]=x;l+=x*x}if(n===4){l=1/(Math.sqrt(l)||1);for(let k=0;k<4;k++)V_[i*4+k]*=l}}t.times=T_;t.values=V_}c.duration=P;return c}
+
