@@ -88,8 +88,10 @@ function brains(W,p,dt){p.ix=p.iz=0;if(!live(p))return;if(p.held){if(W.B()<dt*3)
 /* ---------- 每一步 ---------- */
 export const alive=W=>{const s=new Set();for(const p of W.P)if(!p.out&&!(p.bb>0))s.add(p.tm);return s};
 export function step(W,dt){if(W.res)return;W.t+=dt;const M=W.M;M.step(W,dt);
- for(const p of W.P){if(p.out||p.ok){if(p.ok&&!p.rm&&M.okstep)M.okstep(W,p,dt);continue}if(p.rm){W.net.move(W,p,dt);continue}if(p.bot)brains(W,p,dt);else if(p.auto&&live(p))p.auto(W,p,dt);const x=p.x,z=p.z;stepP(W,p,dt);p.wx=(p.x-x)/dt;p.wz=(p.z-z)/dt}
- pairs(W);if(M.after)M.after(W,dt);if(W.auth)judge(W)}
+ for(const p of W.P){if(p.out||p.ok){if(p.ok&&!p.rm&&M.okstep)M.okstep(W,p,dt);continue}if(p.rm){W.net.move(W,p,dt);continue}if(p.bot)brains(W,p,dt);else if(p.auto&&live(p))p.auto(W,p,dt);stepP(W,p,dt)}
+ pairs(W);if(M.after)M.after(W,dt);
+ /* 真的走了多快（被人挤、被球顶住都算进去）：送给别的手机看 */for(const p of W.P){if(!p.rm&&p.px!==undefined){const u=(p.x-p.px)/dt,v=(p.z-p.pz)/dt,k=u*u+v*v>400?0:p.st>0?1:Math.min(1,dt*20);p.wx=(p.wx||0)+(u-(p.wx||0))*k;p.wz=(p.wz||0)+(v-(p.wz||0))*k}p.px=p.x;p.pz=p.z}
+ if(W.auth)judge(W)}
 /* 够了没：生存的看剩几队，抢东西的看几队过关。超过保底时间也收 */
 export function judge(W){if(W.res||W.demo)return;const M=W.M;let e;if(M.ty==='live')e=alive(W).size<=W.need;else{const n=tOk(W).length,left=new Set(W.P.filter(p=>!p.out).map(p=>p.tm)).size;e=n>=W.need||left<=W.need&&n>=left}if(!e&&W.t<=W.max){W.jt=0;return}/* 真人一起玩：等半秒多，让别的手机刚刚发生的事也送到，再照时间排 */if(W.net&&W.net.hu>1){W.jt=W.jt||W.t;if(W.t-W.jt<.7)return}finish(W)}
 /* 过关的队：全队的份都到了才算 */
