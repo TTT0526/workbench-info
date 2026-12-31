@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>互坑大闯关（小样）</title>
+<meta name="claude:search" content="一分钟的 3D 搞笑闯关小样。四个卡通角色在海上的赛道抢一颗金橘子，可以推人、把人举起来丢、踩机关拆桥、推大橘子滚下坡。手机单手摇杆加两个按钮，电脑用键盘。A one-minute 3D party obstacle race prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#2f9fe6">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{color-scheme:light;--f:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;--ol:0 2px 0 #5a2206,2px 0 0 #5a2206,-2px 0 0 #5a2206,0 -2px 0 #5a2206,2px 2px 0 #5a2206,-2px 2px 0 #5a2206,0 5px 0 #5a2206;--t:calc(10px + env(safe-area-inset-top));--b:calc(18px + env(safe-area-inset-bottom));--l:calc(14px + env(safe-area-inset-left));--r:calc(14px + env(safe-area-inset-right))}
+html,body{margin:0;height:100%;overflow:hidden;background:#4ab4ee;font-family:var(--f);color:#4a2208;overscroll-behavior:none;touch-action:none}
+[hidden]{display:none!important}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font-family:inherit;border:0;cursor:pointer;touch-action:none}
+#hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}
+#ln{position:absolute;left:50%;top:var(--t);transform:translateX(-50%);width:min(64vw,420px);height:16px;margin-top:16px;border-radius:99px;background:rgba(20,40,80,.45);border:3px solid #fff}#ln i{position:absolute;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#ffd9a0 50% 12%/104% no-repeat;border:3px solid #fff;box-shadow:0 2px 5px rgba(0,20,50,.4)}#ln i.me{border-color:#ffd23a;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:3;box-shadow:0 0 0 3px #e8501a}#ln u{position:absolute;right:-13px;top:50%;margin-top:-14px;font-size:22px;line-height:28px;text-decoration:none}
+#ms{position:absolute;left:0;right:0;top:calc(var(--t) + 62px);display:grid;justify-items:center;gap:5px}#ms p{margin:0;padding:7px 15px;border-radius:99px;font:900 16px/1.2 var(--f);color:#fff;background:rgba(30,20,60,.72);animation:ms .25s cubic-bezier(.2,1.6,.4,1)}#ms p.g{background:#f0641e;font-size:19px}#ms p.b{background:#5a3aa8}@keyframes ms{from{transform:scale(.5);opacity:0}}
+#big{position:absolute;left:0;right:0;top:31%;text-align:center;font:900 clamp(40px,13vw,84px)/1.05 var(--f);color:#fff;text-shadow:var(--ol);opacity:0}#big.on{animation:bg 1.1s cubic-bezier(.2,1.5,.4,1) both}@keyframes bg{0%{transform:scale(.3) rotate(-8deg);opacity:0}25%{transform:scale(1.08) rotate(-3deg);opacity:1}75%{transform:none;opacity:1}100%{opacity:0}}
+#tip{position:absolute;left:50%;bottom:calc(var(--b) + 200px);transform:translateX(-50%);width:max-content;max-width:84vw;padding:11px 17px;border-radius:18px;background:#fffaf0;border:4px solid #5a2a0a;font:900 17px/1.4 var(--f);text-align:center;box-shadow:0 4px 0 rgba(0,20,60,.35)}#tip b{color:#e0480f}
+#joy{position:absolute;left:calc(var(--l) + 14px);bottom:calc(var(--b) + 14px);width:122px;height:122px;border-radius:50%;background:rgba(255,255,255,.22);border:4px solid rgba(255,255,255,.75)}#joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(#fff,#ffe2b8);box-shadow:0 4px 0 rgba(60,30,0,.35)}
+.bt{position:absolute;border-radius:50%;border:5px solid #5a2206;color:#fff;font:900 25px/1 var(--f);text-shadow:0 2px 0 #5a2206,0 0 4px #5a2206;box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),0 6px 0 rgba(60,20,0,.55)}.bt:active,.bt.dn{transform:translateY(4px) scale(.95)}
+#ba{right:var(--r);bottom:calc(var(--b) + 6px);width:104px;height:104px;background:radial-gradient(circle at 50% 30%,#ffb45a,#f0541a)}#ba.hold{background:radial-gradient(circle at 50% 30%,#c99aff,#7a3fe0);animation:pl .4s infinite alternate}#ba.cd{filter:brightness(.7)}#bj{right:calc(var(--r) + 112px);bottom:var(--b);width:78px;height:78px;background:radial-gradient(circle at 50% 30%,#a6ee6a,#3fa51c);font-size:21px}@keyframes pl{to{transform:scale(1.1)}}
+.sc{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:calc(24px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom));text-align:center}
+h1{margin:0 0 auto;font:900 clamp(50px,16vw,104px)/1.02 var(--f);color:#fff;text-shadow:var(--ol),0 14px 26px rgba(0,30,80,.4);transform:rotate(-3deg)}
+.go{width:min(340px,86vw);height:76px;border-radius:24px;border:5px solid #5a2206;background:linear-gradient(#ffb84a,#f0541a);color:#fff;font:900 30px/1 var(--f);text-shadow:0 2px 0 #7a2608;box-shadow:inset 0 0 0 3px rgba(255,240,200,.8),0 7px 0 #7a2608}.go:active{transform:translateY(5px);box-shadow:0 2px 0 #7a2608}.go:disabled{filter:grayscale(.7)}
+.sc p{margin:14px 0 0;font:800 16px/1.5 var(--f);color:#fff;text-shadow:0 1px 3px #0a3a66,0 0 8px #0a3a66}
+#res{background:linear-gradient(transparent,rgba(10,30,80,.72) 60%)}#res h1{font-size:clamp(40px,12vw,76px)}#rk{display:grid;gap:8px;width:min(400px,100%);margin-bottom:16px}#rk div{display:flex;align-items:center;gap:12px;padding:8px 13px 8px 9px;border-radius:19px;border:4px solid #5a2206;background:linear-gradient(#fffaf0,#ffe6bd);font:900 17px/1.25 var(--f);text-align:left}#rk div.me{background:linear-gradient(#fff3a8,#ffc53a)}#rk i{width:48px;height:48px;border-radius:50%;background:#ffd9a0 50% 12%/104% no-repeat;border:3px solid #5a2206;flex:none}#rk span{flex:1}#rk small{display:block;font:800 13.5px/1.35 var(--f);color:#8a5a2a}#rk em{font-style:normal;color:#e0480f}
+#er{position:fixed;inset:0;display:grid;place-items:center;background:#2f7fc0;color:#fff;font:800 18px/1.6 var(--f);text-align:center;padding:30px}
+@media(max-height:480px){#ln{margin-top:10px}#ms{top:calc(var(--t) + 44px)}#tip{bottom:auto;top:calc(var(--t) + 92px)}.sc{padding:10px 18px 16px}#ti h1{font-size:46px}#ti h1 br{display:none}#res{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}#res h1{width:100%;margin:0;font-size:40px}#rk{grid-template-columns:1fr 1fr;width:min(640px,100%);margin:0}#res p{margin:0}.go{height:60px;width:260px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" hidden><div id="ln"></div><div id="ms"></div><div id="big"></div><div id="tip" hidden></div><div id="joy"><i></i></div><button class="bt" id="bj" aria-label="跳">跳</button><button class="bt" id="ba" aria-label="推">推</button></div>
+<div class="sc" id="ti"><h1>互坑<br>大闯关</h1><button class="go" id="go" disabled>载入中…</button><p>先把金橘子放进篮子就赢。怎么坑人都行。</p></div>
+<div class="sc" id="res" hidden><h1></h1><div id="rk"></div><button class="go" id="ag">再来一局</button><p id="rp"></p></div>
+<div id="er" hidden></div>
+<script src="../../app/gary/music.js"></script>
+<script type="importmap">{"imports":{"three":"../../app/fx.js"}}</script>
+<script type="module" src="main.js"></script>
+</body></html>
