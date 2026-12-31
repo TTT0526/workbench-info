@@ -98,6 +98,6 @@ function foeOf(n){const v=Math.floor((n-1)/5)%6,i=(n-1)%5,b=i===4,over=Math.max(
 function team(n,v,k){const L=[k],E=[TP(k).el],P=[...POOL[v],...POOL[Math.max(0,v-1)],...POOL[Math.max(0,v-2)],'orange','donut'];for(let i=0;i<P.length&&L.length<3;i++){const q=P[(i+n)%P.length];if(!E.includes(TP(q).el)){L.push(q);E.push(TP(q).el)}}if(v>=2&&L[2])L[2]=bk(L[2],L[2],L[0]);return{tms:L}}
 /* 对手下一回合出哪颗：越厉害，越会挑克你上一颗的 */
 function foeNext(f,my,last){const L=f.tms,c=L.find(k=>KE[TP(k).el]===my);if(c&&Math.random()<f.ai*.55)return c;const o=L.filter(k=>k!==last);return o[Math.floor(Math.random()*o.length)]||L[0]}
-const pay=(n,first)=>Math.round((70+n*9)*(foeOf(n).boss?1.8:1)*(first?1.5:.7));
+const pay=(n,first)=>Math.round((50+n*6.5)*(foeOf(n).boss?1.8:1)*(first?1.5:.7));
 const upc=(t,lv)=>Math.round([90,130,190,280,400][t.r]*(1+(lv-1)*.85)/10)*10;
 export{TY,EL,KE,SG,RLY,TIP,REC,bk,PT,em,foeNext,RAR,TOPS,TP,SKL,stat,AR,GAPS,GW,inGap,mkTop,mkB,launch,near1,dash,skill,step,VEN,WN,WHO,foeOf,pay,upc,UPM};
