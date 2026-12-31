@@ -26,7 +26,7 @@ const GS=[
  {k:'cards',d:'gary-cards',n:'大乱斗',s:'Dave 摆开牌桌，谁赢，橘子就全归谁',sv:'gidle1',c:'#c8508a',ms:[3,8,14,21,30],v:s=>s.bs||0,t:n=>'第 '+n+' 关'},
  {k:'chess',d:'gary-chess',n:'自走棋',s:'奖杯是纯金的，八个人里只有一个能抱回家',sv:'gchess1',c:'#7a5fd0',ms:[100,300,700,1200,2000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
  {k:'gate',d:'gary-gate',n:'死守城门',s:'亡灵大军来到城下，门后只剩 Gary 骑士',sv:'ggate1',c:'#9a2f22',ms:[2,4,6,8,10],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'},
- {k:'top',d:'gary-top',n:'陀螺大战',s:'全街的人都带着陀螺来了，最后站着的才是王',sv:'gtop1',c:'#7a3fd0',ms:[3,8,15,22,30],v:s=>s.best||0,t:n=>'打赢 '+n+' 关'}],PAY=[40,80,150,250,400];
+ {k:'top',d:'gary-top',rk:[['top','总分','分'],['topinf','守擂台','个']],n:'陀螺大战',s:'亲手拼一颗陀螺，丢进场子里，看谁转到最后',sv:'gtop1',c:'#7a3fd0',ms:[3,8,15,22,30],v:s=>s.best||0,t:n=>'打赢 '+n+' 关'}],PAY=[40,80,150,250,400];
 const prog=g=>{const v=g.v(J(R.get(g.sv))||{}),n=g.ms.filter(x=>v>=x).length;return{v,n,go:g.ms[n]}};
 /* 每个游戏自己的进度到了目标，就送橘子（只送一次） */
 const claim=()=>{const out=[];edit(h=>{h.mg=h.mg||{};for(const g of GS){const n=prog(g).n;for(let i=h.mg[g.k]||0;i<n;i++){h.w=(h.w||0)+PAY[i];out.push({g:g.n,t:g.t(g.ms[i]),o:PAY[i]})}h.mg[g.k]=Math.max(n,h.mg[g.k]||0)}});return out};

@@ -16,28 +16,34 @@
 </head>
 <body>
 <div id="app"><canvas id="c"></canvas><div id="fxl"></div>
-<div id="title" hidden><div id="bank"><span>0</span></div><button class="sq" id="mute">🔊</button><nav class="gms"></nav>
+<!-- 首页 -->
+<div id="title" hidden><div id="bank"><span>0</span></div><button class="sq" id="qB" aria-label="怎么玩">?</button><button class="sq" id="mute" aria-label="声音">🔊</button><nav class="gms"></nav>
  <h1><em>陀螺</em>大战</h1>
  <div id="tpk"><button class="ar" id="tp" aria-label="上一颗">◀</button><div id="tc"></div><button class="ar" id="tn" aria-label="下一颗">▶</button></div>
  <button class="go" id="go" disabled>载入中…</button>
- <div id="row"><button id="bdu">⚔️ 对战</button><button id="bcol">🌀 陀螺</button><button id="bws"><x-i class="em" style="background-image:url(../ui/hammer.webp)"></x-i> 改装</button><button id="bmap">🗺️ 场景</button><button id="bday">📅 活动</button><button id="blb">🏆 排行</button></div></div>
-<div id="hud" hidden><div class="pb me"><b></b><div class="br"><i></i><u></u></div><div class="dt"></div></div><button class="sq" id="pause" aria-label="暂停">⏸</button><div class="pb fo"><b></b><div class="br"><i></i><u></u></div><div class="dt"></div></div></div>
-<div id="ln" hidden><div class="tx"></div><div class="rg"><i class="t"></i><i class="m"></i></div><div class="hd"></div></div>
-<div id="joy" hidden><i></i></div>
-<button id="bd" hidden><x-i class="em" style="background-image:url(../ui/bolt.webp)"></x-i><small>冲</small><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg></button>
-<button id="bs" hidden><x-i class="em" style="background-image:url(../ui/star.webp)"></x-i><small></small><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg></button>
-<div id="big"><b></b><span></span></div><div id="cut"><div class="st"></div><b></b><span></span></div><div id="fl"></div>
-<div id="shw" hidden></div><div id="tip" hidden><img src="../icon-192.png" alt=""><p></p></div>
-<div id="vs" hidden><div class="l"><b></b><span></span></div><em>VS</em><div class="r"><b></b><span></span></div><p></p></div>
-<div class="ov" id="res" hidden><div><h1></h1><div class="rw"></div><div id="rlg"></div><p></p><button class="btn" id="rn"></button><button class="btn b2" id="rh">回首页</button></div></div>
-<div class="ov" id="pz" hidden><div><h1>暂停</h1><p>拖屏幕推陀螺，「冲」撞对手，满了就放绝招。<br>往旁边拖再按「冲」，可以<b>闪开</b>。</p><button class="btn" id="pg">继续</button><button class="btn b2" id="pm">🔊 声音开关</button><button class="btn b2" id="ph">不打了，回首页</button></div></div>
-<div class="ov" id="col" hidden><div class="wd"><button class="x" data-x>✕</button><h1>陀螺收藏</h1><div id="flt"></div><div id="cg"></div></div></div>
-<div class="ov" id="pk" hidden><div class="wd"><div id="pks"></div><div id="pkf"></div><div id="pkl"></div><p id="pki"></p><button class="btn" id="pkg"></button></div></div>
-<div class="ov" id="ws" hidden><div class="wd"><button class="x" data-x>✕</button><h1>改装台</h1><div id="wsv"></div><div id="wst"></div><div id="wsp"></div><div id="wsb"><input id="wsn" maxlength="8" aria-label="搭配的名字" autocomplete="off"><button class="btn b2" id="wss"></button><button class="btn" id="wsu">用这颗</button></div></div></div>
-<div class="ov" id="map" hidden><div class="wd"><button class="x" data-x>✕</button><h1>去哪里打</h1><div id="mg"></div></div></div>
-<div class="ov" id="day" hidden><div><button class="x" data-x>✕</button><h1>每天来领钱</h1><p>连续来，越领越多</p><div id="dg"></div><button class="btn" id="dgo"></button></div></div>
-<div class="ov" id="lb" hidden><div><button class="x" data-x>✕</button><h1>🏆 打得最远</h1><div id="lbb"></div></div></div>
-<div class="ov" id="buy" hidden><div><h1></h1><p></p><button class="btn" id="by1"></button><button class="btn b2" id="by2">再想想</button></div></div>
+ <div class="sub2"><button id="bmo"><b>更多玩法</b></button><button id="bdu" class="rmbtn"><b>真人对战</b></button></div>
+ <div id="row"><button id="bws"><x-i class="em" style="background-image:url(../ui/hammer.webp)"></x-i><span>工坊</span></button><button id="bbx"><x-i class="em" style="background-image:url(../ui/gift.webp)"></x-i><span>陀螺箱</span><u hidden></u></button><button id="bmap"><x-i class="em" style="background-image:url(../ui/scene.webp)"></x-i><span>挑战路</span></button><button id="bsh"><x-i class="em" style="background-image:url(../ui/top.webp)"></x-i><span>展示架</span></button></div></div>
+<!-- 比赛 -->
+<div id="hud" hidden><div class="pb me"><b></b><div class="br"><u></u><i></i></div><div class="pr"><span class="lk"></span><span class="dt"></span></div></div><button class="sq" id="pause" aria-label="暂停">⏸</button><div class="pb fo"><b></b><div class="br"><u></u><i></i></div><div class="pr"><span class="dt"></span><span class="lk"></span></div></div></div>
+<div id="uh" hidden><span></span></div>
+<button id="ub" hidden><i class="pc"></i><small></small><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg></button>
+<button id="cb" hidden><x-i class="em" style="background-image:url(../ui/horn.webp)"></x-i><small>加油</small></button>
+<button id="fst" hidden aria-label="快一点">快一点</button>
+<div id="big"><b></b><span></span></div><div id="cut"><div class="st"></div><i class="pc"></i><b></b><span></span></div><div id="fl"></div>
+<div id="shw" hidden></div><div id="rep" hidden><b>▶ 回放</b><small>点一下跳过</small></div>
+<div id="say" hidden><i></i><p></p><button hidden></button></div><button id="itp" hidden></button><button id="isk" hidden>跳过</button>
+<!-- 工坊 -->
+<div id="ws" hidden><div id="wsh"><button class="sq" id="wsx" aria-label="回去">◀</button><button id="wsn"></button><button id="wsv">存起来</button></div><div id="wsk"></div><div id="wsm"></div><div id="wst"></div><button id="wex">合起来</button><div id="wsp"></div></div><div id="wtr" hidden></div><div id="wnm" hidden></div>
+<!-- 陀螺箱 -->
+<div id="bx" hidden><button class="sq" id="bxb" aria-label="回去">◀</button><div id="bxp"></div><div id="bxc" hidden></div><button id="bxs" hidden>全部打开</button></div>
+<!-- 回合中间 -->
+<div class="ov" id="mid" hidden><div><div id="ml"></div><button class="btn" id="mgo"></button></div></div>
+<div class="ov" id="res" hidden><div><h1></h1><div id="rb"></div><button class="btn" id="rh">回首页</button><button class="btn b2" id="rn"></button><div id="rx" hidden></div></div></div>
+<div class="ov" id="pz" hidden><div><h1>暂停</h1><button class="btn" id="pg">继续</button><button class="btn b2" id="phw">怎么玩</button><button class="btn b2" id="pm">声音：开</button><button class="btn b2" id="ph">不打了，回首页</button></div></div>
+<div class="ov" id="map" hidden><div class="wd"><button class="x" data-x>✕</button><h1>挑战之路</h1><div id="mg"></div></div></div>
+<div class="ov" id="shf" hidden><div class="wd"><button class="x" data-x>✕</button><h1>展示架</h1><div id="sfh"></div><div id="sfb"></div></div></div>
+<div class="ov" id="mo" hidden><div><button class="x" data-x>✕</button><h1>更多玩法</h1><div id="mog"></div></div></div>
+<div class="ov" id="gf" hidden><div></div></div>
 <div class="ov" id="du" hidden><div><button class="x" id="dux">✕</button><h1>真人对战</h1><div id="dub"></div></div></div>
 <div id="wt" hidden></div>
 <div id="toast"></div>
