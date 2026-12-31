@@ -63,4 +63,6 @@ E.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
  if(d.h!=null){if(b.classList.contains('no')){APP.toast('还没拿到：'+b.querySelector('small').textContent);return}APP.edit(h=>{h.pf=h.pf||{};h.pf.h=+d.h});win(1);draw(1);if(window.Acct&&Acct.user&&window.SOC)SOC.card('hub').catch(()=>{})}});
 /* 有东西可以领：任务算任务的，成就算成就的 */
 const ready=()=>{const{c,M}=mL(),L=APP.tasks(),W=wkS(c);return{task:L.some(t=>t.v>=t.n&&!t.c)||L.every(t=>t.c)&&!c.h.dt.bx||nbL(c).some(x=>!x.c&&x.v>=x.q[4])||W.l.some(x=>!x.c&&x.v>=x.q[4])||W.l.every(x=>x.c)&&!W.k.bx,medal:M.some(x=>x.o&&!x.c)}};
-return{open,ready,get on(){return!E.hidden}}}
+/* 首页左边那块小牌 */
+const brief=()=>{const c=ctxOf(APP,GS),nb=nbL(c),L=APP.tasks();if(!nb.every(x=>x.c)){const d=nb.filter(x=>x.c).length,g=nb.find(x=>!x.c&&x.v>=x.q[4]),n=nb.find(x=>!x.c);return g?{go:1,t:'新手奖励可以领',s:g.q[1]}:{t:`新手任务 ${d}/${nb.length}`,s:n.q[1]}}const g=L.some(t=>t.v>=t.n&&!t.c),d=L.filter(t=>t.c).length;return g?{go:1,t:'任务做好了',s:'来领橘子'}:{t:`今天的任务 ${d}/${L.length}`,s:d===L.length?'都做完了':(L.find(t=>!t.c)||{}).t}};
+return{open,ready,brief,get on(){return!E.hidden}}}

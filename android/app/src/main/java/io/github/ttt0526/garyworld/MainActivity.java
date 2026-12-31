@@ -1,12 +1,14 @@
 package io.github.ttt0526.garyworld;
 
 import android.app.Activity;
+import android.Manifest;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Insets;
 import android.graphics.Rect;
 import android.net.Uri;
@@ -20,9 +22,11 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.view.View;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ServiceWorkerClient;
 import android.webkit.ServiceWorkerController;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -54,6 +58,7 @@ public class MainActivity extends Activity {
     private AppUpdateManager store;
     private AppUpdateInfo news;
     private int gone;
+    private PermissionRequest mic;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -120,6 +125,7 @@ public class MainActivity extends Activity {
         s.setSupportZoom(false);
         web.addJavascriptInterface(new Bridge(), "GApp");
         web.setWebViewClient(new Client());
+        web.setWebChromeClient(new Mic());
         FrameLayout box = new FrameLayout(this);
         box.addView(web, new FrameLayout.LayoutParams(-1, -1));
         keyboard(box);
@@ -241,6 +247,35 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException e) {
             Toast.makeText(this, "没有可以打开的 App", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    /** 发语音才会用到麦克风：第一次按的时候问，不给也能打字。其他东西（相机、位置）一律不给。 */
+    final class Mic extends WebChromeClient {
+        @Override
+        public void onPermissionRequest(PermissionRequest r) {
+            runOnUiThread(() -> {
+                boolean ok = r.getOrigin() != null && HOST.equals(r.getOrigin().getHost()) && r.getResources().length == 1
+                        && PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r.getResources()[0]);
+                if (!ok) {
+                    r.deny();
+                } else if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                    r.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                } else {
+                    if (mic != null) mic.deny();
+                    mic = r;
+                    requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 7);
+                }
+            });
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] names, int[] got) {
+        super.onRequestPermissionsResult(code, names, got);
+        if (code != 7 || mic == null) return;
+        if (got.length > 0 && got[0] == PackageManager.PERMISSION_GRANTED) mic.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+        else mic.deny();
+        mic = null;
     }
 
     final class Bridge {
