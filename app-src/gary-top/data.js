@@ -39,7 +39,7 @@ export function*advise(S,p,foe,n=12){const lv=q=>q.map((i,s)=>S.pt[s*16+i]||1),F
 /* ---------- 战斗报告：哪个零件立功，哪里吃亏 ---------- */
 export function report(p,A,win,how){/* A 是这一场每一回合加起来的数字 */const n=Math.max(1,A.n),q=p.map((i,s)=>PARTS[s][i]),W=q[4].o.k,ring=A.dd-A.ud,L=[],B=[];
  L.push([A.ud/n/11+(A.uk/Math.max(1,A.un))*.35,0,A.un?`绝招「${ULT[p[0]].n}」放了 ${A.un} 次${A.uk?`，${A.uk} 次时机刚刚好`:''}`:'']);
- L.push([ring/n/34,1,`撞了他 ${A.hn} 下，最猛的一下打掉 ${Math.round(A.mx)} 成力气`.replace(/(\d+) 成/,(m,x)=>(x/10).toFixed(1).replace('.0','')+' 成')]);
+ L.push([ring/n/34,1,`撞了他 ${A.hn} 下，最猛的一下打掉他${['半成','半成','一成','一成半','两成','两成半','三成'][Math.min(6,Math.round(A.mx/5))]}力气`]);
  L.push([(A.kb/n<9?.62:.2)+q[2].v.W*.05,2,'被撞的时候站得住，没有飞远']);L.push([A.ll/n<.5?.55+q[3].v.L*.06:.1,3,'扣得很紧，零件几乎没松']);L.push([(W==='rush'||W==='zig'||W==='hunt'?A.rn/n/9:.25)+(A.fl/n<48?.45:0),4,W==='rush'||W==='zig'||W==='hunt'?`冲出去 ${A.rn} 次，一直让他没得喘`:'很省力，转到最后还有劲']);
  if(how===2||A.o2)B.push([1.2-q[2].v.W*.1,2,'太轻了，被一撞就飞出场']);if(A.o3)B.push([1.3-q[3].v.L*.12,3,'扣得不够紧，被撞散了']);if(A.un===0)B.push([.8,0,'绝招一次都没放到']);else if(A.uk===0)B.push([.55,0,`绝招放得不是时候。记得${WHEN[ULT[p[0]].w][0]}再按`]);
  if(ring/n<14)B.push([.7-ring/n/40,1,'撞得不够痛，他不怕你']);if(A.fl/n>62)B.push([.5+(A.fl/n-62)/40,4,'跑得太累，力气都花在路上']);if(A.dt/n>58)B.push([.45+(A.dt/n-58)/60,2,'挨撞的时候扛不住']);

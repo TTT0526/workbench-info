@@ -50,6 +50,7 @@ export const need=(k,id=k)=>A[id]?Promise.resolve(A[id]):ld[id]||(ld[id]=mk(k,id
 export const LOOK=()=>APP.look(),hero=()=>A.me;export async function heroUp(){const l=LOOK();if(A.me&&A.me.k!==l.ch){scene.remove(A.me.g);delete A.me;ld.me=0}await need(l.ch,'me');try{WR.put(A.me,l.hat,l.bk)}catch(e){}return A.me}
 export const wearOn=(c,h,b)=>{try{if(c.an)WR.put(c,h||'',b||'')}catch(e){}};
 export function charsT(dt){for(const k in A)if(A[k].g.visible){A[k].m.update(dt);WR.tick(A[k],V.t,0,dt)}}
+/* 影子：打的时候主人站得远，不用投影子 */export const charShadow=v=>{for(const k in A)if(A[k].sh!==v){A[k].sh=v;A[k].g.traverse(o=>{if(o.isMesh)o.castShadow=v})}};
 export const hideAll=()=>{for(const k in A)A[k].g.visible=false};
 /* ---------- 画面切换 ---------- */
 export const MO={cur:null,set(m,...a){const o=this.cur;if(o&&o.leave)o.leave(m);this.cur=m;document.documentElement.dataset.top=m.n;if(m.enter)m.enter(...a)}};
