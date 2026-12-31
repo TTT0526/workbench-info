@@ -39,6 +39,7 @@ export function fall(W,p){const by=p.last&&W.t-p.lT<5?p.last:null;drop(p);p.st=0
  p.dead=1.5;p.fl_=(p.fl_||0)+1;if(W.M.lost)W.M.lost(W,p);E(W,'splash',{p,by})}
 export function out(W,p){if(p.out)return;drop(p);p.out=Math.max(.01,W.t);p.bb=0;if(W.auth)reg(W,p.i,p.out)}
 export function pass(W,p){if(p.ok||p.out)return;drop(p);p.ok=Math.max(.01,W.t);p.vx=p.vz=0;E(W,'pass',{p});if(W.auth)rok(W,p.i,p.ok)}
+/* 整组一起过关：别人手机上的角色，由说了算的那台直接记下来 */export const passA=(W,q)=>{if(!q.rm)pass(W,q);else if(W.auth&&!q.ok&&!q.out){q.ok=Math.max(.01,W.t);rok(W,q.i,q.ok)}};
 export const reg=(W,i,t)=>{if(W.res||W.outs.some(o=>o[0]===i))return;W.outs.push([i,t]);const p=W.by[i];if(p&&!p.out){p.out=t;p.bb=0}};
 export const rok=(W,i,t)=>{if(W.res||W.oks.some(o=>o[0]===i))return;W.oks.push([i,t]);const p=W.by[i];if(p&&!p.ok)p.ok=t};
 /* 离这里最近、还在的地板 */
@@ -90,9 +91,9 @@ export function step(W,dt){if(W.res)return;W.t+=dt;const M=W.M;M.step(W,dt);
  for(const p of W.P){if(p.out||p.ok){if(p.ok&&!p.rm&&M.okstep)M.okstep(W,p,dt);continue}if(p.rm){W.net.move(W,p,dt);continue}if(p.bot)brains(W,p,dt);else if(p.auto&&live(p))p.auto(W,p,dt);const x=p.x,z=p.z;stepP(W,p,dt);p.wx=(p.x-x)/dt;p.wz=(p.z-z)/dt}
  pairs(W);if(M.after)M.after(W,dt);if(W.auth)judge(W)}
 /* 够了没：生存的看剩几队，抢东西的看几队过关。超过保底时间也收 */
-export function judge(W){if(W.res||W.demo)return;const M=W.M;if(M.ty==='live'){if(alive(W).size<=W.need||W.t>W.max)finish(W)}else{const n=tOk(W).length,left=new Set(W.P.filter(p=>!p.out).map(p=>p.tm)).size;if(n>=W.need||left<=W.need&&n>=left||W.t>W.max)finish(W)}}
+export function judge(W){if(W.res||W.demo)return;const M=W.M;let e;if(M.ty==='live')e=alive(W).size<=W.need;else{const n=tOk(W).length,left=new Set(W.P.filter(p=>!p.out).map(p=>p.tm)).size;e=n>=W.need||left<=W.need&&n>=left}if(!e&&W.t<=W.max){W.jt=0;return}/* 真人一起玩：等半秒多，让别的手机刚刚发生的事也送到，再照时间排 */if(W.net&&W.net.hu>1){W.jt=W.jt||W.t;if(W.t-W.jt<.7)return}finish(W)}
 /* 过关的队：全队的份都到了才算 */
-export function tOk(W){const m=new Map();for(const[i,t]of W.oks){const p=W.by[i];if(!p)continue;const q=m.get(p.tm)||m.set(p.tm,{n:0,t:0}).get(p.tm);q.n++;q.t=Math.max(q.t,t)}const L=[];for(const[tm,q]of m)if(W.M.solo1||q.n>=W.P.filter(p=>p.tm===tm&&!p.out).length)L.push([tm,q.t]);return L.sort((a,b)=>a[1]-b[1]).map(a=>a[0])}
+export function tOk(W){const m=new Map();for(const[i,t]of W.oks){const p=W.by[i];if(!p)continue;const q=m.get(p.tm)||m.set(p.tm,{n:0,t:0}).get(p.tm);q.n++;q.t=Math.max(q.t,t)}const L=[];for(const[tm,q]of m)if(W.M.solo1||q.n>=Math.min(W.P.filter(p=>p.tm===tm&&!p.out).length,W.M.race&&W.k>2?W.k-1:9))L.push([tm,q.t]);return L.sort((a,b)=>a[1]-b[1]).map(a=>a[0])}
 /* 名次：res={pass:[过关的队], rank:[这一轮从好到坏的每个人]} */
 export function finish(W){const T={};for(const p of W.P){const t=T[p.tm]=T[p.tm]||{tm:p.tm,a:0,o:0,s:0,k:0,P:[]};t.P.push(p);if(!p.out&&!(p.bb>0))t.a++;t.o=Math.max(t.o,p.out||0);t.s+=W.M.score?W.M.score(W,p):0;t.k=Math.max(t.k,p.ok||0)}const ok=tOk(W),L=Object.values(T);L.sort((a,b)=>{const x=ok.indexOf(a.tm),y=ok.indexOf(b.tm);if(x>=0||y>=0)return(x<0?99:x)-(y<0?99:y);return(b.a>0)-(a.a>0)||(a.a>0?b.s-a.s:b.o-a.o)||b.s-a.s||a.tm-b.tm});
  const rank=[];for(const t of L){t.P.sort((a,b)=>(!a.out?0:1)-(!b.out?0:1)||(a.ok||1e9)-(b.ok||1e9)||(b.out||0)-(a.out||0)||(W.M.score?W.M.score(W,b)-W.M.score(W,a):0)||a.i-b.i);for(const p of t.P)rank.push(p.i)}
