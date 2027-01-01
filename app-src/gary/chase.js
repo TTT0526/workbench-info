@@ -67,6 +67,8 @@ const bub=new T.Mesh(new T.SphereGeometry(1.95,22,16),new T.MeshBasicMaterial({c
 /* 刹车痕、漂移的烟 */
 let low=0,G=null,on=0,mode='',tt=0,OB=new Map(),shk=0,slow=1,slT=0,look=0,lkT=3,cx=0,cH=9.4,cBk=10.5,cY=0,fov=70,gv=20,bxv=0,spin=0,bigK=0,dT=0,dpos=null,inT=0,ring=0,ch=null,squ=1,fcK=0,lastSec='',pbx=0,roll=0,paperY=0,cut=0,cutK=0,bsq=0,camR=0,hold=0,vdt=0;
 const gvOf=g=>{const H=cH-BR,L=innerWidth/innerHeight>1.2,A=L?7.5:9,pt=Math.atan2(cH,cBk+A),tb=pt+cam.fov*PI/360+.035,tc=Math.atan2(cH-.35,cBk-1.55)+.13,k=cl((g-3)/(GAPM-6),0,1)**.85,th=lp(Math.min(tc,tb),tb,k),c=cBk-(H*Math.cos(th)-BR)/Math.sin(th);return g>3?c:lp(5.6,c,g/3)};
+/* 飞在空中：照镜头真正的角度算，让球顶和眼睛一直露在画面下面，看得到它跟着一起飞 */
+const gvAir=g=>{const p=Math.atan2(cP.y-cL.y,Math.hypot(cP.x-cL.x,cP.z-cL.z)),H=cP.y-bR.position.y,th=p+cam.fov*PI/360-lp(.32,.2,cl(g/GAPM,0,1)),D=Math.hypot(root.position.x-cP.x,root.position.z-cP.z);return D-(H*Math.cos(th)-BR)/Math.sin(th)};
 const setFace=k=>{if(BL.k===k)return;BL.k=k;BL.fs.forEach((f,i)=>f.visible=i===k)};
 function rider(){const c=X.char();if(!c)return;if(ch!==c||c.scene.parent!==seat){ch=c;seat.add(c.scene)}const an=X.isA(c);seat.scale.setScalar(an?(c.k==='penguin'?.56:.6):.44);seat.position.set(0,an?.42:.05,an?.2:.36)}
 /* 坐姿：手扶方向盘；球近了就回头看、挥手大叫 */
@@ -124,13 +126,13 @@ function place(dt){const f=G.T.at(G.s,f0),b=bs(f,b0),big=G.ph==='hunt'||G.ph==='
  bub.visible=(G.sh>0||G.iv>0&&G.rv>0)&&mode==='run'&&(G.iv<=0||Math.floor(tt*12)%2===0);
  /* 漂移的烟和擦边的火花 */if(mode==='run'&&!G.air){if(Math.abs(G.vx)>7||Math.abs(f.k)>.016&&G.v>10){for(const s of[-1,1])if(Math.random()<.5)puff(pos(b,G.x+s*.75,.15,v2),1,G.ln>0?[0xffe27a,0x7af0ff]:0xf2efe8,{v:1.4,u:1.6,s:.2,l:.42,g:1})}if(G.ed&&Math.random()<.8)puff(pos(b,G.x+G.ed*.95,.4,v2),2,[0xffe04a,0xff8a2a],{v:3,u:4,s:.1,l:.3});if(G.sl>0)puff(pos(b,G.x,.2,v2),2,0xf0d28a,{v:3,u:3,s:.2,l:.4})}}
 /* 大球：平常跟在后面滚；被打飞时飞到前面；反追时在前面逃 */
-function ballT(dt){const g=G.gap,ph=G.ph;let c,x,y=BR,sp=G.v*dt,yaw=0;gv+=(gvOf(g)+(G.air?2.6:0)-gv)*Math.min(1,dt*(ph==='run'?4:9));pbx+=(cl(G.x*.62,-(Math.max(0,G.f.w-BR+.4)),Math.max(0,G.f.w-BR+.4))-pbx)*Math.min(1,dt*2.6);x=pbx;c=G.s-gv;bsq=Math.max(0,bsq-dt);
+function ballT(dt){const g=G.gap,ph=G.ph;let c,x,y=BR,sp=G.v*dt,yaw=0;airK+=((G.air?1:0)-airK)*Math.min(1,dt*(G.air?14:3.5));gv+=(lp(gvOf(g),G.air||airK>.05?gvAir(g):0,airK)-gv)*Math.min(1,dt*(ph==='run'?lp(4,16,airK):9));pbx+=(cl(G.x*.62,-(Math.max(0,G.f.w-BR+.4)),Math.max(0,G.f.w-BR+.4))-pbx)*Math.min(1,dt*2.6);x=pbx;c=G.s-gv;bsq=Math.max(0,bsq-dt);
  if(ph==='swing'){gv=lp(gv,G.pt>1?6.4:12,Math.min(1,dt*3));c=G.s-gv;x=pbx*=.96}
  else if(ph==='hunt'){const u=cl(G.pt/1.05,0,1);if(u<1){c=lp(G.s-6,G.s+G.bd,u);y=BR+Math.sin(u*PI)*13;x=lp(0,G.bx,u);sp=dt*70;fcU=1}else{c=G.s+G.bd;x=G.bx;y=BR+Math.abs(Math.sin(G.pt*7))*.7;sp=G.v*dt;if(Math.random()<dt*22){bs(G.T.at(c,f0),b1);for(const s of[-1,1])puff(pos(b1,x+s*1.5,BR*1.25,v2),2,[0x6fd0ff,0xbfeaff],{v:3,u:5,s:.26,l:.6})}}if(u>=1&&!hitL){hitL=1;boom(.16);shk=Math.max(shk,.5)}}
  else if(ph==='back'){const u=ez(G.pt/1.4);c=lp(G.s+G.bd,G.s-12,u);y=BR+Math.sin(u*PI)*15;x=lp(G.bx,0,u);sp=-dt*30;gv=12;setFace(0)}
  else hitL=0;
  /* 前面断崖，球也会跳 */const fb=G.T.at(Math.max(2,c),f0);bs(fb,b1);if(ph==='run')for(let i=Math.max(0,G.oi-12);i<G.T.O.length;i++){const j=G.T.O[i];if(j.s>G.s+20)break;if(j.t==='jump'&&c>j.s&&c<j.e){const u=(c-j.s)/(j.e-j.s);y+=4*j.h*u*(1-u)*1.1}}
- pos(b1,x,0,bR.position);bR.position.y+=y;if(ph==='run'){/* 球永远在镜头和车的连线上，弯道里也不会歪到旁边去挡路 */v1.copy(root.position).sub(cam.position).setY(0).normalize();const cy_=root.position.y,yy=G.air?bR.position.y:cy_+y+cl(bR.position.y-y-cy_,-5,.15);bR.position.copy(root.position).addScaledVector(v1,-gv);bR.position.y=G.air?Math.min(yy,root.position.y-.6):yy}const sq=1-(bsq>0?Math.sin(bsq*22)*.16*bsq/.4:0)-(g<6&&ph==='run'?Math.sin(tt*24)*.012:0);bR.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
+ pos(b1,x,0,bR.position);bR.position.y+=y;if(ph==='run'){/* 球永远在镜头和车的连线上，弯道里也不会歪到旁边去挡路 */v1.copy(root.position).sub(cam.position).setY(0).normalize();const cy_=root.position.y,yy=cy_+y+cl(bR.position.y-y-cy_,-5,.15);bR.position.copy(root.position).addScaledVector(v1,-gv);bR.position.y=lp(yy,cy_-airD,airK)}const sq=1-(bsq>0?Math.sin(bsq*22)*.16*bsq/.4:0)-(g<6&&ph==='run'?Math.sin(tt*24)*.012:0);bR.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
  q4.setFromAxisAngle(b1.R,-sp/BR);BL.m.quaternion.premultiply(q4);
  /* 脸朝哪：平常朝上面的镜头，像从画面下面探出头瞪着你；要给它特写时朝镜头 */
  fcU+=((cut||camM==='front'||ph==='swing'||ph==='hunt'||ph==='back'?1:0)-fcU)*Math.min(1,dt*7);fcK=Math.max(0,fcK-dt);const m=mB;{const fd=v3.copy(root.position).sub(cam.position).setY(0).normalize();v1.copy(bR.position).sub(cam.position);const D=v1.length(),dn=-v1.y,fw=v1.dot(fd),th=Math.atan2(dn,fw)-Math.asin(Math.min(.98,BR/D)),e=PI/2-th+.3;v0.copy(fd).multiplyScalar(Math.cos(e)).addScaledVector(YU,Math.sin(e)).normalize()}
@@ -139,7 +141,7 @@ function ballT(dt){const g=G.gap,ph=G.ph;let c,x,y=BR,sp=G.v*dt,yaw=0;gv+=(gvOf(
  const pk_=fcU<.5;BL.pf.visible=pk_;BL.F.visible=!pk_;if(pk_){v1.copy(v0).multiplyScalar(BR*.97).add(bR.position);BL.pf.position.copy(v1).sub(bR.position);const vy=v2.set(0,1,0).applyQuaternion(cam.quaternion);BL.pf.quaternion.copy(cam.quaternion);if(fcK>0)BL.pf.rotateZ(Math.sin(tt*40)*.1);const an_=1-cl(g/14,0,1);BL.pf.position.addScaledVector(vy,Math.sin(tt*3)*.05);for(const[i,q]of BL.pf.pu.entries())q.position.set(cl((G.x-x)*.09,-.2,.2)-(i?.06:-.06),.2+.04*an_,.12)}
  const w=THM[thN];BL.m.material.color.setRGB(1,1-Math.min(.42,G.ang*.13)*(ph==='hunt'?.2:1),1-Math.min(.5,G.ang*.16)*(ph==='hunt'?.2:1));
  /* 影子 */const sb=G.T.at(Math.max(2,c+(ph==='run'?1.2:0)),f0);bs(sb,b1);pos(b1,x,.07,shG.position);face(shG,b1);const hy=Math.max(0,y-BR);shG.visible=!sb.g;shd.scale.setScalar(BR*(1.12-Math.min(.6,hy*.04)));shd.material.opacity=.36*(1-Math.min(.6,hy*.04))}
-let fcU=1,hitL=0;const YU=new T.Vector3(0,1,0),YD=new T.Vector3(0,1,0),cP=V(),cL=V(),cPt=V(),cLt=V();let camM='';
+let fcU=1,hitL=0,airK=0;const airD=1.2;const YU=new T.Vector3(0,1,0),YD=new T.Vector3(0,1,0),cP=V(),cL=V(),cPt=V(),cLt=V();let camM='';
 /* 镜头 */
 function fit(){const a=innerWidth/innerHeight;cam.aspect=a;const f=a<.8?71:a<1.3?64:56;cam.fov=f+fvx;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight,false)}let fvx=0;
 function camera(dt,hard){const a=innerWidth/innerHeight,L=a>1.2,G_=G,T_=G.T;let bk_=L?11.6:10.6,H=L?9.8:9.9,A=L?7.5:9;const near=1-cl(G.gap/12,0,1);if(G.ph==='run'){H+=near*2.3;bk_+=near*1.1}const f=T_.at(Math.max(1,G.s-bk_),f0);if(f.tn||T_.at(G.s,{}).tn){H=Math.min(H,8.3)}if(G.ph==='hunt'){H=8.6;bk_=15;A=16}if(G.ph==='back'){H=10;bk_=14}
@@ -158,7 +160,7 @@ function world(dt){const f=G.T.at(G.s,f0),y=f.y-26;gnd.position.set(root.positio
  if(THM[thN].fx)for(const m of flk){m.position.y-=dt*(THM[thN].fx>1?-1.2:4);if(m.position.y<root.position.y-3||m.position.y>root.position.y+24||m.position.distanceToSquared(root.position)>2600){const b=b0;m.position.copy(root.position).addScaledVector(b.F,Math.random()*46-4).addScaledVector(b.R,(Math.random()-.5)*44);m.position.y+=THM[thN].fx>1?Math.random()*20:8+Math.random()*14}}}
 let gy=-20,thP=-1;
 function clean(){markOff();for(const[,g]of CK){cs.remove(g);for(const q of g.children)if(q.userData.nb)q.geometry.dispose()}CK.clear();for(const[,e]of OB)cs.remove(e.m);OB.clear();for(const q of fly)cs.remove(q.m);fly.length=0;pa.length=0}
-function fresh(seed,o){clean();G=new Game(seed,o);G.fresh=1;tt=0;mode='';spin=0;squ=1;bigK=0;slow=1;slT=0;shk=0;roll=0;pbx=0;gv=12;fcU=1;dpos=null;cut=0;look=0;lkT=4;BL.pl.visible=false;setFace(0);thN=TH[G.T.at(G.s).th];thO=null;thK=1;thP=-1;paint();gy=-24;cH=9.9;cBk=10.6;bsq=0;hitT=9;hitL=0;clb.visible=false;root.visible=true;tilt.scale.set(1,1,1);tilt.position.set(0,0,0);roads(G);G.fresh=0;lastSec='';secI=0;secQ=null}
+function fresh(seed,o){clean();G=new Game(seed,o);G.fresh=1;tt=0;mode='';spin=0;squ=1;bigK=0;airK=0;slow=1;slT=0;shk=0;roll=0;pbx=0;gv=12;fcU=1;dpos=null;cut=0;look=0;lkT=4;BL.pl.visible=false;setFace(0);thN=TH[G.T.at(G.s).th];thO=null;thK=1;thP=-1;paint();gy=-24;cH=9.9;cBk=10.6;bsq=0;hitT=9;hitL=0;clb.visible=false;root.visible=true;tilt.scale.set(1,1,1);tilt.position.set(0,0,0);roads(G);G.fresh=0;lastSec='';secI=0;secQ=null}
 let secI=0,secQ=null;const signs=[];
 /* 段落的招牌：立在这一段开头 */
 function secT(){const S=G.T.S;while(secI<S.length&&S[secI].s<G.s+190){const q=S[secI++],m=MD.sign(SEC[q.id].n,'#f0641e'),b=bs({...G.T.at(q.s+1,f0),b:0},b1);if(G.T.at(q.s+1,f0).tn)continue;pos(b,0,8.4,m.position);face(m,b);cs.add(m);signs.push([m,q])}
