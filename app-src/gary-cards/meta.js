@@ -10,7 +10,7 @@ export const ROAD=[[30,{b:0}],[60,{c:'rabbit',n:4}],[100,{o:20}],[150,{c:'orange
 const day=()=>{const d=new Date;return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
 /* 打开旧存档：买过的角色换成同一张牌，等级照比例带过来 */
 export function fix(S){S.bank=S.bank||0;S.lv=S.lv||{};S.own=S.own||[];S.bs=S.bs||0;let got=[];if(S.cv!==2){S.cv=2;S.cs=S.cs||{};const old=S.n>0||S.bs>0||S.own.length>6;for(const k of S.own)if(CK[k]&&!S.cs[k]){S.cs[k]=[1+Math.min(6,Math.floor((S.lv[k]||1)/3)),0];got.push(k)}if(old){for(const k of START)S.cs[k]=S.cs[k]||[1,0];S.tp=S.tb=Math.min(320,S.bs*10);S.od=1}else got=[]}
- S.cs=S.cs||{};S.tp=S.tp||0;S.tb=Math.max(S.tb||0,S.tp);S.rd=S.rd||0;S.chs=S.chs||[];S.td=S.td||{d:0,n:0};S.df=S.df||0;S.dm=S.dm||0;S.nb=S.nb||0;S.cw=S.cw||0;S.tu=S.tu||0;S.nu=S.nu||[];S.di=S.di||0;
+ S.cs=S.cs||{};S.tp=S.tp||0;S.tb=Math.max(S.tb||0,S.tp);S.rd=S.rd||0;S.chs=S.chs||[];S.td=S.td||{d:0,n:0};S.df=S.df||0;S.dm=S.dm||0;S.nb=S.nb||0;S.cw=S.cw||0;S.tu=S.tu||0;S.nu=S.nu||[];S.di=S.di||0;S.obx=(S.obx||[]).filter(o=>o&&BOX[o.k]);
  for(const k in S.cs)if(!CK[k])delete S.cs[k];S.dks=(S.dks||[]).slice(0,5);for(let i=0;i<5;i++){const d=(S.dks[i]||[]).filter((k,n,a)=>S.cs[k]&&a.indexOf(k)===n);S.dks[i]=d}if(!S.dks[S.di].length)S.dks[S.di]=best(S);return got}
 export const own=S=>Object.keys(S.cs),lvl=(S,k)=>(S.cs[k]||[1])[0],cnt=(S,k)=>(S.cs[k]||[0,0])[1],need=(S,k)=>lvl(S,k)>=LMAX?0:NEED[lvl(S,k)-1],canUp=(S,k)=>{const n=need(S,k);return n>0&&cnt(S,k)>=n};
 export const lvs=(S,dk)=>Object.fromEntries(dk.map(k=>[k,lvl(S,k)]));
@@ -28,6 +28,8 @@ export function roll(S,b,R=Math.random){const X=BOX[b],P=pool(S),o=odds(S,b),out
 export function addBox(S,b){if(S.chs.length>=SLOT)return null;const c={k:b,t:Date.now(),w:BOX[b].w};S.chs.push(c);return c}
 export const nextBox=S=>CYC[S.cw%CYC.length];
 export const left=c=>Math.max(0,c.t+BOX[c.k].m*6e4-Date.now()),ready=c=>c.w<=0||left(c)<=0;
+/* 已经给了、还没敲开的箱子：先记在存档里，牌拿到手才划掉，中途关掉页面也不会不见 */
+export const owe=(S,k,t)=>{S.obx.push(t?{k,t}:{k})},paid=(S,k)=>{const i=S.obx.findIndex(o=>o.k===k);if(i>=0)S.obx.splice(i,1)};
 export const free=S=>S.fd!==day(),takeFree=S=>{S.fd=day()};
 export const TWN=8,tower=S=>{const d=day();if(S.td.d!==d)S.td={d,n:0};return S.td};
 /* ---------- 奖杯 ---------- */
