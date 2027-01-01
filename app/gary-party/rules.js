@@ -67,9 +67,9 @@ function stepP(W,p,dt){p.cd-=dt;p.inv-=dt;
  if(p.y<W.wy)fall(W,p)}
 /* ---------- 人和人 ---------- */
 function pairs(W){const P=W.P,n=P.length;for(let i=0;i<n;i++){const a=P[i];if(!live(a)||a.held)continue;for(let j=i+1;j<n;j++){const b=P[j],dx=b.x-a.x;if(dx>1.6||dx<-1.6)continue;const dz=b.z-a.z;if(dz>1.6||dz<-1.6)continue;if(!live(b)||b.held||a.rm&&b.rm)continue;const d=H(dx,dz)||.01,dy=Math.abs(a.y-b.y);if(dy>1.4)continue;
-  for(let s=0;s<2;s++){const p=s?b:a,q=s?a:b,g=s?-1:1;if(p.rm||!(p.lun>0)||p.hS||d>1.55)continue;if((dx*g*Math.sin(p.a)+dz*g*Math.cos(p.a))/d<.35)continue;p.hS=1;if(same(W,p,q))continue;const v=W.M.pv||8.8;if(launch(W,q,Math.sin(p.a)*v,4.4,Math.cos(p.a)*v,p,.85)){p.lun=0;p.vx*=.2;p.vz*=.2;E(W,'hit',{p,q})}}
+  for(let s=0;s<2;s++){const p=s?b:a,q=s?a:b,g=s?-1:1;if(p.rm||!(p.lun>0)||p.hS||d>1.55)continue;if((dx*g*Math.sin(p.a)+dz*g*Math.cos(p.a))/d<.35)continue;/* 电脑出手碰不到真人 */if(p.bot&&q.hu)continue;p.hS=1;if(same(W,p,q))continue;const v=W.M.pv||8.8;if(launch(W,q,Math.sin(p.a)*v,4.4,Math.cos(p.a)*v,p,.85)){p.lun=0;p.vx*=.2;p.vz*=.2;E(W,'hit',{p,q})}}
   if(d<.9){const u=dx/d,v=dz/d,o=(.9-d)*.5,oa=a.rm?0:b.rm?o*1.5:o,ob=b.rm?0:a.rm?o*1.5:o;a.x-=u*oa;a.z-=v*oa;b.x+=u*ob;b.z+=v*ob;
-   /* 滚过去的人会把别人也带倒 */for(let s=0;s<2;s++){const p=s?b:a,q=s?a:b;if(!p.rm&&p.st>.1&&!p.chn&&H(p.vx,p.vz)>5.8&&q.st<=0&&q.inv<=0){const by=p.last&&W.t-p.lT<3?p.last:null;if(by!==q&&launch(W,q,p.vx*.65,3.4,p.vz*.65,by,.6)){q.chn=1;p.chn=1;p.vx*=.6;p.vz*=.6;E(W,'chain',{p,q})}}}}}}
+   /* 滚过去的人会把别人也带倒（被电脑推飞的不会撞倒真人） */for(let s=0;s<2;s++){const p=s?b:a,q=s?a:b;if(!p.rm&&p.st>.1&&!p.chn&&H(p.vx,p.vz)>5.8&&q.st<=0&&q.inv<=0){const by=p.last&&W.t-p.lT<3?p.last:null;if(by!==q&&!(by&&by.bot&&q.hu)&&launch(W,q,p.vx*.65,3.4,p.vz*.65,by,.6)){q.chn=1;p.chn=1;p.vx*=.6;p.vz*=.6;E(W,'chain',{p,q})}}}}}}
  for(const p of P)if(p.st<=0)p.chn=0}
 /* ---------- 电脑：只是来凑热闹的，会失误、会发呆，绝不去推真人 ---------- */
 export function seek(p,x,z,go=1,stop=.4){const dx=x-p.x,dz=z-p.z,d=H(dx,dz);if(d<stop){p.ix=p.iz=0;return d}const q=go*Math.min(1,d*.9+.25);p.ix=dx/d*q;p.iz=dz/d*q;return d}
@@ -96,8 +96,8 @@ export function step(W,dt){if(W.res)return;W.t+=dt;const M=W.M;M.step(W,dt);
 export function judge(W){if(W.res||W.demo)return;const M=W.M;let e;if(M.ty==='live')e=alive(W).size<=W.need;else{const n=tOk(W).length,left=new Set(W.P.filter(p=>!p.out).map(p=>p.tm)).size;e=n>=W.need||left<=W.need&&n>=left}if(!e&&W.t<=W.max){W.jt=0;return}/* 真人一起玩：等半秒多，让别的手机刚刚发生的事也送到，再照时间排 */if(W.net&&W.net.hu>1){W.jt=W.jt||W.t;if(W.t-W.jt<.7)return}finish(W)}
 /* 过关的队：全队的份都到了才算 */
 export function tOk(W){const m=new Map();for(const[i,t]of W.oks){const p=W.by[i];if(!p)continue;const q=m.get(p.tm)||m.set(p.tm,{n:0,t:0}).get(p.tm);q.n++;q.t=Math.max(q.t,t)}const L=[];for(const[tm,q]of m)if(W.M.solo1||q.n>=Math.min(W.P.filter(p=>p.tm===tm&&!p.out).length,W.M.race&&W.k>2?W.k-1:9))L.push([tm,q.t]);return L.sort((a,b)=>a[1]-b[1]).map(a=>a[0])}
-/* 名次：res={pass:[过关的队], rank:[这一轮从好到坏的每个人]} */
-export function finish(W){const T={};for(const p of W.P){const t=T[p.tm]=T[p.tm]||{tm:p.tm,a:0,o:0,s:0,k:0,P:[]};t.P.push(p);if(!p.out&&!(p.bb>0))t.a++;t.o=Math.max(t.o,p.out||0);t.s+=W.M.score?W.M.score(W,p):0;t.k=Math.max(t.k,p.ok||0)}const ok=tOk(W),L=Object.values(T);L.sort((a,b)=>{const x=ok.indexOf(a.tm),y=ok.indexOf(b.tm);if(x>=0||y>=0)return(x<0?99:x)-(y<0?99:y);return(b.a>0)-(a.a>0)||(a.a>0?b.s-a.s:b.o-a.o)||b.s-a.s||a.tm-b.tm});
+/* 名次：res={pass:[过关的队], rank:[这一轮从好到坏的每个人]}。时间到了还分不出来：剩的人多、命多的先过，再一样就抽签 */
+export function finish(W){const T={},R=rng(W.seed+7);for(const p of W.P){const t=T[p.tm]=T[p.tm]||{tm:p.tm,a:0,o:0,s:0,k:0,l:0,r:R(),P:[]};t.P.push(p);if(!p.out&&!(p.bb>0)){t.a++;t.l+=p.lf}t.o=Math.max(t.o,p.out||0);t.s+=W.M.score?W.M.score(W,p):0;t.k=Math.max(t.k,p.ok||0)}const ok=tOk(W),L=Object.values(T);L.sort((a,b)=>{const x=ok.indexOf(a.tm),y=ok.indexOf(b.tm);if(x>=0||y>=0)return(x<0?99:x)-(y<0?99:y);return(b.a>0)-(a.a>0)||(a.a>0?b.s-a.s:b.o-a.o)||b.s-a.s||b.a-a.a||b.l-a.l||a.r-b.r});
  const rank=[];for(const t of L){t.P.sort((a,b)=>(!a.out?0:1)-(!b.out?0:1)||(a.ok||1e9)-(b.ok||1e9)||(b.out||0)-(a.out||0)||(W.M.score?W.M.score(W,b)-W.M.score(W,a):0)||a.i-b.i);for(const p of t.P)rank.push(p.i)}
  W.res={pass:L.slice(0,W.need).map(t=>t.tm),rank};E0(W,'end',{})}
 const E0=(W,k,o)=>W.ev.push({k,...o});

@@ -25,11 +25,11 @@ const give=(k,v)=>{own();edit(h=>{if(!h.wo[k].includes(v))h.wo[k].push(v)})};
    o={q 表现 0~1, min 玩了几分钟, win 赢没赢(没有输赢就不填), mode 玩法名, text 一句成绩（第 3 名／跑了 1,240 分）, score 数字, pick 局里捡到的橘子, M/A 给每日任务的数字（M 取最大，A 累加）, extra 另外的奖励橘子}
    橘子一分钟大约 5 颗：表现好拿多一点；一天玩太多局会越来越少，这样橘子才稀罕 */
 const day=()=>{const d=new Date;return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
-function done(o={}){const me=APP.me;if(!me)return{o:0};const q=Math.max(0,Math.min(1,+o.q||0)),mn=Math.max(0,Math.min(12,+o.min||0));let n=0,k=1;edit(h=>{if(!h.pd||h.pd.d!==day())h.pd={d:day(),n:0};h.pd.n++;k=h.pd.n<=8?1:h.pd.n<=16?.6:.3;n=Math.max(1,Math.round((mn*5*(.5+q)+(o.win?8:0)+Math.min(30,(+o.pick||0)*.12))*k))+Math.round(+o.extra||0);
+function done(o={}){const me=APP.me;if(!me)return{o:0};const q=Math.max(0,Math.min(1,+o.q||0)),mn=Math.max(0,Math.min(12,+o.min||0));let n=0,k=1;edit(h=>{if(!h.pd||h.pd.d!==day())h.pd={d:day(),n:0};h.pd.n++;k=h.pd.n<=8?1:h.pd.n<=16?.6:.3;n=(mn<.25&&!o.win?0/* 不到十五秒就走，没有橘子 */:Math.max(1,Math.round((mn*5*(.5+q)+(o.win?8:0)+Math.min(30,(+o.pick||0)*.12))*k)))+Math.round(+o.extra||0);
   const g=((h.gs=h.gs||{})[me.k]=h.gs[me.k]||{n:0,w:0,m:0,o:0,b:0});g.n++;if(o.win)g.w++;g.m=Math.round((g.m+mn)*10)/10;g.o+=n;if(+o.score>g.b)g.b=+o.score;
   (h.hs=h.hs||[]).unshift({g:me.k,m:String(o.mode||'').slice(0,12),x:String(o.text||'').slice(0,24),w:o.win==null?-1:o.win?1:0,o:n,t:Date.now()});h.hs.length=Math.min(h.hs.length,80);
   if(!h.dp||!h.dp.includes(day()))(h.dp=h.dp||[]).push(day());if(h.dp.length>400)h.dp.shift()});
- APP.did(o.M||{},{...(o.A||{}),n:1,...(o.win?{w:1}:{})});if(window.HOW)try{HOW.xp(Math.round(10+mn*6+q*10+(o.win?14:0)),o.md?1:0)}catch(e){}rankIn(o.board||me.k,o.score,o.rx);return{o:n,k}}
+ APP.did(o.M||{},{...(o.A||{}),n:1,...(o.win?{w:1}:{})});if(window.HOW)try{HOW.xp(mn<.25&&!o.win?2:Math.round(10+mn*6+q*10+(o.win?14:0)),o.md?1:0)}catch(e){}rankIn(o.board||me.k,o.score,o.rx);return{o:n,k}}
 /* ---------- 排行榜：每个游戏一张（追车、黑洞这种另外算的，done 里写 board:'chase'），总榜和本周榜。
    只记最好的一次；没登录或没网先记着，下次有网一起送 ---------- */
 const wk=(t=Date.now())=>{const d=new Date(t+288e5);const n=Math.floor((d/864e5+3)/7);return String(n%10000).padStart(4,'0')};
