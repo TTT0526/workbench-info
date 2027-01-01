@@ -258,3 +258,25 @@ html.inapp[data-g=run] body #card#card#card .sub2{margin-bottom:0!important}@med
 #hrs{position:relative}#hrs.gold:before{left:-14px!important;top:-5px!important;margin:0!important;transform:rotate(-24deg)}
 #msp:not([hidden])+#acs,#msp:not([hidden])~#acs{padding-top:16px}
 @media(orientation:landscape){#chips{top:calc(82px + env(safe-area-inset-top))!important}#hrx{top:auto!important;bottom:-46px;right:6px!important}#hr.off #hrx{bottom:-46px}}
+
+/* 首页的记号：收到对战邀请时，靠它知道现在是不是正在玩（正在玩就先问一声） */
+#card>#title{position:absolute!important;left:0;top:0;width:0;height:0;padding:0!important;overflow:hidden;pointer-events:none}
+/* 跑的时候捡的「小橘子」有脸，和钱包里的橘子分得开 */
+#hr .or i{background-image:url(../ui/fr_orange.webp)}
+/* 倍数：直着拿的时候放在大分数右边，不压「还差多少」 */
+@media(orientation:portrait){#hr .c{left:0;right:0;transform:none}#hrx,#hr.off #hrx{top:4px!important;right:51px!important;width:38px;height:38px}#hrx b{font-size:15px}}
+/* 「超过某某」和里程碑：场地活动时放到进度条下面，追车时放到段落提示下面 */
+@media(orientation:portrait){body.ev #hrp{top:calc(203px + env(safe-area-inset-top))}body.ev #toast{top:calc(268px + env(safe-area-inset-top))}body.ev #pop{top:calc(316px + env(safe-area-inset-top))}body.ev #big{top:calc(350px + env(safe-area-inset-top))}
+ body.ch #hrp{top:calc(148px + env(safe-area-inset-top));padding:3px 16px 3px 4px}body.ch #hrp i{width:34px;height:34px}body.ch #hrp b{font-size:17px}body.ch #toast{top:calc(200px + env(safe-area-inset-top))}}
+/* 结算：红章放在人物旁边，不压分数；小手机名单只留最要紧的三行，人物才露得出来 */
+@media(orientation:portrait){#rs2 .st{top:142px;right:3%}}
+@media(max-height:700px) and (orientation:portrait){#rs2 .st{top:112px}#rs2 li.z{display:none}}
+/* 复活：橘子还不够 */
+#rv #rvgo:disabled{background:#d9ccb4!important;box-shadow:0 4px 0 #b8a888!important;color:#6b5436!important;text-shadow:none!important;font-size:17px;opacity:1}
+/* 联机竞速的暂停页 */
+.nrm>div{width:min(350px,100%)!important}.nrm h2 small{display:block;margin-top:3px;font-size:15px;font-weight:800;color:#8a6238}.nrm .pr{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 2px}.nrm .pr button{height:50px;border-radius:16px;background:linear-gradient(#fffaf0,#f0dcb6);box-shadow:0 4px 0 #c8a878;color:#5a3214;font-size:16px}
+/* 按钮至少 40 高 */
+#lb #lbt button{height:40px!important;line-height:40px!important}#ups button{min-height:42px;padding-left:12px;padding-right:12px}#acc button{min-height:42px}@media(orientation:landscape) and (max-height:430px){#lb #lbt{height:48px!important}}
+/* 先跑过酷再开追车：跑酷的字母和小标签不要留在追车画面上 */
+body.ch :is(#wd,#chips){display:none!important}
+@media(orientation:landscape){#rs2 .st{top:104px;right:3%}}
