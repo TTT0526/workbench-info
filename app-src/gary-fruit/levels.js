@@ -40,13 +40,17 @@ const TW=['photo','guard','duel'];
 export const kind=n=>{const k=(n-1)%20;return k===19?'boss':k===7||k===14?TW[(((n-1)/20|0)*2+(k>10?1:0))%3]:k===9?'big':''};
 /* 摆东西的花样：分数小的先摆，左右对称 */
 const PT=[(x,y,w,h)=>Math.hypot(x-w,y-h),(x,y,w,h)=>-y+Math.abs(x-w)*.01,(x,y,w,h)=>-Math.max(Math.abs(x-w)/(w||1),Math.abs(y-h)/(h||1)),(x,y,w,h)=>((x+y)&1)*50-y,(x,y,w,h)=>(Math.round(Math.abs(x-w))&1)*50-y,(x,y,w,h)=>(y&1)*50-y,(x,y,w,h)=>-Math.abs(x-w)*3-y*.1,(x,y,w,h)=>Math.abs(Math.abs(x-w)-Math.abs(y-h)),(x,y,w,h)=>Math.abs(Math.hypot(x-w,y-h)-2.2)];
-/* 松紧：0 最多 … 6 最少。量的时候自动选，太难就松一格 */
-export const FZ=[1.45,1.2,1,.84,.7,.56,.44];const GD=[[2,2,24],[2,1,22],[3,2,22],[3,1,20],[3,1,16],[4,1,18],[5,1,16]],DK=[[.62,0],[.5,0],[.42,5],[.34,4],[.26,3],[.2,3],[.1,2]];
-export function level(n,o={}){const ez=o.ez??(n<=EZ.length?EZ[n-1]:2),fz=FZ[ez];const r=rng(n*7919+41),R=k=>r()*k|0,pi=place(n),rd=round(n),P=PL[pi],k=(n-1)%20,dec=k<10?0:1,kd=kind(n),D=Math.min(1,(n-1)/220),mech=(dec?P.b:P.a).slice();
+/* 松紧：0 最多 … 6 最少；7、8 比 0 还要多，给几步就会过完的关用。量的时候自动选，太难就松一格 */
+export const FZ=[1.45,1.2,1,.84,.7,.56,.44,1.9,2.5];const GD=[[2,2,24],[2,1,22],[3,2,22],[3,1,20],[3,1,16],[4,1,18],[5,1,16]],DK=[[.62,0],[.5,0],[.42,5],[.34,4],[.26,3],[.2,3],[.1,2]];
+/* 每一关的形状：要跟前三关不一样，所以从第 11 关一路排上来记着。先开哪一关，排出来都一样 */
+const FIRST=['round','heart','cat','plus','stairs','house','ring','gem','bfly','crown'],SQ=[''];
+function shape(n,R){const P=PL[place(n)],k=(n-1)%20,kd=kind(n),mech=k<10?P.a:P.b,pi=place(n),tw=TW.includes(kd)?kd:'';for(let q=SQ.length;q<n;q++){const r=rng(q*7919+41);for(let i=0;i<5;i++)r();SQ[q]=shape(q,k=>r()*k|0)}
+ const ks0=KEYS.filter(s=>mech.includes('rot')&&!tw?has(s,'s4'):mech.includes('belt')&&!tw?has(s,'belt')||has(s,'loop')&&!mech.includes('org'):mech.includes('x')?has(s,'x')||has(s,'pt'):mech.includes('up')||mech.includes('split')?!has(s,'x')&&!has(s,'pt'):!has(s,'x'));
+ let sh=n<=10?FIRST[n-1]:ks0[(R(97)*13+n*5)%ks0.length];if(n>10){const p=ks0.indexOf(sh);for(let q=0;q<4&&[1,2,3].some(e=>n-e>10&&SQ[n-e]===sh);q++)sh=ks0[(p+q+1)%ks0.length]}if(tw==='photo')sh=['square','round','house','gem','heart','wide'][R(6)];if(tw==='guard')sh=['square','cup','bottle','house','funnel'][R(5)];if(tw==='duel')sh=['gem','round','wide','xmark','bfly','smile'][R(6)];if(kd==='boss')sh=['square','round','funnel','cat','square','heart','pyra'][pi%7];return SQ[n]=sh}
+export function level(n,o={}){const ez0=o.ez??(n<=EZ.length?EZ[n-1]:2),fz=FZ[ez0],ez=ez0>6?0:ez0;const r=rng(n*7919+41),R=k=>r()*k|0,pi=place(n),rd=round(n),P=PL[pi],k=(n-1)%20,dec=k<10?0:1,kd=kind(n),D=Math.min(1,(n-1)/220),mech=(dec?P.b:P.a).slice();
  /* 几种头：新手四种；六种的比较难 */let T=n<=6?4:n<=24?5:kd==='big'||n>60&&n%7===3&&ez<4?6:5;if(mech.includes('ket')&&T>5)T=5;if(ez>4&&n>6)T=Math.min(T,n<40?4:5);let c=[0,1,2,3,4,5];for(let i=5;i>0;i--){const j=R(i+1);[c[i],c[j]]=[c[j],c[i]]}if(n===1)c=[0,3,4,5,1,2];
  const tw=TW.includes(kd)?kd:'';
- /* 盘面 */const ks0=KEYS.filter(s=>mech.includes('rot')&&!tw?has(s,'s4'):mech.includes('belt')&&!tw?has(s,'belt')||has(s,'loop')&&!mech.includes('org'):mech.includes('x')?has(s,'x')||has(s,'pt'):mech.includes('up')||mech.includes('split')?!has(s,'x')&&!has(s,'pt'):!has(s,'x')),FIRST=['round','heart','cat','plus','stairs','house','ring','gem','bfly','crown'];
- let sh=n<=10?FIRST[n-1]:ks0[(R(97)*13+n*5)%ks0.length];if(n>10){const p=ks0.indexOf(sh);for(let q=0;q<4&&[1,2,3].some(e=>n-e>10&&LS[n-e]===sh);q++)sh=ks0[(p+q+1)%ks0.length]}if(tw==='photo')sh=['square','round','house','gem','heart','wide'][R(6)];if(tw==='guard')sh=['square','cup','bottle','house','funnel'][R(5)];if(tw==='duel')sh=['gem','round','wide','xmark','bfly','smile'][R(6)];if(kd==='boss')sh=['square','round','funnel','cat','square','heart','pyra','frame8'][pi%8]==='frame8'?'square':['square','round','funnel','cat','square','heart','pyra'][pi%7];LS[n]=sh;
+ /* 盘面 */const sh=shape(n,R);
  const{W,H,m}=maskOf(SH[sh][1]),N=W*H,L={n,sh,W,H,m,c:c.slice(0,T),g:[],mv:0,ice:{},ob:{},rope:{},slp:{},bub:[],fl:'d',tw,kd,mech,pi};
  if(has(sh,'x'))L.fl='x';if(!tw&&kd!=='boss'){if(mech.includes('up'))L.fl='u';if(mech.includes('split'))L.fl='s';if(rd&&n%9===4&&has(sh,'side'))L.fl=R(2)?'r':'l'}if(tw&&pi===13)L.fl='d';
  const cells=[];for(let i=0;i<N;i++)if(m[i])cells.push(i);const w=(W-1)/2,h=(H-1)/2,used=new Set(),last=new Set();for(let x=0;x<W;x++)for(let y=H-1;y>=0;y--)if(m[y*W+x]){last.add(y*W+x);break}
@@ -69,13 +73,15 @@ export function level(n,o={}){const ez=o.ez??(n<=EZ.length?EZ[n-1]:2),fz=FZ[ez];
   if(b==='bub'){const l=pick(Math.round(q(8,14)*f*AR),null,1);l.forEach(i=>{L.bub.push(i);used.add(i)});goal('bub',l.length)}
   if(b==='org'){const t=Math.round(q(2,4)*(lite?.6:1)*Math.min(1,fz+.1))||1;L.org={n:Math.max(1,t),cap:n<60?1:2};goal('org',L.org.n)}nz++}
  {/* 占住格子的东西不超过四成，人要有地方站 */const O=Object.keys(L.ob).length+Object.keys(L.rope).length+Object.keys(L.slp).length,mx=cells.length*.42;if(O>mx){let x=Math.ceil(O-mx);for(const g of L.g.slice().reverse()){const c={rope:L.rope,slp:L.slp}[g.k];const ks=c?Object.keys(c):Object.keys(L.ob).filter(i=>L.ob[i].k===g.k);while(x>0&&ks.length>4){const i=ks.pop();delete(c||L.ob)[i];g.n--;x--}}}}L.g=L.g.slice(0,3);
- const hn=heads?(n<=2?1:n<8?2:nz?1:n<40?2:3):L.g.length>1?0:k%3===0?0:1;for(let i=0;i<hn&&L.g.length<4;i++)goal('h'+L.c[i],n===1?12:n===2?20:n<8?Math.round((22+n+R(4))*fz):Math.round(((hn===1?40:hn===2?32:26)*(nz?.62:1)+D*14+R(7))*fz));if(!L.g.length)goal('h'+L.c[0],36);
+ if(ez0===8&&L.g.length<4)goal('h'+L.c[0],18);
+ const hn=heads?(n<=2?1:n<8?2:nz?1:n<40?2:3):L.g.length>1?0:k%3===0?0:1;for(let i=ez0===8?1:0;i<hn&&L.g.length<4;i++)goal('h'+L.c[i],n===1?12:n===2?20:n<8?Math.round((22+n+R(4))*fz):Math.round(((hn===1?40:hn===2?32:26)*(nz?.62:1)+D*14+R(7))*fz));if(!L.g.length)goal('h'+L.c[0],36);
  if(mech.includes('rot')&&has(sh,'s4'))L.rot=k<10?3:2+R(2);if(mech.includes('mis'))L.mis=k<10?2:2;
  if(mech.includes('belt')){L.belt=belts(sh,W,H,m,used,L);if(!L.belt.length)delete L.belt}
  if(mech.includes('morph')){/* 变形：把外圈或中间的一些格子收起来 */const m2=m.slice(),pt=PT[[2,0,4,6][R(4)]],l=cells.filter(i=>!used.has(i)&&!L.ice[i]).map(i=>[pt(i%W,i/W|0,w,h)+Math.abs(i%W-w)*.01,i]).sort((a,b)=>a[0]-b[0]).slice(0,Math.round(cells.length*.22)).map(l=>l[1]);for(const i of l)m2[i]=0;for(let i=0;i<N;i++)if(!m[i]&&i%W>0&&i%W<W-1&&m2[i-1]&&m2[i+1])m2[i]=1;L.morph={ev:3,m:m2}}
  return fin();
- function fin(){L.ez=ez;L.mv=o.mv||L.gmv||(n<=MV.length?MV[n-1]:0)||guess(L);L.s3=o.s3??(n<=S3.length?S3[n-1]:Math.round(L.mv*.4));L.s2=o.s2??(n<=S2.length?S2[n-1]:Math.round(L.mv*.2));return L}}
-const LS={};
+ function fin(){L.ez=ez0;L.mv=o.mv||L.gmv||(n<=MV.length?MV[n-1]:0)||guess(L);L.s3=o.s3??(n<=S3.length?S3[n-1]:Math.round(L.mv*(L.guard?10:.5)));L.s2=o.s2??(n<=S2.length?S2[n-1]:Math.round(L.mv*.2));return L}}
+/* 三颗、两颗星的门槛。平常和全家福：要剩几步，开局送了特别的人（b 个）比较好过，所以要再多剩一点；保护小鸡：收掉几个头；抢人：Dave 不能收到几个 */
+export const need3=(L,b=0)=>{if(L.tw==='guard')return[L.s3,0];if(L.tw==='duel')return[Math.ceil(L.duel.n*.34),Math.ceil(L.duel.n*.56)];const u=s=>L.mv-Math.max(1,Math.round((L.mv-s)*(1-.105*b))),a=u(L.s3);return[a,Math.max(1,Math.min(a-1,u(L.s2)))]};
 /* 输送带：绕圈，或是整排来回 */
 function belts(sh,W,H,m,used,L){const o=[],ok=i=>m[i]&&!used.has(i);if(has(sh,'loop')){const p=[];for(let x=1;x<W-2;x++)p.push(W+x);for(let y=1;y<H-2;y++)p.push(y*W+W-2);for(let x=W-2;x>1;x--)p.push((H-2)*W+x);for(let y=H-2;y>1;y--)p.push(y*W+1);if(p.every(ok))o.push(p);return o}
  const R=sh==='lanes'||sh==='bridge'?[H-1]:sh==='tall'?[2,H-3]:[1,H-2];for(const y of R){const p=[];for(let x=0;x<W;x++)if(m[y*W+x])p.push(y*W+x);if(p.length>3){for(const i of p){delete L.ob[i];delete L.ice[i];delete L.rope[i];delete L.slp[i]}o.push(y%2?p:p.reverse())}}
