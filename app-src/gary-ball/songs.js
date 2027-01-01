@@ -1,4 +1,4 @@
-/* 滚大球自己的曲子：首页、十张地图、赢、淘汰，全部自己写的。记谱方式看 gary/music.js */
+/* 滚大球自己的曲子：首页、十张地图、无限、乱斗、赢、淘汰，全部自己写的。记谱方式看 gary/music.js */
 (()=>{if(!window.GM||!GM.sec)return;const S=GM.SG,sec=GM.sec;
 /* 首页：越滚越大，一步一步往上走 */
 S.bl_home={g:-7,key:-3,sw:.08,b:[108,116,122],ld:['whis','brass','uke'],cp:['piano','x..x..x...x.x...','..x..x.x..x..x..'],bs:['bass','R.....5.R...5...','R..R..5.8..5..a.'],ar:'mar',pd:'organ',dr:{k:['x.....x.x.......'],c:['....x.......x...'],S:['x.o.x.o.x.o.x.o.'],H:['..........x..x..']},
@@ -33,6 +33,12 @@ A:sec('C|Am|F|G|C|Am|D7|G',"c . c e g e c2|a, . a, c e c a,2|f . f a f c a,2|g, 
 /* 恐龙谷：大鼓、低音铜管，后面有东西在追 */
 S.bl_dino={g:-6.4,key:-3,b:[96,116,140],ld:['brass','flute','organ','str'],cp:['mar','x..x..x...x..x..','1.2.1.3.1.2.1.4.'],bs:['bass','R...R...5...R...','R.R...R.5.R...a.'],b2:'syn',ar:'mar',pd:'str',dr:{T:['x..x..x...x.....','x..x..x.x.x..x..'],L:['....x.......x.x.'],H:['......x.......x.'],S:['x.x.x.x.x.x.x.x.'],k:['x.......x.......','x...x...x...x...']},
 A:sec('Am|Am|C|G|Am|Am|F|E7',"a, a, e a, c2 a,2|e . e g e2 c2|g . g a g2 e2|d2 b, d g4|a a e' a c'2 a2|e' . e' g' e'2 c'2|a c' f' c' a f c2|e2 g#2 b4"),B:sec('F|G|Am|Am|Dm|Am|E7|E7',"c'3 a f2 c'2|d'3 b g2 d'2|e' a' e' c' a2 e'2|c'2 a2 e4|d' f' d' a f2 a2|c' e' c' a e2 a2|g# b e' b g#2 e2|b2 d'2 e'4")};
+/* 无限：不赶时间，懒懒地滚 */
+S.bl_inf={g:-7,key:3,sw:.12,b:[78,92,96],ld:['ep','vib','flute','whis'],cp:['gtr','1..2..3..2..4...','1.3.2.4.3.2.4.3.'],bs:['up','R.....5...R.5...','R..R..5...8.5.a.'],ar:'mar',pd:'pad',dr:{k:['x.........x.....','x.....x...x.....'],r:['....x.......x..o'],S:['x.o.x.o.x.o.x.o.'],L:['..........o..x..']},
+ A:sec('FM7|Em7|Am7|G|FM7|Em7|Dm7|C',"a2 c' e'2 c' a2|g2 b d'2 b g2|e a c' e' d' c' a2|g4 b2 d'2|c'3 a f2 a2|b3 g e2 g2|d f a c' b a f2|e6 .2"),B:sec('Am7|D7|G|Em7|FM7|G|C|C',"e'2 d' c' a2 c'2|f#'2 e' d' a4|g'2 d' b g2 b2|e'3 d' b4|a c' e' a' g' e' c'2|b d' g' b' a' g' d'2|c'2 e'2 g4|c'6 .2")};
+/* 乱斗：大鼓一直敲，停不下来 */
+S.bl_wild={g:-9.9,key:-2,b:[124,148,162],ld:['lead','brass','chip','steel'],cp:['ep','x.x..x.xx.x..x.x','x..x..x.x..x..x.'],bs:['syn','R.R.8.R.R.R.8.5.','R.RR8.R.R.RR8.a.'],ar:'chip',pd:'brass',dr:{K:['x...x...x...x...','x..xx...x..xx...'],c:['....x.......x...'],T:['..x...x...x..x.x','x.....x.x.....xx'],h:['xoxxxoxxxoxxxoxx'],w:['x..x..x...x.x...']},
+ A:sec('Am|Am|F|G|Am|Am|Dm|E7',"a . a c' b a e2|a . a e' d' c' a2|f . f a g f c2|g . g b a g d2|a c' e' a' g' e' c' a|e' . e' d' c' b a2|d' f' d' a f a d'2|e' . g#' . b'2 g#'2"),B:sec('F|G|C|Am|F|G|E7|E7',"c'2 a c' f'2 c'2|d'2 b d' g'2 d'2|e'2 c' e' g' e' c'2|a . c' . e' . a'2|a' g' f' c' a2 c'2|b' a' g' d' b2 d'2|e' d' b g# e2 b2|g#'2 . b' e'4")};
 /* 赢了 */
 S.bl_win={g:-6.6,key:0,o:12,b:[118,126,132],ld:['brass','voc','whis'],cp:['piano','x..x..x.x..x..x.','x.x..x.xx.x..x.x'],bs:['bass','R..R..5.8..5..a.','R.R.5.5.8.8.5.a.'],ar:'bell',pd:'brass',dr:{K:['x...x...x...x...'],c:['....x.......x...'],S:['x.o.x.o.x.o.x.o.'],h:['..x...x...x...x.'],w:['x..x..x...x.x...']},
 A:sec('C|F|G|C|Am|F|G|C',"c c c e g4|a g f a c'4|b a g d b,2 d2|e g c'2 g4|a . e . c e a2|f a c' a f4|g f d b, g f d b,|c'4 .4"),B:sec('F|G|Em|Am|Dm|G|C|C',"c'3 a f2 a2|d'3 b g2 b2|g e b, e g4|a e c e a4|f a d' a f2 d2|g b d' b g4|e g c' g e' c' g e|c'4 .4")};

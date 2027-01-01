@@ -65,3 +65,7 @@ body.play #title,body.res #title{display:none}
 @media(orientation:landscape) and (max-height:430px){#sz{font-size:24px}#me{width:138px}#clk{font-size:24px}#fd{top:calc(92px + var(--sT))}#sk{width:72px;height:72px}#sp{right:calc(100px + var(--sr))}#res .st div{padding:5px 2px}#res .rkp{padding:6px 11px}#rk{width:118px}#rk div{font-size:11.5px;line-height:18px}}
 @media(orientation:portrait){#me{width:118px}#sz{font-size:23px}#nx span{font-size:11px}#clk{font-size:24px}#ru{left:calc(12px + var(--sl));top:calc(94px + var(--sT));transform:none;font-size:13.5px;padding:6px 11px;max-width:calc(100vw - 148px)}#fd{top:calc(132px + var(--sT))}#rk{width:118px}}
 @media(orientation:portrait) and (max-width:370px){#me{width:108px!important}#sz{font-size:20px!important}#rk{width:112px!important}#rk div{font-size:11.5px}#mm{width:92px;height:92px}#sk{width:70px;height:70px}#sp{width:56px;height:56px;right:calc(98px + var(--sr))}.blg i{width:58px;height:58px}.ck{grid-template-columns:repeat(4,minmax(0,1fr))}#res .rb1 .bg{font-size:36px}}
+/* 大字：只在标点或指定的地方换行，不从词中间断开 */
+#aEn b,#big{word-break:keep-all;overflow-wrap:anywhere}
+#rn small{display:block;font:800 12px/1.2 var(--f);margin-top:3px;opacity:.85}
+@media(orientation:portrait) and (max-height:700px){#big{top:186px}}

@@ -1,7 +1,7 @@
 /* ---------- 着色和地面：全部自己写的小着色器，比以前轻很多 ---------- */
 import * as T from 'three';
 /* 离镜头比球近、又正好盖住球的东西，打网点变透明，球永远看得见 */
-export const CUT={uB:{value:new T.Vector2()},uR:{value:0},uZ:{value:-1},uP:{value:new T.Vector4()}};
+export const CUT={uB:{value:new T.Vector2()},uR:{value:0},uZ:{value:-1},uP:{value:new T.Vector4()},/* 贴在身边的东西：这个高度以上才变网点；离镜头多近才算挡住 */uQ:{value:new T.Vector2(1e4,-1)}};
 /* 共用的光：亮的地方暖、暗的地方偏蓝、边上有一圈亮 */
 const LIT=`
 	{reflectedLight.directDiffuse*=vec3(1.6,1.52,1.38);reflectedLight.indirectDiffuse*=vec3(.76,.79,.9);
@@ -11,8 +11,8 @@ const LIT=`
 	reflectedLight.directDiffuse+=fr*(1.-smoothstep(.93,.995,gY))*smoothstep(-.35,.6,gY)*(diffuseColor.rgb*.75+.05)*min(lv,1.4);
 	vec3 hv=normalize(vd+normalize(uSun));reflectedLight.directDiffuse+=vec3(1.,.96,.86)*pow(saturate(dot(normal,hv)),34.)*SPEC*min(lv,1.);}`;
 const uSun={value:new T.Vector3(.4,.8,.5)};export const sunV=(d,cam)=>uSun.value.copy(d).transformDirection(cam.matrixWorldInverse);
-function lit(m,o={}){m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uSun},o.cut?CUT:{});s.fragmentShader='uniform vec3 uSun;\n#define SPEC '+(o.spec??.1).toFixed(2)+'\n'+(o.cut?'varying float vK;uniform vec2 uB;uniform float uR,uZ;\n':'')+s.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+LIT);
- if(o.cut){s.vertexShader='uniform vec4 uP;varying float vK;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvK=0.;\n#ifdef USE_INSTANCING\nvK=distance(instanceMatrix[3].xyz,uP.xyz)<uP.w?1.:0.;\n#endif');s.fragmentShader=s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vK<.5&&vViewPosition.z<uZ){float q=distance(gl_FragCoord.xy,uB)/uR,k=min(q*q*1.1-.12,mix(.3,9.,smoothstep(.5,.86,vViewPosition.z/uZ)));if(k<1.){vec2 g=mod(floor(gl_FragCoord.xy),4.);float th=mod(g.x*2.+g.y*3.+floor(g.y*.5)*2.,8.)/8.;if(th>k)discard;}}')}};m.customProgramCacheKey=()=>'lit'+(o.cut?1:0)+(o.spec??.1);return m}
+function lit(m,o={}){m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uSun},o.cut?CUT:{});s.fragmentShader='uniform vec3 uSun;\n#define SPEC '+(o.spec??.1).toFixed(2)+'\n'+(o.cut?'varying float vK;uniform vec2 uB,uQ;uniform float uR;\n':'')+s.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+LIT);
+ if(o.cut){s.vertexShader='uniform vec4 uP;uniform vec2 uQ;varying float vK;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvK=1.;\n#ifdef USE_INSTANCING\nif(distance(instanceMatrix[3].xyz,uP.xyz)<uP.w)vK=(instanceMatrix*vec4(position,1.)).y-uP.y-uQ.x;\n#endif');s.fragmentShader=s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vK>0.&&vViewPosition.z<uQ.y){float q=distance(gl_FragCoord.xy,uB)/uR,k=min(q*q*1.1-.12,mix(.3,9.,smoothstep(.5,.86,vViewPosition.z/uQ.y)));if(k<1.){vec2 g=mod(floor(gl_FragCoord.xy),4.);float th=mod(g.x*2.+g.y*3.+floor(g.y*.5)*2.,8.)/8.;if(th>k)discard;}}')}};m.customProgramCacheKey=()=>'lit'+(o.cut?1:0)+(o.spec??.1);return m}
 export const itemMat=()=>lit(new T.MeshLambertMaterial({vertexColors:true}),{cut:1,spec:.12});
 export const charMat=()=>lit(new T.MeshLambertMaterial({vertexColors:true}),{spec:.07});
 export const mapMat=o=>lit(new T.MeshLambertMaterial(o),{spec:.32});
