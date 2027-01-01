@@ -7,11 +7,11 @@ export const MAPS=[
  g:0x93c86c,g2:0x82ba5e,rd:0x8f8b88,sd:0xe2d8c6,sky:0xa8daf6,su:0xfff0d6,si:2.6,hi:1.75,zc:[0xff9a1e,0xffc04a],gs:'road',
  S0:'orange apple lemon can flower grass bread duck orange flower pizza0 cooki',S1:'crate cone chick cat melon ball hydr bin pot gnome dog tvs guit teddy',S2:'bench mail bush bike sign table couch scoot',N:'man1 man2 man3 goose dog cow',X:'stall swing car',V:'car car van fire scoot',T:'tree tree2 tree',LP:'lamp',H:'house1 house2 house3 shop1 shop2',BT:'big bus',G:'tow1 tow2',L:'tv stad blimp',U:'mount blimp stad',
  lay:'home home home home park park market lot city city ring swirl plaza land land giant giant giant'},
-{k:'city',o:3,n:'大城市',e:'🕳️',rule:'hole',rn:'你是地上的一个洞！',s:'比洞小的都会掉进来，洞越吃越大，最后整栋楼都掉下去',hz:'hz_soda',zn:'水泥',zs:'修路队来补马路了，往中间躲！',c:'#5a6ad8',
+{k:'city',o:3,n:'大城市',e:'🕳️',rule:'hole',rn:'你是地上的一个洞！',rb:'你是地上的<wbr>一个洞！',s:'比洞小的都会掉进来，洞越吃越大，最后整栋楼都掉下去',hz:'hz_soda',zn:'水泥',zs:'修路队来补马路了，往中间躲！',c:'#5a6ad8',
  g:0xa9cf8c,g2:0x98c07c,rd:0x74768a,sd:0xd8d4cc,sky:0xb8d4f0,su:0xffeccf,si:2.5,hi:1.7,zc:[0xb8b4ac,0xd8d4c8],gs:'road',
  S0:'can cup bread book shoe bottle bulb cooki orange can',S1:'cone bin hydr crate cat dog ball tvs guit noodl lant gift',S2:'bench mail scoot bike sign table drumB couch',N:'man1 man2 man3 man1 dog',X:'car stall tent car',V:'car car van bus scoot fire',T:'tree tree',LP:'lamp',H:'shop1 shop2 food house2',BT:'bus tow1 big',G:'tow1 tow2 tow3 tow2',L:'skyT tv stad skyT',U:'skyT stad blimp skyT',
  lay:'city city city city city city lot lot market market home park plaza ring land land giant giant giant'},
-{k:'snow',km:0.85,o:2,n:'雪人镇',e:'⛄',rule:'snow',rn:'在雪地上滚就会变大！',s:'地很滑。撞到大东西会碎掉一块，碎的谁都能吃',hz:'hz_ice',zn:'雪水',zs:'雪融化了，往中间滚！',c:'#3f9ae0',
+{k:'snow',km:0.85,o:2,n:'雪人镇',e:'⛄',rule:'snow',rn:'在雪地上滚就会变大！',rb:'在雪地上滚<wbr>就会变大！',s:'地很滑。撞到大东西会碎掉一块，碎的谁都能吃',hz:'hz_ice',zn:'雪水',zs:'雪融化了，往中间滚！',c:'#3f9ae0',
  gl:1.42,g:0xf4faff,g2:0xdcecfb,rd:0x9fc4e0,sd:0xffffff,sky:0xbfe0f6,su:0xfff0e0,si:2.3,hi:1.75,zc:[0x6ab8e8,0xb8e4fa],gs:'snow',fall:0xffffff,
  S0:'snowb apple bread cup book snowb candy marsh cooki',S1:'gift bird cat bin gnome cone gift skate teddy dog',S2:'snowm bench mail sign snowm stump cane',N:'ski man1 ski man3 deer deer',X:'snowc tent car bear',V:'car snowc van',T:'pine pine',LP:'lamp',H:'igl lodge lodge house2',BT:'bus igl lodge',G:'tow2 light',L:'castle snowK',U:'iceb mount castle',
  lay:'field field field field field home home home park park market ring swirl land land giant giant giant'},
@@ -47,3 +47,5 @@ const F=['S0','S1','S2','N','X','V','T','LP','H','BT','G','L','U','lay'];for(con
 export const mapOf=k=>MAPS.find(m=>m.k===k)||MAPS[0];
 /* 四种糖的颜色 */
 export const COL4=[['粉色','#ff5a9a',0xff7ab0],['黄色','#ffc21e',0xffd84a],['蓝色','#3aa8f0',0x6ac8ff],['绿色','#4ab84a',0x8ae06a]];
+/* 滚到多大能吃什么（kind=叫法）：从小到大七样，再加一样特大号的、一样占四格的 */
+export const TR={town:'crate man1 car tree house1 tow1 tv tow1=超大楼 mount=超大山',city:'cone man1 tree car bus tow1 skyT tow1=超大楼 stad=超大球场',snow:'gift ski car pine igl snowK tow2 tow2=超大楼 iceb=超大冰山',fair:'teddy clown tree van caro ferris coast tow1=超大楼 coast=超大飞车',sea:'clam diver coral subm shelH wreck atl wreck=超大沉船 corM=超大珊瑚',space:'moonS alien crysP spsh plB plA sunL satu=超大土星 cruis=超大飞船',kit:'fegg mouse burg toasr pan fridg turk=大烤鸡 fridg=超大冰箱 potT=超大碗塔',desert:'vase mummy camel cactT=大仙人掌 mudH pyrS pyr phar=超大法老 dunM=超大沙山',candy:'donut ging candyc cottT gingH sund=大圣代 candK cakeT=超大蛋糕 hillF=超大雪山',dino:'nest cave rapt fernT caveH trex volc trex=巨型暴龙 volc=超大火山'};
