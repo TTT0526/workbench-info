@@ -280,3 +280,15 @@ html.inapp[data-g=run] body #card#card#card .sub2{margin-bottom:0!important}@med
 /* 先跑过酷再开追车：跑酷的字母和小标签不要留在追车画面上 */
 body.ch :is(#wd,#chips){display:none!important}
 @media(orientation:landscape){#rs2 .st{top:104px;right:3%}}
+
+/* 跑动时把短提示放在左下边缘，给前方障碍留出视野。 */
+#runNotice { display:none; }
+body.run #runNotice:not([hidden]) {
+  display:block; position:fixed; z-index:5; pointer-events:none;
+  left:calc(8px + env(safe-area-inset-left));
+  bottom:calc(18% + env(safe-area-inset-bottom));
+  max-width:min(38vw, 210px); padding:3px 7px; border-radius:6px;
+  color:white; background:rgba(24,20,16,.76);
+  font:600 12px/1.35 var(--f); overflow-wrap:anywhere;
+}
+body.run :is(#hrp,#hrb,#chb) { display:none!important; }

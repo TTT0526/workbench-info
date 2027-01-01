@@ -23,7 +23,7 @@ export function session(B0,me,key,send,now=()=>performance.now()){let B=B0,K=[sn
 /* ---------- 公开找人：排队、配对 ----------
    排队的人各放一张纸条：段位分、时间、版本。后来的人挑一个最接近的，把自己的编号写在对方的纸条上，同时撕掉自己的。
    2.0 换了打法，版本号写 2，不会跟旧版的人配到一起。 */
-const AGE=26000,VER=2;
+const AGE=26000,VER=3;
 export function findMatch(game,r,cb){const me=Acct.user.uid,P='mq/'+game,T={'.sv':'timestamp'};let dead=0,t0=performance.now(),hb=0,mine=0,to=0,fails=0;const skip=new Set(cb.skip||[]);
  const put=async()=>{await SOC.q('PUT',P+'/'+me,{r:Math.round(r),t:T,v:VER});mine=1;hb=performance.now()};
  const end=(peer,own)=>{dead=1;clearTimeout(to);cb.found(peer.u,peer.r,own)};

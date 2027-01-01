@@ -53,3 +53,5 @@ html[data-g=party] #aToast{bottom:auto;top:calc(150px + env(safe-area-inset-top)
 /* 提示框排在心下面；组队的时候再让开队友的头像 */
 @media(max-width:560px) and (orientation:portrait){#sig{top:calc(var(--t) + 114px)}#ms{top:calc(var(--t) + 170px)}#tm:not([hidden])~#sig{top:calc(var(--t) + 152px)}#tm:not([hidden])~#ms{top:calc(var(--t) + 208px)}}@media(max-width:400px) and (orientation:portrait){#sig{font-size:16px}}
 @media(max-height:660px) and (orientation:portrait){html.inapp[data-g=party] #title h1{font-size:38px;margin-top:calc(var(--t) + 50px)}.go{height:62px;font-size:25px}#sz button{height:52px}#tip2{bottom:calc(var(--b) + 172px)}#wall u{width:36px;height:36px}#wall i{width:44px}#wall>div{gap:4px 4px}#wall.out b{display:none}}
+
+#wat.free span:before{content:none}#wat.free span{font-size:13px;white-space:normal}#freeCam{padding:4px 14px;min-height:32px;font-size:14px}

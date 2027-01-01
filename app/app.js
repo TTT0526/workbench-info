@@ -65,11 +65,63 @@ function toast(h,ms=3200){let e=document.getElementById('aToast');if(!e){e=docum
 /* 离开画面：橘色圆圈收起来，再去下一个地方 */
 function go(u){let e=document.getElementById('aGo');if(!e){e=document.createElement('div');e.id='aGo';document.body.appendChild(e)}e.className='';void e.offsetWidth;e.className='on';setTimeout(()=>location.href=u,430)}
 /* 安卓版：真钱商品先收起来，等接好 Google 付款再开；分享和返回键交给手机 */
-/* 不让手机发烫：120 赫兹的屏幕隔一次画一次，刚好 60；90 和 60 赫兹的每次都画，节奏才均匀。跑酷最讲究顺，手机跟得上就全速画，跟不上马上退回来。省电模式一秒 30 次 */
-{const LP=!!hub().lp,D=Math.max(1,window.devicePixelRatio||1),touch=matchMedia('(pointer:coarse)').matches,cap=LP?1.25:touch?1.7:2,raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window);
- if(D>cap)try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:()=>cap})}catch(e){}
- let Q=new Map(),id=0,on=0,iv=16.7,lt=0,sk=0,HI=0/* 以前跑酷会冲到 120 格，手机又热又忽快忽慢；现在全部稳稳 60 */,fn=0,ft=0;const run=t=>{on=0;const d=t-lt;lt=t;if(d>3&&d<60)iv+=(d-iv)*(d<iv?.2:.012);const k=LP?Math.max(1,Math.round(33.3/iv)):HI||iv>10?1:Math.max(1,Math.round(16.7/iv));if(++sk<k){on=1;raf(run);return}sk=0;if(HI){fn++;if(!ft||d>200){ft=t;fn=0}else if(t-ft>2500){if(iv<10&&fn/(t-ft)*iv<.86)HI=0;ft=t;fn=0}}const q=Q;Q=new Map();for(const f of q.values())try{f(t)}catch(e){setTimeout(()=>{throw e})}};
- window.requestAnimationFrame=f=>{Q.set(++id,f);if(!on){on=1;raf(run)}return id};window.cancelAnimationFrame=i=>{Q.delete(i)}}
+/* 根据屏幕刷新间隔限帧。已经错过的刷新也计入等待时间。 */
+{
+ const lowPower = !!hub().lp;
+ const touch = matchMedia('(pointer:coarse)').matches;
+ const cap = lowPower ? 1.25 : touch ? 1.7 : 2;
+ if (window.devicePixelRatio > cap) {
+   try { Object.defineProperty(window, 'devicePixelRatio', {configurable:true, get:()=>cap}); } catch (_) {}
+ }
+
+ const requestNative = window.requestAnimationFrame.bind(window);
+ const cancelNative = window.cancelAnimationFrame.bind(window);
+ const pending = new Map();
+ let nextId = 0, scheduled = null, lastTick = null, lastDraw = null, interval = 16.7;
+
+ function schedule() {
+   if (scheduled === null && pending.size) scheduled = requestNative(tick);
+ }
+
+ function tick(time) {
+   scheduled = null;
+   const elapsed = time - lastTick;
+   if (lastTick !== null && elapsed > 3 && elapsed < 60) {
+     interval += (elapsed - interval) * (elapsed < interval ? 0.2 : 0.012);
+   }
+   lastTick = time;
+   const stride = lowPower ? Math.max(1, Math.round(33.3 / interval))
+                          : interval > 10 ? 1 : Math.max(1, Math.round(16.7 / interval));
+   if (stride > 1 && lastDraw !== null && time - lastDraw < (stride - 0.5) * interval) {
+     schedule();
+     return;
+   }
+   lastDraw = time;
+   // 回调中新增的请求留给下一帧；同一帧内仍可取消后面的回调。
+   const batch = Array.from(pending.keys());
+   for (const id of batch) {
+     const callback = pending.get(id);
+     if (!callback) continue;
+     pending.delete(id);
+     try { callback(time); } catch (error) { setTimeout(()=>{ throw error; }); }
+   }
+   schedule();
+ }
+
+ window.requestAnimationFrame = callback => {
+   const id = ++nextId;
+   pending.set(id, callback);
+   schedule();
+   return id;
+ };
+ window.cancelAnimationFrame = id => {
+   pending.delete(id);
+   if (!pending.size && scheduled !== null) {
+     cancelNative(scheduled);
+     scheduled = null;
+   }
+ };
+}
 const NAT=!!window.GApp;/* 手机 App 的文件都在包里：不装离线缓存，以前装过的也清掉，不然会混进网站的旧文件 */if(NAT&&'serviceWorker' in navigator)try{navigator.serviceWorker.register=()=>new Promise(()=>{});navigator.serviceWorker.getRegistrations().then(l=>l.forEach(r=>r.unregister())).catch(()=>{});window.caches&&caches.keys().then(l=>l.forEach(k=>caches.delete(k))).catch(()=>{})}catch(e){}if(NAT){const sh=async d=>{let b='';if(d.files&&d.files[0])b=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=j;f.readAsDataURL(d.files[0])});GApp.share([d.text,d.url].filter(Boolean).join('\n'),b)};navigator.share=sh;navigator.canShare=()=>true}
 let bkT=0;window.BACK=()=>{const v=e=>e&&!e.hidden&&e.getClientRects().length,X=[...document.querySelectorAll('#ga .gaX,#ga .gaG,.ov .x,.rmv .x,.pg [data-a=x],.pg .rb')].filter(v);if(X.length){X[X.length-1].click();return 1}if(!me)return 0;if(Date.now()-bkT<2500){go('../');return 1}bkT=Date.now();toast('再按一次，回到岛上');return 1};
 /* 声音能不能自己响：App 可以；网页要玩家碰过屏幕，先偷偷问一下浏览器 */

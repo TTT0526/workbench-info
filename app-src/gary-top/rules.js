@@ -66,7 +66,7 @@ const PT=[
  ['旋风尖',3,1,0,4,0,0,1,0,'黏着对手绕，一直撞一直撞',{k:'hunt',R:2.2,V:4.8,G:2.7,A:9,P:1.5,F:1}],['狮爪尖',3,1,-2,0,1,0,0,0,'先瞄准，再一口气扑过去',{k:'rush',R:2.6,V:3.4,G:2.6,A:20,P:2.7,F:1.3}],['磐石尖',0,4,1,-3,1,-1,0,0,'放下去就不动了',{k:'hold',R:.1,V:.6,G:5,A:0,P:9,F:.66}],['月针尖',0,1,5,1,-1,0,0,0,'看到人来就轻轻让开',{k:'slip',R:1.5,V:2.4,G:1.7,A:0,P:9,F:.84}],
  ['龙珠尖',1,0,1,1,0,0,0,0,'先盘着，靠近了就扑上去',{k:'wait',R:.7,V:2.4,G:2.5,A:10,P:2.8,F:1.18}],['火羽尖',4,-1,-1,4,0,0,0,0,'一路烧过去，最快也最耗力',{k:'rush',R:2.6,V:5.6,G:3,A:19,P:1.6,F:1.2}],['铃铛尖',0,4,1,-1,0,0,1,0,'叮一声站住，轻轻把人弹开',{k:'wait',R:1.2,V:1.4,G:3,A:6,P:3.4,F:1.2}],['流星尖',0,1,5,2,0,0,1,0,'走椭圆的轨道，撞不太到它',{k:'slip',R:1.8,V:2.9,G:1.8,A:0,P:9,F:.72}]];
 /* 手感和平衡的几个数字，都放在这里 */
-export const CF={atk:.037,def:.044,sta:.01,spd:.035,mass:.045,dmg:2.3,kn:2,rec:.7,fr:1.26,fs:.05,tF:.36,lkT:3.6,lk:.12,od:16,ok:.19};
+export const CF={atk:.037,def:.05,sta:.01,spd:.035,mass:.045,dmg:2.5,kn:2,rec:.6,fr:1.26,fs:.034,tF:.18,lkT:3.6,lk:.12,od:16,ok:.19};
 const SK=['A','D','S','V','W','H','L','R'];
 /* PARTS[槽][系列] */
 export const PARTS=[PB,PR,PD,PX,PT].map((L,s)=>L.map((a,i)=>({id:s*16+i,s,i,n:a[0],v:Object.fromEntries(SK.map((k,j)=>[k,a[1+j]])),d:a[9],o:a[10]||{},set:SET[i],r:SET[i].r,t:SET[i].t})));
@@ -88,9 +88,9 @@ export const bars=(p,lv=0)=>{const v=sum(p),k=1+lv*.03;return{A:cl((v.A+5)/21*k,
 export function mkTop(p,o={}){const v=sum(p),lv=o.lv||[1,1,1,1,1],r=p.map((i,s)=>PARTS[s][i].r),m=o.fair?1.02:1+r.reduce((a,b)=>a+b,0)/5*.008+(lv.reduce((a,b)=>a+b,0)/5-1)*.01,st=setOf(p),R=PARTS[1][p[1]].o,K=PARTS[4][p[4]].o,f=st?st.f:0,ty=st?SET[st.i].t:'';
  return{p,r,lv,ty:typeOf(p),st,u:p[0],w:K,
   atk:(1+v.A*CF.atk)*m*(ty==='a'?1+f*.025:1),def:(1+v.D*CF.def)*m*(ty==='d'?1+f*.025:1),sta:(1+v.S*CF.sta)*m*(ty==='s'?1+f*.025:1),spd:1+v.V*CF.spd,mass:cl(1+v.W*CF.mass,.7,2),hgt:cl(.5+v.H*.09,0,1),lock:(1+v.L*.12)*m,rage:(1+v.R*.1)*(ty==='b'?1+f*.06:1),
-  bite:R.b,rec:R.c,um:f===2?1.12:1,rad:.78+cl(v.W,-2,8)*.006}}
+  bite:R.b,rec:R.c,um:f===2?1.12:1,rad:RK*(.78+cl(v.W,-2,8)*.006)}}
 /* ---------- 场上 ---------- */
-export const AR=5,GAPS=[PI/2,PI/2+TAU/3,PI/2-TAU/3],GW=.36;const GC=GAPS.map(g=>[cos(g),sin(g)]),CGW=cos(GW);
+/* 盘放大、陀螺相对变小：地方大了，跑得也要快一点才有速度感 */const RK=.86,OK_=1.12,VK=1.18;export const AR=5.6,GAPS=[PI/2,PI/2+TAU/3,PI/2-TAU/3],GW=.36;const GC=GAPS.map(g=>[cos(g),sin(g)]),CGW=cos(GW);
 export const inGap=(x,y)=>{const r=hyp(x,y)||1;for(const g of GC)if((x*g[0]+y*g[1])/r>CGW)return true;return false};
 /* 每颗陀螺在场上的样子（全部是数字，倒回去重算才方便）。o：tm 队伍，ai 会不会自己按绝招（0~1），bf 强一点或弱一点 */
 const T0={x:0,y:0,vx:0,vy:0,w:0,tl:0,en:0,lk:3,on:0,out:0,pt:0,md:0,mt:0,dx:0,dy:0,ph:0,ch:1,
@@ -103,9 +103,9 @@ const E=(B,e,p,o)=>{B.ev.push({e,n:B.n,p,...o})};
 export const foes=(B,p)=>B.P.filter(q=>q.on&&q.tm!==p.tm);
 export function near(B,p){let b=null,d=99;for(const q of B.P)if(q.on&&q.tm!==p.tm){const l=hyp(q.x-p.x,q.y-p.y);if(l<d){d=l;b=q}}return b}
 /* 发射：绕着场边滑进来 */
-export function launch(B){const n=B.P.length,a0=rnd(B)*TAU;B.P.forEach((p,i)=>{const a=a0+i*TAU/n,r=n>2?3.6:3.3,v=3.6+p.c.spd;p.x=cos(a)*r;p.y=sin(a)*r;p.vx=-sin(a)*v*.8-cos(a)*v*.35;p.vy=cos(a)*v*.8-sin(a)*v*.35;p.w=90+rnd(B)*10;p.fm=.88+rnd(B)*.24;p.ff=.86+rnd(B)*.28;p.on=1;p.pt=.9+rnd(B)*.7;p.ph=rnd(B)*TAU;p.en=Math.max(p.en,18)})}
+export function launch(B){const n=B.P.length,a0=rnd(B)*TAU;B.P.forEach((p,i)=>{const a=a0+i*TAU/n,r=n>2?4.1:3.8,v=4.4+p.c.spd;p.x=cos(a)*r;p.y=sin(a)*r;p.vx=-sin(a)*v*.8-cos(a)*v*.35;p.vy=cos(a)*v*.8-sin(a)*v*.35;p.w=90+rnd(B)*10;p.fm=.88+rnd(B)*.24;p.ff=.86+rnd(B)*.28;p.on=1;p.pt=.9+rnd(B)*.7;p.ph=rnd(B)*TAU;p.en=Math.max(p.en,18)})}
 /* 现在按绝招好不好：1 是刚刚好 */
-export function sweet(B,p){const q=near(B,p),w=ULT[p.c.u].w;if(w==='low')return p.w<36?1:0;if(!q)return 0;const dx=q.x-p.x,dy=q.y-p.y,l=hyp(dx,dy)||1;if(w==='near'){const v=((p.vx-q.vx)*dx+(p.vy-q.vy)*dy)/l,g=l-p.c.rad-q.c.rad;return g<1.7&&v>1.5&&g/v<.42?1:0}if(w==='edge')return hyp(q.x,q.y)>2.95?1:0;return hyp(q.vx,q.vy)>4.7?1:0}
+export function sweet(B,p){const q=near(B,p),w=ULT[p.c.u].w;if(w==='low')return p.w<36?1:0;if(!q)return 0;const dx=q.x-p.x,dy=q.y-p.y,l=hyp(dx,dy)||1;if(w==='near'){const v=((p.vx-q.vx)*dx+(p.vy-q.vy)*dy)/l,g=l-p.c.rad-q.c.rad;return g<1.7&&v>1.5&&g/v<.42?1:0}if(w==='edge')return hyp(q.x,q.y)>3.35?1:0;return hyp(q.vx,q.vy)>4.7?1:0}
 function hurt(B,q,n,by,k=1){if(!q.on||n<=0)return 0;let m=n;if(q.sh>0)m*=.3;if(q.fi>0&&q.c.u===14)m*=.6;if(q.god)m*=.3;q.ab+=n-m;q.w-=m;q.dt+=m;q.en=Math.min(100,q.en+m*1.5*q.c.rage);if(by&&by!==q){by.dd+=m;if(m>by.mx)by.mx=m;by.en=Math.min(100,by.en+m*1.15*by.c.rage);q.hw=by.id;q.ht=B.t}return m}
 const loose=(B,q,n)=>{if(n<=0||q.god)return;if(q.sh>0)n*=.3;n/=q.c.lock;const a=Math.ceil(q.lk);q.lk-=n;q.ll+=n;if(Math.ceil(q.lk)<a&&q.lk>0)E(B,'click',q.id,{v:Math.ceil(q.lk)})};
 /* 绝招 */
@@ -135,8 +135,8 @@ export function cheer(B,p){if(!p.on||p.ch<=0||B.end)return 0;const g=p.tl>.35||B
 function brain(B,p){if(p.en>=100){if(p.wu<0)p.wu=B.t+1+rnd(B)*(5.5-3*p.ai);const g=sweet(B,p);if(g&&rnd(B)<(.004+.09*p.ai*p.ai)||B.t>p.wu){ult(B,p);p.wu=-1}}if(p.ch>0&&p.w<30&&rnd(B)<.004*p.ai)cheer(B,p)}
 function step1(B,p){const c=p.c,K=c.w,dt=DT;for(const k of['pw','sh','sp','fi','gh','fa','sl','to','mg','up','mt'])if(p[k]>0)p[k]=Math.max(0,p[k]-dt);if(p.sh<=0)p.rf=0;if(p.mt<=0)p.md=0;
  p.en=Math.min(100,p.en+(B.wild?7:B.hot?6:4.3)*c.rage*dt);
- const k=cl(p.w/100,0,1),r=hyp(p.x,p.y)||.001,ux=p.x/r,uy=p.y/r,q=near(B,p);let R=K.R,V=K.V*c.spd*(.4+.6*k);p.ph+=dt*(K.k==='rose'?1.9:1.1);
- if(K.k==='rose')R=2+1.5*sin(p.ph);else if(K.k==='slip')R=K.R+.7*sin(p.ph*2);
+ const k=cl(p.w/100,0,1),r=hyp(p.x,p.y)||.001,ux=p.x/r,uy=p.y/r,q=near(B,p);let R=K.R*OK_,V=K.V*VK*c.spd*(.4+.6*k);p.ph+=dt*(K.k==='rose'?1.9:1.1);
+ if(K.k==='rose')R=(2+1.5*sin(p.ph))*OK_;else if(K.k==='slip')R=(K.R+.7*sin(p.ph*2))*OK_;
  let tx=-uy*V*Math.min(1,r/.5),ty=ux*V*Math.min(1,r/.5);tx+=ux*(R-r)*2;ty+=uy*(R-r)*2;
  let l=9,dx=0,dy=0;if(q){dx=q.x-p.x;dy=q.y-p.y;l=hyp(dx,dy)||1;dx/=l;dy/=l;
   if(K.k==='hunt'){tx=tx*.45+dx*V*.75;ty=ty*.45+dy*V*.75}
@@ -145,7 +145,7 @@ function step1(B,p){const c=p.c,K=c.w,dt=DT;for(const k of['pw','sh','sp','fi','
  /* 隔一阵子就冲一次 */
  if(q&&K.A>0&&p.md===0&&p.sl<=0){p.pt-=dt*(B.hot?1.35:1);if(p.pt<=0&&(K.k!=='wait'||l<3)&&(l>1.5||K.k==='hunt')){p.pt=K.P*(.7+rnd(B)*.6);p.md=2;p.mt=.75;p.rn++;const m=.16+rnd(B)*.14,er=(rnd(B)-.5)*(K.k==='zig'?1.2:.42),ax=q.x+q.vx*m-p.x,ay=q.y+q.vy*m-p.y,al=hyp(ax,ay)||1,cs=cos(er),sn=sin(er);p.dx=(ax*cs-ay*sn)/al;p.dy=(ax*sn+ay*cs)/al;E(B,'rush',p.id)}}
  const G=K.G*(.45+.55*k)*(B.ice?.62:1)*(p.sl>0?.12:1);let ax=(tx-p.vx)*G,ay=(ty-p.vy)*G;const am=hyp(ax,ay),lim=11*(p.sl>0?.3:1);if(am>lim){ax*=lim/am;ay*=lim/am}
- if(p.md===2&&p.sl<=0){/* 冲：盯着对手，边冲边修一点方向 */if(q){const h=(K.k==='zig'?(p.mt<.5?9:0):K.k==='hunt'?6:3.2)*dt;p.dx+=dx*h;p.dy+=dy*h;const m=hyp(p.dx,p.dy)||1;p.dx/=m;p.dy/=m}const f=(3.6+K.A*.26)*c.spd*(.45+.55*k);ax=(p.dx*f-p.vx)*8.5;ay=(p.dy*f-p.vy)*8.5}else if(p.md===1){ax*=.2;ay*=.2}else if(p.fa>0&&q){ax=(dx*7.6-p.vx)*10;ay=(dy*7.6-p.vy)*10}
+ if(p.md===2&&p.sl<=0){/* 冲：盯着对手，边冲边修一点方向 */if(q){const h=(K.k==='zig'?(p.mt<.5?9:0):K.k==='hunt'?6:3.2)*dt;p.dx+=dx*h;p.dy+=dy*h;const m=hyp(p.dx,p.dy)||1;p.dx/=m;p.dy/=m}const f=(3.6+K.A*.26)*1.3*c.spd*(.45+.55*k);ax=(p.dx*f-p.vx)*8.5;ay=(p.dy*f-p.vy)*8.5}else if(p.md===1){ax*=.2;ay*=.2}else if(p.fa>0&&q){ax=(dx*7.6-p.vx)*10;ay=(dy*7.6-p.vy)*10}
  /* 碗底会把人拉回来 */const bw=p.sl>0?1.1:2.3;ax-=p.x*bw*.55;ay-=p.y*bw*.55;
  if(p.to>0){ax+=ux*9.5-uy*9;ay+=uy*9.5+ux*9}
  if(p.mg>0&&q){const f=15*p.pk;q.vx-=dx*f*dt;q.vy-=dy*f*dt;if(l<2.8){const n=Math.min(7.5*p.pk*dt,q.w);const d=hurt(B,q,n,p);p.ud+=d;p.w=Math.min(100,p.w+d*.5)}}

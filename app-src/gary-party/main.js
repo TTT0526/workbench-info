@@ -60,10 +60,61 @@ const mk=(demo)=>{const r=C_.r,q=C_.PL[r],ps=demo?C_.in.filter(p=>!p.hu).slice(0
 function eIn(){ph='intro';const q=C_.PL[C_.r],Mo=MODES[q.mode],d=DM[q.mode]||[2,1];hideAll();$('intro').hidden=$('pause').hidden=false;$('intro').querySelector('small').textContent=C_.r===3?'决赛':`第 ${C_.r+1} 轮`;$('intro').querySelector('b').textContent=Mo.n;$('intro').querySelector('span').innerHTML=Mo.s.replace(/([。！])(?=.)/,'$1<br>');$('sk').hidden=!!C_.on;hideFull();W=mk(1);for(let i=0;i<d[0]*60&&!W.res;i++){step(W,1/60);W.ev.length=0}W.dm=d[1];L_=build(W);view=W.P;for(const p of view)p.full=null;fo=W.P[0];W.pl=null;tags(null);song('pa_'+q.mode,1);SX.whis();acc=0}
 /* 三二一：真的来了 */
 async function eCn(){ph='count';hideAll();$('hud').hidden=false;$('big').className='';$('big').textContent='';hideFull();W=mk(0);if(LK)LK.bind(W,C_.at);L_=build(W);view=W.P;fo=W.by[C_.me]||pickFo();W.pl=fo;for(const p of view){p.full=null;const a=A['p'+p.i];if(a&&(p.i===C_.me||p.hu))p.full=a}tags(W);endT=0;rspT=0;$('ms').innerHTML='';$('sig').hidden=true;$('tip2').hidden=true;$('rsp').hidden=true;tipT=.4;hud(1);const me=ME();ctl(!!me);if(fo){cx=fo.x;cy_=fo.y;cz=fo.z}cs=me?.55:1;J.on=0;APP.count({n:3,go:C_.r===3?'决赛开始！':'开始！',ms:620})}
-const ctl=v=>{$('joy').hidden=$('bj').hidden=$('ba').hidden=!v;$('wat').hidden=v||ph==='count'&&0;$('emo').hidden=!C_.on;if(!v)watUI()};
+let freeView = null;
+const cameraTouches = new Map();
+const canWatch = () => st === 'game' && ph === 'play' && !paused && !$('wat').hidden;
+function followAgain() {
+  freeView = null;
+  cameraTouches.clear();
+  $('freeCam').textContent = '自由视角';
+  $('wat').classList.remove('free');
+}
+function enterFreeView() {
+  if (!canWatch() || freeView) return;
+  const floors = W.fl;
+  const bound = (axis,span,sign) => Math.max(12,...floors.map(f=>sign*f[axis]+(f.r||f[span]/2||0)))+3;
+  freeView = {world:W,x:cx,y:cy_,z:cz,yaw:0,zoom:1,
+    left:-bound('x','w',-1),right:bound('x','w',1),back:-bound('z','d',-1),front:bound('z','d',1)};
+  $('freeCam').textContent = '跟随选手';
+  $('wat').classList.add('free');
+  watUI();
+}
+$('freeCam').onclick = () => { if (freeView) {followAgain();watUI()} else enterFreeView() };
+const surface = $('c');
+surface.addEventListener('pointerdown', e => {
+  if (!canWatch()) return;
+  enterFreeView();
+  cameraTouches.set(e.pointerId,[e.clientX,e.clientY]);
+  surface.setPointerCapture(e.pointerId);
+});
+surface.addEventListener('pointermove', e => {
+  const previous = cameraTouches.get(e.pointerId), v = freeView;
+  if (!previous || !v || !canWatch()) return;
+  const x=e.clientX,y=e.clientY, other=[...cameraTouches].find(([id])=>id!==e.pointerId);
+  if (other) {
+    const [ox,oy]=other[1], old=H(previous[0]-ox,previous[1]-oy), distance=H(x-ox,y-oy);
+    if (old>8 && distance>8) {
+      v.zoom=cl(v.zoom*old/distance,.5,2.5);
+      v.yaw-=Math.atan2(y-oy,x-ox)-Math.atan2(previous[1]-oy,previous[0]-ox);
+    }
+  } else {
+    const scale=2*cam.position.distanceTo(new T.Vector3(v.x,v.y,v.z))*Math.tan(cam.fov*PI/360)/V.h;
+    const dx=(previous[0]-x)*scale,dz=(previous[1]-y)*scale*1.4;
+    v.x=cl(v.x+dx*Math.cos(v.yaw)+dz*Math.sin(v.yaw),v.left,v.right);
+    v.z=cl(v.z-dx*Math.sin(v.yaw)+dz*Math.cos(v.yaw),v.back,v.front);
+  }
+  cameraTouches.set(e.pointerId,[x,y]);
+});
+for (const type of ['pointerup','pointercancel','lostpointercapture']) surface.addEventListener(type,e=>cameraTouches.delete(e.pointerId));
+surface.addEventListener('wheel',e=>{
+  if (!canWatch()) return;
+  e.preventDefault();enterFreeView();
+  freeView.zoom=cl(freeView.zoom*Math.exp(cl(e.deltaY,-300,300)*.002),.5,2.5);
+},{passive:false});
+const ctl=v=>{followAgain();$('joy').hidden=$('bj').hidden=$('ba').hidden=!v;$('wat').hidden=v||ph==='count'&&0;$('emo').hidden=!C_.on;if(!v)watUI()};
 function pickFo(d=0){const L=W.P.filter(p=>inG(p));if(!L.length)return W.P[0];if(!d){const me=C_.me,mt=C_.RS[me]&&L.filter(p=>p.tm===C_.RS[me].tm);return mt&&mt.length&&C_.k>1?mt[0]:L.find(p=>p.hu)||L[0]}const i=L.indexOf(fo);return L[(i+d+L.length)%L.length]}
 /* 出局以后：看比赛、回首页、再来一场 */
-function watUI(){const b=$('wat').querySelector('b'),n=$('wat').querySelector('span');b.innerHTML=C_.told?`${C_.k>1?'你们':'你'}是第 ${C_.pl} 名　<small>大赛分 +${C_.gp}　🍊 +${C_.o}</small>`:W&&ME()&&ME().ok?'你过关了！看看别人':C_.k>1?'你先休息，队友还在拼':'正在看比赛';n.textContent=fo?fo.nm:'';$('wat').querySelector('.r').hidden=!C_.told}
+function watUI(){const b=$('wat').querySelector('b'),n=$('wat').querySelector('span');b.innerHTML=C_.told?`${C_.k>1?'你们':'你'}是第 ${C_.pl} 名　<small>大赛分 +${C_.gp}　🍊 +${C_.o}</small>`:W&&ME()&&ME().ok?'你过关了！看看别人':C_.k>1?'你先休息，队友还在拼':'正在看比赛';n.textContent=freeView?'拖动平移 · 双指缩放或旋转':fo?fo.nm:'';$('wat').querySelector('.r').hidden=!C_.told}
 /* 这一轮结束 */
 function eEnd(){ph='end';endT=performance.now();if(LK)LK.seal(GAP*1e3);const r=W.res,me=C_.RS[C_.me],pass=r.pass.includes(me.tm),inn=!C_.out;$('sig').hidden=true;$('tip2').hidden=true;$('rsp').hidden=true;C_.at=C_.on?r.at:clock()+GAP*1e3;const m=ME();if(m&&!C_.told)C_.kos+=m.kos;if(W.M.ty==='live'&&W.t>W.max-.5)say(`时间到了，${C_.k>1?'剩的人多的队先过':W.lf>1?'剩的命多的先过':'抽签决定谁先过'}`);if(inn){if(C_.r===3){const w=pass;big(w?'你是冠军！':r.rank.length?`${W.by[r.rank[0]].nm} 赢了！`:'','g');w?SX.win():SX.out();if(w){cheer(.9);conf(fo.x,fo.y+2,fo.z)}}else{big(pass?'过关！':'出局了',pass?'g':'b');pass?SX.pass():SX.out();if(pass){cheer(.8);if(m)conf(m.x,m.y+2,m.z)}}const q=S.md[W.mode]=S.md[W.mode]||[0,0];q[0]++;if(pass)q[1]++;if(pass)C_.rp++;save()}
  /* 第几名 */C_.res=r}
@@ -109,7 +160,7 @@ const resume=()=>{$('pz').hidden=true;if(paused){paused=0;pOff+=performance.now(
    第一轮还没打完、也没坑到人就走，这一场不算 */
 function quit(){if(paused)resume();if(C_&&!C_.lob&&!C_.told&&C_.r>=0){if(ph==='play'&&W.res)eEnd();if(ph==='end')settle();if(!C_.told){const m=ME(),tm=C_.RS[C_.me].tm,on=ph==='play',ok=on&&tOk(W).includes(tm),s=on&&alive(W);if(on&&m)C_.kos+=m.kos;if(ok)C_.rp++;C_.pl=Math.max(2,Math.ceil(ok?C_.CU[C_.r]:on?s.size+(s.has(tm)?0:1):C_.in.length/C_.k));if(C_.rp||C_.kos||on&&m&&m.out)report(1)}}if(C_&&C_.on&&ROM&&C_.r>0&&ph!=='pod')ROM.over();title()}
 $('ph').addEventListener('click',quit);for(const i of['wh','lh'])$(i).addEventListener('click',()=>{SX.tap();quit()});$('rh').addEventListener('click',()=>{SX.tap();title()});const again=()=>{SX.tap();const k=C_.k;if(C_.on&&ROM&&ROM.N&&!ROM.N.pub){const r=ROM;C_=null;LK=null;const w=W;W=null;st='title';title_();r.back();return}title();play(k)};const title_=()=>{hideAll();$('title').hidden=false;const N=ROM;ROM=null;title();ROM=N};$('rn').addEventListener('click',again);for(const i of['wa','la'])$(i).addEventListener('click',()=>{if(!C_.told&&C_.r>=0){quit();play(S.sz)}else again()});$('lx').addEventListener('click',()=>{APP.sfx('back');const x=document.querySelector('#rmv .x');document.body.classList.remove('mm');if(ROM&&ROM.N&&x)x.click();else if(x&&!$('rmv').hidden)x.click();title()});
-$('wp').addEventListener('click',()=>{fo=pickFo(-1);W.pl=fo;watUI()});$('wn').addEventListener('click',()=>{fo=pickFo(1);W.pl=fo;watUI()});$('sk').addEventListener('click',()=>{if(ph==='intro'&&!C_.on)C_.at=clock()+CN*1e3});
+$('wp').addEventListener('click',()=>{followAgain();fo=pickFo(-1);W.pl=fo;watUI()});$('wn').addEventListener('click',()=>{followAgain();fo=pickFo(1);W.pl=fo;watUI()});$('sk').addEventListener('click',()=>{if(ph==='intro'&&!C_.on)C_.at=clock()+CN*1e3});
 /* 自己开的场：名单墙、翻牌看完了，点一下就往下走（刚出来那一下不算，免得打的时候连按就跳掉） */$('wall').addEventListener('click',e=>{if(ph==='wall'&&!C_.on&&!e.target.closest('button')&&performance.now()-C_.wt>900)C_.at=clock()+(RV+IN+CN)*1e3});$('rv').addEventListener('click',()=>{if(ph==='rv'&&!C_.on&&$('rv').classList.contains('got'))C_.at=clock()+(IN+CN)*1e3});
 let hid=0;document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(C_&&C_.on&&ph!=='pod'&&hid&&performance.now()-hid>12500){quit();APP.toast('离开太久了，电脑帮你接着打')}hid=0}else hid=performance.now();if(document.hidden){joOff();if(st==='game'&&C_&&!C_.on&&!C_.lob&&ph!=='pod')pause()}});
 /* ---------- 操作：左手圆圈，右手跳、推；电脑 WASD、空格、J ---------- */
@@ -171,7 +222,7 @@ let fN=0,fT=0,hT=0;function frame(now){requestAnimationFrame(frame);const raw=Ma
  else if(ph==='rv'){if(T_>=-(IN+CN))eIn();else if(C_.on&&T_<-(RV+IN+CN)-3)ph='wall';if(W&&L_)draw(raw)}
  else if(ph==='intro'){acc+=raw*W.dm;while(acc>=1/60){if(!W.res)step(W,1/60);acc-=1/60;events_()}L_.upd(W.t,raw);draw(raw);if(T_>=-CN)eCn()}
  else if(ph==='count'){L_.upd(0,raw);draw(raw);if(T_>=0){ph='play';$('pause').hidden=false;acc=0;hT=0;song('pa_'+W.mode,1)}}
- else if(ph==='play'){input();if(!C_.on&&T_-W.t>.12)C_.at+=(T_-W.t-.1)*1e3;else if(C_.on&&T_-W.t>1.5)W.t+=T_-W.t-.08;let n=cl(Math.floor((T_-W.t)*60),0,8);while(n-->0&&!W.res){step(W,1/60);if(W.ev.length)events()}const me=ME();if(me&&(me.out||me.ok)&&!$('joy').hidden&&!(me.bb>0)){if(!me.gT)me.gT=V.t;if(V.t-me.gT>1.7){ctl(0);if(me.out){fo=pickFo();W.pl=fo;watUI()}}}
+ else if(ph==='play'){input();if(!C_.on&&T_-W.t>.12)C_.at+=(T_-W.t-.1)*1e3;else if(C_.on&&T_-W.t>1.5)W.t+=T_-W.t-.08;let n=cl(Math.floor((T_-W.t)*60),0,8);while(n-->0&&!W.res){step(W,1/60);if(W.ev.length)events()}const me=ME();if(me&&(me.out||me.ok)&&!$('joy').hidden&&!(me.bb>0)){if(!me.gT)me.gT=V.t;if(V.t-me.gT>1.7){ctl(0);if(me.out||me.ok){fo=pickFo();W.pl=fo;watUI()}}}
   /* 整队都出局了：马上结算，可以回首页、再来一场 */if(me&&me.out&&$('joy').hidden&&W.M.ty==='live'&&!C_.told&&!W.res&&W.P.every(p=>p.tm!==me.tm||p.out)){C_.out=1;C_.pl=alive(W).size+1;C_.kos+=me.kos;report();$('rsp').hidden=true;watUI()}
   if(fo&&!inG(fo)&&fo!==me&&!W.res&&V.t-(fo.gT=fo.gT||V.t)>1.3){fo=pickFo();W.pl=fo;watUI()}hT-=raw;if(hT<0){hT=.05;hud();if(M_warm())song('pa_'+W.mode,2)}tips(raw);L_.upd(W.t,raw);draw(raw);if(W.res)eEnd()}
  else if(ph==='end'){L_.upd(W.t,raw);draw(raw);if(performance.now()-endT>(C_.r===3?2600:1700))eWall()}
@@ -183,6 +234,11 @@ const events_=()=>{const k=W.ev;W.ev=k.filter(e=>!['jump','land','swing','splash
 function draw(raw){drawAll(view,W,raw);tagTick(raw);const f=ME(),sh_=f&&!f.out&&!(f.dead>0)&&!f.held;arw.visible=!!sh_&&!W.demo;if(sh_)arw.position.set(f.x,f.y+(f.k==='cat'||f.k==='penguin'?1.95:2.3)+(f.n>0?.35+f.n*.52:0)+(W.sk&&W.sk.includes&&W.sk.includes(f.i)?1.2:0)+Math.abs(Math.sin(V.t*4))*.14,f.z);const air=f&&live(f)&&!f.gr&&!f.held&&ph==='play',h=air?hAt(W,f.x,f.z,f.y):-99;shd.visible=!!air&&h>-50;if(shd.visible){shd.position.set(f.x,h+.05,f.z);shd.scale.setScalar(1+cl((f.y-h)*.12,0,.8))}hint();camGame(raw)}
 /* ---------- 镜头：不会转，一直从后上方看 ---------- */
 function camGame(raw){const pt=V.w<V.h,c=W.M.cam||[14,11],F=fo||{x:0,y:0,z:0},race=W.M.race,k=1-Math.exp(-raw*(ph==='count'?4:6));let tx,ty,tz,sc=pt?1.42:.82;if(ph==='intro'){/* 扫一圈 */const q=cl(((clock()-C_.at)/1e3+IN+CN)/IN,0,1),e=q*q*(3-2*q),u=(e-.5)*1.5;const R_=race?0:1,z0=race?lerp(-60,-10,e):W.mode==='push'?lerp(-7,-1,e):0;const g=pt?1.5:.98;cam.position.set(Math.sin(u)*c[0]*1.15*g*R_+(race?5-e*5:0),c[1]*lerp(.72,1,e)*g,z0+Math.cos(u*R_)*c[0]*1.05*g);cam.lookAt(0,pt?0:-1.2,z0-(race?5:0)+(pt?0:1.6));cx=0;cz=z0;sunAt(0,0,z0);return}
+ if(freeView && freeView.world===W && ph==='play' && !$('wat').hidden){
+   const v=freeView,d=c[0]*sc*v.zoom;
+   cam.position.set(v.x+Math.sin(v.yaw)*d,v.y+c[1]*sc*v.zoom,v.z+Math.cos(v.yaw)*d);
+   cam.lookAt(v.x,v.y,v.z);sunAt(v.x,v.y,v.z);return;
+ }
  /* 点菜单：记菜的时候镜头拉高，整张桌子都看得到；奶奶喊了再回到自己身边 */let zk=1;if(W.mode==='menu'){const h=W.nn*W.S/2,L=H(c[0],c[1])*sc,p=c[0]*sc/L,q=c[1]*sc/L,tv=Math.tan(cam.fov*PI/360);zk=Math.max(1,(h*1.04/(tv*cam.aspect)+h*p)/L,(h*q/(tv*.8)+h*p)/L)}const far=zk>1&&!(W.ph===2||W.ph===3);cs=lerp(cs,far?zk:1,1-Math.exp(-raw*(zk>1?3:1.8)));const fz=zk>1?cl((cs-1)/(zk-1),0,1):0;const B=race?[.55,1]:W.mode==='push'?[.8,1]:[.8*(1-fz),.8*(1-fz)];tx=F.x*B[0];tz=F.z*B[1];ty=F.gr||F.held?(F.cg=F.y):F.y<(F.cg??F.y)?F.y:F.cg??F.y;if(F.dead>0||F.out)ty=F.cg??0;if(W.mode==='drum'){ty=ty*.5}ty=Math.max(ty,W.wy);const moved=H(tx-cx,tz-cz)>30;cx=moved?tx:lerp(cx,tx,k);cz=moved?tz:lerp(cz,tz,k);cy_=lerp(cy_,ty,1-Math.exp(-raw*4));const D=c[0]*sc*cs,Y=c[1]*sc*cs;cam.position.set(cx,cy_+Y+.6,cz+D);cam.lookAt(cx,cy_+.4,cz-(pt?1.2:1)*cs+fz*(pt?6.5:5));shk=Math.max(0,shk-raw*1.6);if(shk>0&&APP.opt('shk')!==0){cam.position.x+=(Math.random()-.5)*shk*.7;cam.position.y+=(Math.random()-.5)*shk*.7}sunAt(cx,cy_,cz)}
 const sunAt=(x,y,z)=>{sea.position.x=x;sea.position.z=z-60;sun.target.position.set(x,y,z-2);sun.position.set(x+9,y+24,z+9)};
 function camHome(){const pt=V.w<V.h;cam.position.set(Math.sin(V.t*.3)*.5+(pt?0:-.2),pt?2.9:2.5,pt?10.4:7.6);cam.lookAt(pt?0:.0,pt?.55:1.25,0);sunAt(0,0,-1);shd.visible=arw.visible=hnt.visible=false}
