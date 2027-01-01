@@ -2,9 +2,9 @@
    W 是一局：B 球 hz 碰不得的 cr 掉在地上的碎块 pu 道具 bx 橘子箱。
    每个球由一台机器说了算（b.rm 是别人的球）；做了事就叫 W.tx 告诉大家，画面从 W.ev 拿事件。 */
 import {DM} from './dims.js';
-import {MAPS,mapOf} from './maps.js';
+import {MAPS,mapOf,TR} from './maps.js';
 export {MAPS,mapOf,DM};
-export const HALF=320,PITCH=40,NC=16,START=.42,EAT=1.15,T_=210;
+export const HALF=320,PITCH=40,NC=16,START=.42,EAT=1.15,T_=210,RMAX=160;/* 再大就比地图还大，边界会翻过来 */
 const H=Math.hypot,PI2=Math.PI*2;
 export const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const wr=a=>Math.atan2(Math.sin(a),Math.cos(a)),q3=v=>Math.round(v*1e3)/1e3,sn=a=>Math.round(Math.sin(a)*1e6)/1e6,cs=a=>Math.round(Math.cos(a)*1e6)/1e6;
@@ -17,7 +17,8 @@ export const CHK=Object.keys(SK);
 export const PUK=['mag','spd','x2','rk','bub'],PUN={mag:['磁铁','🧲','近的东西自己飞过来'],spd:['加速','⚡','跑快 5 秒'],x2:['双倍','✖️2','长大加倍 6 秒'],rk:['飞天','🚀','飞上天再砸下来'],bub:['泡泡','🫧','帮你挡一次']};
 /* 多大：半径 → 看得懂的字 */
 export const fmt=r=>{const d=r*2;return d<1?Math.round(d*100)+' 厘米':(d<10?d.toFixed(2):d.toFixed(1))+' 米'};
-export const TIER=[[.31,'🍉','水果箱'],[.62,'🧍','路上的人'],[1.35,'🚗','汽车'],[2.6,'🌳','大树'],[3.6,'🏠','房子'],[6.7,'🏢','大楼'],[10,'🗼','地标'],[17,'🎪','巨型地标'],[30,'⛰️','山和岛'],[46,'🌍','整座城']];
+/* 滚到多大能吃什么：照这张地图真的有的东西算，[半径,图标,名字]。最后两样是特大号的和占四格的 */
+const TI={};export const tiers=M=>TI[M.k]||(TI[M.k]=TR[M.k].split(' ').map((q,i)=>{const[k,n]=q.split('='),d=DM[k],w=i===7?9:i===8?29:0,s=w?Math.min(w/d[1],(i===7?44:92)/d[2]):i<5?1.1:1;return[(M.rule==='hole'?d[1]/.95:d[0]/.8)*s,d[5],n||d[4]]}));
 /* 段位：按一局的名次加减 */
 export const RANKS=[['弹珠',0],['乒乓球',60],['足球',160],['大西瓜',320],['雪球王',560],['小行星',900],['大木星',1400],['太阳',2100]];
 export const rankOf=p=>{let i=0;while(i<RANKS.length-1&&p>=RANKS[i+1][1])i++;return{i,n:RANKS[i][0],a:RANKS[i][1],b:RANKS[i+1]?RANKS[i+1][1]:0}};
@@ -86,6 +87,8 @@ const hzR=(W,h)=>Math.max(.62,W.ref*(1.08-.42*cl(W.t/W.T,0,1)))*h.k;
 export function zoneR(W){if(W.md==='inf')return 1e4;const u=W.t/W.T;if(u<.42)return 470;if(W.M.rule==='step')return u<.78?470:205-(205-88)*cl((u-.78)/.2,0,1);return u<.94?470+(118-470)*Math.pow((u-.42)/.52,.8):118-(u-.94)/.06*20}
 export const wetK=(W,x,z)=>{if(W.M.rule==='step'){const y=waterY(W);if(hAt(W,x,z)<y-.15)return 1}return H(x-W.off[0],z-W.off[1])>zoneR(W)?1:0};
 export const waterY=W=>{if(W.md==='inf')return-1;const u=W.t/W.T;return u<.4?-1:u<.58?-1+(KT.H1-.7+1)*(u-.4)/.18:u<.7?KT.H1-.7:u<.84?KT.H1-.7+(KT.H2-KT.H1-.6)*(u-.7)/.14:KT.H2-1.3};
+/* 再过 s 秒，那里还没被淹吗 */
+export const dryAt=(W,x,z,s)=>inZone({...W,t:Math.min(W.T,W.t+s)},x,z);
 const inZone=(W,x,z,m=0)=>(W.M.rule!=='step'||hAt(W,x,z)>waterY(W)+.2)&&H(x-W.off[0],z-W.off[1])<Math.min(zoneR(W)-m,1e3);
 /* 找一个空位：照种子和次数算，每台手机算出来一样 */
 function spot(W,tag,n,rad,far=0){const R=rng(hash(W.sd^tag,n+7)),Z=Math.min(HALF-14,zoneR({...W,t:W.t+8})*.86);let x=0,z=0;for(let i=0;i<24;i++){x=q3(cl(W.off[0]+(R()*2-1)*Z,-HALF+12,HALF-12));z=q3(cl(W.off[1]+(R()*2-1)*Z,-HALF+12,HALF-12));if(!inZone(W,x,z,rad))continue;if(W.M.rule==='step'&&hAt(W,x+rad,z)!==hAt(W,x-rad,z))continue;if(far&&W.t<4&&W.sp.some(([a,b])=>H(cc(a)-x,cc(b)-z)<far))continue;break}return[x,z]}
@@ -115,9 +118,14 @@ export function shed(W,b,fr,sd,id,x,z){const lost=b.v*fr,n=6,R=rng(sd);if(!b.rm)
 const doShed=(W,b,fr)=>{const sd=Math.floor(Math.random()*1e9),id=nid(W,6);act(W,'m',b.i,fr,sd,id,b.x,b.z);shed(W,b,fr,sd,id,b.x,b.z)};
 /* 吃掉别的球：被吃的就淘汰，四成掉在地上分给大家 */
 export function eat(W,a,b,br){b.r=br||b.r;b.v=b.r**3;b.out=1;b.ot=W.t;b.place=W.alive;b.by=a?a.i:-1;W.alive--;b.in=-1;for(const q of W.B)if(q.in===b.i){q.in=-1;q.inT=0;q.bcd=8;q.inv=2}if(a){a.eat++;a.stk=2;if(!a.rm)a.v+=Math.min(b.v*.5,a.v*.5)}const R=rng(b.i*77+Math.round(b.r*1000)),n=6,id=2e6+b.i*10;for(let i=0;i<n;i++){const an=i/n*PI2+R(),s=(a?a.r:b.r)*1.7+b.r*(1+R()*1.6)+2;crumb(W,id+i,b.x,b.y+b.r,b.z,cs(an)*s,b.r*2+4,sn(an)*s,b.v*.42/n,-1,1+Math.floor(R()*9))}say(W,'eat',{a,b,king:W.king===b.i});if(W.alive<=1&&!W.end&&W.md!=='inf')W.end=1}
+/* 联机对名单：断线时没收到的「谁出局了」补上；其实还在的，放回来 */
+export function gone(W,b){b.out=1;b.ot=W.t;b.place=W.alive;b.by=-1;W.alive--;b.in=-1;for(const q of W.B)if(q.in===b.i){q.in=-1;q.inT=0}if(W.alive<=1&&!W.end)W.end=1}
+export function alive(W,b){b.out=0;b.place=0;b.in=-1;W.alive++}
 /* 吐一口：自己小一点点，往前飞；打到碰不得的东西会把它推出去 */
 export function spit(W,b,id,x,z,dx,dz,v){const s=b.r*5.2+spd(W,b)*1.25;const c=crumb(W,id,x,b.y+b.r*.8,z,dx*s,b.r*.9+1.6,dz*s,v,b.i,10);c.sp=1.5;c.r=Math.max(c.r,b.r*.24);if(!b.rm)b.v-=v;b.scd=.32;say(W,'spit',{b,c})}
 export function doSpit(W,b){if(b.out||b.scd>0||b.in>=0)return false;/* 肚子里有小强：先吐掉它 */const q=W.B.find(q=>q.in===b.i&&!q.out);if(q){b.scd=.5;act(W,'r',q.i,b.i);unbug(W,q,1);return true}if(b.r<.5)return false;const dx=Math.sin(b.a),dz=Math.cos(b.a),v=b.v*.055,id=nid(W);act(W,'s',b.i,id,b.x+dx*b.r,b.z+dz*b.r,dx,dz,v);spit(W,b,id,b.x+dx*b.r,b.z+dz*b.r,dx,dz,v);if(W.M.rule==='hop'){b.vx-=dx*spd(W,b)*1.5;b.vz-=dz*spd(W,b)*1.5}return true}
+/* 泡泡挡掉碰不得的东西：它不见了，过一阵子再长出来 */
+export function popH(W,b,h){b.bub=0;b.hb=1.2;if(!(h.gone>0))h.gone=6;say(W,'bub',{b})}
 export function launchH(W,h,x,z,vx,vz,by){h.x=x;h.z=z;h.vx=vx;h.vz=vz;h.mt=2.6;h.by=by;say(W,'hroll',{h,b:W.B[by]})}
 /* 小强钻进大球里：从里面吃 */
 export function bugIn(W,q,a){q.in=a.i;q.inT=3.6;q.y=a.y;say(W,'bugin',{q,a})}
@@ -138,7 +146,7 @@ function take(W,b,o){if(o.off)return;o.off=1;o.et=W.t;unlink(W,o);W.rg.push(o);b
 export function takeR(W,b,id){const o=objOf(W,id);if(!o||o.off)return;o.off=1;o.et=W.t;unlink(W,o);W.rg.push(o);b.n++;if(W.onTake)W.onTake(b,o,0,1)}
 /* ---------- 一个球走一步 ---------- */
 function moveB(W,b,dt){for(const k of['mag','spB','x2','bub','inv','dash','slide','guard','hb','scd','cd','bcd','crd','ride'])if(b[k]>0)b[k]-=dt;if(b.cbT>0&&(b.cbT-=dt)<=0)b.cb=0;
- const M=W.M,rule=M.rule,hole=W.hole;b.r+=(Math.cbrt(b.v)-b.r)*Math.min(1,dt*7);if(b.r>b.mx)b.mx=b.r;
+ const M=W.M,rule=M.rule,hole=W.hole;if(b.v>RMAX**3)b.v=RMAX**3;b.r+=(Math.cbrt(b.v)-b.r)*Math.min(1,dt*7);if(b.r>b.mx)b.mx=b.r;
  if(b.in>=0){/* 在别人肚子里：跟着走，一直吃 */const a=W.B[b.in];if(!a||a.out){b.in=-1;b.bcd=6;b.inv=2;return}b.x=a.x;b.z=a.z;b.y=a.y;const g=Math.min(a.v*.075*dt,b.v*1.1*dt);if(b.r<W.ref*.95)b.v+=g*.9;if((b.inT-=dt)<=0){act(W,'r',b.i,-1);unbug(W,b,0)}return}
  const s=spd(W,b),wet=b.wet=wetK(W,b.x,b.z);if(wet&&W.t>5)b.v=Math.max(b.v*(1-dt*(.03+.05*cl(W.t/W.T-.4,0,1))),Math.min(b.v,(W.ref*.2)**3));
  const slick=rule==='snow'?.42:rule==='tide'?1-.5*tide(W):rule==='hop'?.55:1,L=H(b.ix,b.iz),k=L>1?1/L:1,ac=Math.min(1,dt*(b.dash>0?7:4.8)*slick*cl(Math.pow(W.ref/b.r,.3),.75,1.5));b.vx+=(b.ix*k*s-b.vx)*ac;b.vz+=(b.iz*k*s-b.vz)*ac;
@@ -151,7 +159,7 @@ function moveB(W,b,dt){for(const k of['mag','spB','x2','bub','inv','dash','slide
  let hit=0;if(!air)near(W,b.x,b.z,b.r+mg+.4,lowT(b.r),o=>{if(o.off||o.fly)return;const dx=o.x-b.x,dz=o.z-b.z,d=H(dx,dz)||.01;if(o.nd<=rc){if(d<(hole?b.r-o.cr*.5:b.r*.92+Math.min(o.cr,b.r)*.55)){take(W,b,o);return}if(d<b.r+o.cr*.6+mg){const p=Math.min(d,dt*(s*1.5+4)*(b.mag>0?1.7:1)*(hole&&b.mag<=0?.5:1));o.x-=dx/d*p;o.z-=dz/d*p;link(W,o);o.dy=1;if(W.onMove)W.onMove(o)}}
   else if(!hole&&!sl){const mn=b.r*.82+o.cr;if(d<mn&&b.y-b.gy<o.h*(rule==='hop'?.45:1)&&(b.vy<=0||rule!=='hop')){const px=dx/d,pz=dz/d,vn=b.vx*px+b.vz*pz;b.x-=px*(mn-d);b.z-=pz*(mn-d);if(vn>0){b.vx-=px*vn*1.25;b.vz-=pz*vn*1.25;if(vn>s*.5)hit=Math.max(hit,vn/s);b.stuck=(b.stuck||0)+dt;b.bo=o}}}});
  if(hit){if(b.i===W.me&&W.fx&&!(b.bt>W.t)){b.bt=W.t+.6;say(W,'bump',{b,o:b.bo,k:hit})}if(rule==='snow'&&hit>.72&&b.crd<=0&&b.r>.7){b.crd=1.5;doShed(W,b,.075)}}
- if(rule==='snow'&&!air&&!wet){/* 雪球：滚多远就长多少 */const d=H(b.x-ox,b.z-oz);if(d>s*dt*.45)gain(W,b,Math.cbrt(d*b.r*b.r*.42),.3)}
+ if(rule==='snow'&&!air&&!wet){/* 雪球：滚多远就长多少；越大长得越慢，才不会比别的地图大一倍 */const d=H(b.x-ox,b.z-oz);if(d>s*dt*.45)gain(W,b,Math.cbrt(d*b.r*b.r*.42),.3*Math.min(1,Math.pow(2/b.r,1.4)))}
  const mx=b.x-ox,mz=b.z-oz,l=H(mx,mz);b.rl=l;b.rx=mx;b.rz=mz;if(l>.2*s*dt)b.a+=wr(Math.atan2(mx,mz)-b.a)*Math.min(1,dt*9);
  b.hid=0}
 /* 落地：砸出一圈 */
@@ -169,7 +177,7 @@ function pairs(W,dt){const B=W.B;for(let i=0;i<B.length;i++){const a=B[i];if(a.o
   if(W.hole)continue;/* 差不多大：互相弹开 */const px=dx/d,pz=dz/d,o=(m-d)/2,f=(spd(W,a)+spd(W,b))*.5;if(!a.rm){a.x-=px*o;a.z-=pz*o;a.vx=-px*f;a.vz=-pz*f}if(!b.rm){b.x+=px*o;b.z+=pz*o;b.vx=px*f;b.vz=pz*f}if((a.i===W.me||b.i===W.me)&&!(W.bpT>W.t)){W.bpT=W.t+.35;say(W,'bonk',{a,b})}}}}
 function hazards(W,dt){const u=cl(W.t/W.T,0,1),lim=Math.round(W.hz.length*(1-.74*Math.pow(cl((u-.25)/.6,0,1),1)));for(const h of W.hz){if(h.gone>0){if((h.gone-=dt)<=0&&h.i<lim)hzPut(W,h);else if(h.gone<=0)h.gone=2;continue}h.r+=(hzR(W,h)-h.r)*Math.min(1,dt*2);h.on=Math.min(1,h.on+dt*1.5);if(h.i>=lim&&h.mt<=0||!inZone(W,h.x,h.z,-h.r)){h.gone=3;say(W,'hgone',{h});continue}
   if(h.mt>0){h.mt-=dt;const k=Math.exp(-dt*.75);h.x+=h.vx*dt;h.z+=h.vz*dt;h.vx*=k;h.vz*=k;h.y=hAt(W,h.x,h.z);if(h.mt<=0){h.vx=h.vz=0;h.by=-1}if(Math.abs(h.x)>HALF-h.r){h.x=Math.sign(h.x)*(HALF-h.r);h.vx*=-.8}if(Math.abs(h.z)>HALF-h.r){h.z=Math.sign(h.z)*(HALF-h.r);h.vz*=-.8}}
-  if(h.on<.6)continue;for(const b of W.B){if(b.out||b.in>=0)continue;const dx=b.x-h.x,dz=b.z-h.z,m=b.r+h.r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const d=H(dx,dz);if(b.y-h.y>h.r*1.4)continue;if(b.r<h.r*.92){if(d<h.r*.95)b.hid=1;continue}if(b.rm||b.hb>0||b.guard>0||b.inv>.95||h.mt>0&&h.by===b.i)continue;const big=b.r>h.r*(h.mt>0?.95:1.06);if(!big||d>b.r*.86+h.r*.7)continue;if(b.bub>0){b.bub=0;b.hb=1.2;h.gone=6;say(W,'bub',{b});continue}doBurst(W,b,h,W.king===b.i?.42:.34);break}}}
+  if(h.on<.6)continue;for(const b of W.B){if(b.out||b.in>=0)continue;const dx=b.x-h.x,dz=b.z-h.z,m=b.r+h.r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const d=H(dx,dz);if(b.y-h.y>h.r*1.4)continue;if(b.r<h.r*.92){if(d<h.r*.95)b.hid=1;continue}if(b.rm||b.hb>0||b.guard>0||b.inv>.95||h.mt>0&&h.by===b.i)continue;const big=b.r>h.r*(h.mt>0?.95:1.06);if(!big||d>b.r*.86+h.r*.7)continue;if(b.bub>0){act(W,'p',b.i,h.i);popH(W,b,h);continue}doBurst(W,b,h,W.king===b.i?.42:.34);break}}}
 function crumbs(W,dt){for(const c of W.cr){if(c.off)continue;c.t+=dt;if(c.sp>0)c.sp-=dt;const mv=c.y>c.gy+c.r*.52||c.vy>0||Math.abs(c.vx)+Math.abs(c.vz)>.05;if(mv){c.vy-=dt*(c.r*22+14);c.x=cl(c.x+c.vx*dt,-HALF+1,HALF-1);c.z=cl(c.z+c.vz*dt,-HALF+1,HALF-1);c.y+=c.vy*dt;c.gy=hAt(W,c.x,c.z);const fl=c.gy+c.r*.5;if(c.y<fl){c.y=fl;c.vy=c.vy<-4?-c.vy*.36:0;const k=c.vy?.72:.1;c.vx*=k;c.vz*=k;if(Math.abs(c.vx)+Math.abs(c.vz)<.4)c.vx=c.vz=0}c.a+=dt*5}
   if(c.t>28){c.off=1;continue}
   /* 吐出去的打到碰不得的东西：把它推出去 */if(c.sp>0&&c.by>=0&&W.B[c.by]&&!W.B[c.by].rm)for(const h of W.hz)if(!h.gone&&h.mt<=1.9&&H(h.x-c.x,h.z-c.z)<h.r+c.r+.3&&c.y-h.y<h.r*2.2){const b=W.B[c.by],l=H(c.vx,c.vz)||1,s=Math.max(spd(W,b)*1.9,h.r*4.5);c.off=1;act(W,'c',-1,c.id);act(W,'h',h.i,h.x,h.z,c.vx/l*s,c.vz/l*s,b.i);launchH(W,h,h.x,h.z,c.vx/l*s,c.vz/l*s,b.i);break}
@@ -220,7 +228,7 @@ const ramp=(b,R,L)=>{let m=null,md=1e9;for(const o of KT.o)for(const[x,z]of[[R+L
 /* ---------- 走一步 ---------- */
 export const board=W=>W.B.slice().sort((a,b)=>a.out-b.out||(a.out?a.place-b.place:b.r-a.r));
 export function step(W,dt){if(W.end)return;W.t+=dt;
- /* 大家的中间大小、谁最大、谁最小 */if(!(W.rt>W.t)){W.rt=W.t+.5;const l=W.B.filter(b=>!b.out).map(b=>b.r).sort((a,b)=>a-b);if(l.length)W.rfT=l[l.length>>1];let k=-1,m=0,s=null;for(const b of W.B)if(!b.out){if(b.r>m){m=b.r;k=b.i}if(!s||b.r<s.r)s=b}const p=W.king;if(W.t>18&&k>=0&&(p<0||W.B[p].out||W.B[k].r>W.B[p].r*1.04)){W.king=k;if(p!==k)say(W,'king',{b:W.B[k],p:p>=0?W.B[p]:null})}
+ /* 大家的中间大小、谁最大、谁最小 */if(!(W.rt>W.t)){W.rt=W.t+.5;const l=W.B.filter(b=>!b.out).map(b=>b.r).sort((a,b)=>a-b);if(l.length)W.rfT=l[l.length>>1];let k=-1,m=0,s=null;for(const b of W.B)if(!b.out){if(b.r>m){m=b.r;k=b.i}if(!s||b.r<s.r)s=b}if(W.t>18&&k>=0){W.king=k;/* 皇冠跟着现在最大的走，跟右上角的榜一样；大过一截才喊，免得两个人差不多大时一直喊 */const p=W.kSay??-1;if(p!==k&&(p<0||W.B[p].out||W.B[k].r>W.B[p].r*1.04)){W.kSay=k;say(W,'king',{b:W.B[k],p:p>=0?W.B[p]:null})}}
   /* 最小的那个变小强 */if(W.t>36&&W.alive>4&&W.md!=='inf')for(const b of W.B){if(b.rm||b.out)continue;if(!b.bug&&!(b.bgN>1)&&b===s&&b.r<W.ref*.8&&W.king>=0&&b.r<W.B[W.king].r*.56){b.bug=1;b.bgN=(b.bgN||0)+1;b.bcd=1;act(W,'g',b.i,1);say(W,'bug',{b})}else if(b.bug&&b.in<0&&b.r>W.ref*.96){b.bug=0;act(W,'g',b.i,0);say(W,'bugoff',{b})}}}
  W.ref+=((W.rfT||START)-W.ref)*Math.min(1,dt*1.5);
  /* 无限：电脑过一会儿又会回来 */if(W.md==='inf')for(const b of W.B)if(b.out&&b.bot&&W.t-b.ot>14){const[x,z]=spot(W,0xBEE+b.i,Math.floor(W.t),6);b.out=0;b.r=Math.max(.6,W.B[W.me<0?0:W.me].r*(.35+Math.random()*.5));b.v=b.r**3;b.x=x;b.z=z;b.y=hAt(W,x,z);b.inv=3;b.vx=b.vz=0;b.tg=null;W.alive++}
@@ -236,7 +244,7 @@ function items(W,dt){const p=par(W),pn=Math.floor((W.t-5)/(W.md==='wild'?1.5:3.2
  for(const q of W.pu){q.t+=dt;if(q.off)continue;if(q.t>40||!inZone(W,q.x,q.z)){q.off=1;continue}for(const b of W.B)if(!b.out&&!b.rm&&b.in<0&&H(q.x-b.x,q.z-b.z)<b.r+Math.max(.6,p*.3)&&b.y-b.gy<b.r*1.5){act(W,'u',b.i,q.i);getPu(W,b,q.i);break}}
  if(W.pu.length>40)W.pu=W.pu.filter(q=>!q.off);
  if(W.md==='inf'){if(W.t>(W.bxN+1)*30)addBx(W)}else if(W.bxN<W.bxT.length&&W.t>W.bxT[W.bxN])addBx(W);
- for(const q of W.bx){if(q.off)continue;q.t+=dt;q.y=Math.max(q.gy,q.gy+(1-q.t/1.3)*(p*16+18));if(q.y>q.gy+.5)continue;if(!q.dn){q.dn=1;say(W,'bxland',{x:q})}for(const b of W.B)if(!b.out&&!b.rm&&b.in<0&&H(q.x-b.x,q.z-b.z)<b.r+p*.6+.6){act(W,'o',b.i,q.i,p);openBx(W,b,q.i,p);break}}}
+ for(const q of W.bx){if(q.off)continue;q.t+=dt;q.y=Math.max(q.gy,q.gy+(1-q.t/1.3)*(p*16+18));if(q.y>q.gy+.5)continue;if(!inZone(W,q.x,q.z)){q.off=1;continue}if(!q.dn){q.dn=1;say(W,'bxland',{x:q})}for(const b of W.B)if(!b.out&&!b.rm&&b.in<0&&H(q.x-b.x,q.z-b.z)<b.r+p*.6+.6){act(W,'o',b.i,q.i,p);openBx(W,b,q.i,p);break}}}
 function addBx(W){const i=W.bxN++,[x,z]=spot(W,0xB0C5,i,4);W.bx.push({i,x,z,gy:hAt(W,x,z),y:99,t:0,off:0});say(W,'bx',{x:W.bx[W.bx.length-1]})}
 /* 时间到或只剩一个：排好名次 */
 export function finish(W){W.end=1;const L=W.B.filter(b=>!b.out).sort((a,b)=>b.r-a.r);L.forEach((b,i)=>b.place=i+1);return board(W)}

@@ -22,7 +22,7 @@ const GS=[
  {k:'fruit',ru:'关',d:'gary-fruit',n:'果园消消乐',s:'全街的人挤在一起动不了，三个一样的排一排，就能送他们回家',sv:'gfruit1',c:'#3f9a3a',ms:[10,40,100,180,300],v:s=>s.lv>1?s.lv-1:0,t:n=>'过了 '+n+' 关'},
  {k:'stall',ru:'金币',d:'gary-stall',n:'汉堡小摊',s:'整条街的人都来排队，厨师却只有 Gary 一个',sv:'gstall1',c:'#d9443a',ms:[6,24,55,85,115],v:s=>Object.values(s.st||{}).reduce((a,b)=>a+(+b||0),0),t:n=>'开店拿到 '+n+' 颗星'},
  {k:'zombie',d:'gary-zombie',n:'大战僵尸',s:'天一黑，邻居全变成僵尸，Gary 手上只有橘子',sv:'gzombie1',c:'#4a6a8a',ms:[3,6,10,15,20],v:s=>s.n>1?s.n:0,t:n=>'第 '+n+' 夜'},
- {k:'ball',ru:'米',rd:100,d:'gary-ball',n:'滚大球',s:'Gary 捡到一颗会粘东西的橘子，越滚越停不下来',sv:'gball1',c:'#3f8fd9',ms:[12,30,50,75,110],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
+ {k:'ball',ru:'米',rd:100,d:'gary-ball',n:'滚大球',s:'Gary 捡到一颗会粘东西的橘子，越滚越停不下来',sv:'gball1',c:'#3f8fd9',ms:[12,25,40,55,75],v:s=>Math.floor((s.best||0)*10)/10,t:n=>n+' 米大'},
  {k:'cards',ru:'奖杯',d:'gary-cards',n:'大乱斗',s:'丢一张牌，跳出一个人。先拆掉他的塔；倒下的人还会从看台冲回来',sv:'gidle1',c:'#c8508a',ms:[100,350,900,1650,2600],v:s=>s.tb||0,t:n=>n.toLocaleString('en-US')+' 奖杯'},
  {k:'chess',ru:'段位分',d:'gary-chess',n:'自走棋',s:'买角色、凑队伍、摆阵。八个人里，只有一个能抱走金杯',sv:'gchess1',c:'#7a5fd0',ms:[150,450,1000,1800,3000],v:s=>s.cups||0,t:n=>n.toLocaleString('en-US')+' 段位分'},
  {k:'gate',d:'gary-gate',n:'死守城门',s:'城门会讲话，也会痛。亡灵大军来了，帮它撑住',sv:'ggate1',c:'#9a2f22',ms:[5,14,25,38,50],v:s=>s.lv||0,t:n=>'守住 '+n+' 关'},
@@ -40,7 +40,7 @@ const TPOOL=[
  {id:'fru1',k:'fruit',s:'w',n:()=>2,t:n=>`过 ${n} 关`,o:80},{id:'fru2',k:'fruit',s:'c',n:()=>150,t:n=>`送 ${n} 个人回家`,o:80},
  {id:'sta1',k:'stall',s:'w',n:()=>2,t:n=>`开店 ${n} 天，都有星星`,o:100},{id:'sta2',k:'stall',m:'st',n:()=>2,t:n=>`一天拿到 ${n} 颗星`,o:90},
  {id:'zom1',k:'zombie',s:'k',n:q=>200+q*80,t:n=>`打倒 ${n} 只僵尸`,o:100},{id:'zom2',k:'zombie',s:'w',n:()=>1,t:()=>'撑到天亮一次',o:120},
- {id:'bal1',k:'ball',m:'z',n:q=>[6,12,25,40,55,70][q],t:n=>`滚到 ${n} 米大`,o:100},{id:'bal2',k:'ball',s:'f',n:()=>1,t:()=>'一局拿到前两名',o:100},
+ {id:'bal1',k:'ball',m:'z',n:q=>[6,12,22,32,42,50][q],t:n=>`滚到 ${n} 米大`,o:100},{id:'bal2',k:'ball',s:'f',n:()=>1,t:()=>'一局拿到前两名',o:100},
  {id:'car1',k:'cards',s:'w',n:()=>2,t:n=>`打赢 ${n} 场`,o:100},{id:'car2',k:'cards',s:'tw',n:()=>4,t:n=>`拆掉 ${n} 座塔`,o:90},{id:'che1',k:'chess',s:'f',n:()=>1,t:()=>'一局进前四名',o:130},
  {id:'gat1',k:'gate',s:'w',n:()=>1,t:()=>'守住城门一次',o:110},{id:'gat2',k:'gate',s:'v',n:()=>10,t:n=>`挡下 ${n} 波敌人`,o:100},
  {id:'top1',k:'top',s:'w',n:()=>2,t:n=>`陀螺打赢 ${n} 场`,o:100}];
