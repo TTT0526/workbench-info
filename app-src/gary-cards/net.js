@@ -18,7 +18,7 @@ export function link(o){const me=o.me,pe=1-me,N={ep:0,B:o.B,H:[14,14],D:12,cn:0,
  /* 把现在的样子整份打包，自己也从这一份重新开始（四舍五入才会一样），等对方拿到 */
  function freeze(){const s=pack(N.B);unpack(N.B,s);const q=s.replace(/"/g,'`'),P=[];for(let i=0;i<q.length;i+=PART)P.push(q.slice(i,i+PART));N.snap={P,t:N.B.t,i:0};N.in=N.in.filter(c=>c.t>N.B.t&&c.s===me);N.out=N.out.filter(c=>c.t>N.B.t&&c.s===me);N.hs={};N.hq=0;N.hp=null;N.got=0;N.hold=o.now();N.H[me]=N.B.t+N.D;N.H[pe]=N.B.t}
  /* 每 0.1 秒寄一次 */
- N.tick=()=>{const now=o.now();if(N.mm.length>12){N.mg=Math.min(...N.mm);N.mm=[]}
+ N.tick=()=>{const now=o.now();/* 自己切出去过（计时器停了）：那段时间不是对方不见了，别拿自己这份旧的去盖掉人家 */const gp=now-(N.tk||now);N.tk=now;if(gp>2){N.last=Math.min(now,N.last+gp);if(N.hold)N.hold=Math.min(now,N.hold+gp)}if(N.mm.length>12){N.mg=Math.min(...N.mm);N.mm=[]}
   if(N.hold&&!N.left&&now-N.hold>7){/* 等不到，继续让电脑玩 */N.hold=0;N.snap=null;N.bot=1;N.H[pe]=0;say('bot')}
   if(!N.bot&&!N.fin&&(N.left||now-N.last>GONE)){N.bot=1;N.hold=0;N.snap=null;bump();N.in=N.in.filter(c=>c.t>N.B.t);say('bot')}
   if(!N.hold)N.H[me]=Math.max(N.H[me],N.B.over?1e7:N.B.t+N.D);N.out=N.out.filter(c=>c.n>N.ack);if(N.left&&(N.lc=(N.lc||0)+1)%8)return;/* 房间说他走了：慢慢寄就好，说不定会回来 */
