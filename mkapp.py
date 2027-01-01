@@ -27,5 +27,5 @@ F=[]
 for d,_,fs in os.walk(OUT):
     for f in fs:F.append(os.path.relpath(os.path.join(d,f),OUT).replace(os.sep,'/'))
 F.sort();core=[f for f in F if '/' not in f or f.startswith('ui/') or f.startswith('av/') or f.startswith('gary/') and f not in('gary/xiaoliu.glb','gary/ballball.glb')]
-W(f'{OUT}/sw.js',R('app-src/sw.js').replace('__V__',str(VER)).replace('__CORE__',json.dumps(['./']+[f for f in core if f!='sw.js'])).replace('__REST__',json.dumps([f for f in F if f not in core]+[g+'/' for g in GAMES if g!='gary'])))
+W(f'{OUT}/sw.js',R('app-src/sw.js').replace('__V__',str(VER)).replace('__CORE__',json.dumps(['./','gary/']+[f for f in core if f!='sw.js' and not f.endswith('index.html')])).replace('__REST__',json.dumps([f for f in F if f not in core and not f.endswith('/index.html')]+[g+'/' for g in GAMES if g!='gary'])))
 print('ok',len(F),'个文件')
