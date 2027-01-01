@@ -12,7 +12,7 @@ export function myD(k,ul){const D=U[k],q=ul&&ul[k];if(!q||!BR[k])return D;const 
 export function mkB(o){const R=o.rnd||Math.random,up=o.up||{},UU=k=>1+(up[k]||0)*UPS.find(a=>a[0]===k)[4],lv=o.mode==='st'?LV[o.lv]:o.L||{r:o.r||0,ty:'def',w:null},H0=o.eqs||[o.eq||{},(o.co&&o.co.eq)||{}],em=i=>{const m={};for(const s of['w','a','c']){const e=EQ[H0[i]&&H0[i][s]];if(e)for(const k in e.m)m[k]=(m[k]||0)+e.m[k]}return m};
  const B={o,L:lv,R,t:0,u:[],P:[],hs:[],sh:[],ev:[],hz:[],pool:[],og:[],wv:-1,q:[],over:0,kill:0,eat:0,surN:0,id:1,gap:3,bo:[],pick:0,ex:0,ns:lv.ty==='two'?2:1,ty:lv.ty,rg:lv.r,nt:lv.nt||0,wind:0,storm:0,
   M:{ta:UU('ta'),th:UU('th'),j:UU('j'),cd:1,gi:1,n:5,x2:0,dr:0,sp:0,bl:0,org:0,bd:1,tb:1},mo:{b:0,cd:3,op:0,say:0},gt:{...(o.gt||{})},gs:0};
- B.gm=B.g=Math.round(760*UU('g'));B.co=o.co?1:0;B.ch=o.co?2.05:1;
+ B.gm=B.g=Math.round(760*UU('g'));B.co=o.co?1:0;B.ch=o.co?lv.ty==='two'?1.5:2.05:1;if(o.mode!=='st')/* 来哪些敌人另外抽，不跟打架共用：预告才会准，今天的挑战每个人才会一样 */B.ws=o.ws!=null?o.ws:Math.floor(R()*4294967296);
  const mkH=(k,i,u2)=>{const H=HERO[k]||HERO.me,m=em(i),uh=x=>1+(u2&&u2[x]||0)*UPS.find(a=>a[0]===x)[4],hp=Math.round(H.hp*uh('hh')*(1+(m.hh||0)));return{id:-i,s:0,ln:0,k:HERO[k]?k:'me',hero:1,D:{g:'a'},air:H.air,far:H.far||0,x:HX0+(o.co?(i?-.8:.8):0),z:o.co?(i?.75:-.55):0,hp,mx:hp,at:H.at*.9*uh('ha')*(1+(m.ha||0)),as:H.as,rg:H.rg,sp:H.sp*(1+(m.hsp||0)),kb:H.kb||0,sz:1.15,cd:0,dir:1,mv:0,kx:0,vx:0,st:0,sl:0,dead:0,m,pi:i}};
  const mkP=(i,h,team,ul,m)=>({i,h,team,j:40+(m.j0||0),jl:0,cd:{},scd:[0,0,0],gcd:0,mv:0,rage:0,ul,DM:{}});
  {const h=mkH(o.hero,0,up);B.P.push(mkP(0,h,o.team||['orange','rabbit','panda'],o.ul,h.m));if(o.co){const h2=mkH(o.co.hero,1,o.co.up);B.P.push(mkP(1,h2,o.co.team||['orange','rabbit','panda'],o.co.ul,h2.m))}B.hs=B.P.map(p=>p.h)}
@@ -50,7 +50,7 @@ export function build(B,pi,i,k){const s=B.sp[i],p=B.P[pi],D=U[k];if(!s||s.u||B.o
 /* ---------- 会吃东西的城门 ---------- */
 const eatable=u=>u.s&&!u.dead&&!u.boss&&!u.gi&&!u.D.fly&&!has(u.D,'B')&&!has(u.D,'w')&&!has(u.D,'a')&&u.x<3.4;
 export function mouth(B){const m=B.mo;if(B.over||B.ty==='atk'&&0)return false;if(m.b>=BELLY){m.b=0;m.cd=6;B.ev.push({t:'burp'});for(const v of B.u)if(v.s&&!v.dead&&v.x<13){const f=1-v.x/20;hurt(B,v,(95+B.gm*.05)*pwr(B,Math.max(0,B.wv))**.75*f*(1+B.M.bl*.5),null);push(B,v,7*f+2);v.sl=Math.max(v.sl,4)}return true}if(m.cd>0||m.op>0)return false;m.op=B.rf?1.7:1.15;B.ev.push({t:'open'});return true}
-function chomp(B){const m=B.mo;m.op=0;m.cd=B.rf?5:8.5;let n=0,big=0;const mx=3+B.M.bl*2;for(const v of[...B.u].sort((a,b)=>a.x-b.x)){if(!v.s||v.dead)continue;if(eatable(v)){if(n>=mx)continue;n++;v.dead=1;B.kill++;B.eat++;B.ev.push({t:'eat',id:v.id,x:v.x,z:v.z,ln:v.ln,k:v.k});for(const p of B.P)p.j=Math.min(jMax(p),p.j+v.D.c*.1)}else if(!v.D.fly&&v.x<2.6)big=1}
+function chomp(B){const m=B.mo;m.op=0;m.cd=(B.rf?5:8.5)*(B.biteX?.5:1);let n=0,big=0;const mx=3+B.M.bl*2;for(const v of[...B.u].sort((a,b)=>a.x-b.x)){if(!v.s||v.dead)continue;if(eatable(v)){if(n>=mx)continue;n++;v.dead=1;B.kill++;B.eat++;B.ev.push({t:'eat',id:v.id,x:v.x,z:v.z,ln:v.ln,k:v.k});for(const p of B.P)p.j=Math.min(jMax(p),p.j+v.D.c*.1)}else if(!v.D.fly&&v.x<2.6)big=1}
  if(n){m.b=Math.min(BELLY,m.b+n);B.g=Math.min(B.gm,B.g+B.gm*.022*n)}else if(big){m.cd+=4;gate(B,B.gm*.03,null)}B.ev.push({t:'chomp',n,big});}
 /* ---------- 技能 ---------- */
 export function skill(B,pi,i){const p=B.P[pi],h=p.h,k=HERO[h.k].sk[i],S=SK[k];if(p.scd[i]>0||h.dead||B.over||B.pick)return false;p.scd[i]=S.cd*B.M.cd*(1+(h.m.cd||0));const E=B.u.filter(v=>v.s&&!v.dead&&v.ln===h.ln),dense=(rg,w)=>{let b=null,bn=0;for(const v of E)if(Math.abs(v.x-h.x)<rg){const n=E.filter(q=>Math.abs(q.x-v.x)<w).length;if(n>bn){bn=n;b=v.x}}return b};B.ev.push({t:'sk',k,id:h.id,x:h.x,ln:h.ln,d:h.dir});
@@ -114,14 +114,18 @@ function spawn(B,k,ln){if(k==='BOSS'||k==='MINI'){const m=k==='MINI',en=B.o.mode
 export const nW=B=>B.L.w?B.L.w.length:1e9;
 /* 无尽和每日：一波比一波多，敌人跟着地区换 */
 const POOLS=['granny cat octo pig pumpkin knight zfly','granny roll icea yeti cat zfly knight','frog bug slime octo pumpkin knight','mummy scorp tower octo zfly knight','knight wisp bomb zfly octo cat','fsk drake lava pumpkin octo knight','orange rabbit panda spear cav gun robot'].map(s=>s.split(' ')),SQS=['a','i','w','s','c','f','e'];
-export function wave(B,i){if(B.L.w)return B.L.w[Math.min(i,B.L.w.length-1)];const n=i+1,r=B.R,rg=B.o.mode==='day'?B.rg:(i/5|0)%7,P=POOLS[rg],pk=()=>P[1+Math.floor(r()*(P.length-1))],L=[[P[0],5+Math.min(14,n),Math.max(.45,1.5-n*.06),0,0]];if(n>1)L.push(...parse(`${pk()}*${2+(n*.35|0)}/1@5`));if(n>3)L.push(...parse(`${pk()}*${2+(n*.3|0)}/1.4@9`));if(n>5)L.push(...parse(`#${SQS[rg]}*${1+(n/12|0)}/9@4`));if(n>8)L.push(...parse(`${pk()}*${2+(n/5|0)}/1.2@14`));if(n%10===0)L.push(['BOSS',1,1,3,0]);else if(n%5===0)L.push(['MINI',1,1,3,0]);return L.map(e=>{const D=U[e[0]];if(D&&(D.hp>400))e[1]=Math.max(1,Math.ceil(e[1]/2.4));return e})}
+export function wave(B,i){if(B.L.w)return B.L.w[Math.min(i,B.L.w.length-1)];const n=i+1,r=mkR(B.ws+n*7919),rg=B.o.mode==='day'?B.rg:(i/5|0)%7,P=POOLS[rg],pk=()=>P[1+Math.floor(r()*(P.length-1))],L=[[P[0],5+Math.min(14,n),Math.max(.45,1.5-n*.06),0,0]];if(n>1)L.push(...parse(`${pk()}*${2+(n*.35|0)}/1@5`));if(n>3)L.push(...parse(`${pk()}*${2+(n*.3|0)}/1.4@9`));if(n>5)L.push(...parse(`#${SQS[rg]}*${1+(n/12|0)}/9@4`));if(n>8)L.push(...parse(`${pk()}*${2+(n/5|0)}/1.2@14`));if(n%10===0)L.push(['BOSS',1,1,3,0]);else if(n%5===0)L.push(['MINI',1,1,3,0]);return L.map(e=>{const D=U[e[0]];if(D&&(D.hp>400))e[1]=Math.max(1,Math.ceil(e[1]/2.4));return e})}
 const boonSet=B=>{const l=BO.filter(b=>!(/^(n4|dr|th2|x2|bl|org)$/.test(b[0])&&B.bo.includes(b[0]))&&!(b[0]==='g'&&B.g>B.gm*.92)&&!(b[0]==='bd'&&B.ty==='esc')),c=[];while(c.length<3)c.push(l.splice(Math.floor(B.R()*l.length),1)[0]);return c};
 export function boonX(B,b){const M=B.M,al=f=>B.u.forEach(u=>{if(!u.s)f(u)});B.bo.push(b);if(b==='ta'){M.ta*=1.2;al(u=>u.at*=1.2)}else if(b==='th'){M.th*=1.25;al(u=>{u.hp*=1.25;u.mx*=1.25})}else if(b==='ha')for(const q of B.hs)q.at*=1.3;else if(b==='cd')M.cd*=.8;else if(b==='j')M.j*=1.2;else if(b==='g')B.g=Math.min(B.gm,B.g+B.gm*.5);else if(b==='gi')M.gi*=1.4;else if(b==='n4')M.n=4;else if(b==='x2')M.x2=.2;else if(b==='dr')M.dr=1;else if(b==='th2')M.sp=1;else if(b==='bl')M.bl=1;else if(b==='org')M.org=1;else if(b==='bd'){M.bd*=1.5;al(u=>{if(u.D.bd){u.hp*=1.5;u.mx*=1.5;u.at*=1.5}})}else if(b==='tb')M.tb*=.75}
 /* 选好加强：l 是选了哪几个（两个人各一个） */
 export function boon(B,l){for(const i of l)boonX(B,B.ch3[i][0]);for(const h of B.hs){if(h.dead){h.dead=0;h.hp=h.mx*.6;h.rx=h.x;h.ep=(h.ep||0)+1;B.ev.push({t:'hero1',id:h.id})}h.hp=Math.min(h.mx,h.hp+h.mx*.4)}B.pick=0;B.ch3=null}
-/* 输了从这一波接着打，拿过的加强都还在 */
-export function cont(B,c){B.wv=c.wv-1;for(const b of c.bo)boonX(B,b);for(const p of B.P){p.jl=c.jl;p.j=jMax(p)*.8}B.gap=3.5;if(B.cart){B.cart.x=c.cx||1.5}if(B.eg)B.eg=Math.min(B.em,B.em*Math.max(.35,(c.eg||1)));if(B.rf&&c.rf){B.rf.in=c.rf[0];B.rf.die=c.rf[1];B.rf.out=c.rf[2]}}
-const cps=B=>({wv:B.wv,jl:B.P[0].jl,bo:B.bo.slice(),cx:B.cart&&B.cart.x,eg:B.eg?B.eg/B.em:0,rf:B.rf&&[B.rf.in,B.rf.die,B.rf.in+B.rf.die]});
+/* 从这一波接着打，拿过的加强都还在。
+   自己离开的（u 0）：城门、车子、时间都跟那时候一样。输了再接的（u 1）：城门补满，但最多一颗星。v0 是已经算过几波，不重复算 */
+export function cont(B,c){B.wv=c.wv-1;B.used=c.u?1:0;B.c0=c.wv;B.v0=c.v0??(c.u?c.wv:0);for(const b of c.bo)boonX(B,b);for(const p of B.P){p.jl=c.jl;p.j=jMax(p)*.8}B.gap=3.5;if(B.cart){B.cart.x=c.cx||1.5;if(!c.u&&c.ch)B.cart.hp=B.cart.mx*c.ch}
+ if(!c.u){if(c.g)B.g=Math.max(1,B.gm*c.g);if(c.tl)B.tm=c.tl}
+ if(B.eg){/* 门已经打破、大王出来了：接回来也是打大王 */if(B.L.end&&c.eg===0){B.eg=0;B.bs=1;B.wv=c.wv;spawn(B,'BOSS',0);B.wv=c.wv-1;if(c.bh)B.boss.hp=B.boss.mx*Math.max(c.u?.35:0,c.bh)}else{const e=c.eg||1;B.eg=Math.min(B.em,B.em*(c.u?Math.max(.35,e):e));/* 门裂开送过的加强不再送 */for(const q of[.66,.33])if(e<q)B['p'+q]=1}}
+ if(B.rf&&c.rf){B.rf.in=c.rf[0];B.rf.die=c.rf[1];B.rf.out=c.rf[2]}}
+const cps=B=>({wv:B.wv,jl:B.P[0].jl,bo:B.bo.slice(),g:B.g/B.gm,cx:B.cart&&B.cart.x,ch:B.cart&&B.cart.hp/B.cart.mx,eg:B.eg?B.eg/B.em:0,tl:B.tm,bh:B.bs&&B.boss?B.boss.hp/B.boss.mx:0,rf:B.rf&&[B.rf.in,B.rf.die,B.rf.in+B.rf.die]});export{cps};
 /* ---------- 天气和机关 ---------- */
 function hazard(B,dt){const T=B.tr,hz=RG[B.rg].hz,R=B.R;if(B.storm>0)B.storm-=dt;if(B.wind){B.windT-=dt;if(B.windT<=0)B.wind=0}if(!hz||B.over||(B.hzT-=dt)>0)return;const ln=B.ns>1&&R()<.5?1:0,p=pwr(B,Math.max(0,B.wv));
  if(hz==='snow'){B.hzT=17+R()*6;const E=B.u.filter(u=>u.s&&u.x<LEN-3&&u.ln===ln),x=E.length&&R()<.7?E[Math.floor(R()*E.length)].x:6+R()*20;zone(B,x,3.4,2.3,70*p**.7,{ln,s:2,c:1,kb:1,sl:3,av:1})}
@@ -188,7 +192,7 @@ function cartT(B,u,dt,Z,A){const near=Z.some(q=>q.x>u.x-1.5&&q.x<u.x+4.5&&q.ln==
 /* 村民：往门口跑，门张开才进得来 */
 function refT(B,u,dt,Z){const e=Z.some(q=>q.ln===u.ln&&Math.abs(q.x-u.x)<2.2);u.dir=-1;if(u.x>2.1){u.x-=u.sp*(e?1.25:1)*(inR(B.tr.mud,u.x)?.6:1)*dt;u.mv=1}else{u.mv=0;if((B.mo.op>0||!Z.length&&!B.q.length)&&!B.over){u.dead=1;B.rf.in++;B.ev.push({t:'saved',id:u.id,n:B.rf.in});if(B.rf.in>=B.rf.need&&!B.rf.ok){B.rf.ok=1;B.ev.push({t:'refok'})}}}}
 /* 一关有多少人：CM 是照模拟调出来的倍数，人多了就来得密一点 */
-const fill=(B,W)=>{const nw=B.L.w?B.L.w.length:1,cm=(B.o.mode==='st'?(CM[B.o.lv]||1)*(nw>1?.58+.52*Math.min(1,Math.max(0,B.wv)/(nw-1)):1):1.25)*(B.co?1.2:1),q=[];/* 一波比一波多，第一波只来六成 */let alt=0;for(const[k,n,g,s,l]of W){const D=U[k],f=!D&&k[0]!=='#'?1:!D||D.hp>300?cm**.6:cm,m=Math.max(1,Math.round(n*f));for(let i=0;i<m;i++)q.push([s+i*(m>n?g*n/m:g),k,l===2?(alt++)%2:l])}return q};
+const fill=(B,W)=>{const nw=B.L.w?B.L.w.length:1,cm=(B.o.mode==='st'?(CM[B.o.lv]||1)*(nw>1?.58+.52*Math.min(1,Math.max(0,B.wv)/(nw-1)):1):1.25)*(B.co&&B.ns<2?1.2:1)/* 两条路的关：两个人一人一边，人数就不再多 */,q=[];/* 一波比一波多，第一波只来六成 */let alt=0;for(const[k,n,g,s,l]of W){const D=U[k],f=!D&&k[0]!=='#'?1:!D||D.hp>300?cm**.6:cm,m=Math.max(1,Math.round(n*f));for(let i=0;i<m;i++)q.push([s+i*(m>n?g*n/m:g),k,l===2?(alt++)%2:l])}return q};
 /* 出怪、换波 */
 function waves(B,dt){if(B.over)return;const o=B.o;if(B.gap>0){if(B.ty==='esc'&&B.cart.x<B.mk[Math.min(B.wv+1,B.mk.length-1)])return;if((B.gap-=dt)<=0){B.wv++;B.q=fill(B,wave(B,B.wv));B.q.sort((a,b)=>a[0]-b[0]);B.wt=B.lq=0;B.fz=1;B.cp=cps(B);B.esc_=0;B.ev.push({t:'wave',n:B.wv+1})}return}
  B.wt+=dt;if(B.rf&&B.rf.out<B.rf.n&&(B.rf.t-=dt)<=0){B.rf.t=Math.max(2.4,(nW(B)*26)/B.rf.n);B.rf.out++;const q=raw(B,0,'ref',U.ref,LEN-6-B.R()*5,0);q.hp=q.mx=U.ref.hp*(1+B.L.i*.09)}
@@ -199,9 +203,9 @@ function waves(B,dt){if(B.over)return;const o=B.o;if(B.gap>0){if(B.ty==='esc'&&B
  if(!B.q.length&&!E_.length){if(en&&B.wv%2===0){B.gap=1.5;return}if(B.wv+1>=nW(B)){if(B.ty==='esc'){B.gap=1e9;return}if(B.rf){if(B.rf.out<B.rf.n||B.u.some(u=>u.k==='ref'))return;if(B.rf.in<B.rf.need){B.over=-1;B.ev.push({t:'lose',rf:1});return}}win(B)}else{B.gap=B.ty==='esc'?.5:3;B.pick=1;B.ch3=boonSet(B);B.ev.push({t:'pick'})}}
  if(B.rf&&B.rf.n-B.rf.die<B.rf.need&&!B.over){B.over=-1;B.ev.push({t:'lose',rf:1})}}
 /* 朋友走了：房主自己接着守 */
-export function solo(B){const h=B.P[1]&&B.P[1].h;B.P.length=1;B.hs=[B.P[0].h];B.co=0;B.ch=1;if(h)for(const u of B.u)if(u.s){u.hp/=1.6;u.mx/=1.6}}
-/* 几颗星：城门剩多少血；护送看车；接人看救了几个；反攻看时间 */
-export const stars=B=>{if(B.over<1)return 0;const f=B.cart?B.cart.hp/B.cart.mx:B.rf?B.rf.in/B.rf.n:B.L.ty==='atk'?Math.max(0,B.tm)/B.L.tm+.25:B.g/B.gm;return B.rf?f>=.99?3:f>=.8?2:1:f>=.8?3:f>=.45?2:1};
+export function solo(B){const h=B.P[1]&&B.P[1].h,f=Math.min(1.6,B.ch||1);B.P.length=1;B.hs=[B.P[0].h];B.co=0;B.ch=1;if(h)for(const u of B.u)if(u.s){u.hp/=f;u.mx/=f}}
+/* 几颗星：城门剩多少血；护送看车；接人看救了几个；反攻看时间。输了再接着打的最多一颗 */
+export const stars=B=>{if(B.over<1)return 0;const f=B.cart?B.cart.hp/B.cart.mx:B.rf?B.rf.in/B.rf.n:B.L.ty==='atk'?Math.max(0,B.tm)/B.L.tm+.25:B.g/B.gm;return B.used?1:B.rf?f>=.99?3:f>=.8?2:1:f>=.8?3:f>=.45?2:1};
 /* ---------- 给模拟用的电脑玩家：会一点，不完美 ---------- */
 export function bot(B,pi=0,q=1){const p=B.P[pi],h=p.h,R=B.R;p.bt=(p.bt||0)-1/30;if(B.pick){boon(B,[Math.floor(R()*3)]);return}if(p.bt>0)return;p.bt=.28+R()*.25;const E=B.u.filter(u=>u.s&&!u.dead),e0=E.filter(u=>u.ln===h.ln).sort((a,b)=>a.x-b.x)[0],My=B.u.filter(u=>!u.s&&!u.D.bd&&!u.D.nof),n=E.length;
  if(B.ns>1&&h.sw<=0){const d=l=>Math.min(99,...E.filter(u=>u.ln===l).map(u=>u.x))-My.filter(u=>u.ln===l).length*1.2;if(d(h.ln^1)<d(h.ln)-3)swap(B,pi)}
