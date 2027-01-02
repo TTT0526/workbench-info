@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Gary 的世界：溜进 Gary 家</title>
+<meta name="claude:search" content="A portrait, one-thumb 3D slapstick stealth game for phones, in Chinese. The player is a masked Gary who sneaks into another Gary's two-storey cutaway house, rigs four pranks, stacks oranges on his head and runs out before getting caught. Cartoon look with a big red beret roof, a wobbling orange tower, chain reactions and a slow-motion replay. Also described as a prank game, heist game or stacking game prototype.">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="Gary 家的剖面屋"></canvas>
+<div id="dots"></div>
+<div id="eye"><b>?</b></div>
+<div id="tip"></div>
+<div id="pad"></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="cnt"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="23" r="14.5" fill="#f58a16"/><path d="M9 19a12 12 0 0 1 8-7" fill="none" stroke="#ffc46b" stroke-width="3" stroke-linecap="round"/><path d="M19 10c1-5 8-7 13-4-2 5-8 6-13 4z" fill="#3f9a3a"/></svg><span id="num">0</span></div>
+<button id="mute" aria-label="声音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+<div id="ban" role="status"></div>
+<div id="rep">精彩回放</div>
+<section id="ttl"><h1>Gary 的世界</h1><p>溜进去，整他，顶着橘子跑</p><div class="go">点一下开始</div></section>
+<section id="end"><h2 id="eT"></h2><div class="n"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="23" r="14.5" fill="#f58a16"/><path d="M9 19a12 12 0 0 1 8-7" fill="none" stroke="#ffc46b" stroke-width="3" stroke-linecap="round"/><path d="M19 10c1-5 8-7 13-4-2 5-8 6-13 4z" fill="#3f9a3a"/></svg><span id="eN">0</span></div><p id="eS"></p><p id="eB"></p><button id="again">再来一次</button><span id="num2" hidden></span></section>
+<script type="module" src="main.js"></script>
+</body>
+</html>
