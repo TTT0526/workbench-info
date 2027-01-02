@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf-8><body style="margin:0"><script type="importmap">{"imports":{"three":"../three.module.min.js"}}</script><script type="module">
+import * as T from 'three';import {Gary} from '../gary.js';import {sun} from '../light.js';import * as A from '../anim.js';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.append(r.domElement);const s=new T.Scene();s.background=new T.Color(0xcfe3ec);sun(r,s);const fl=new T.Mesh(new T.CircleGeometry(6,40),new T.MeshStandardMaterial({color:0xbfd8c0}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;s.add(fl);
+const g=new Gary(s);Object.assign(g.P,A.idle(0),{lid:.48,ba:.14,bh:-.1,ms:-.3});g.apply();const c=new T.PerspectiveCamera(26,innerWidth/innerHeight,.1,100);
+window.view=(x,y,z,w,yaw=0,p=.05)=>{const d=w/2/Math.tan(13*Math.PI/180)/c.aspect;c.position.set(x+Math.sin(yaw)*Math.cos(p)*d,y+Math.sin(p)*d,z+Math.cos(yaw)*Math.cos(p)*d);c.lookAt(x,y,z);g.apply();r.render(s,c)};Object.assign(window,{g,A,T,s,c,r,ok:1})</script>

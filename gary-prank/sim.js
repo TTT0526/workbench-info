@@ -20,16 +20,17 @@ export class Sim{
  sound(n,o){this.snd&&this.snd(n,o)}
  foot(a,n,loud){const k=Math.floor(a.ph*2);if(k!==a.stepN){a.stepN=k;this.sound('step',{v:n,w:loud,x:a.P.x});return 1}return 0}
  /* ================= 小偷 ================= */
+ *offTop(){/* 从梯子上站到二楼 */const p=this.p,P=p.P;P.y=FH;p.v=0;p.dir=-1;const x0=P.x,x1=HOLE-.42;let t=0;while(t<.34){t+=yield;const u=sm(t/.34);P.x=mix(x0,x1,u);P.y=FH+Math.sin(u*Math.PI)*.07;P.z=ap(P.z,PZ,12,1/60);p.ph+=.018;p.o=A.loco(this.n?'carry':'sneak',p.ph,1.2,-1)}P.y=FH;P.x=x1;p.st='go';p.v=-.5;p.ladT=0;this.foot(p,.4,1)}
  get n(){return this.st.length}
  player(dt){const p=this.p,P=p.P,I=this.inp,n=this.n,load=cl(n/10);if(this.title)return;p.t+=dt;if(p.gen){const r=p.gen.next(dt);if(r.done)p.gen=null;return}
   if(p.st==='in'){/* 开场：自己踮脚进门 */p.v=1.25;p.dir=1;P.x+=p.v*dt;p.ph+=A.rate('sneak',p.v)*dt;this.foot(p,.25);p.o=A.loco('sneak',p.ph,p.v,1);P.y=P.x<L-.1?-.27:P.x<L+.1?ap(P.y,0,18,dt):0;if(P.x>-2.95||(I.on&&P.x>L+.1)){p.st='go'}return}
   if(p.st==='hide'){p.hid=Math.min(1,p.hid+dt*5);const f=p.fr;P.x=ap(P.x,f.x,14,dt);P.z=ap(P.z,-1.16,13,dt);P.y=ap(P.y,f.y+.12,16,dt);p.o=A.statue(f.k);const near=this.h.P.y<f.y+1&&this.h.P.y>f.y-.5&&Math.abs(this.h.P.x-P.x)<1.5;if(near){p.o.px=cl((this.h.P.x-P.x)*2,-1,1);p.o.lid=.1;p.o.bh=.2}p.o.hip=Math.sin(this.t*2)*.003;this.W[f.k?'f2':'f1']=1;if(Math.abs(I.x)>.22){p.st='go';p.hid=0;this.W.f1=this.W.f2=0;this.sound('whip',{v:.4})}return}
   P.z=ap(P.z,p.st==='lad'?.13:PZ,12,dt);
-  if(p.st==='lad'){const sp=2.15*(1-.03*n);let vy=Math.abs(I.y)>.16?-I.y:0;P.x=ap(P.x,LX,14,dt);p.v=ap(p.v,vy*sp,14,dt);P.y=cl(P.y+p.v*dt,0,FH);p.ph+=p.v*dt*1.25;if(this.foot(p,.3,1)&&n)this.kick(.35);p.o=A.climb(p.ph,{hy:Math.sin(this.t*1.5)*.5,lid:.15});const top=P.y>FH-.04,bot=P.y<.04;if(top&&I.x<-.25){p.st='go';p.v=-.6;p.dir=-1;P.y=FH}else if(bot&&(Math.abs(I.x)>.2&&Math.abs(I.x)>Math.abs(I.y)*.7)){p.st='go';p.v=0;P.y=0}p.ladT=(p.ladT||0)+dt;return}
+  if(p.st==='lad'){const sp=2.15*(1-.03*n);let vy=Math.abs(I.y)>.16?-I.y:0;if(p.dn&&!vy&&I.x>.2)vy=-I.x;P.x=ap(P.x,LX,14,dt);p.v=ap(p.v,vy*sp,14,dt);P.y=cl(P.y+p.v*dt,0,FH);p.ph+=p.v*dt*1.25;if(this.foot(p,.3,1)&&n)this.kick(.35);p.o=A.climb(p.ph,{hy:Math.sin(this.t*1.5)*.5,lid:.15});const top=P.y>FH-.04,bot=P.y<.04,ax=Math.abs(I.x),ay=Math.abs(I.y);if(top&&(p.dn?I.x<-.2||I.y<-.3:I.y<.3)){/* 爬到顶就自己站上楼板，不用再想往哪边推 */p.gen=this.offTop();}else if(bot&&!(I.y<-.16&&ay>ax*.7)&&(ax>.2||p.ladT>.25)){p.st='go';p.v=0;P.y=0}p.ladT=(p.ladT||0)+dt;return}
   /* 走路：手指拖多远就走多快；东西越多越慢、越难停 */
   const up=P.y>FH-.5,vm=3.45*(1-.047*n),ix=I.on?sg(I.x)*sm((Math.abs(I.x)-.1)/.9):0,tv=ix*vm,ac=(Math.abs(tv)<Math.abs(p.v)||tv*p.v<0?15:11.5)*(1-.035*n);const ov=p.v;p.v+=cl(tv-p.v,-ac*dt,ac*dt);P.x+=p.v*dt;if(Math.abs(ix)>.02)p.dir=sg(ix);
   const sp=Math.abs(p.v);
-  /* 梯子 */if(up&&P.x>HOLE-.06){p.st='lad';p.ladT=0;P.y=FH;p.v=0;return}if(!up&&Math.abs(P.x-LX)<.5&&I.y<-.3&&-I.y>Math.abs(I.x)*.8){p.st='lad';p.ladT=0;p.v=0;return}
+  /* 梯子 */if(up&&P.x>HOLE-.06){p.st='lad';p.dn=1;p.ladT=0;P.y=FH;p.v=0;return}if(!up&&Math.abs(P.x-LX)<.5&&I.y<-.3&&-I.y>Math.abs(I.x)*.8){p.st='lad';p.dn=0;p.ladT=0;p.v=0;return}
   if(!up&&P.x>R-.5){P.x=R-.5;p.v=0}if(up&&P.x<L+.55){P.x=L+.55;p.v=0}
   if(!up){if(P.x<L-.05)P.y=ap(P.y,-.27,16,dt);else P.y=ap(P.y,0,22,dt);if(P.x<-3.85){if(n>0)return this.win();P.x=-3.85;p.v=0;this.tip('none')}}
   const m=n?'carry':sp<1.5?'sneak':'run';p.ph+=A.rate(m,sp)*dt;if(sp>.15&&this.foot(p,sp>1.9?.6:.22,sp>1.9?1:0)&&n)this.kick(.16+sp*.1);
