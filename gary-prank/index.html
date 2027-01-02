@@ -9,6 +9,7 @@
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 </head>
 <body>
+<div id="load">正在溜进 Gary 家</div>
 <canvas id="c" aria-label="Gary 家的剖面屋"></canvas>
 <div id="dots"></div>
 <div id="eye"><b>?</b></div>
@@ -21,6 +22,10 @@
 <div id="rep">精彩回放</div>
 <section id="ttl"><h1>Gary 的世界</h1><p>溜进去，整他，顶着橘子跑</p><div class="go">点一下开始</div></section>
 <section id="end"><h2 id="eT"></h2><div class="n"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="23" r="14.5" fill="#f58a16"/><path d="M9 19a12 12 0 0 1 8-7" fill="none" stroke="#ffc46b" stroke-width="3" stroke-linecap="round"/><path d="M19 10c1-5 8-7 13-4-2 5-8 6-13 4z" fill="#3f9a3a"/></svg><span id="eN">0</span></div><p id="eS"></p><p id="eB"></p><button id="again">再来一次</button><span id="num2" hidden></span></section>
+<script>
+/* 打不开的时候说清楚，不要只留一片空白 */
+{const l=document.getElementById('load');let e='';addEventListener('error',v=>{e=e||v.message||'档案载入失败'},true);setTimeout(()=>{if(!window.ready)l.textContent='没打开，请刷新再试一次。'+(e?'（'+e+'）':'')},15000)}
+</script>
 <script type="module" src="main.js"></script>
 </body>
 </html>

@@ -37,14 +37,14 @@ function playFrame(t){const F=replay.f;let i=replay.i;while(i<F.length-2&&F[i+1]
 /* ---------- 镜头 ---------- */
 const C={x:0,y:4.7,w:8,asp:1,sx:0,sy:0};
 function size(){const w=innerWidth,h=innerHeight;r.setPixelRatio(Math.min(devicePixelRatio||1,TEST?1:2)*(size.q||1));r.setSize(w,h,false);C.asp=w/h;cam.aspect=C.asp;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
-const full=()=>Math.max(7.5,12.7*C.asp);
+const full=()=>Math.max(7.65,12.7*C.asp);
 function aim(dt){let x=0,y=4.72,w=full(),k=3.2;const p=S.p.P,h=S.h.P;
  if(replay){const t=gH.P;x=cl(t.x,-1.7,1.7);w=Math.max(5.0,5.4*C.asp/.46*.6);y=t.y+.8-w/C.asp*.17;if(t.y>FH*1.6)y=Math.min(y,2*FH+.2);k=replay.k||7;replay.k=7}
  else if(S.title){y=4.5}
  else if(S.look){w=Math.max(S.look.w,full()*.93);y=S.look.y-.9;k=5}
  else if(S.phase==='won'){x=-4.5;w=Math.max(4.7,5.6*C.asp);y=S.card?.6-.18*w/C.asp:1.9;k=3}
  else if(S.phase==='lost'){if(S.ended&&S.t<S.endT){const u=S.flyUp;x=-1.5;w=Math.max(u?9.4:7.6,(u?13.5:9)*C.asp);y=u?5.3:3;k=6}else if(S.ended&&S.t<S.endT+2.0){x=-4.5;w=Math.max(5,6*C.asp);y=2.1;k=5}else if(S.ended){x=cl(h.x*.55-.3,-1.6,1);w=Math.max(5.6,7*C.asp);y=h.y+.8-(S.card?.18:.03)*w/C.asp;k=4}else{x=cl(h.x*.5-.6,-1.6,1);w=Math.max(6.6,full()*.9);y=mix(4.72,h.y+2,.35)}}
- else{const same=Math.abs(p.y-h.y)<1.5,gag=S.h.st==='gag';if(same)w*=gag?.8:.87;const o=w/2-1.05;x=gag&&same?cl(h.x*.4,-.9,.9):cl(p.x*.15,-.3,.3);if(p.x<x-o)x=p.x+o;if(p.x>x+o)x=p.x-o;if(same)y=mix(4.72,p.y+2.4,gag?.45:.25)}
+ else{const same=Math.abs(p.y-h.y)<1.5,gag=S.h.st==='gag';if(same)w*=gag?.72:.8;const o=w/2-1.0;x=gag&&same?cl(h.x*.4,-.9,.9):cl(p.x*.12,-.22,.22);if(p.x<x-o)x=p.x+o;if(p.x>x+o)x=p.x-o;if(same)y=mix(4.72,p.y+2.4,gag?.45:.25)}
  const e=1-Math.exp(-k*dt);C.x+=(x-C.x)*e;C.y+=(y-C.y)*e;C.w+=(w-C.w)*e;const d=C.w/2/Math.tan(cam.fov*PI/360)/C.asp,s=S.shk*(replay?0:1)+(replay?replay.sh||0:0),t=performance.now()/1000;C.sx=Math.sin(t*61)*.07*s;C.sy=Math.cos(t*53)*.09*s;cam.position.set(C.x*.9+C.sx,C.y+d*.095+C.sy,d);cam.lookAt(C.x+C.sx,C.y+C.sy,0);cam.updateMatrixWorld()}
 const scr=(x,y,z=.3)=>{v3.set(x,y,z).project(cam);return[(v3.x*.5+.5)*innerWidth,(-v3.y*.5+.5)*innerHeight]};
 const put=(el,x,y,z)=>{const a=scr(x,y,z);el.style.transform=`translate(${a[0].toFixed(1)}px,${a[1].toFixed(1)}px)`};
@@ -73,7 +73,7 @@ function onEv(k,v){if(k==='seen'&&BOOK[v]&&!book.has(v)){book.add(v);fresh.push(
 function endCard(){const won=S.phase==='won',n=S.score;S.card=1;if(won)Snd.play('win',{v:.8});else Snd.play('lose',{v:.7});const nb=n>best;if(nb){best=n;store('b',best)}const c=S.endCombo??S.maxCombo;$('eT').textContent=won?(n>=10?'搬空了 Gary 家':n>=6?'满载而归':'得手了'):'被抓到了';$('eN').textContent=n;$('eS').innerHTML=(won?'':S.had>1?`掉了 ${S.had-n} 颗。`:'')+(c>1?`最长连环 <b>×${c}</b>。`:c?'整到他一次。':'这次没整到他。')+(nb&&won?'<b>新纪录！</b>':best?`最好成绩 ${best} 颗。`:'');$('eB').innerHTML='<span>'+Object.keys(BOOK).map(k=>`<i class="${book.has(k)?'y':''}${fresh.includes(k)?' f':''}"></i>`).join('')+'</span>'+(fresh.length?`新出丑：<b>${BOOK[fresh[fresh.length-1]]}</b>`:book.size?`看过他 ${book.size} 种出丑，一共 8 种`:'他的 8 种出丑，你还没看过');$('end').classList.add('on');setTimeout(()=>{if(S.card&&saved)startReplay()},won?1900:900)}
 function startReplay(){if(!saved||saved.f.length<20)return;replay={f:saved.f,t:saved.f[0].t,i:0,w:0,s:0,k:40,n:0};C.w=5.5;fx.clear();$('rep').classList.add('on')}
 function stepReplay(dt){const q=replay,b=saved.b;let sp=1;for(const w of saved.w)if(w[0]<=q.t+.02&&q.t-w[0]<.34)sp=.38;q.sh=(q.sh||0)*Math.exp(-7*dt);q.t+=dt*sp;while(q.w<saved.w.length&&saved.w[q.w][0]<=q.t){const w=saved.w[q.w++];w0(w[1],w[2],w[3],w[4]);q.sh=.5}while(q.s<saved.s.length&&saved.s[q.s][0]<=q.t){const s=saved.s[q.s++];if(!q.n)Snd.play(s[1],{...s[2],k:.45})}for(const w of fx.W)w.t+=dt*sp;for(const w of fx.W)if(w.t>=w.L){w.on=0;sc.remove(w.sp)}fx.W=fx.W.filter(w=>w.on);if(q.t>=q.f[q.f.length-1].t){q.t=q.f[0].t;q.i=q.w=q.s=0;q.n++;q.k=40;for(const w of fx.W)sc.remove(w.sp);fx.W.length=0}playFrame(q.t)}
-function begin(){replay=null;saved=null;ring.length=0;words.length=0;log.length=0;S.title=0;S.reset();gP.P=S.p.P;gH.P=S.h.P;gP.S={};gH.S={};Object.assign(S,{ended:0,card:0,had:0,score:0,brk:0,overT:0,endCombo:null,rigN:0,soapGo:0,cushLock:0,ax:0,cn:0,cartK:0,look:null,hv:null,noT:0});for(const i of['end','rep','ttl'])$(i).classList.remove('on');document.body.classList.add('play');plays++;store('n',plays);fresh=[];if(plays>5)store('k5',1);Snd.music('sneak')}
+function begin(){replay=null;saved=null;ring.length=0;words.length=0;log.length=0;S.title=0;S.reset();gP.P=S.p.P;gH.P=S.h.P;gP.S={};gH.S={};Object.assign(S,{ended:0,card:0,had:0,score:0,brk:0,overT:0,endCombo:null,rigN:0,soapGo:0,cushLock:0,ax:0,cn:0,cartK:0,look:null,hv:null,noT:0});for(const i of['end','rep','ttl','ban'])$(i).classList.remove('on');document.body.classList.add('play');plays++;store('n',plays);fresh=[];if(plays>5)store('k5',1);Snd.music('sneak')}
 /* ---------- 一根拇指 ---------- */
 let tid=null,ox=0,oy=0;const RAD=58;
 function dn(x,y,id){if(tid!=null)return;tid=id;ox=x;oy=y;S.inp={x:0,y:0,on:1};const k=$('joy');k.classList.add('on');mv(x,y)}
