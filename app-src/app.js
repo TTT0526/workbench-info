@@ -123,7 +123,7 @@ function go(u){let e=document.getElementById('aGo');if(!e){e=document.createElem
  };
 }
 const NAT=!!window.GApp;/* 手机 App 的文件都在包里：不装离线缓存，以前装过的也清掉，不然会混进网站的旧文件 */if(NAT&&'serviceWorker' in navigator)try{navigator.serviceWorker.register=()=>new Promise(()=>{});navigator.serviceWorker.getRegistrations().then(l=>l.forEach(r=>r.unregister())).catch(()=>{});window.caches&&caches.keys().then(l=>l.forEach(k=>caches.delete(k))).catch(()=>{})}catch(e){}if(NAT){const sh=async d=>{let b='';if(d.files&&d.files[0])b=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=j;f.readAsDataURL(d.files[0])});GApp.share([d.text,d.url].filter(Boolean).join('\n'),b)};navigator.share=sh;navigator.canShare=()=>true}
-let bkT=0;window.BACK=()=>{const v=e=>e&&!e.hidden&&e.getClientRects().length,X=[...document.querySelectorAll('#ga .gaX,#ga .gaG,.ov .x,.rmv .x,.pg [data-a=x],.pg .rb')].filter(v);if(X.length){X[X.length-1].click();return 1}if(!me)return 0;if(Date.now()-bkT<2500){go('../');return 1}bkT=Date.now();toast('再按一次，回到岛上');return 1};
+let bkT=0;window.BACK=()=>{const v=e=>e&&!e.hidden&&e.getClientRects().length,X=[...document.querySelectorAll('#rl .rX,#ga .gaX,#ga .gaG,.ov .x,.rmv .x,.pg [data-a=x],.pg .rb')].filter(v);if(X.length){X[X.length-1].click();return 1}if(!me)return 0;if(Date.now()-bkT<2500){go('../');return 1}bkT=Date.now();toast('再按一次，回到岛上');return 1};
 /* 声音能不能自己响：App 可以；网页要玩家碰过屏幕，先偷偷问一下浏览器 */
 const snd=f=>{const go=()=>{try{f()}catch(e){}};if(NAT)return setTimeout(go,60);try{const a=new(window.AudioContext||webkitAudioContext)();setTimeout(()=>{const ok=a.state==='running';a.close();if(ok)go()},200)}catch(e){}};
 /* ---------- 加载画面：每个游戏一进来先看到封面、故事和进度条，准备好了才拉开 ---------- */

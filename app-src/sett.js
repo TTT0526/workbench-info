@@ -8,7 +8,7 @@ const PG={
  '':()=>{const u=window.Acct&&Acct.user,m=APP.opt('msg');return back('x')+`设定</h2></div>
  <h3>声音</h3><div class="ls">${sw('snd','声音',!muted)}${sl('mus','音乐','mute0')}${sl('sfx','音效','horn')}${sw('vib','震动',APP.opt('vib'),'撞到、赢了的时候手机会震一下')}</div>
  <h3>画面</h3><div class="ls">${sw('lp','省电模式',APP.hub().lp,'手机发热、卡顿就打开')}${sw('shk','画面摇晃',APP.opt('shk'),'容易头晕就关掉')}</div>
- <h3>好友</h3><div class="ls"><div class="sG"><span>玩游戏时的提醒</span><div>${[[1,'全部'],[2,'只要邀请'],[0,'不要']].map(x=>`<button data-msg="${x[0]}" class="${m===x[0]?'on':''}">${x[1]}</button>`).join('')}</div></div>${go('pals','隐藏在线、拉黑名单')}</div>
+ <h3>好友</h3><div class="ls"><div class="sG"><span>玩游戏时的提醒</span><div>${[[1,'全部'],[2,'只要邀请'],[0,'不要']].map(x=>`<button data-msg="${x[0]}" class="${m===x[0]?'on':''}">${x[1]}</button>`).join('')}</div></div>${go('pals','隐藏在线、拉黑名单')}${go('rules','聊天规则',window.RULES&&RULES.ok()?'已同意 ›':'还没同意 ›')}</div>
  <h3>帮助</h3><div class="ls">${go('tut','重看教学')}${go('story','重看故事')}${go('bug','回报问题')}</div>
  <h3>账号</h3><div class="ls">${go('prof',u?String(u.n).replace(/[<>&"]/g,''):'登录 / 注册',u?'我的主页 ›':'进度不会丢 ›')}</div>
  <h3>关于</h3><div class="ls">${go('news','更新内容',NEWS[0].v+' ›')}${sw('rest','玩久了提醒休息',!APP.hub().nr,'连续玩 45 分钟，打完那局会提醒')}<a href="https://ttt0526.github.io/workbench-info/gary-privacy.html" target="_blank" rel="noopener"><span>隐私说明</span><i>›</i></a></div><p class="nt" style="text-align:center;margin-top:16px">Gary 的世界　${NEWS[0].v}<br>没有广告。大部分东西都能用橘子换。</p>`},
@@ -23,5 +23,5 @@ E.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
  if(d.msg!=null){APP.opt('msg',+d.msg);APP.sfx('tap');draw();return}
  if(d.w){E.hidden=true;pg='';watch(d.w);return}
  if(d.tu){for(const q of['','_h','_w'])APP.raw.del('gseen_'+d.tu+q);APP.edit(h=>{(h.rt=h.rt||{})[d.tu]=1});APP.toast('好，下次进去会再教一遍');return}
- const a=d.a;APP.sfx(a==='x'||a==='bk'?'back':'tap');if(a==='x')E.hidden=true;else if(a==='bk'){pg='';draw()}else if(a==='prof'){E.hidden=true;prof()}else if(a==='pals'){E.hidden=true;pals()}else if(a==='bug')PROF.bug();else if(PG[a]){pg=a;draw()}});
+ const a=d.a;APP.sfx(a==='x'||a==='bk'?'back':'tap');if(a==='x')E.hidden=true;else if(a==='bk'){pg='';draw()}else if(a==='prof'){E.hidden=true;prof()}else if(a==='pals'){E.hidden=true;pals()}else if(a==='rules'){if(window.RULES)RULES.view().then(draw)}else if(a==='bug')PROF.bug();else if(PG[a]){pg=a;draw()}});
 return{open(p=''){pg=p;muted=localStorage.getItem('gm')==='1';E.hidden=false;draw()},draw}}

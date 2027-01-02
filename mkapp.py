@@ -1,7 +1,7 @@
 # 生成商业版 app/。2.0 起每个游戏都是 app-src/ 里独立的源文件，直接改源文件就好，不再用补丁。
 # 原本的八个文件夹（朋友测试用）只读：只从里面拿 3D 模型和图标，网页本身一个字都不碰。
 import os,sys,shutil,json
-OUT='app';VER=23
+OUT='app';VER=24
 GAMES=['gary','gary-party','gary-stall','gary-zombie','gary-ball','gary-chess','gary-gate','gary-top','gary-cards','gary-sea','gary-fruit']
 R=lambda f:open(f,encoding='utf-8').read()
 def W(f,s):
