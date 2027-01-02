@@ -8,7 +8,7 @@ const SKIP=new Set(['x','y','z','mR','mL','tR','tP','bz2']),FEET=new Set(['fx','
 export function blend(P,o,dt,k=16){for(const n of KEYS){if(SKIP.has(n))continue;const v=o[n]??BASE[n];P[n]=ap(P[n],v,n==='yaw'?(o.ky||Math.min(k,11)):FEET.has(n)?(o.kf||Math.max(k,38)):FACE.has(n)?Math.max(k,20):k,dt)}}
 export const snap=(P,o)=>{for(const n in o)if(n in P)P[n]=o[n]};
 /* 一只脚走一圈：踩住的时候，脚往后的速度刚好等于人往前的速度 */
-function foot(u,L,duty,lift,hs=.35,to=.75){u-=Math.floor(u);if(u<duty){const t=u/duty;return[0,mix(L/2,-L/2,t),t<.18?hs*(1-t/.18):t>.72?-to*.55*((t-.72)/.28):0]}const t=(u-duty)/(1-duty),e=sm(t);return[lift*Math.sin(PI*Math.pow(t,.8)),mix(-L/2,L/2,e),mix(-to,hs,sm(t*1.1))]}
+export function foot(u,L,duty,lift,hs=.35,to=.75){u-=Math.floor(u);if(u<duty){const t=u/duty;return[0,mix(L/2,-L/2,t),t<.18?hs*(1-t/.18):t>.72?-to*.55*((t-.72)/.28):0]}const t=(u-duty)/(1-duty),e=sm(t);return[lift*Math.sin(PI*Math.pow(t,.8)),mix(-L/2,L/2,e),mix(-to,hs,sm(t*1.1))]}
 /* 步子长度跟速度走，返回每秒几圈 */
 export const gait={stroll:{L:.40,d:.62,lift:.07},sneak:{L:.46,d:.6,lift:.24},run:{L:.66,d:.42,lift:.2},carry:{L:.34,d:.6,lift:.1},chase:{L:.72,d:.42,lift:.24},panic:{L:.56,d:.4,lift:.3}};
 export const rate=(m,v)=>{const g=gait[m],L=g.L*mix(.72,1.12,cl(v/3));return v*g.d/L};
