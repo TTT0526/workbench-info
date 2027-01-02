@@ -35,8 +35,12 @@ const S=new Game({H,fx,task,sound:(n,o)=>{if(S_.on)Snd.play(n,o)},music:{play:k=
 gary.P=S.P;S.asp=1;
 const v=new T.Vector3(),v2=new T.Vector3(),q0=new T.Quaternion(),q1=new T.Quaternion(),e=new T.Euler(),XA=new T.Vector3(1,0,0);
 S.face=(x,y,z,o)=>{gary.face(x,y,z,v);o[0]=v.x;o[1]=v.y;o[2]=v.z};
-S.mouth=()=>{H.apply(S.t);H.fBig.updateWorldMatrix(true,false);H.fBig.localToWorld(v.set(0,-.05,.3));return[v.x,v.y,v.z]};
-S.water=(it,c)=>{const g=G3[it.id];g.localToWorld(v.copy(g.userData.tip));const a=S.P.yaw;for(let i=0;i<2;i++)fx.add('drop',v.x+rnd(-.03,.03),v.y+rnd(-.02,.02),v.z+rnd(-.03,.03),{vx:Math.sin(a)*rnd(.5,.9),vy:rnd(-.2,.3),vz:Math.cos(a)*rnd(.3,.8),g:-9,d:.1,s0:.015,s1:.019,s2:.016,c:c||0xa9dffb,L:.42})};
+S.mouth=()=>{H.apply(S.t);H.fBig.updateWorldMatrix(true,false);H.fBig.localToWorld(v.set(0,-.05,.62));return[v.x,v.y,v.z]};
+/* 水是一道一道的：从壶嘴沿着抛物线落到地上，只有落地时才溅起水珠 */
+const stM=new T.MeshStandardMaterial({color:0xbfe9ff,roughness:.05,transparent:true,opacity:.8,emissive:0x3f93c8,emissiveIntensity:.22}),ST={m:[0,1,2].map(()=>{const a=new T.Mesh(new T.BufferGeometry(),stM);a.frustumCulled=false;a.renderOrder=3;sc.add(a);return a}),last:-9,t0:0,o:null};
+S.stream=o=>{if(S.t-ST.last>.12)ST.t0=S.t;ST.last=S.t;ST.o=o};
+S.water=(it,c)=>{const g=G3[it.id];g.localToWorld(v.copy(g.userData.tip));const j=it.id==='juice',vy=j?-.05:.12,Tt=(vy+Math.sqrt(vy*vy+18*Math.max(.05,v.y-.07)))/9;/* 刚好落在花的根上 */S.stream({x:v.x,y:v.y,z:v.z,vx:(F.x-.05-v.x)/Tt,vy,vz:(F.z+.07-v.z)/Tt,n:j?1:3,r:j?.021:.0105,c:c||0xbfe9ff})};
+function streams(){const o=ST.o,age=S.t-ST.t0,off=S.t-ST.last;for(const a of ST.m)a.visible=false;if(!o||S.mode==='rewind'||off>.7)return;stM.color.set(o.c);stM.emissive.set(o.c).multiplyScalar(.35);const G=o.g||9,fl=o.fl??.07;let T1=(o.vy+Math.sqrt(Math.max(0,o.vy*o.vy+2*G*(o.y-fl))))/G;const head=Math.min(T1,age),tail=off>.05?off-.05:0;if(head-tail<.03)return;for(let i=0;i<o.n;i++){const k=o.n>1?i-1:0,sx=k*.16,pts=[];for(let j=0;j<=7;j++){const q=mix(tail,head,j/7),w=q*.012*Math.sin(S.t*31-q*40+i*2);pts.push([o.x+o.vx*(1+k*.1)*q+sx*q*Math.cos(S.P.yaw)+w,o.y+o.vy*q-G*q*q/2,o.z+o.vz*(1+k*.1)*q-sx*q*Math.sin(S.P.yaw)])}const a=ST.m[i];a.geometry.dispose();a.geometry=worm(pts,u=>o.r*(1-.25*u)*(1+.28*Math.sin(u*17-S.t*46+i*2)),{n:22,k:7});a.visible=true;if(head>=T1-.01&&off<.05&&Math.random()<.5){const e=pts[7];fx.add('drop',e[0],fl+.01,e[2],{vx:rnd(-.8,.8),vy:rnd(.5,1.3),vz:rnd(-.3,.8),g:-9,d:.2,s0:.012,s1:.014,s2:.008,c:o.c,L:.24})}}}
 S.splash=(P,n)=>{for(let i=0;i<n;i++)fx.add('drop',P.x+rnd(-.35,.35),P.y+rnd(.5,1.3),P.z+rnd(0,.5),{vx:rnd(-2.5,2.5),vy:rnd(.5,3.5),vz:rnd(-.5,2),g:-9,d:.2,s0:.02,s1:.03,s2:.02,c:Math.random()<.4?0xffffff:0xa9dffb,L:.7})};
 /* ===== 镜头 ===== */
 function size(){const w=innerWidth,h=innerHeight;r.setPixelRatio(Math.min(devicePixelRatio||1,TEST?1:2)*(size.q||1));r.setSize(w,h,false);cam.aspect=S.asp=w/h;cam.fov=w>h?38:50;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
@@ -59,7 +63,7 @@ function place(){for(const id in S.its){const it=S.its[id],g=G3[id];if(!g)contin
 const e0=new T.Vector3();
 /* ===== 每一格 ===== */
 function sync(){holdDir();gary.apply();const P=S.P,ly=-.57*Math.sin(Math.min(H2,Math.abs(P.pit)));if(ly)gary.root.position.y+=ly;gary.root.updateMatrixWorld(true);place()}
-function draw(){sync();const P=S.P;xray.set(S.xr&&P.vis>.5);H.apply(S.t);const W=S.W,sn=cl(W.sun,.2,1.15),fl=S.fl;L.key.intensity=3.1*Math.pow(sn,1.5)+fl*3;L.hemi.intensity=.75*mix(1,sn,.5)+fl*1.6;sc.environmentIntensity=mix(1,sn,.62);r.toneMappingExposure=1+fl*.9;sk.uniforms.d.value=cl((1-sn)*1.5);sc.fog.color.setRGB(.63*sn+.02,.77*sn+.02,.83*sn+.04);look();fx.draw();fx.words();r.render(sc,cam);hud()}
+function draw(){sync();const P=S.P;xray.set(S.xr&&P.vis>.5);H.apply(S.t);const W=S.W,sn=cl(W.sun,.2,1.15),fl=S.fl;L.key.intensity=3.1*Math.pow(sn,1.5)+fl*3;L.hemi.intensity=.75*mix(1,sn,.5)+fl*1.6;sc.environmentIntensity=mix(1,sn,.62);r.toneMappingExposure=1+fl*.9;sk.uniforms.d.value=cl((1-sn)*1.5);sc.fog.color.setRGB(.63*sn+.02,.77*sn+.02,.83*sn+.04);streams();look();fx.draw();fx.words();r.render(sc,cam);hud()}
 /* ===== 画面上的字 ===== */
 let actK='',hintT=0;const B=document.body;
 function hint(s,d=3){$('hint').textContent=s;$('hint').classList.add('on');hintT=d}
