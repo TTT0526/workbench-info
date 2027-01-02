@@ -20,7 +20,7 @@ export class Sim{
  sound(n,o){this.snd&&this.snd(n,o)}
  foot(a,n,loud){const k=Math.floor(a.ph*2);if(k!==a.stepN){a.stepN=k;this.sound('step',{v:n,w:loud,x:a.P.x});return 1}return 0}
  /* ================= 小偷 ================= */
- *offTop(){/* 从梯子上站到二楼 */const p=this.p,P=p.P;P.y=FH;p.v=0;p.dir=-1;const x0=P.x,x1=HOLE-.42;let t=0;while(t<.34){t+=yield;const u=sm(t/.34);P.x=mix(x0,x1,u);P.y=FH+Math.sin(u*Math.PI)*.07;P.z=ap(P.z,PZ,12,1/60);p.ph+=.018;p.o=A.loco(this.n?'carry':'sneak',p.ph,1.2,-1)}P.y=FH;P.x=x1;p.st='go';p.v=-.5;p.ladT=0;this.foot(p,.4,1)}
+ *offTop(){/* 从梯子上站到二楼 */const p=this.p,P=p.P;P.y=FH;p.v=0;p.dir=-1;const x0=P.x,x1=HOLE-.42;let t=0;while(t<.34){t+=yield;const u=sm(t/.34);P.x=mix(x0,x1,u);P.y=FH+Math.sin(u*Math.PI)*.07;P.z=ap(P.z,PZ,12,1/60);p.ph+=.018;p.o=A.loco(this.n?'carry':'sneak',p.ph,1.2,-1)}P.y=FH;P.x=x1;p.st='go';p.v=-.5;p.ladT=0;p.nh=1;this.foot(p,.4,1)}
  get n(){return this.st.length}
  player(dt){const p=this.p,P=p.P,I=this.inp,n=this.n,load=cl(n/10);if(this.title)return;p.t+=dt;if(p.gen){const r=p.gen.next(dt);if(r.done)p.gen=null;return}
   if(p.st==='in'){/* 开场：自己踮脚进门 */p.v=1.25;p.dir=1;P.x+=p.v*dt;p.ph+=A.rate('sneak',p.v)*dt;this.foot(p,.25);p.o=A.loco('sneak',p.ph,p.v,1);P.y=P.x<L-.1?-.27:P.x<L+.1?ap(P.y,0,18,dt):0;if(P.x>-2.95||(I.on&&P.x>L+.1)){p.st='go'}return}
@@ -39,7 +39,7 @@ export class Sim{
   /* 刹车、转身时身体往反方向甩一下 */const acc=(p.v-ov)/dt;p.bx=ap(p.bx,cl(-acc*.011,-.2,.2),16,dt);p.o.roll=p.bx*(n?.35:.7);
   if(sp>2.2&&ix*p.v<0&&this.t-(p.sk||0)>.3){p.sk=this.t;this.fx.puff(P.x+sg(p.v)*.15,P.y+.05,4,{s:.7});this.sound('skid',{v:.3})}
   /* 手一放：附近有什么就做什么 */let did=0;if(idle&&p.idle>.09){for(const s of this.spots()){if(s.up!==up||Math.abs(P.x-s.x)>.42)continue;did=1;if(p.rs!==s.k){p.rs=s.k;p.rig=0}p.rig+=dt/.95;P.x=ap(P.x,s.x,9,dt);p.o=A.rig(this.t,s.d,s.hi);if(n)Object.assign(p.o,{ax:.47,ay:1.38,az:.02});if(this.t-(p.rt||0)>.13){p.rt=this.t;this.sound('rig',{v:.35,n:p.rig})}if(p.rig>=1){p.rig=0;this.setRig(s.k)}break}
-   if(!did&&p.idle>.16)for(const f of[{x:SP.frame1,y:0,k:0},{x:SP.frame2,y:FH,k:1}])if(Math.abs(P.x-f.x)<.36&&Math.abs(P.y-f.y)<.3){p.st='hide';p.hid=0;p.fr=f;const h=this.h;p.caughtIn=(h.st==='chase'||h.st==='alert')&&this.same(h,p)&&Math.abs(h.P.x-P.x)<2.6;this.sound('whip',{v:.5});return}}
+   if(p.nh&&(!up||Math.abs(P.x-HOLE+.42)>.5))p.nh=0;if(!did&&!p.nh&&p.idle>.16)for(const f of[{x:SP.frame1,y:0,k:0},{x:SP.frame2,y:FH,k:1}])if(Math.abs(P.x-f.x)<.36&&Math.abs(P.y-f.y)<.3){p.st='hide';p.hid=0;p.fr=f;const h=this.h;p.caughtIn=(h.st==='chase'||h.st==='alert')&&this.same(h,p)&&Math.abs(h.P.x-P.x)<2.6;this.sound('whip',{v:.5});return}}
   if(!did)p.rig=Math.max(0,p.rig-dt*2);
   /* 橘子箱 */if(up&&Math.abs(P.x-SP.crate)<.5&&sp<1.6&&this.n+this.fly<MAXO){p.ct=(p.ct||0)-dt;if(p.ct<=0){const o=this.os.filter(o=>o.s==='crate').pop();if(o){this.grab(o);p.ct=.2}}}}
  get fly(){return this.os.filter(o=>o.s==='fly').length}
